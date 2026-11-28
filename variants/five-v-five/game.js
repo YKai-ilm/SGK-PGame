@@ -69,7 +69,7 @@ window.FiveVFiveGame=(()=>{
    smoke:{name:'煙遁計',category:'行旅',side:'ally',effect:'smoke',fieldOnly:true,cost:8,intelligence:78,level:18,description:'非戰鬥：接下來3次大地圖移動免遇敵'},
    breakformation:{name:'解陣計',category:'妨害',side:'enemy',effect:'breakformation',cost:8,intelligence:85,level:30,description:'基本70%成功率解除敵陣，敵軍強制改為一字陣，持續至戰鬥結束'}
   });
-  for(const d of Object.values(strategies))if(d.category==='妨害'&&d.effect!=='city')d.description+='；施放者每低於目標1點智力，失敗率增加3個百分點，最高90%（全體逐人判定）';
+  for(const d of Object.values(strategies))if(d.category==='妨害'&&d.effect!=='city')d.description+='；施放者每低於'+(d.all?'出場存活敵人最高智力':'目標')+'1點智力，失敗率增加3個百分點，最高90%'+(d.all?'（共用失敗率，逐人判定）':'');
  }
  const strategyReference={
  first:['練火計','業火計','炎熱計','大熱計','火神計','水途計','水星計','水雷計','洪水計','水龍計','赤心計','銅仙計','銀仙計','完復計','金仙計','火減計','水減計','擊柔計','擊免計','策免計','城內計','解策計','疑心計','退路計','歸還計','奇襲計','伏兵計','倍擊計','離間計','暗殺計'],
@@ -88,9 +88,10 @@ window.FiveVFiveGame=(()=>{
  function physicalDamage(s,actor,target,multiplier=1){if(tacticStatus(s,target,'immune'))return 0;const def=(target.def||0)*(tacticStatus(s,target,'expose')?.7:1)*(tacticStatus(s,target,'cityRiot')?.85:1);return Math.max(1,Math.round(actor.attack*multiplier*150/(150+def)*(tacticStatus(s,actor,'boost')?1.5:1)*(tacticStatus(s,target,'guard')?.7:1)));}
  function applyStrategy(s,v,id,index){const b=s.battle,d=strategies[id],actor=(v.side==='ally'?s.party:b.enemies)[v.index],own=v.side==='ally'?s.party:b.enemies,opponents=v.side==='ally'?b.enemies:s.party,targets=d.all?(d.side==='enemy'?opponents:own).filter(u=>u.hp>0):[(d.side==='enemy'?opponents:own)[index]];
   if(d.effect==='escape'){if(b.noRetreat)throw Error('本場劇情不能撤退');if(id==='bloodroad')for(const u of own){if(u.hp<=0)continue;const loss=Math.ceil(u.max*.1);u.hp=Math.max(0,u.hp-loss);log(s,u.name+' 突圍損失'+loss+'生命'+(u.hp===0?'，死亡':'')+'。');}finish(s,'retreat');log(s,actor.name+' 使用'+d.name+'，全隊撤退。');return;}
+  const interferenceTarget=d.category==='妨害'&&d.all?opponents.filter(u=>u.hp>0).reduce((best,u)=>!best||intelligence(u)>intelligence(best)?u:best,null):null;
   for(const u of targets){let amount;
    if(d.side==='enemy'&&tacticStatus(s,u,'spellimmune')){log(s,u.name+' 的策免擋下'+d.name+'。');continue;}
-   if(d.category==='妨害'&&Math.random()<interferenceFailureChance(actor,u,id)){log(s,actor.name+' 使用'+d.name+' → '+u.name+'（失敗）');continue;}
+   if(d.category==='妨害'&&Math.random()<interferenceFailureChance(actor,interferenceTarget||u,id)){log(s,actor.name+' 使用'+d.name+' → '+u.name+'（失敗）');continue;}
    if(d.effect==='damage'){const terrain=(d.category==='水攻'&&b.terrain==='water'||d.category==='落石'&&b.terrain==='mountain')?1.25:1;amount=Math.max(1,Math.round((actor.magicAttack||actor.attack)*d.power*150/(150+(u.mdef||0)*(tacticStatus(s,u,'cityRiot')?.85:1))*terrain*(tacticStatus(s,u,'ward')?.7:1)*(d.category==='火攻'&&tacticStatus(s,u,'fireguard')?.5:1)*(d.category==='水攻'&&tacticStatus(s,u,'waterguard')?.5:1)));if(tacticStatus(s,u,'reflect')){delete b.statuses.reflect[tacticKey(s,u)];actor.hp=Math.max(0,actor.hp-amount);log(s,u.name+' 反彈'+d.name+'，'+actor.name+'受到'+amount+'傷害。');}else u.hp=Math.max(0,u.hp-amount);}
    else if(d.effect==='city'){const damage=Math.ceil(u.max*.05);u.hp=Math.max(0,u.hp-damage);setTacticStatus(s,u,'cityRiot',b.round);amount='守軍叛變，生命減少'+damage+'，雙防降低15%至本回合末';}
    else if(d.effect==='breakformation'){b.enemyFormation='line';b.enemyFormationDisabled=true;b.enemyFormationBonus={};amount='敵軍陣型解除，改為一字陣';}

@@ -67,10 +67,16 @@ console.log('PASS immediate bloodroad fatal HP cost, harmless retreat, no target
 
 // Every interference effect uses caster INT, never strategist or magic attack.
 for(const [id,d]of Object.entries(g.strategies).filter(([,d])=>d.category==='妨害')){const actor={intelligence:80,magicAttack:9999},target={intelligence:80,magicAttack:1};const base=g.interferenceFailureChance(actor,target,id);target.intelligence=90;assert(Math.abs(g.interferenceFailureChance(actor,target,id)-Math.min(.9,base+.3))<1e-12,id);target.intelligence=200;assert.equal(g.interferenceFailureChance(actor,target,id),.9,id);target.intelligence=70;assert.equal(g.interferenceFailureChance(actor,target,id),base,id);}
-vm.runInContext('Math.random=()=>0.5',c);s=advanced('feint');s.party[0].intelligence=80;s.reserves.諸葛亮.intelligence=999;s.battle.enemies[0].intelligence=80;s.battle.enemies[1].intelligence=100;save(s);g.step();s=g.read();assert.equal(s.sp,93);assert.equal(s.battle.statuses.expose['enemy:0'],2);assert(!s.battle.statuses.expose['enemy:1']);
+vm.runInContext('Math.random=()=>0.5',c);s=advanced('feint');s.party[0].intelligence=80;s.reserves.諸葛亮.intelligence=999;s.battle.enemies[0].intelligence=80;s.battle.enemies[1].intelligence=100;save(s);g.step();s=g.read();assert.equal(s.sp,93);assert(!s.battle.statuses?.expose?.['enemy:0']);assert(!s.battle.statuses?.expose?.['enemy:1']);
 s=advanced('city');s.battle.cityDefense=true;s.party[0].intelligence=80;s.reserves.諸葛亮.intelligence=999;s.battle.enemies[0].intelligence=90;save(s);g.step();assert.equal(g.read().battle.enemies[0].hp,900);assert.equal(g.read().sp,95);
 s=advanced('city');s.battle.cityDefense=true;s.party[0].intelligence=100;s.reserves.諸葛亮.intelligence=70;s.battle.enemies[0].intelligence=90;save(s);g.step();assert.equal(g.read().battle.enemies[0].hp,850);
 c.__oldRandom=oldRandom;vm.runInContext('Math.random=__oldRandom',c);delete c.__oldRandom;
-console.log('PASS all interference caster-vs-target INT, failure cap, per-target AoE and independent strategist');
+console.log('PASS all interference caster-vs-target INT, failure cap, highest living enemy AoE and independent strategist');
 
 assert.equal(g.actionSpeed({rate:.99}),99);assert.equal(g.actionSpeed({rate:1.2}),120);assert.equal(g.actionSpeed({speed:10}),100);assert(!fs.readFileSync('variants/five-v-five/吞食整備.js','utf8').includes('每秒普攻'));console.log('PASS swallow initiative conversion and turn-based ability label');
+
+// All-target interference shares highest living opponent INT; dead units do not contribute.
+vm.runInContext('Math.random=()=>0.5',c);s=advanced('feint');s.party[0].intelligence=80;s.battle.enemies[0].intelligence=80;s.battle.enemies[1].intelligence=200;s.battle.enemies[1].hp=0;save(s);g.step();assert.equal(g.read().battle.statuses.expose['enemy:0'],2);
+s=advanced('rebel');s.party[0].intelligence=80;s.battle.enemies[0].intelligence=50;s.battle.enemies[1].intelligence=90;save(s);g.step();assert(!g.read().battle.statuses?.confuse);assert.equal(g.read().sp,89);
+s=advanced('confuse');s.party[0].intelligence=80;s.battle.enemies[0].intelligence=80;s.battle.enemies[1].intelligence=200;save(s);g.step();assert.equal(g.read().battle.statuses.confuse['enemy:0'],2);
+c.__oldRandom=oldRandom;vm.runInContext('Math.random=__oldRandom',c);delete c.__oldRandom;console.log('PASS highest living enemy for feint/rebel, dead exclusion, single-target isolation and single SP cost');
