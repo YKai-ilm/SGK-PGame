@@ -12,7 +12,7 @@ if(document.getElementById('hotspots')){
  const canRest=()=>{const s=FiveVFiveGame.read();return !s.battle&&(s.sp<s.spMax||s.party.some(u=>u.hp>0&&u.hp<u.max));};
  window.StoryMorale={...window.StoryMorale,canHomeRest:canRest,restAtHome:()=>{if(!canRest())return false;const g=FiveVFiveGame,s=g.read();for(const u of s.party)if(u.hp>0)u.hp=u.max;s.sp=s.spMax;localStorage.setItem(g.key,JSON.stringify(s));return true;}};
  // Reuse the original village script and dialogue; only route combat and storage separately.
- window.WorldTravel={enabled:()=>false,recordScene:()=>{},consumeArrival:()=>false};
+ window.WorldTravel={enabled:()=>true,open:()=>{const s=FiveVFiveGame.read();if(s.battle){location.href='index.html?campaign=1';return;}const story=SwallowCampaign.story();if(story?.active){alert('請先結束劇情對話');return;}location.href='三國大地圖.html';},recordScene:()=>{},consumeArrival:()=>false};const current=FiveVFiveGame.read();if(current.journey||FiveVFiveGame.worldCurrent(current)!=='桃源村')location.replace('三國大地圖.html');
  window.RegionalSweep={start:()=>SwallowCampaign.battle('sweep')};
  window.SceneTest={active:()=>false,holdNavigation:url=>{if(url.includes('villageDefense=1')){SwallowCampaign.battle('defense');return true;}if(url.includes('villageRescue=1')){SwallowCampaign.battle('rescue');return true;}if(url==='徐州城入口.html'){alert('徐州後續劇情正在銜接，桃源村進度已保存。');return true;}return false;}};
 }
