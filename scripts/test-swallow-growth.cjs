@@ -72,3 +72,5 @@ s=advanced('city');s.battle.cityDefense=true;s.party[0].intelligence=80;s.reserv
 s=advanced('city');s.battle.cityDefense=true;s.party[0].intelligence=100;s.reserves.諸葛亮.intelligence=70;s.battle.enemies[0].intelligence=90;save(s);g.step();assert.equal(g.read().battle.enemies[0].hp,850);
 c.__oldRandom=oldRandom;vm.runInContext('Math.random=__oldRandom',c);delete c.__oldRandom;
 console.log('PASS all interference caster-vs-target INT, failure cap, per-target AoE and independent strategist');
+
+assert.equal(g.actionSpeed({rate:.99}),99);assert.equal(g.actionSpeed({rate:1.2}),120);assert.equal(g.actionSpeed({speed:10}),100);assert(!fs.readFileSync('variants/five-v-five/吞食整備.js','utf8').includes('每秒普攻'));console.log('PASS swallow initiative conversion and turn-based ability label');
