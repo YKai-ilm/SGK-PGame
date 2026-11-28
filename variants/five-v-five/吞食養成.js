@@ -20,7 +20,7 @@ window.SwallowGrowth=(()=>{
    const hp=unit.max===value.hp?unit.hp:unit.hp<=0?0:Math.max(1,Math.round(value.hp*ratio));
    Object.assign(unit,{max:value.hp,hp,attack:value.physical,magicAttack:value.magic,def:value.def,mdef:value.mdef,support:value.support,speed:value.rate,rate:value.rate,quality:OFFICER_QUALITY.evaluate(p).quality,level:r.level,stars:r.stars,xp:r.xp,combatStats:value,equipmentEffects:value.effects});
   }
-  if(s.armyConfigured){s.spMax=support(s).total;s.sp=Math.min(s.sp,s.spMax);}
+  s.spMax=support(s).total;s.sp=Math.min(s.sp,s.spMax);
  }
  function mutate(name,fn){const g=FiveVFiveGame,s=g.read();if(s.battle)throw Error('請先結束並離開目前戰鬥');if(!names(s).includes(name)||person(name)?.holdingOnly)throw Error('此武將不能養成');fn(s,record(s,name));sync(s);localStorage.setItem(g.key,JSON.stringify(s));}
  function train(name,amount){mutate(name,(s,r)=>{if(!Number.isSafeInteger(amount)||amount<=0||amount>(s.trainingXP||0)||r.level>=100)throw Error('可分配經驗不足或已滿級');let remain=0;for(let i=r.level;i<100;i++)remain+=100*i;const used=Math.min(amount,remain-r.xp);s.trainingXP-=used;r.xp+=used;const u=s.party.find(u=>u.name===name)||s.reserves[name];u.xp=r.xp;});}

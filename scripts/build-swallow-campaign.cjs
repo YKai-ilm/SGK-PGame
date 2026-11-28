@@ -3,7 +3,7 @@ module.exports=async function(out){
  const root=path.resolve(__dirname,'..'),variant=path.join(root,'variants/five-v-five');
  const scripts=['桃園起兵.js','村東場景資料.js','村西場景資料.js','桃園首戰設定.js','村外進度.js','劇情軍資.js','劇情士氣.js','共用錢包.js','人物字卡樣式.js'];
  for(const name of scripts){let text=fs.readFileSync(path.join(root,name),'utf8').replaceAll('three-kingdoms-','sgk-swallow-').replaceAll('.png','.webp');
-  if(name==='桃園起兵.js')text=text.replace("$('restart').onclick=", "$('restart').hidden=true;$('restart').onclick=").replace('全隊士氣恢復至100。','存活武將的生命與計策值已恢復。');
+  if(name==='桃園起兵.js')text=text.replace("$('restart').onclick=", "$('restart').hidden=true;$('restart').onclick=").replace('state.scene=id;state.active=null;save();render();', 'window.SwallowCampaign?.travelSupply(state.scene,id);state.scene=id;state.active=null;save();render();').replace('全隊士氣恢復至100。','存活武將的生命與計策值已恢復。');
   fs.writeFileSync(path.join(out,name),text);
  }
  for(const name of ['桃園起兵.css','主介面流程.css','遊戲字體.css','場景物件.css'])fs.writeFileSync(path.join(out,name),fs.readFileSync(path.join(root,name),'utf8').replaceAll('.png','.webp'));
