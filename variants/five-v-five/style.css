@@ -109,3 +109,5 @@ body:has(#battle:not([hidden])) main{min-height:100svh;display:flex;flex-directi
 #battle:not([hidden])>*{flex-shrink:0}
 #battle:not([hidden]) #battleLog{flex:1 0 60px;min-height:60px}
 body:has(#battle:not([hidden])) main>footer{display:none}
+
+#continueSweep{width:100%;margin-top:10px;background:#355b49;color:#fffaf0}
