@@ -80,3 +80,11 @@ vm.runInContext('Math.random=()=>0.5',c);s=advanced('feint');s.party[0].intellig
 s=advanced('rebel');s.party[0].intelligence=80;s.battle.enemies[0].intelligence=50;s.battle.enemies[1].intelligence=90;save(s);g.step();assert(!g.read().battle.statuses?.confuse);assert.equal(g.read().sp,89);
 s=advanced('confuse');s.party[0].intelligence=80;s.battle.enemies[0].intelligence=80;s.battle.enemies[1].intelligence=200;save(s);g.step();assert.equal(g.read().battle.statuses.confuse['enemy:0'],2);
 c.__oldRandom=oldRandom;vm.runInContext('Math.random=__oldRandom',c);delete c.__oldRandom;console.log('PASS highest living enemy for feint/rebel, dead exclusion, single-target isolation and single SP cost');
+
+// Healing combines magic attack and support; confusion damages only successful targets.
+for(const [id,mult]of [['heal',1.2],['bronze',2.5],['silver',1.5],['gold',2.7]]){s=advanced(id);s.party[0].magicAttack=200;s.party[0].support=80;s.party[0].hp=100;s.party[1].hp=100;save(s);g.step();const r=g.read();assert.equal(r.party[0].hp,100+Math.round(200*mult+40));assert.equal(r.party[1].hp,['silver','gold'].includes(id)?100+Math.round(200*mult+40):100);assert.equal(r.party[2].hp,0);}
+vm.runInContext('Math.random=()=>0.99',c);s=advanced('confuse');s.party[0].support=200;save(s);g.step();assert.equal(g.read().battle.enemies[0].hp,840);assert.equal(g.read().battle.enemies[1].hp,900);
+s=advanced('rebel');s.party[0].support=200;s.battle.statuses={spellimmune:{'enemy:1':1}};save(s);g.step();assert.equal(g.read().battle.enemies[0].hp,840);assert.equal(g.read().battle.enemies[1].hp,900);
+s=advanced('confuse');s.party[0].support=200;s.battle.enemies[0].hp=50;save(s);g.step();assert.equal(g.read().battle.enemies[0].hp,0);
+vm.runInContext('Math.random=()=>0',c);s=advanced('rebel');s.party[0].support=200;save(s);g.step();assert.equal(g.read().battle.enemies[0].hp,900);assert.equal(g.read().battle.enemies[1].hp,900);assert.equal(g.read().sp,89);
+c.__oldRandom=oldRandom;vm.runInContext('Math.random=__oldRandom',c);delete c.__oldRandom;console.log('PASS magic-plus-support healing and success-only support damage, immunity/failure/kill');
