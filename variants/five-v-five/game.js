@@ -62,7 +62,7 @@ window.FiveVFiveGame=(()=>{
   for(const id of ['bloodroad','retreat']){strategies[id].immediate=true;strategies[id].description=id==='bloodroad'?'特殊・我方上陣武將各扣最大生命10%後撤出可撤退戰鬥，扣至零或以下則死亡；劇情禁止撤退時不可用':'特殊・無損傷撤出可撤退戰鬥；劇情禁止撤退時不可用';}
   strategies.dispel.all=true;strategies.dispel.description='雙方全體・解除我方妨害與敵方增益';
   Object.assign(strategies,{
-   city:{name:'城內計',category:'妨害',side:'enemy',effect:'city',cost:5,intelligence:70,level:6,description:'城池守軍：成功扣最大生命5%，雙防降低15%至本回合末；失敗率30%，軍師每低1智力再加1%，最高90%'},
+   city:{name:'城內計',category:'妨害',side:'enemy',effect:'city',cost:5,intelligence:70,level:6,description:'城池守軍：成功扣最大生命5%，雙防降低15%至本回合末；失敗率30%，軍師每低1點智力增加3個百分點，最高90%'},
    return:{name:'歸還計',category:'行旅',side:'ally',effect:'return',fieldOnly:true,cost:8,intelligence:65,level:1,description:'非戰鬥：免費記錄目前地點，三格可替換；傳送至記錄地點消耗8點'},
    poison:{name:'殺毒計',category:'輔助',side:'ally',effect:'poisonWard',field:true,cost:4,intelligence:70,level:7,description:'戰鬥單體：本回合及下回合免疫毒傷；非戰鬥：全隊免疫毒氣至下一場戰鬥'},
    shrink:{name:'縮地計',category:'行旅',side:'ally',effect:'shrink',fieldOnly:true,cost:6,intelligence:75,level:14,description:'非戰鬥：接下來3次大地圖移動等待時間減少50%'},
@@ -82,7 +82,7 @@ window.FiveVFiveGame=(()=>{
  function strategyUsable(s,id){const d=strategies[id];return strategyAllowed(s,id)&&!d.fieldOnly&&!(d.effect==='escape'&&s.battle?.noRetreat)&&!(d.effect==='mind'&&!(s.battle?.enemySP>0));}
  function canTargetStrategy(s,id,u){const d=strategies[id];if(!u||!d||d.planned)return false;if(d.effect==='city'&&!(s.battle?.cityDefense||u.cityDefender))return false;if(d.fieldOnly)return false;if(d.effect==='revive')return u.hp<=0;if(u.hp<=0)return false;if((d.effect==='heal'||d.effect==='fullHeal'||id==='heal')&&!d.all)return u.hp<u.max;if(d.effect==='assassinate')return !!(u.troop||basicTroops[u.name])&&!u.boss&&!u.noInstantDeath&&!s.battle?.noInstantDeath;return true;}
  function intelligence(u){return u?.abilities?.int??u?.intelligence??window.HERO_COMBAT_DATA?.[u?.name]?.abilities?.int??troopAbilities[u?.troop||u?.name]?.[1]??50;}
- function cityFailureChance(s,u){const name=s.support?.strategist,strategist=s.reserves?.[name]||s.party.find(x=>x.name===name);return Math.min(.9,.3+Math.max(0,intelligence(u)-intelligence(strategist))*.01);}
+ function cityFailureChance(s,u){const name=s.support?.strategist,strategist=s.reserves?.[name]||s.party.find(x=>x.name===name);return Math.min(.9,.3+Math.max(0,intelligence(u)-intelligence(strategist))*.03);}
  function physicalDamage(s,actor,target,multiplier=1){if(tacticStatus(s,target,'immune'))return 0;const def=(target.def||0)*(tacticStatus(s,target,'expose')?.7:1)*(tacticStatus(s,target,'cityRiot')?.85:1);return Math.max(1,Math.round(actor.attack*multiplier*150/(150+def)*(tacticStatus(s,actor,'boost')?1.5:1)*(tacticStatus(s,target,'guard')?.7:1)));}
  function strategyChance(actor,target,assassinate=false){const diff=((actor.magicAttack||0)-(target.magicAttack||0))/1000;return assassinate?Math.max(.25,Math.min(.5,.35+diff)):Math.max(.5,Math.min(.85,.65+diff));}
  function applyStrategy(s,v,id,index){const b=s.battle,d=strategies[id],actor=(v.side==='ally'?s.party:b.enemies)[v.index],own=v.side==='ally'?s.party:b.enemies,opponents=v.side==='ally'?b.enemies:s.party,targets=d.all?(d.side==='enemy'?opponents:own).filter(u=>u.hp>0):[(d.side==='enemy'?opponents:own)[index]];
