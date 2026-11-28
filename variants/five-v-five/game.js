@@ -35,8 +35,11 @@ window.FiveVFiveGame=(()=>{
  const troopPools={road:['黃巾賊','黃巾賊','土匪','義賊','盜賊','流民','馬賊'],mountain:['黃巾賊','山賊','山賊','土匪','盜賊'],military:['士兵','官兵'],coast:['海盜','海盜','盜賊']};
  const sweepAreas={'徐州驗證區':'road','糧道谷關':'road','盜糧匪寨':'mountain'};
  const pick=list=>list[Math.floor(Math.random()*list.length)];
- function troop(name,weapon){const d=basicTroops[name],hp=d.hp+Math.floor(Math.random()*3)*10;return {name,troop:name,quality:'白',weapon:weapon||pick(d.weapons),max:hp,hp,attack:d.attack,speed:d.speed};}
- function troopTeam(pool){return Array.from({length:5},()=>troop(pick(troopPools[pool])));}
+ // Fixed regional levels and troop attributes; never scale enemies to the player's party.
+ const troopAbilities={黃巾賊:[52,30,42,58,45,30],義賊:[49,42,45,52,60,45],土匪:[62,24,35,66,36,22],士兵:[54,35,58,60,45,35],官兵:[58,40,65,63,44,38],山賊:[58,25,36,62,50,25],海盜:[61,35,43,61,56,30],流民:[40,28,25,45,42,25],馬賊:[56,28,42,55,70,25],盜賊:[48,40,32,48,65,28]};
+ const troopLevels={road:1,mountain:3,military:4,coast:5};
+ function troop(name,weapon,level=1){const d=basicTroops[name],held=weapon||pick(d.weapons);if(campaign){const [str,int,lead,body,agi,charm]=troopAbilities[name],stats=HeroCombat.permanent(HeroCombat.calculate({str,int,lead,body,agi,charm},'青',1),level);return {name,troop:name,quality:'青',weapon:held,level,max:stats.hp,hp:stats.hp,attack:stats.physical,magicAttack:stats.magic,def:stats.def,mdef:stats.mdef,support:stats.support,rate:stats.rate,speed:stats.rate,combatVersion:2};}const hp=d.hp+Math.floor(Math.random()*3)*10;return {name,troop:name,quality:'白',weapon:held,max:hp,hp,attack:d.attack,speed:d.speed};}
+ function troopTeam(pool){return Array.from({length:5},()=>troop(pick(troopPools[pool]),null,troopLevels[pool]));}
  const travelRoutes=[{places:['徐州驗證區','糧道谷關'],name:'徐州糧道',chance:.3,pool:'road'},{places:['糧道谷關','盜糧匪寨'],name:'黑風寨山道',chance:.3,pool:'mountain'}];
  function encounter(s,route,to,kind='encounter'){
   s.battle={id:crypto.randomUUID(),kind,journey:{from:s.scene,to,route:route.name},round:1,turn:0,outcome:null,mode:'manual',formation:s.formation,formationOrder:[...s.formationOrder],enemyFormation:pick(Object.keys(formations)),log:[kind==='sweep'?'出城掃蕩賊寇！':route.name+'途中遭遇賊寇！'],enemies:troopTeam(route.pool)};prepare(s);s.active=null;
@@ -110,5 +113,5 @@ window.FiveVFiveGame=(()=>{
  function showRescue(){return change(s=>{if(s.progress.rescueWon&&!s.progress.rescueShown)advance(s,'rescueShown');});}
  function retreat(){return change(s=>{if(!s.battle||s.battle.outcome)throw Error('目前沒有進行中的戰鬥');finish(s,'retreat');});}
  function rest(){return change(s=>{if(s.scene!=='客棧'||s.battle&&!s.battle.outcome)throw Error('請先回客棧休息');if(!s.party.some(u=>u.hp>0))throw Error('全隊已死亡，請先使用復活丹');if(s.coins<20)throw Error('住宿需要20金幣');if(s.party.every(u=>u.hp<=0||u.hp===u.max)&&s.sp===s.spMax)throw Error('存活武將已恢復健康');s.coins-=20;for(const u of s.party)if(u.hp>0)u.hp=u.max;s.sp=s.spMax;});}
- return {campaign,beginVillage,demo232,key,basicTroops,sweep,formations,strategies,items,read,talk,next,go,begin,act,available,previous,nextPlanner,executeRound,attack:index=>act('attack',null,index),setMode,cancelAutomatic,step,setFormation,useItem,retreat,returnFromBattle,showRescue,rest};
+ return {campaign,beginVillage,demo232,key,basicTroops,troopAbilities,troopLevels,sweep,formations,strategies,items,read,talk,next,go,begin,act,available,previous,nextPlanner,executeRound,attack:index=>act('attack',null,index),setMode,cancelAutomatic,step,setFormation,useItem,retreat,returnFromBattle,showRescue,rest};
 })();
