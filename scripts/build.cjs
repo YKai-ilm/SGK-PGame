@@ -1,6 +1,7 @@
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
 const root=path.resolve(__dirname,'..'),out=path.join(root,'dist');
 (async()=>{
+require('./build-swallow-tactics-guide.cjs');
 // 僅整理固定的輸出目錄，不刪除原始美術。
 if(path.dirname(out)!==root||path.basename(out)!=='dist')throw Error('輸出路徑錯誤');
 fs.mkdirSync(out,{recursive:true});

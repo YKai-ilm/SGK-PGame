@@ -21,3 +21,27 @@ s=tacticsFixture('fire');s.reserves.諸葛亮.level=1;assert(g.strategyAllowed(s
 s=tacticsFixture('fire');s.battle.statuses={doubt:{'enemy:0':2}};s.battle.queue=[{side:'enemy',index:0},{side:'enemy',index:1}];s.battle.cursor=0;save(s);g.step();s=g.read();assert.equal(s.battle.cursor,1);assert(!s.battle.statuses.doubt['enemy:0']);assert.equal(s.party[0].hp,900);assert.equal(s.party[1].hp,900);
 s=tacticsFixture('fire');s.battle.phase='planning';s.battle.turn=1;s.battle.planners=[0,1];s.battle.planAt=1;s.sp=4;s.battle.orders={0:{kind:'strategy',id:'fire',index:0}};save(s);assert.equal(g.available().sp,1);assert.throws(()=>g.act('strategy','heal',0));assert.equal(g.read().sp,4);
 console.log('PASS swallow tactics: AoE charged once, healing excludes dead, full-HP buffs, expiry, duplicate enemy identity, level gates, reservations and old command IDs');
+
+// Complete reference coverage and executable effects (FC names, Swallow rules).
+assert.equal(g.strategyReference.first.length,30);assert.equal(g.strategyReference.second.length,40);assert.equal(g.strategyReference.formations.length,9);
+const referenceNames=new Set([...g.strategyReference.first,...g.strategyReference.second]);assert.equal(referenceNames.size,49);assert.equal(Object.keys(g.strategies).length,49);for(const name of referenceNames)assert(Object.values(g.strategies).some(d=>d.name===name),name);
+assert.equal(Object.values(g.strategies).filter(d=>!d.planned).length,43);assert.equal(Object.values(g.strategies).filter(d=>d.planned).length,6);
+function advanced(id,index=0){const z=tacticsFixture(id,index);z.reserves.諸葛亮.level=50;z.sp=z.spMax=100;return z;}
+for(const [id,d]of Object.entries(g.strategies)){s=advanced(id);if(d.planned){assert(!g.strategyAllowed(s,id));continue;}if(d.effect==='revive')s.battle.orders[0].index=2;if(d.effect==='assassinate'){s.battle.enemies[0].troop='黃巾賊';}if(d.effect==='mind')s.battle.enemySP=10;if(d.effect==='escape')s.sp=d.cost;save(s);g.step();const result=JSON.parse(map.get(key));assert.equal(result.sp,d.effect==='escape'?0:100-d.cost,id+' spends once');assert(result.battle.log.some(line=>line.includes(d.name)),id+' executes');}
+s=advanced('complete',1);save(s);g.step();assert.equal(g.read().party[1].hp,1000);
+s=advanced('revive',2);s.battle.fallen=[2];save(s);g.step();s=g.read();assert.equal(s.party[2].hp,250);assert(s.battle.fallen.includes(2));
+s=advanced('revive',2);s.party[2].hp=250;save(s);g.step();assert.equal(g.read().sp,100); // Earlier revival invalidates a duplicate order without spending.
+s=advanced('boost');save(s);g.step();s=g.read();s.battle.orders={0:{kind:'attack',index:0}};s.battle.cursor=0;save(s);g.step();assert.equal(g.read().battle.enemies[0].hp,750);
+s=advanced('taunt');save(s);g.step();s=g.read();s.battle.enemies[0].def=150;s.battle.orders={0:{kind:'attack',index:0}};s.battle.cursor=0;save(s);g.step();assert.equal(g.read().battle.enemies[0].hp,841);
+s=advanced('dispel');s.battle.statuses={confuse:{'ally:1':2},bind:{'ally:1':2},guard:{'ally:1':2,'enemy:0':2},doubt:{'enemy:0':2}};save(s);g.step();s=g.read();assert(!s.battle.statuses.bind['ally:1']);assert(!s.battle.statuses.confuse['ally:1']);assert(s.battle.statuses.guard['ally:1']);assert(!s.battle.statuses.guard['enemy:0']);assert(s.battle.statuses.doubt['enemy:0']);
+s=advanced('fire');s.battle.statuses={confuse:{'enemy:0':2}};s.battle.queue=[{side:'enemy',index:0},{side:'enemy',index:1}];save(s);g.step();s=g.read();assert.equal(s.battle.enemies[1].hp,800);assert.equal(s.party[0].hp,900);assert(!s.battle.statuses.confuse['enemy:0']);
+s=advanced('fire');s.battle.statuses={bind:{'enemy:0':2}};s.battle.queue=[{side:'enemy',index:0},{side:'enemy',index:1}];save(s);g.step();assert.equal(g.read().battle.cursor,1);s=g.read();s.battle.cursor=0;s.battle.round=2;save(s);g.step();assert.equal(g.read().battle.cursor,1);s=g.read();s.battle.cursor=0;s.battle.round=3;s.party[1].hp=0;save(s);g.step();assert.equal(g.read().party[0].hp,800);
+function incoming(status,round=1){const z=advanced('fire');z.party[1].hp=0;z.battle.statuses={[status]:{'ally:0':status==='immune'||status==='spellimmune'?1:2}};z.battle.round=round;z.battle.enemySP=20;z.battle.enemies[0].tactics=['fire'];z.battle.queue=[{side:'enemy',index:0},{side:'enemy',index:1}];return z;}
+s=incoming('reflect');save(s);g.step();s=g.read();assert.equal(s.party[0].hp,900);assert.equal(s.battle.enemies[0].hp,755);assert.equal(s.battle.enemySP,17);assert(!s.battle.statuses.reflect['ally:0']);
+s=incoming('fireguard');save(s);g.step();assert.equal(g.read().party[0].hp,827);
+s=incoming('spellimmune');save(s);g.step();assert.equal(g.read().party[0].hp,900);s=incoming('spellimmune',2);save(s);g.step();assert.equal(g.read().party[0].hp,755);
+s=incoming('immune');delete s.battle.enemies[0].tactics;save(s);g.step();assert.equal(g.read().party[0].hp,900);
+s=advanced('mind');assert(!g.strategyUsable(s,'mind'));s.battle.enemySP=2;save(s);g.step();assert.equal(g.read().battle.enemySP,0);
+s=advanced('bloodroad');s.battle.noRetreat=true;assert(!g.strategyUsable(s,'bloodroad'));save(s);g.step();assert.equal(g.read().sp,100);assert.throws(()=>g.retreat());
+s=advanced('assassinate');s.battle.enemies[0].boss=true;assert(!g.canTargetStrategy(s,'assassinate',s.battle.enemies[0]));save(s);g.step();assert.equal(g.read().sp,100);
+console.log('PASS all 49 references accounted for; 43 executable effects, resurrection, reflection, control expiry, immunity, SP drain, dispel and protected retreat/bosses');

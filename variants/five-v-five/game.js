@@ -26,11 +26,76 @@ window.FiveVFiveGame=(()=>{
    ['doubt','疑心計',4,'enemy',80,14,'doubt',0,false,'妨害'],
    ['dispel','解策計',3,'ally',75,10,'dispel',0,false,'輔助']
   ];
-  for(const [id,name,cost,side,intelligence,level,effect,power,all,category]of rows){const detail=effect==='damage'?'謀攻×'+power:effect==='heal'?'輔助力×'+power:effect==='guard'?'物理減傷30%，含本回合共2回合':effect==='ward'?'計策減傷30%，含本回合共2回合':effect==='boost'?'普攻傷害+50%，含本回合共2回合':effect==='doubt'?'50%～85%機率使下次行動失敗；至下回合末失效':'解除疑心';strategies[id]={name,cost,side,intelligence,level,effect,power,all,category,description:category+'・'+(all?'全體':'單體')+'・'+detail+(category==='水攻'?'；水域增傷25%':category==='落石'?'；山地增傷25%':'')};}
+  rows.push(
+   ['hellfire','業火計',4,'enemy',70,6,'damage',2,false,'火攻'],
+   ['inferno','大熱計',8,'enemy',85,22,'damage',3.5,false,'火攻'],
+   ['firegod','火神計',14,'enemy',94,38,'damage',2.8,true,'火攻'],
+   ['waterstar','水星計',5,'enemy',72,8,'damage',2.2,false,'水攻'],
+   ['thunderwater','水雷計',7,'enemy',78,14,'damage',3,false,'水攻'],
+   ['dragonwater','水龍計',15,'enemy',94,40,'damage',3,true,'水攻'],
+   ['wood','落木計',2,'enemy',65,2,'damage',1.1,false,'落石'],
+   ['timber','流木計',3,'enemy',67,4,'damage',1.4,false,'落石'],
+   ['boulder','投石計',8,'enemy',82,20,'damage',2.4,true,'落石'],
+   ['complete','完復計',9,'ally',85,24,'fullHeal',0,false,'恢復'],
+   ['fireguard','火減計',3,'ally',67,3,'fireguard',0,true,'輔助'],
+   ['waterguard','水減計',3,'ally',70,7,'waterguard',0,true,'輔助'],
+   ['haste','奇襲計',4,'ally',72,7,'haste',0,false,'輔助'],
+   ['ambush','伏兵計',5,'enemy',78,13,'ambush',1.7,false,'妨害'],
+   ['confuse','離間計',6,'enemy',82,20,'confuse',0,false,'妨害'],
+   ['assassinate','暗殺計',14,'enemy',94,40,'assassinate',0,false,'妨害'],
+   ['immune','擊免計',10,'ally',90,32,'immune',0,true,'輔助'],
+   ['spellimmune','策免計',14,'ally',95,42,'spellimmune',0,true,'輔助'],
+   ['retreat','退路計',5,'ally',75,15,'escape',0,false,'特殊'],
+   ['taunt','嘲罵計',3,'enemy',68,5,'expose',0,false,'妨害'],
+   ['feint','偽退計',7,'enemy',80,19,'expose',0,true,'妨害'],
+   ['bloodroad','血路計',5,'ally',70,9,'escape',0,false,'特殊'],
+   ['reflect','策返計',7,'ally',85,23,'reflect',0,false,'輔助'],
+   ['mind','心亂計',4,'enemy',82,25,'mind',0,false,'妨害'],
+   ['bind','縛殺計',8,'enemy',87,29,'bind',0,false,'妨害'],
+   ['trap','陷阱計',8,'enemy',88,33,'trap',0,false,'妨害'],
+   ['revive','招魂計',16,'ally',90,36,'revive',0,false,'恢復'],
+   ['rebel','離反計',11,'enemy',92,39,'confuse',0,true,'妨害']
+  );
+  const specialText={fullHeal:'單體存活武將恢復全滿',fireguard:'火攻減傷50%，含本回合共2回合',waterguard:'水攻減傷50%，含本回合共2回合',haste:'下回合行動速度×1.5；不重排本回合',ambush:'物理攻擊合計×1.7，經物防減免',confuse:'50%～85%機率，下次普攻同隊；至下回合末失效',assassinate:'25%～50%機率擊倒一般兵；敵將與首領無效',immune:'免疫本回合剩餘物理傷害',spellimmune:'免疫本回合剩餘敵方計策',escape:'撤出可撤退戰鬥；劇情禁止撤退時不可用',expose:'物防降低30%，含本回合共2回合',reflect:'反彈一次火、水、石傷害；至下回合末失效',mind:'消減敵軍4點計策值（有值時才可選）',bind:'50%～85%機率，本回合及下回合無法行動',trap:'造成目標生命上限15%傷害，上限為施放者謀攻×3',revive:'復活一名死亡武將，恢復25%生命；本回合不補行動'};
+  for(const [id,name,cost,side,intelligence,level,effect,power,all,category]of rows){const detail=specialText[effect]||(effect==='damage'?'謀攻×'+power:effect==='heal'?'輔助力×'+power:effect==='guard'?'物理減傷30%，含本回合共2回合':effect==='ward'?'計策減傷30%，含本回合共2回合':effect==='boost'?'普攻傷害+50%，含本回合共2回合':effect==='doubt'?'50%～85%機率使下次行動失敗；至下回合末失效':'解除我方妨害與敵方增益');strategies[id]={name,cost,side,intelligence,level,effect,power,all,category,description:category+'・'+(all?'全體':'單體')+'・'+detail+(category==='水攻'?'；水域增傷25%':category==='落石'?'；山地增傷25%':'')};}
+  strategies.dispel.all=true;strategies.dispel.description='雙方全體・解除我方妨害與敵方增益';
+  for(const [id,name,reason]of [
+   ['city','城內計','尚未接入攻城防禦加成'],['return','歸還計','保留驛站移動規則，尚未接入歸還目的地'],
+   ['poison','殺毒計','尚未接入毒沼行走傷害'],['shrink','縮地計','尚未接入迷宮出口記錄'],
+   ['smoke','煙遁計','尚未接入各劇情地圖的遇敵步數'],['breakformation','解陣計','尚未接入敵軍陣型加成解除']
+  ])strategies[id]={name,category:'待接玩法',side:'ally',planned:true,reason,description:reason};
+
  }
+ const strategyReference={
+ first:['練火計','業火計','炎熱計','大熱計','火神計','水途計','水星計','水雷計','洪水計','水龍計','赤心計','銅仙計','銀仙計','完復計','金仙計','火減計','水減計','擊柔計','擊免計','策免計','城內計','解策計','疑心計','退路計','歸還計','奇襲計','伏兵計','倍擊計','離間計','暗殺計'],
+ second:['練火計','業火計','炎熱計','大熱計','火神計','水途計','水星計','水雷計','洪水計','水龍計','落木計','流木計','落石計','投石計','激石計','赤心計','銅仙計','銀仙計','完復計','金仙計','嘲罵計','殺毒計','策減計','血路計','縮地計','疑心計','煙遁計','偽退計','策返計','心亂計','離間計','縛殺計','解陣計','解策計','陷阱計','招魂計','離反計','擊免計','策免計','暗殺計'],
+ formations:['鶴翼陣','衝方陣','白馬陣','魚鱗陣','鋒矢陣','一文字陣','背水陣','靜寂陣','八卦陣']};
  function tacticKey(s,u){const i=s.party.indexOf(u);return i>=0?'ally:'+i:'enemy:'+s.battle.enemies.indexOf(u);}
  function tacticStatus(s,u,key){return campaign&&(s.battle.statuses?.[key]?.[tacticKey(s,u)]||0)>=s.battle.round;}
  function setTacticStatus(s,u,key,round){const st=s.battle.statuses??={};(st[key]??={})[tacticKey(s,u)]=round;}
+
+ const harmfulStatuses=['doubt','bind','confuse','expose'];
+ function strategyUsable(s,id){const d=strategies[id];return strategyAllowed(s,id)&&!(d.effect==='escape'&&s.battle?.noRetreat)&&!(d.effect==='mind'&&!(s.battle?.enemySP>0));}
+ function canTargetStrategy(s,id,u){const d=strategies[id];if(!u||!d||d.planned)return false;if(d.effect==='revive')return u.hp<=0;if(u.hp<=0)return false;if((d.effect==='heal'||d.effect==='fullHeal'||id==='heal')&&!d.all)return u.hp<u.max;if(d.effect==='assassinate')return !!(u.troop||basicTroops[u.name])&&!u.boss&&!u.noInstantDeath&&!s.battle?.noInstantDeath;return true;}
+ function physicalDamage(s,actor,target,multiplier=1){if(tacticStatus(s,target,'immune'))return 0;const def=(target.def||0)*(tacticStatus(s,target,'expose')?.7:1);return Math.max(1,Math.round(actor.attack*multiplier*150/(150+def)*(tacticStatus(s,actor,'boost')?1.5:1)*(tacticStatus(s,target,'guard')?.7:1)));}
+ function strategyChance(actor,target,assassinate=false){const diff=((actor.magicAttack||0)-(target.magicAttack||0))/1000;return assassinate?Math.max(.25,Math.min(.5,.35+diff)):Math.max(.5,Math.min(.85,.65+diff));}
+ function applyStrategy(s,v,id,index){const b=s.battle,d=strategies[id],actor=(v.side==='ally'?s.party:b.enemies)[v.index],own=v.side==='ally'?s.party:b.enemies,opponents=v.side==='ally'?b.enemies:s.party,targets=d.all?(d.side==='enemy'?opponents:own).filter(u=>u.hp>0):[(d.side==='enemy'?opponents:own)[index]];
+  for(const u of targets){let amount;
+   if(d.side==='enemy'&&tacticStatus(s,u,'spellimmune')){log(s,u.name+' 的策免擋下'+d.name+'。');continue;}
+   if(d.effect==='damage'){const terrain=(d.category==='水攻'&&b.terrain==='water'||d.category==='落石'&&b.terrain==='mountain')?1.25:1;amount=Math.max(1,Math.round((actor.magicAttack||actor.attack)*d.power*150/(150+(u.mdef||0))*terrain*(tacticStatus(s,u,'ward')?.7:1)*(d.category==='火攻'&&tacticStatus(s,u,'fireguard')?.5:1)*(d.category==='水攻'&&tacticStatus(s,u,'waterguard')?.5:1)));if(tacticStatus(s,u,'reflect')){delete b.statuses.reflect[tacticKey(s,u)];actor.hp=Math.max(0,actor.hp-amount);log(s,u.name+' 反彈'+d.name+'，'+actor.name+'受到'+amount+'傷害。');}else u.hp=Math.max(0,u.hp-amount);}
+   else if(d.effect==='heal'||d.effect==='fullHeal'){amount=d.effect==='fullHeal'?u.max-u.hp:Math.min(u.max-u.hp,Math.round((actor.support||80)*d.power));u.hp+=amount;}
+   else if(d.effect==='revive'){u.hp=Math.max(1,Math.ceil(u.max*.25));amount='復活，恢復'+u.hp+'生命';}
+   else if(d.effect==='dispel'){const key=tacticKey(s,u);for(const type of harmfulStatuses)if(b.statuses?.[type])delete b.statuses[type][key];amount='解除妨害';}
+   else if(['doubt','bind','confuse','assassinate'].includes(d.effect)){const success=Math.random()<strategyChance(actor,u,d.effect==='assassinate');if(success){if(d.effect==='assassinate')u.hp=0;else setTacticStatus(s,u,d.effect,b.round+1);}amount=success?'成功':'未成功';}
+   else if(d.effect==='ambush'){amount=physicalDamage(s,actor,u,1.7);u.hp=Math.max(0,u.hp-amount);}
+   else if(d.effect==='trap'){amount=Math.max(1,Math.floor(Math.min(u.max*.15,(actor.magicAttack||actor.attack)*3)));u.hp=Math.max(0,u.hp-amount);}
+   else if(d.effect==='mind'){const key=v.side==='ally'?'enemySP':'sp',pool=v.side==='ally'?b:s;amount=Math.min(4,pool[key]||0);pool[key]=Math.max(0,(pool[key]||0)-amount);amount='計策值減少'+amount;}
+   else if(d.effect==='escape'){finish(s,'retreat');amount='成功撤退';}
+   else{const until=b.round+(['immune','spellimmune'].includes(d.effect)?0:1);setTacticStatus(s,u,d.effect,until);amount='生效至第'+until+'回合末';}
+   log(s,actor.name+' 使用'+d.name+' → '+u.name+'（'+amount+'）');
+  }
+  if(d.effect==='dispel')for(const u of opponents)for(const type of Object.keys(b.statuses||{}))if(!harmfulStatuses.includes(type))delete b.statuses[type][tacticKey(s,u)];
+ }
  const items={redHeartPill:{name:'赤心丹',heal:40},bronzePill:{name:'銅仙丹',heal:75},revivalPill:{name:'復活丹',revive:true}};
  const initial=()=>({version:1,scene:campaign?'桃源村':'糧道谷關',progress:demo232?{routeKnown:true,rescueWon:true,rescueShown:true}: {routeKnown:true},coins:100,items:{},party:(campaign?['劉備']:demo232?['劉備','關羽','張飛','趙雲','黃忠','許褚','徐晃']:['劉備','關羽','張飛','趙雲','黃忠']).map((name,i)=>({name,max:260+i*15,hp:260+i*15,attack:80+i*3,speed:10+i,xp:0})),active:null,battle:null});
  function read(){const raw=localStorage.getItem(key),s=raw?JSON.parse(raw):initial();if(s.version!==1||!Array.isArray(s.party)||(campaign?(s.party.length<1||s.party.length>5):s.party.length!==(demo232?7:5)))throw Error('新版驗證存檔格式不符，未覆寫原資料');
@@ -72,14 +137,14 @@ window.FiveVFiveGame=(()=>{
  function go(scene){return change(s=>{if(s.battle)throw Error('請先離開戰鬥結算');if(s.active)throw Error('請先完成對話');const route=travelRoutes.find(r=>r.places.includes(s.scene)&&r.places.includes(scene)&&s.scene!==scene);if(route){if(s.party.every(u=>u.hp<=0))throw Error('隊伍無法趕路，請先使用復活丹');if(Math.random()<route.chance){encounter(s,route,scene);return;}}if(route)resupply(s);s.scene=scene;s.active=null;});}
  function validOrder(order,n){return Array.isArray(order)&&order.length===n&&new Set(order).size===n&&order.every(i=>Number.isInteger(i)&&i>=0&&i<n);}
  function setFormation(id,order){return change(s=>{if(s.battle&&!s.battle.outcome)throw Error('請在戰前調整陣型');if(!formations[id])throw Error('陣型不存在');if(order&&!validOrder(order,s.party.length))throw Error('請完整安排武將，每人只能放一次');s.formation=id;delete s.formationCells;if(order)s.formationOrder=[...order];});}
- function newRound(s){const b=s.battle;b.queue=['ally','enemy'].flatMap(side=>(side==='ally'?s.party:b.enemies).map((u,index)=>({side,index,score:(campaign?(u.rate??u.speed/10):u.speed)*(.8+Math.random()*.4)})).filter(v=>(v.side==='ally'?s.party:b.enemies)[v.index].hp>0)).sort((a,b)=>b.score-a.score);b.cursor=0;}
+ function newRound(s){const b=s.battle;b.queue=['ally','enemy'].flatMap(side=>(side==='ally'?s.party:b.enemies).map((u,index)=>({side,index,score:(campaign?(u.rate??u.speed/10)*(tacticStatus(s,u,'haste')?1.5:1):u.speed)*(.8+Math.random()*.4)})).filter(v=>(v.side==='ally'?s.party:b.enemies)[v.index].hp>0)).sort((a,b)=>b.score-a.score);b.cursor=0;}
  function prepare(s){if(s.formationCells)s.battle.formationCells=[...s.formationCells];const b=s.battle;b.phase='planning';b.orders={};b.planners=s.party.map((u,i)=>i).filter(i=>s.party[i].hp>0);b.planAt=0;b.turn=b.planners[0]??-1;b.fallen=[];b.queue=[];b.cursor=0;delete b.remaining;delete b.savedOrders;}
- function strategyAllowed(s,id){if(!strategies[id])return false;if(!campaign)return true;const name=s.support?.strategist,u=s.reserves?.[name]||s.party.find(x=>x.name===name);return !!u&&u.hp>0&&StrategyPoints.canAppoint(name)&&(HERO_COMBAT_DATA[name]?.abilities.int||0)>=strategies[id].intelligence&&(u.level||1)>=(strategies[id].level||1);}
+ function strategyAllowed(s,id){if(!strategies[id]||strategies[id].planned)return false;if(!campaign)return true;const name=s.support?.strategist,u=s.reserves?.[name]||s.party.find(x=>x.name===name);return !!u&&u.hp>0&&StrategyPoints.canAppoint(name)&&(HERO_COMBAT_DATA[name]?.abilities.int||0)>=strategies[id].intelligence&&(u.level||1)>=(strategies[id].level||1);}
  function resupply(s){if(!campaign)return;const name=s.support?.quartermaster,u=s.reserves?.[name]||s.party.find(x=>x.name===name);if(!u||u.hp<=0)return;s.supplySteps=(s.supplySteps||0)+1;if(s.supplySteps<3)return;s.supplySteps=0;const hurt=s.party.filter(u=>u.hp>0&&u.hp<u.max),missingSP=s.sp<s.spMax;if((!hurt.length&&!missingSP)||s.coins<2)return;s.coins-=2;for(const u of hurt)u.hp=Math.min(u.max,u.hp+Math.max(1,Math.floor(u.max*.02)));if(missingSP)s.sp=Math.min(s.spMax,s.sp+1);s.supplyNotice={name,cost:2,at:Date.now(),text:name+'採購補給：花費2金幣，存活隊員恢復2%生命、計策值恢復1點。'};}
  function travelSupply(from,to){return change(s=>{if(s.battle)return;const outdoors=['village','east','west'];if(from!==to&&outdoors.includes(from)&&outdoors.includes(to))resupply(s);});}
  function available(s=read(),except=s.battle?.turn){let sp=s.sp,stock={...s.items};for(const [who,o]of Object.entries(s.battle?.orders||{})){if(Number(who)===except)continue;if(o.kind==='strategy')sp-=strategies[o.id].cost;if(o.kind==='item')stock[o.id]=(stock[o.id]||0)-1;}return {sp,items:stock};}
  function validateOrder(s,o,actor){const {kind,id,index}=o,a=available(s,actor);if(kind==='attack'){if(!s.battle.enemies[index]||s.battle.enemies[index].hp<=0)throw Error('請選擇存活的敵人');return;}
-  if(kind==='strategy'){const d=strategies[id];if(!strategyAllowed(s,id))throw Error('目前軍師未提供此計策');if(!d||a.sp<d.cost)throw Error('剩餘未預留計策值不足');if(d.effect==='heal'&&d.all&&!s.party.some(u=>u.hp>0&&u.hp<u.max))throw Error('存活武將生命已滿');const target=(d.side==='enemy'?s.battle.enemies:s.party)[index];if(!target||target.hp<=0||(strategies[id].effect==='heal'||id==='heal')&&!strategies[id].all&&target.hp===target.max)throw Error('請選擇可使用計策的目標');return;}
+  if(kind==='strategy'){const d=strategies[id];if(!strategyUsable(s,id))throw Error('目前無法使用此計策');if(!d||a.sp<d.cost)throw Error('剩餘未預留計策值不足');if(d.effect==='heal'&&d.all&&!s.party.some(u=>u.hp>0&&u.hp<u.max))throw Error('存活武將生命已滿');const target=(d.side==='enemy'?s.battle.enemies:s.party)[index];if(!canTargetStrategy(s,id,target))throw Error('請選擇可使用計策的目標');return;}
   if(kind==='item'){const d=items[id],u=s.party[index];if(!d||!(a.items[id]>0)||!u)throw Error('道具已預留或不足');if(d.revive?u.hp>0:u.hp<=0||u.hp===u.max)throw Error('此道具不適用於該武將');return;}throw Error('未知指令');
  }
  function ready(s){return s.battle.planners.every(i=>!!s.battle.orders[i]);}
@@ -100,29 +165,22 @@ window.FiveVFiveGame=(()=>{
  function checkEnd(s){if(s.battle.enemies.every(u=>u.hp<=0))finish(s,'victory');else if(s.party.every(u=>u.hp<=0))finish(s,'defeat');}
  const randomTarget=list=>{const alive=list.map((u,i)=>i).filter(i=>list[i].hp>0);return alive[Math.floor(Math.random()*alive.length)];};
  function applyItem(s,id,index){const d=items[id],u=s.party[index];if(!d||!(s.items[id]>0)||!u)throw Error('道具不足或目標不存在');if(d.revive){if(u.hp>0)throw Error('復活丹只能用於死亡武將');u.hp=Math.ceil(u.max*.5);}else{if(u.hp<=0)throw Error('死亡武將需要復活丹');if(u.hp===u.max)throw Error('此武將生命已滿');u.hp=Math.min(u.max,u.hp+d.heal);}s.items[id]--;}
- function perform(s,v,kind,id,index){const b=s.battle,actor=(v.side==='ally'?s.party:b.enemies)[v.index];let targetSide,amount,target;
-  if(kind==='attack'){targetSide=v.side==='ally'?'enemy':'ally';target=(targetSide==='enemy'?b.enemies:s.party)[index];if(!target||target.hp<=0)throw Error('請選擇存活的敵人');amount=campaign?Math.max(1,Math.round(actor.attack*150/(150+(target.def||0)))):actor.attack;if(campaign)amount=Math.max(1,Math.round(amount*(tacticStatus(s,actor,'boost')?1.5:1)*(tacticStatus(s,target,'guard')?.7:1)));target.hp=Math.max(0,target.hp-amount);log(s,actor.name+' 攻擊 '+target.name+'，造成 '+amount+' 傷害。');}
-  else if(kind==='strategy'){const d=strategies[id];if(!strategyAllowed(s,id))throw Error('目前軍師未提供此計策');if(!d||s.sp<d.cost)throw Error('計策值不足');targetSide=d.side;target=(d.side==='enemy'?b.enemies:s.party)[index];if(!target||target.hp<=0)throw Error('請選擇存活的目標');if((strategies[id].effect==='heal'||id==='heal')&&!strategies[id].all&&target.hp===target.max)throw Error('此武將生命已滿');s.sp-=d.cost;
-   if(campaign){const targets=d.all?(d.side==='enemy'?b.enemies:s.party).filter(u=>u.hp>0):[target];for(const u of targets){
-    if(d.effect==='damage'){const terrain=(d.category==='水攻'&&b.terrain==='water'||d.category==='落石'&&b.terrain==='mountain')?1.25:1;amount=Math.max(1,Math.round((actor.magicAttack||actor.attack)*d.power*150/(150+(u.mdef||0))*terrain*(tacticStatus(s,u,'ward')?.7:1)));u.hp=Math.max(0,u.hp-amount);}
-    else if(d.effect==='heal'){amount=Math.min(u.max-u.hp,Math.round((actor.support||80)*d.power));u.hp+=amount;}
-    else if(d.effect==='dispel'){if(b.statuses?.doubt)delete b.statuses.doubt[tacticKey(s,u)];amount='解除疑心';}
-    else if(d.effect==='doubt'){const chance=Math.max(.5,Math.min(.85,.65+((actor.magicAttack||0)-(u.magicAttack||0))/1000));const success=Math.random()<chance;if(success)setTacticStatus(s,u,'doubt',b.round+1);amount=success?'疑心生效':'未成功';}
-    else{setTacticStatus(s,u,d.effect,b.round+1);amount='生效至第'+(b.round+1)+'回合末';}
-    log(s,actor.name+' 使用'+d.name+' → '+u.name+'（'+amount+'）');
-   }}else{amount=id==='fire'?Math.round(actor.attack*1.45):80;target.hp=id==='fire'?Math.max(0,target.hp-amount):Math.min(target.max,target.hp+amount);log(s,actor.name+' 使用'+d.name+' → '+target.name+'（'+amount+'）');}}
+ function perform(s,v,kind,id,index,forcedSide=null){const b=s.battle,actor=(v.side==='ally'?s.party:b.enemies)[v.index];let targetSide,amount,target;
+  if(kind==='attack'){targetSide=forcedSide||(v.side==='ally'?'enemy':'ally');target=(targetSide==='enemy'?b.enemies:s.party)[index];if(!target||target.hp<=0)throw Error('請選擇存活的敵人');amount=campaign?physicalDamage(s,actor,target):actor.attack;target.hp=Math.max(0,target.hp-amount);log(s,actor.name+' 攻擊 '+target.name+'，造成 '+amount+' 傷害。');}
+  else if(kind==='strategy'){const d=strategies[id],ally=v.side==='ally',sp=ally?s.sp:(b.enemySP||0);if(ally&&!strategyUsable(s,id))throw Error('目前無法使用此計策');if(!d||d.planned||sp<d.cost)throw Error('計策值不足');targetSide=ally?d.side:(d.side==='enemy'?'ally':'enemy');target=(targetSide==='enemy'?b.enemies:s.party)[index];if(!canTargetStrategy(s,id,target))throw Error('請選擇可使用計策的目標');if(ally)s.sp-=d.cost;else b.enemySP-=d.cost;
+   if(campaign)applyStrategy(s,v,id,index);else{amount=id==='fire'?Math.round(actor.attack*1.45):80;target.hp=id==='fire'?Math.max(0,target.hp-amount):Math.min(target.max,target.hp+amount);log(s,actor.name+' 使用'+d.name+' → '+target.name+'（'+amount+'）');}}
   else if(kind==='item'){targetSide='ally';target=s.party[index];applyItem(s,id,index);log(s,actor.name+' 使用'+items[id].name+' → '+target.name);}
-  else throw Error('未知指令');b.event={serial:(b.event?.serial||0)+1,actor:{side:v.side,index:v.index},target:{side:targetSide,index},kind,id:id||null};if(target.hp===0){log(s,target.name+' 倒下了。');if(targetSide==='ally'&&!b.fallen.includes(index))b.fallen.push(index);}b.cursor++;checkEnd(s);
+  else throw Error('未知指令');b.event={serial:(b.event?.serial||0)+1,actor:{side:v.side,index:v.index},target:{side:targetSide,index},kind,id:id||null};for(let i=0;i<s.party.length;i++)if(s.party[i].hp<=0&&!b.fallen.includes(i))b.fallen.push(i);if(target.hp===0)log(s,target.name+' 倒下了。');b.cursor++;checkEnd(s);
  }
 
  function beginVillage(kind){return change(s=>{if(!campaign)throw Error('請從三哥吞食劇情入口進入');if(s.battle)throw Error('請先結束目前戰鬥');if(s.party.every(u=>u.hp<=0))throw Error('請先使用復活丹');const profile=JSON.parse(localStorage.getItem('sgk-swallow-interface-preview-v1')||'{}'),storyState=JSON.parse(localStorage.getItem('sgk-swallow-taoyuan-dialogue-v1')||'{}'),flags=profile.storyEvents||{};if(!['sweep','defense','rescue'].includes(kind))throw Error('未知戰鬥');if(kind==='defense'&&(!(flags.peachOath||storyState.seen?.includes('oath'))||flags.villageDefense))throw Error('尚未到守村階段');if(kind==='rescue'&&(!flags.villageDefense||!storyState.seen?.includes('villageDefenseAfter')||flags.villageRescue))throw Error('尚未到救援階段');encounter(s,{name:'桃源村外',pool:kind==='rescue'?'mountain':'road'},'桃源村','sweep');s.battle.village=kind;if(kind==='defense')s.battle.enemies=['刀','槍','弓','刀','槍'].map(w=>troop('黃巾賊',w));});}
  function begin(practice=false){return change(s=>{if(s.battle&&!s.battle.outcome||!(practice?s.progress.rescueWon:story.canStart('rescue',s.progress)))throw Error('目前不能開始救援');if(s.party.every(u=>u.hp<=0))throw Error('隊伍無法作戰，請先使用復活丹');const id=crypto.randomUUID();if(!practice)s.progress.pending={kind:'rescue',runId:id};s.battle={id,practice:!!practice,round:1,turn:0,outcome:null,mode:'manual',formation:s.formation,enemyFormation:Object.keys(formations)[Math.floor(Math.random()*Object.keys(formations).length)],log:['交戰開始。'],enemies:['賊兵甲','賊兵乙','賊兵丙','賊兵丁','賊首'].map((name,i)=>({name,max:170+(i===4?80:0),hp:170+(i===4?80:0),attack:15+i*3,speed:9+i}))};if(!practice)s.battle.enemies=['刀','槍','弓','劍','刀'].map(weapon=>troop('黃巾賊',weapon));prepare(s);});}
  function act(kind,id,index){return change(s=>{const b=s.battle;if(!b||b.outcome||b.mode!=='manual'||b.phase!=='planning')throw Error('目前無法下達指令');const order={kind,id,index};validateOrder(s,order,b.turn);b.orders[b.turn]=order;advancePlanner(s);});}
  function useItem(id,index){return change(s=>{if(s.battle&&!s.battle.outcome)throw Error('請由戰鬥道具指令使用');applyItem(s,id,index);});}
- function autoChoice(s,v){if(v.side==='enemy')return ['attack',null,randomTarget(s.party)];if(s.battle.mode==='auto'){
- const dead=s.party.findIndex(u=>u.hp<=0);if(dead>=0&&s.items.revivalPill>0)return ['item','revivalPill',dead];
+ function autoChoice(s,v){if(v.side==='enemy'){const actor=s.battle.enemies[v.index],id=(actor.tactics||[]).find(id=>strategies[id]?.effect==='damage'&&(s.battle.enemySP||0)>=strategies[id].cost);if(campaign&&id)return ['strategy',id,randomTarget(s.party)];return ['attack',null,randomTarget(s.party)];}if(s.battle.mode==='auto'){
+ const dead=s.party.findIndex(u=>u.hp<=0);if(dead>=0&&campaign&&strategyUsable(s,'revive')&&s.sp>=strategies.revive.cost)return ['strategy','revive',dead];if(dead>=0&&s.items.revivalPill>0)return ['item','revivalPill',dead];
  const weak=s.party.map((u,i)=>({u,i})).filter(x=>x.u.hp>0&&x.u.hp/x.u.max<.6).sort((a,b)=>a.u.hp/a.u.max-b.u.hp/b.u.max)[0];
- if(campaign){const choices=Object.entries(strategies).filter(([id,d])=>strategyAllowed(s,id)&&s.sp>=d.cost);if(weak){const heals=choices.filter(([,d])=>d.effect==='heal').sort((a,b)=>a[1].cost-b[1].cost);const h=heals.find(([,d])=>(s.party[v.index].support||80)*d.power>=weak.u.max*.6-weak.u.hp)||heals.at(-1);if(h)return ['strategy',h[0],weak.i];}else{const attacks=choices.filter(([,d])=>d.effect==='damage').sort((a,b)=>(b[1].power*(b[1].all?s.battle.enemies.filter(u=>u.hp>0).length:1)/b[1].cost)-(a[1].power*(a[1].all?s.battle.enemies.filter(u=>u.hp>0).length:1)/a[1].cost));if(attacks.length)return ['strategy',attacks[0][0],randomTarget(s.battle.enemies)];}}
+ if(campaign){const choices=Object.entries(strategies).filter(([id,d])=>strategyUsable(s,id)&&s.sp>=d.cost);if(weak){const heals=choices.filter(([,d])=>['heal','fullHeal'].includes(d.effect)).sort((a,b)=>a[1].cost-b[1].cost);const h=heals.find(([,d])=>(d.effect==='fullHeal'?weak.u.max:(s.party[v.index].support||80)*d.power)>=weak.u.max*.6-weak.u.hp)||heals.at(-1);if(h)return ['strategy',h[0],weak.i];}else{const attacks=choices.filter(([,d])=>d.effect==='damage').sort((a,b)=>(b[1].power*(b[1].all?s.battle.enemies.filter(u=>u.hp>0).length:1)/b[1].cost)-(a[1].power*(a[1].all?s.battle.enemies.filter(u=>u.hp>0).length:1)/a[1].cost));if(attacks.length)return ['strategy',attacks[0][0],randomTarget(s.battle.enemies)];}}
  if(weak){if(strategyAllowed(s,'heal')&&s.sp>=strategies.heal.cost)return ['strategy','heal',weak.i];for(const id of ['bronzePill','redHeartPill'])if(s.items[id]>0)return ['item',id,weak.i];}
  if(strategyAllowed(s,'fire')&&s.sp>=strategies.fire.cost)return ['strategy','fire',randomTarget(s.battle.enemies)];
  }return ['attack',null,randomTarget(s.battle.enemies)];}
@@ -130,16 +188,16 @@ window.FiveVFiveGame=(()=>{
  function cancelAutomatic(){return change(s=>{const b=s.battle;if(!b||b.outcome||b.mode==='manual')throw Error('目前沒有自動指令');b.remaining=b.queue.slice(b.cursor).filter(v=>(v.side==='ally'?s.party:b.enemies)[v.index].hp>0&&!(v.side==='ally'&&b.fallen.includes(v.index)));b.planners=b.remaining.filter(v=>v.side==='ally').map(v=>v.index).sort((a,b)=>a-b);b.orders={};for(const i of b.planners)if(b.savedOrders?.[i])b.orders[i]=b.savedOrders[i];delete b.savedOrders;b.mode='manual';delete b.stopAfterRound;b.planAt=0;b.turn=b.planners[0]??-1;b.phase=b.planners.length?'planning':'executing';if(!b.planners.length){b.queue=b.remaining;b.cursor=0;delete b.remaining;}});}
  function step(){return change(s=>{const b=s.battle;if(!b||b.outcome||b.phase!=='executing')return;checkEnd(s);if(b.outcome)return;
   while(b.cursor<b.queue.length){const v=b.queue[b.cursor],actor=(v.side==='ally'?s.party:b.enemies)[v.index];if(actor.hp<=0||v.side==='ally'&&b.fallen.includes(v.index)){b.cursor++;continue;}
-   if(tacticStatus(s,actor,'doubt')){delete b.statuses.doubt[tacticKey(s,actor)];log(s,actor.name+' 陷入疑心，本次行動失敗。');b.cursor++;if(b.cursor>=b.queue.length)endRound(s);return;}b.turn=v.side==='ally'?v.index:-1;let order=v.side==='ally'&&b.mode==='manual'?b.orders[v.index]:null;
+   if(tacticStatus(s,actor,'doubt')||tacticStatus(s,actor,'bind')){if(b.statuses.doubt)delete b.statuses.doubt[tacticKey(s,actor)];log(s,actor.name+' 陷入疑心，本次行動失敗。');b.cursor++;if(b.cursor>=b.queue.length)endRound(s);return;}if(tacticStatus(s,actor,'confuse')){delete b.statuses.confuse[tacticKey(s,actor)];const team=v.side==='ally'?s.party:b.enemies,others=team.map((u,i)=>i).filter(i=>i!==v.index&&team[i].hp>0);if(others.length)perform(s,v,'attack',null,others[Math.floor(Math.random()*others.length)],v.side);else{log(s,actor.name+' 陷入離間，沒有同隊目標，行動失敗。');b.cursor++;}if(!b.outcome&&b.cursor>=b.queue.length)endRound(s);return;}b.turn=v.side==='ally'?v.index:-1;let order=v.side==='ally'&&b.mode==='manual'?b.orders[v.index]:null;
    if(!order){if(v.side==='ally'&&b.mode==='manual'){b.cursor++;continue;}const [kind,id,index]=autoChoice(s,v);order={kind,id,index};}
    else order={...order};
    const offensive=order.kind==='attack'||order.kind==='strategy'&&strategies[order.id]?.side==='enemy';
    if(offensive){const targets=v.side==='ally'?b.enemies:s.party;if(!targets[order.index]||targets[order.index].hp<=0)order.index=randomTarget(targets);}
    // A planned heal/revival may become invalid after faster units act. Skip without payment.
-   const target=order.kind==='item'||order.kind==='strategy'&&strategies[order.id]?.side==='ally'?s.party[order.index]:null;
-   const unusable=target&&(order.kind==='item'&&items[order.id]?.revive?target.hp>0:target.hp<=0||(order.kind==='item'||strategies[order.id]?.effect==='heal'||order.id==='heal')&&!strategies[order.id]?.all&&target.hp===target.max);
+   const d=strategies[order.id],target=order.kind==='item'?s.party[order.index]:order.kind==='strategy'?(v.side==='ally'?(d.side==='ally'?s.party:b.enemies):(d.side==='ally'?b.enemies:s.party))[order.index]:null;
+   const unusable=order.kind==='strategy'?!canTargetStrategy(s,order.id,target)||(v.side==='ally'&&!strategyUsable(s,order.id)):target&&(items[order.id]?.revive?target.hp>0:target.hp<=0||target.hp===target.max);
    const groupFull=order.kind==='strategy'&&strategies[order.id]?.effect==='heal'&&strategies[order.id].all&&!s.party.some(u=>u.hp>0&&u.hp<u.max);
-   const depleted=order.kind==='strategy'&&s.sp<strategies[order.id].cost||order.kind==='item'&&!(s.items[order.id]>0);
+   const depleted=order.kind==='strategy'&&(v.side==='ally'?s.sp:(b.enemySP||0))<strategies[order.id].cost||order.kind==='item'&&!(s.items[order.id]>0);
    if(unusable||depleted||groupFull){log(s,actor.name+' 的預定目標或資源已改變，取消本次行動。');b.cursor++;}
    else perform(s,v,order.kind,order.id,order.index);
    if(!b.outcome&&b.cursor>=b.queue.length)endRound(s);return;
@@ -148,7 +206,7 @@ window.FiveVFiveGame=(()=>{
 
  function returnFromBattle(){return change(s=>{if(!s.battle?.outcome)throw Error('戰鬥尚未結束');const b=s.battle;s.scene=['encounter','sweep'].includes(b.kind)?(b.outcome==='victory'?b.journey.to:b.journey.from):'糧道谷關';if(b.kind==='encounter'&&b.outcome==='victory'&&!b.village)resupply(s);s.battle=null;});}
  function showRescue(){return change(s=>{if(s.progress.rescueWon&&!s.progress.rescueShown)advance(s,'rescueShown');});}
- function retreat(){return change(s=>{if(!s.battle||s.battle.outcome)throw Error('目前沒有進行中的戰鬥');finish(s,'retreat');});}
+ function retreat(){return change(s=>{if(!s.battle||s.battle.outcome)throw Error('目前沒有進行中的戰鬥');if(s.battle.noRetreat)throw Error('本場劇情不能撤退');finish(s,'retreat');});}
  function rest(){return change(s=>{if(s.scene!=='客棧'||s.battle&&!s.battle.outcome)throw Error('請先回客棧休息');if(!s.party.some(u=>u.hp>0))throw Error('全隊已死亡，請先使用復活丹');if(s.coins<20)throw Error('住宿需要20金幣');if(s.party.every(u=>u.hp<=0||u.hp===u.max)&&s.sp===s.spMax)throw Error('存活武將已恢復健康');s.coins-=20;for(const u of s.party)if(u.hp>0)u.hp=u.max;s.sp=s.spMax;});}
- return {campaign,strategyAllowed,travelSupply,beginVillage,demo232,key,basicTroops,troopAbilities,troopLevels,sweep,formations,strategies,items,read,talk,next,go,begin,act,available,previous,nextPlanner,executeRound,attack:index=>act('attack',null,index),setMode,cancelAutomatic,step,setFormation,useItem,retreat,returnFromBattle,showRescue,rest};
+ return {campaign,strategyReference,strategyUsable,canTargetStrategy,strategyAllowed,travelSupply,beginVillage,demo232,key,basicTroops,troopAbilities,troopLevels,sweep,formations,strategies,items,read,talk,next,go,begin,act,available,previous,nextPlanner,executeRound,attack:index=>act('attack',null,index),setMode,cancelAutomatic,step,setFormation,useItem,retreat,returnFromBattle,showRescue,rest};
 })();
