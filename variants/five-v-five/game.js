@@ -57,18 +57,19 @@ window.FiveVFiveGame=(()=>{
    ['revive','招魂計',16,'ally',90,36,'revive',0,false,'恢復'],
    ['rebel','離反計',11,'enemy',92,39,'confuse',0,true,'妨害']
   );
-  const specialText={fullHeal:'單體存活武將恢復全滿',fireguard:'火攻減傷50%，含本回合共2回合',waterguard:'水攻減傷50%，含本回合共2回合',haste:'下回合行動速度×1.5；不重排本回合',ambush:'物理攻擊合計×1.7，經物防減免',confuse:'50%～85%機率，下次普攻同隊；至下回合末失效',assassinate:'25%～50%機率擊倒一般兵；敵將與首領無效',immune:'免疫本回合剩餘物理傷害',spellimmune:'免疫本回合剩餘敵方計策',escape:'撤出可撤退戰鬥；劇情禁止撤退時不可用',expose:'物防降低30%，含本回合共2回合',reflect:'反彈一次火、水、石傷害；至下回合末失效',mind:'消減敵軍4點計策值（有值時才可選）',bind:'50%～85%機率，本回合及下回合無法行動',trap:'造成目標生命上限15%傷害，上限為施放者謀攻×3',revive:'復活一名死亡武將，恢復25%生命；本回合不補行動'};
+  const specialText={fullHeal:'單體存活武將恢復全滿',fireguard:'火攻減傷50%，含本回合共2回合',waterguard:'水攻減傷50%，含本回合共2回合',haste:'下回合行動速度×1.5；不重排本回合',ambush:'物理攻擊合計×1.7，經物防減免',confuse:'基本65%成功率，下次普攻同隊；至下回合末失效',assassinate:'基本35%成功率擊倒一般兵；敵將與首領無效',immune:'免疫本回合剩餘物理傷害',spellimmune:'免疫本回合剩餘敵方計策',escape:'撤出可撤退戰鬥；劇情禁止撤退時不可用',expose:'物防降低30%，含本回合共2回合',reflect:'反彈一次火、水、石傷害；至下回合末失效',mind:'消減敵軍4點計策值（有值時才可選）',bind:'50%～85%機率，本回合及下回合無法行動',trap:'造成目標生命上限15%傷害，上限為施放者謀攻×3',revive:'復活一名死亡武將，恢復25%生命；本回合不補行動'};
   for(const [id,name,cost,side,intelligence,level,effect,power,all,category]of rows){const detail=specialText[effect]||(effect==='damage'?'謀攻×'+power:effect==='heal'?'輔助力×'+power:effect==='guard'?'物理減傷30%，含本回合共2回合':effect==='ward'?'計策減傷30%，含本回合共2回合':effect==='boost'?'普攻傷害+50%，含本回合共2回合':effect==='doubt'?'50%～85%機率使下次行動失敗；至下回合末失效':'解除我方妨害與敵方增益');strategies[id]={name,cost,side,intelligence,level,effect,power,all,category,description:category+'・'+(all?'全體':'單體')+'・'+detail+(category==='水攻'?'；水域增傷25%':category==='落石'?'；山地增傷25%':'')};}
   for(const id of ['bloodroad','retreat']){strategies[id].immediate=true;strategies[id].description=id==='bloodroad'?'特殊・我方上陣武將各扣最大生命10%後撤出可撤退戰鬥，扣至零或以下則死亡；劇情禁止撤退時不可用':'特殊・無損傷撤出可撤退戰鬥；劇情禁止撤退時不可用';}
   strategies.dispel.all=true;strategies.dispel.description='雙方全體・解除我方妨害與敵方增益';
   Object.assign(strategies,{
-   city:{name:'城內計',category:'妨害',side:'enemy',effect:'city',cost:5,intelligence:70,level:6,description:'城池守軍：成功扣最大生命5%，雙防降低15%至本回合末；失敗率30%，軍師每低1點智力增加3個百分點，最高90%'},
+   city:{name:'城內計',category:'妨害',side:'enemy',effect:'city',cost:5,intelligence:70,level:6,description:'城池守軍：成功扣最大生命5%，雙防降低15%至本回合末；失敗率30%，施放武將每低1點智力增加3個百分點，最高90%'},
    return:{name:'歸還計',category:'行旅',side:'ally',effect:'return',fieldOnly:true,cost:8,intelligence:65,level:1,description:'非戰鬥：免費記錄目前地點，三格可替換；傳送至記錄地點消耗8點'},
    poison:{name:'殺毒計',category:'輔助',side:'ally',effect:'poisonWard',field:true,cost:4,intelligence:70,level:7,description:'戰鬥單體：本回合及下回合免疫毒傷；非戰鬥：全隊免疫毒氣至下一場戰鬥'},
    shrink:{name:'縮地計',category:'行旅',side:'ally',effect:'shrink',fieldOnly:true,cost:6,intelligence:75,level:14,description:'非戰鬥：接下來3次大地圖移動等待時間減少50%'},
    smoke:{name:'煙遁計',category:'行旅',side:'ally',effect:'smoke',fieldOnly:true,cost:8,intelligence:78,level:18,description:'非戰鬥：接下來3次大地圖移動免遇敵'},
-   breakformation:{name:'解陣計',category:'妨害',side:'enemy',effect:'breakformation',cost:8,intelligence:85,level:30,description:'70%成功率解除敵陣，敵軍強制改為一字陣，持續至戰鬥結束'}
+   breakformation:{name:'解陣計',category:'妨害',side:'enemy',effect:'breakformation',cost:8,intelligence:85,level:30,description:'基本70%成功率解除敵陣，敵軍強制改為一字陣，持續至戰鬥結束'}
   });
+  for(const d of Object.values(strategies))if(d.category==='妨害'&&d.effect!=='city')d.description+='；施放者每低於目標1點智力，失敗率增加3個百分點，最高90%（全體逐人判定）';
  }
  const strategyReference={
  first:['練火計','業火計','炎熱計','大熱計','火神計','水途計','水星計','水雷計','洪水計','水龍計','赤心計','銅仙計','銀仙計','完復計','金仙計','火減計','水減計','擊柔計','擊免計','策免計','城內計','解策計','疑心計','退路計','歸還計','奇襲計','伏兵計','倍擊計','離間計','暗殺計'],
@@ -82,20 +83,21 @@ window.FiveVFiveGame=(()=>{
  function strategyUsable(s,id){const d=strategies[id];return strategyAllowed(s,id)&&!d.fieldOnly&&!(d.effect==='escape'&&s.battle?.noRetreat)&&!(d.effect==='mind'&&!(s.battle?.enemySP>0));}
  function canTargetStrategy(s,id,u){const d=strategies[id];if(!u||!d||d.planned)return false;if(d.effect==='city'&&!(s.battle?.cityDefense||u.cityDefender))return false;if(d.fieldOnly)return false;if(d.effect==='revive')return u.hp<=0;if(u.hp<=0)return false;if((d.effect==='heal'||d.effect==='fullHeal'||id==='heal')&&!d.all)return u.hp<u.max;if(d.effect==='assassinate')return !!(u.troop||basicTroops[u.name])&&!u.boss&&!u.noInstantDeath&&!s.battle?.noInstantDeath;return true;}
  function intelligence(u){return u?.abilities?.int??u?.intelligence??window.HERO_COMBAT_DATA?.[u?.name]?.abilities?.int??troopAbilities[u?.troop||u?.name]?.[1]??50;}
- function cityFailureChance(s,u){const name=s.support?.strategist,strategist=s.reserves?.[name]||s.party.find(x=>x.name===name);return Math.min(.9,.3+Math.max(0,intelligence(u)-intelligence(strategist))*.03);}
+ function interferenceFailureChance(actor,target,id){const effect=strategies[id]?.effect,base=['city','breakformation'].includes(effect)?.3:effect==='assassinate'?.65:['doubt','bind','confuse'].includes(effect)?.35:0;return Math.min(.9,base+Math.max(0,intelligence(target)-intelligence(actor))*.03);}
+ function cityFailureChance(actor,target){return interferenceFailureChance(actor,target,'city');}
  function physicalDamage(s,actor,target,multiplier=1){if(tacticStatus(s,target,'immune'))return 0;const def=(target.def||0)*(tacticStatus(s,target,'expose')?.7:1)*(tacticStatus(s,target,'cityRiot')?.85:1);return Math.max(1,Math.round(actor.attack*multiplier*150/(150+def)*(tacticStatus(s,actor,'boost')?1.5:1)*(tacticStatus(s,target,'guard')?.7:1)));}
- function strategyChance(actor,target,assassinate=false){const diff=((actor.magicAttack||0)-(target.magicAttack||0))/1000;return assassinate?Math.max(.25,Math.min(.5,.35+diff)):Math.max(.5,Math.min(.85,.65+diff));}
  function applyStrategy(s,v,id,index){const b=s.battle,d=strategies[id],actor=(v.side==='ally'?s.party:b.enemies)[v.index],own=v.side==='ally'?s.party:b.enemies,opponents=v.side==='ally'?b.enemies:s.party,targets=d.all?(d.side==='enemy'?opponents:own).filter(u=>u.hp>0):[(d.side==='enemy'?opponents:own)[index]];
   if(d.effect==='escape'){if(b.noRetreat)throw Error('本場劇情不能撤退');if(id==='bloodroad')for(const u of own){if(u.hp<=0)continue;const loss=Math.ceil(u.max*.1);u.hp=Math.max(0,u.hp-loss);log(s,u.name+' 突圍損失'+loss+'生命'+(u.hp===0?'，死亡':'')+'。');}finish(s,'retreat');log(s,actor.name+' 使用'+d.name+'，全隊撤退。');return;}
   for(const u of targets){let amount;
    if(d.side==='enemy'&&tacticStatus(s,u,'spellimmune')){log(s,u.name+' 的策免擋下'+d.name+'。');continue;}
+   if(d.category==='妨害'&&Math.random()<interferenceFailureChance(actor,u,id)){log(s,actor.name+' 使用'+d.name+' → '+u.name+'（失敗）');continue;}
    if(d.effect==='damage'){const terrain=(d.category==='水攻'&&b.terrain==='water'||d.category==='落石'&&b.terrain==='mountain')?1.25:1;amount=Math.max(1,Math.round((actor.magicAttack||actor.attack)*d.power*150/(150+(u.mdef||0)*(tacticStatus(s,u,'cityRiot')?.85:1))*terrain*(tacticStatus(s,u,'ward')?.7:1)*(d.category==='火攻'&&tacticStatus(s,u,'fireguard')?.5:1)*(d.category==='水攻'&&tacticStatus(s,u,'waterguard')?.5:1)));if(tacticStatus(s,u,'reflect')){delete b.statuses.reflect[tacticKey(s,u)];actor.hp=Math.max(0,actor.hp-amount);log(s,u.name+' 反彈'+d.name+'，'+actor.name+'受到'+amount+'傷害。');}else u.hp=Math.max(0,u.hp-amount);}
-   else if(d.effect==='city'){const chance=cityFailureChance(s,u);if(Math.random()<chance)amount='策反失敗（失敗率'+Math.round(chance*100)+'%）';else{const damage=Math.ceil(u.max*.05);u.hp=Math.max(0,u.hp-damage);setTacticStatus(s,u,'cityRiot',b.round);amount='守軍叛變，生命減少'+damage+'，雙防降低15%至本回合末';}}
-   else if(d.effect==='breakformation'){if(Math.random()<.3)amount='解陣失敗';else{b.enemyFormation='line';b.enemyFormationDisabled=true;b.enemyFormationBonus={};amount='敵軍陣型解除，改為一字陣';}}
+   else if(d.effect==='city'){const damage=Math.ceil(u.max*.05);u.hp=Math.max(0,u.hp-damage);setTacticStatus(s,u,'cityRiot',b.round);amount='守軍叛變，生命減少'+damage+'，雙防降低15%至本回合末';}
+   else if(d.effect==='breakformation'){b.enemyFormation='line';b.enemyFormationDisabled=true;b.enemyFormationBonus={};amount='敵軍陣型解除，改為一字陣';}
    else if(d.effect==='heal'||d.effect==='fullHeal'){amount=d.effect==='fullHeal'?u.max-u.hp:Math.min(u.max-u.hp,Math.round((actor.support||80)*d.power));u.hp+=amount;}
    else if(d.effect==='revive'){u.hp=Math.max(1,Math.ceil(u.max*.25));amount='復活，恢復'+u.hp+'生命';}
    else if(d.effect==='dispel'){const key=tacticKey(s,u);for(const type of harmfulStatuses)if(b.statuses?.[type])delete b.statuses[type][key];amount='解除妨害';}
-   else if(['doubt','bind','confuse','assassinate'].includes(d.effect)){const success=Math.random()<strategyChance(actor,u,d.effect==='assassinate');if(success){if(d.effect==='assassinate')u.hp=0;else setTacticStatus(s,u,d.effect,b.round+1);}amount=success?'成功':'未成功';}
+   else if(['doubt','bind','confuse','assassinate'].includes(d.effect)){if(d.effect==='assassinate')u.hp=0;else setTacticStatus(s,u,d.effect,b.round+1);amount='成功';}
    else if(d.effect==='ambush'){amount=physicalDamage(s,actor,u,1.7);u.hp=Math.max(0,u.hp-amount);}
    else if(d.effect==='trap'){amount=Math.max(1,Math.floor(Math.min(u.max*.15,(actor.magicAttack||actor.attack)*3)));u.hp=Math.max(0,u.hp-amount);}
    else if(d.effect==='mind'){const key=v.side==='ally'?'enemySP':'sp',pool=v.side==='ally'?b:s;amount=Math.min(4,pool[key]||0);pool[key]=Math.max(0,(pool[key]||0)-amount);amount='計策值減少'+amount;}
@@ -228,5 +230,5 @@ window.FiveVFiveGame=(()=>{
  function showRescue(){return change(s=>{if(s.progress.rescueWon&&!s.progress.rescueShown)advance(s,'rescueShown');});}
  function retreat(){return change(s=>{if(!s.battle||s.battle.outcome)throw Error('目前沒有進行中的戰鬥');if(s.battle.noRetreat)throw Error('本場劇情不能撤退');finish(s,'retreat');});}
  function rest(){return change(s=>{if(s.scene!=='客棧'||s.battle&&!s.battle.outcome)throw Error('請先回客棧休息');if(!s.party.some(u=>u.hp>0))throw Error('全隊已死亡，請先使用復活丹');if(s.coins<20)throw Error('住宿需要20金幣');if(s.party.every(u=>u.hp<=0||u.hp===u.max)&&s.sp===s.spMax)throw Error('存活武將已恢復健康');s.coins-=20;for(const u of s.party)if(u.hp>0)u.hp=u.max;s.sp=s.spMax;});}
- return {campaign,strategyReference,cityFailureChance,worldNetwork,worldCurrent,markReturn,useFieldStrategy,beginWorldMove,cancelWorldMove,finishWorldMove,fieldPoisonDamage,strategyUsable,canTargetStrategy,strategyAllowed,travelSupply,beginVillage,demo232,key,basicTroops,troopAbilities,troopLevels,sweep,formations,strategies,items,read,talk,next,go,begin,act,available,previous,nextPlanner,executeRound,attack:index=>act('attack',null,index),setMode,cancelAutomatic,step,setFormation,useItem,retreat,returnFromBattle,showRescue,rest};
+ return {campaign,strategyReference,interferenceFailureChance,cityFailureChance,worldNetwork,worldCurrent,markReturn,useFieldStrategy,beginWorldMove,cancelWorldMove,finishWorldMove,fieldPoisonDamage,strategyUsable,canTargetStrategy,strategyAllowed,travelSupply,beginVillage,demo232,key,basicTroops,troopAbilities,troopLevels,sweep,formations,strategies,items,read,talk,next,go,begin,act,available,previous,nextPlanner,executeRound,attack:index=>act('attack',null,index),setMode,cancelAutomatic,step,setFormation,useItem,retreat,returnFromBattle,showRescue,rest};
 })();
