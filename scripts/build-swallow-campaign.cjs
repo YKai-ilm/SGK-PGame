@@ -28,12 +28,13 @@ module.exports=async function(out){
  const dependencies='<script>window.SWALLOW_CAMPAIGN=true;</script>'+['shared/grain-route.js','人物評定草案.js','武將品質草案.js','測試角色.js','武將戰鬥能力資料.js','武將戰鬥換算.js','武將裝備.js','裝備戰鬥.js','武將升星需求資料.js','軍師計策值.js','吞食養成.js','吞食驛路資料.js','game.js','吞食行旅計策.js','吞食大地圖.js'].map(name=>'<script src="'+name+'"></script>').join('');
  world=world.replace('<script src="三國大地圖預覽.js">',dependencies+'<script src="三國大地圖預覽.js">').replace('驛站與任務入口立即抵達','歸還計與任務入口立即抵達；縮地、煙遁可從行旅計策使用');fs.writeFileSync(path.join(out,'三國大地圖.html'),world);
  for(const name of ['三國大地圖預覽.css','三國大地圖預覽.js'])fs.copyFileSync(path.join(root,name),path.join(out,name));
- const images=['三國大地圖-候選-v1.png','劉備家居室-v1.png','桃園村背景-無字牌-v1.png','桃源村東-v1.png','桃源村西-v1.png','村長家居室-v1.png','張飛家居室-v1.png','主城草地背景-v1.png','場景共用物件-v1.png'];
+ fs.copyFileSync(path.join(root,'三國大地圖-候選-v1.webp'),path.join(out,'三國大地圖-候選-v1.webp'));
+ const images=['劉備家居室-v1.png','桃園村背景-無字牌-v1.png','桃源村東-v1.png','桃源村西-v1.png','村長家居室-v1.png','張飛家居室-v1.png','主城草地背景-v1.png','場景共用物件-v1.png'];
  for(const name of images)await sharp(path.join(root,name)).webp({quality:88,effort:5}).toFile(path.join(out,name.replace('.png','.webp')));
  fs.copyFileSync(path.join(root,'背景音樂.js'),path.join(out,'背景音樂.js'));
  fs.mkdirSync(path.join(out,'音樂'),{recursive:true});
  for(const name of ['主頁.mp3','劇情.mp3','戰鬥.mp3'])fs.copyFileSync(path.join(root,'音樂',name),path.join(out,'音樂',name));
- for(const [name,scene]of [['入口.html','home'],['主介面流程預覽.html','home'],['桃園起兵.html','story'],['index.html','story']]){
+ for(const [name,scene]of [['入口.html','home'],['主介面流程預覽.html','home'],['桃園起兵.html','story'],['三國大地圖.html','story'],['index.html','story']]){
   const target=path.join(out,name);fs.writeFileSync(target,fs.readFileSync(target,'utf8').replace('</head>',`<script src="背景音樂.js" data-standalone="true" data-scene="${scene}"></script></head>`));
  }
 };
