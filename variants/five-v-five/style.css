@@ -50,8 +50,8 @@
 
 /* Reuse the original bow art and string animation, rotated toward the enemy. */
 #allies .unit canvas.heldWeapon[data-horizontal="true"]{width:64px;height:56px;top:12px!important}
-#allies{top:calc(50% + 74px)}
-#arena{height:clamp(480px,calc(100svh - 270px),540px)}
+#allies{top:calc(50% + 80px)}
+#arena{height:clamp(520px,calc(100svh - 220px),680px)}
 
 /* Bring ally columns inward without changing card or weapon dimensions. */
 #allies .unit:nth-child(1){left:24%}
@@ -72,7 +72,7 @@
 .charging #allies.formation232 .unit{left:0}
 
 /* Enemy bodies stay upright. Only weapon placement and orientation rotate 180 degrees. */
-#enemies{top:calc(50% - 209.5px)}
+#enemies{top:calc(50% - 227.5px)}
 #enemies .unit{width:calc(86.25% - 12.075px);height:50.025px;min-height:50.025px;padding:2px 0 1px}
 #enemies .unit progress{margin-top:2px}
 #enemies .unit small{width:max-content;left:50%;transform:translateX(-50%)}
@@ -103,11 +103,12 @@
 
 
 .armyLabel{right:10px;display:flex;flex-wrap:wrap;gap:2px 10px;line-height:1.5;font-size:10px}.armyFormationText{flex-basis:100%}.reinforcementStatus{color:#818779;white-space:nowrap}.reinforcementStatus.active{color:#b54332;font-weight:600}
-/* Let the battle information area fill the remaining portrait viewport. */
+/* Give spare portrait space to the battlefield; keep messages compact and scrollable. */
 body:has(#battle:not([hidden])) main{min-height:100svh;display:flex;flex-direction:column;padding-bottom:max(8px,env(safe-area-inset-bottom))}
 #battle:not([hidden]){display:flex;flex-direction:column;flex:1}
 #battle:not([hidden])>*{flex-shrink:0}
-#battle:not([hidden]) #battleLog{flex:1 0 60px;min-height:60px}
+#battle:not([hidden]) #arena{flex:1 0 auto}
+#battle:not([hidden]) #battleLog{flex:0 0 42px;height:42px;min-height:42px}
 body:has(#battle:not([hidden])) main>footer{display:none}
 
 #continueSweep{width:100%;margin-top:10px;background:#355b49;color:#fffaf0}
