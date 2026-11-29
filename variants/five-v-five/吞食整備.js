@@ -44,12 +44,24 @@ window.SwallowMenus=(()=>{
   }draw();
  }
  let bagTab='items';
+ function bagEquipment(root,id){
+  const state=g.read(),data=SwallowGrowth.equipmentState(state),item=EquipmentSystem.items(data,'story').find(x=>x.id===id);if(!item)return;
+  const dialog=document.getElementById('notice'),body=document.getElementById('noticeBody'),holder=EquipmentSystem.owner(data,'story',id);document.getElementById('noticeTitle').textContent=item.name+' · 選擇武將';body.replaceChildren();
+  const info=document.createElement('p');info.textContent=EquipmentSystem.typeText(item)+' · '+EquipmentSystem.effectText(item)+(holder?'｜目前裝備：'+holder:'');body.append(info);
+  const message=document.createElement('p');message.setAttribute('role','status');
+  const choose=(label,action,disabled=false)=>{const button=document.createElement('button');button.textContent=label;button.disabled=disabled;button.style.cssText='display:block;width:100%;margin:8px 0;padding:12px';button.onclick=()=>{try{action();}catch(e){message.textContent=e.message;}};body.append(button);};
+  if(state.battle){info.textContent+='；請先離開戰鬥再換裝。';}
+  if(holder)choose('卸下 '+holder+' 的裝備',()=>{SwallowGrowth.equip(holder,item.slot,null);bag(root);bagEquipment(root,id);},!!state.battle);
+  let count=0;for(const name of SwallowGrowth.names(state)){const person=roster().find(p=>p.name===name);if(!person||person.holdingOnly||!EquipmentSystem.compatible(item,name,item.slot))continue;count++;const current=EquipmentSystem.equipped(data,'story',name,item.slot);choose(name+' · '+(current?.id===id?'已裝備':current?'替換 '+current.name:'未裝備')+' · '+EquipmentSystem.effectText(item,name),()=>{SwallowGrowth.equip(name,item.slot,id);dialog.close();bag(root);},!!state.battle||!!holder);}
+  if(holder){const note=document.createElement('p');note.textContent='要換給其他武將，先卸下目前裝備。';body.append(note);}else if(!count){const note=document.createElement('p');note.textContent='目前沒有已持有且可使用這件裝備的武將。';body.append(note);}
+  choose('返回背包',()=>dialog.close());body.append(message);if(!dialog.open)dialog.showModal();
+ }
  function bag(root){
   const s=g.read(),profile={...SwallowCampaign.profile(),equipment:s.equipment};root.innerHTML='<div class="row bag-heading"><h2>背包</h2><div class="subtabs"><button data-bag-tab="equipment">裝備</button><button data-bag-tab="items">道具</button></div><small>劇情</small></div><div id="bagCollection" role="region" aria-label="背包清單"></div>';
   for(const b of root.querySelectorAll('[data-bag-tab]')){b.classList.toggle('active',b.dataset.bagTab===bagTab);b.onclick=()=>{bagTab=b.dataset.bagTab;bag(root);};}
   const list=root.querySelector('#bagCollection');
   const row=(name,mark,count,description,id)=>'<section class="panel bag-item"><span class="bag-item-mark">'+esc(mark)+'</span><span class="bag-item-content"><strong>'+esc(name)+'</strong><small>'+esc(description)+'</small></span><b>×'+count+'</b>'+(id?'<button data-use="'+id+'">使用</button>':'')+'</section>';
-  if(bagTab==='equipment'){for(const item of profile.equipment?.story?.items||[])list.insertAdjacentHTML('beforeend',row(item.name,'裝',1,'到武將卡的裝備頁穿戴'));}
+  if(bagTab==='equipment'){const data=SwallowGrowth.equipmentState(s);for(const item of EquipmentSystem.items(data,'story')){const holder=EquipmentSystem.owner(data,'story',item.id);list.insertAdjacentHTML('beforeend',row(item.name,'裝',1,EquipmentSystem.typeText(item)+(holder?' · '+holder+'裝備中':' · 點選裝備並選擇武將')));const entry=list.lastElementChild,button=document.createElement('button');button.textContent=item.name;button.onclick=()=>bagEquipment(root,item.id);entry.querySelector('strong').replaceWith(button);}}
   else{
    for(const [id,n]of Object.entries(s.items)){const item=g.items[id];if(item&&n>0)list.insertAdjacentHTML('beforeend',row(item.name,'丹',n,item.revive?'復活一名死亡武將':'恢復一名存活武將 '+item.heal+' 生命',id));}
    const names={waterBucket:['一桶水','水'],foodVoucher:['軍糧兌換卡','糧'],damagedLeatherArmor:['破損皮甲','甲'],surrenderLetter:['勸降書','書'],letterXPBook120:['字卡經驗書','書'],attributeCardLow:['自由屬性卡（低）','屬'],attributeCard:['自由屬性分配卡','屬']};
