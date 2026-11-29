@@ -21,3 +21,5 @@
 .army-support .slot{text-align:center}.army-support .slot .nameplate{width:calc(100% - 8px);max-width:110px}
 
 #officerList .officer-progress{letter-spacing:0;margin-top:5px;line-height:1.5;font-size:11px}#officerList .officer-progress span{display:block;white-space:nowrap}#officerList .officer-level{font-size:12px}
+
+.swallow-grid .slot.unavailable{background:#d5d6d2;border-color:#b5b8b0;opacity:1;color:#8b8f87;cursor:not-allowed}.swallow-grid .slot.unavailable .plus{visibility:hidden}

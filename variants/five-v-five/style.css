@@ -111,3 +111,5 @@ body:has(#battle:not([hidden])) main{min-height:100svh;display:flex;flex-directi
 body:has(#battle:not([hidden])) main>footer{display:none}
 
 #continueSweep{width:100%;margin-top:10px;background:#355b49;color:#fffaf0}
+
+.battleSeal #battleTerrain{pointer-events:auto;min-height:24px;width:26px;height:26px;padding:0;border:1px solid #879979;border-radius:4px;background:#fff9e9;color:#38513e;font-size:16px;line-height:24px;letter-spacing:0}.battleSeal{z-index:3}
