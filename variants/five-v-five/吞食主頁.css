@@ -19,3 +19,5 @@
 .swallow-grid .slot .nameplate,.army-support .slot .nameplate{display:block;background:#fff;border:1px solid #000;color:#000;text-align:center;margin:5px auto 3px;line-height:1.7;padding:1px 2px}
 .swallow-grid .slot .nameplate{width:calc(100% - 4px)}
 .army-support .slot{text-align:center}.army-support .slot .nameplate{width:calc(100% - 8px);max-width:110px}
+
+#officerList .officer-progress{letter-spacing:0;margin-top:5px;line-height:1.5;font-size:11px}#officerList .officer-progress span{display:block;white-space:nowrap}#officerList .officer-level{font-size:12px}
