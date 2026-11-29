@@ -5,7 +5,7 @@ window.FiveVFiveGame=(()=>{
  const key=campaign?'sgk-swallow-party-v1':demo232?'sgk-seven-232-preview-v1':'sgk-five-v-five-preview-v1',story=SharedGrainStory;
  const formations={front3:{name:'前三後二',rows:[0,1,0,1,0],columns:[1,2,3,4,5]},front2:{name:'前二後三',rows:[1,0,1,0,1],columns:[1,2,3,4,5]},wedge:{name:'錐形陣',rows:[0,1,1,2,2],columns:[3,2,4,1,5]}};
  if(campaign)formations.free={name:'自由擺設',rows:[0,1,0,1,0],columns:[1,2,3,4,5]};
- if(campaign)formations.line={name:'無陣型',rows:[0,0,0,0,0],columns:[1,2,3,4,5]};
+ if(campaign)formations.line={name:'無陣型',rows:[1,1,1,1,1],columns:[1,2,3,4,5]};
  if(demo232){for(const id of Object.keys(formations))delete formations[id];formations.front3={name:'前二中三後二（七人試排）',rows:[2,0,1,0,2,1,1],columns:[2,2,3,4,4,1,5]};}
  // Provisional turn-based effects, independent from tower-defense combat balance.
  const strategies={fire:{name:'火計',cost:3,side:'enemy',intelligence:65,description:'對一名敵人造成較高傷害'},heal:{name:'赤心計',cost:2,side:'ally',intelligence:50,description:'依施放武將輔助力恢復一名存活武將'}};
@@ -81,7 +81,7 @@ window.FiveVFiveGame=(()=>{
  wedge:{name:'鋒矢陣',rows:[0,1,1,2,2],columns:[3,2,4,1,5],description:'前鋒普攻＋30%、受到物理傷害＋15%；後兩人普攻－30%、受到物理傷害－20%。'},
  horizontal:{name:'一文字陣',rows:[0,0,0,0,0],columns:[1,2,3,4,5],description:'全隊普攻＋15%、出手速度＋10%，受到物理傷害＋15%。'},
  backwater:{name:'背水陣',rows:[2,2,2,2,2],columns:[1,2,3,4,5],description:'限水域成陣；普攻＋30%、暴擊率＋10個百分點（暴擊1.5倍），受到物理傷害＋25%；不能撤退。'},
- quiet:{name:'靜寂陣',rows:[0,2,1,0,2],columns:[2,2,3,4,4],description:'前三回合受到物理傷害－20%、普攻迴避率＋15個百分點；期間不能用恢復類計策。'},
+ quiet:{name:'靜寂陣',rows:[0,2,1,0,2],columns:[2,2,3,4,4],description:'前三回合全隊受到物理傷害－20%、普攻迴避率＋15個百分點；期間不能用恢復類計策。'},
  bagua:{name:'八卦陣',rows:[1,0,2,0,1],columns:[1,2,3,4,5],description:'生門承受正常普攻；其餘陣位受到普攻傷害－70%，死門反彈實際所受普攻傷害的30%。'}
  });formations.front3.legacy=true;formations.front2.legacy=true;}
  const terrains={plain:{name:'平原',glyph:'平',hint:'一般地形，無額外地形倍率。'},mountain:{name:'山地',glyph:'山',rock:true,hint:'落石類傷害＋25%。'},rock:{name:'岩地',glyph:'岩',rock:true,hint:'落石類傷害＋25%。'},water:{name:'水域',glyph:'水',water:true,hint:'水攻類傷害＋25%，可啟用背水陣。'},river:{name:'河岸',glyph:'河',water:true,hint:'水攻類傷害＋25%，可啟用背水陣。'},sea:{name:'海濱',glyph:'海',water:true,hint:'水攻類傷害＋25%，可啟用背水陣。'},lake:{name:'湖畔',glyph:'湖',water:true,hint:'水攻類傷害＋25%，可啟用背水陣。'},forest:{name:'林地',glyph:'林',hint:'火攻類傷害＋25%。'}};
@@ -134,7 +134,7 @@ window.FiveVFiveGame=(()=>{
  const items={redHeartPill:{name:'赤心丹',heal:40},bronzePill:{name:'銅仙丹',heal:75},revivalPill:{name:'復活丹',revive:true}};
  const initial=()=>({version:1,scene:campaign?'桃源村':'糧道谷關',progress:demo232?{routeKnown:true,rescueWon:true,rescueShown:true}: {routeKnown:true},coins:100,items:{},party:(campaign?['劉備']:demo232?['劉備','關羽','張飛','趙雲','黃忠','許褚','徐晃']:['劉備','關羽','張飛','趙雲','黃忠']).map((name,i)=>({name,max:260+i*15,hp:260+i*15,attack:80+i*3,speed:10+i,xp:0})),active:null,battle:null});
  function read(){const raw=localStorage.getItem(key),s=raw?JSON.parse(raw):initial();if(s.version!==1||!Array.isArray(s.party)||(campaign?(s.party.length<1||s.party.length>5):s.party.length!==(demo232?7:5)))throw Error('新版驗證存檔格式不符，未覆寫原資料');
-  s.formation=formations[s.formation]?s.formation:'front3';if(campaign&&formations[s.formation]?.legacy)s.formation='free';if(campaign&&s.formationCells&&s.formation!=='free'){const f=formations[s.formation],expected=f.rows.slice(0,s.party.length).map((r,i)=>r*5+f.columns[i]-1).sort((a,b)=>a-b);if([...s.formationCells].sort((a,b)=>a-b).some((v,i)=>v!==expected[i]))s.formation='free';}s.formationOrder=validOrder(s.formationOrder,s.party.length)?s.formationOrder:s.party.map((_,i)=>i);s.spMax??=24;s.sp??=24;for(const [i,u]of s.party.entries()){u.speed??=10+i;u.xp??=0;}
+  s.formation=formations[s.formation]?s.formation:'front3';if(campaign&&formations[s.formation]?.legacy)s.formation='free';if(campaign&&s.formation==='line'&&s.formationCells)s.formationCells=s.formationCells.map(cell=>5+cell%5);if(campaign&&s.formationCells&&s.formation!=='free'){const f=formations[s.formation],expected=f.rows.slice(0,s.party.length).map((r,i)=>r*5+f.columns[i]-1).sort((a,b)=>a-b);if([...s.formationCells].sort((a,b)=>a-b).some((v,i)=>v!==expected[i]))s.formation='free';}s.formationOrder=validOrder(s.formationOrder,s.party.length)?s.formationOrder:s.party.map((_,i)=>i);s.spMax??=24;s.sp??=24;for(const [i,u]of s.party.entries()){u.speed??=10+i;u.xp??=0;}
   // One-time preview supplies; old saves keep their items, HP and story progress.
   if(!s.combatSuppliesV2){for(const [id,n]of Object.entries({redHeartPill:5,bronzePill:3,revivalPill:3}))s.items[id]=(s.items[id]||0)+n;s.combatSuppliesV2=true;}
   if(!campaign&&!s.previewRevival999){s.items.revivalPill=Math.max(999,s.items.revivalPill||0);s.previewRevival999=true;}
