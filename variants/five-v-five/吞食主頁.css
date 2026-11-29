@@ -13,3 +13,9 @@
 
 #notice[open]:has(.bag-hero-options){display:flex;flex-direction:column;overflow:hidden}#notice:has(.bag-hero-options)>header{flex-shrink:0}#noticeBody:has(.bag-hero-options){display:flex;flex-direction:column;min-height:0;overflow:hidden}#noticeBody:has(.bag-hero-options)>:not(.bag-hero-options){flex-shrink:0}.bag-hero-options{min-height:0;overscroll-behavior:contain;scrollbar-width:thin;flex:1 1 auto}.bag-hero-options button{flex-shrink:0}.bag-hero-options button>strong,.bag-hero-options button>small{display:block}.bag-hero-options button>small{margin-top:4px;color:#64725d}
 #notice.bag-equipment-dialog[open]{display:flex;flex-direction:column;height:min(720px,85dvh);overflow:hidden}#notice.bag-equipment-dialog>header{flex-shrink:0}#notice.bag-equipment-dialog #noticeBody{display:flex;flex-direction:column;min-height:0;flex:1;overflow:hidden}#notice.bag-equipment-dialog #noticeBody>*{flex-shrink:0}#notice.bag-equipment-dialog #noticeBody>.bag-hero-options{flex:1 1 auto;min-height:0;max-height:none;overflow:auto;overscroll-behavior:contain;align-content:start;grid-auto-rows:max-content;margin:10px 0}#notice.bag-equipment-dialog .bag-equipment-factions{display:flex;gap:5px}.bag-equipment-factions button{flex:1;min-width:0;padding:6px 2px;font-size:13px;white-space:nowrap}.bag-equipment-factions button.active{background:#2d5141;color:#fff7df;border-color:#2d5141}
+
+/* 軍陣沿用走防的黃底位置與白底姓名牌。 */
+.swallow-grid .slot{background:#efe6cf;border:1px solid #9c834c}
+.swallow-grid .slot .nameplate,.army-support .slot .nameplate{display:block;background:#fff;border:1px solid #000;color:#000;text-align:center;margin:5px auto 3px;line-height:1.7;padding:1px 2px}
+.swallow-grid .slot .nameplate{width:calc(100% - 4px)}
+.army-support .slot{text-align:center}.army-support .slot .nameplate{width:calc(100% - 8px);max-width:110px}
