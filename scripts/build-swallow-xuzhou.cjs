@@ -7,6 +7,8 @@ module.exports=async function(out){
  const transform=text=>text.replaceAll('three-kingdoms-','sgk-swallow-').replaceAll('.png','.webp');
  for(const name of [...originals,'徐州劇情.js']){
   let text=transform(fs.readFileSync(path.join(root,name),'utf8'));
+  if(name==='黃巾前線劇情.js')text=text.replace('守住固定據點，擊退六波敵軍。','指揮五名武將，擊退敵將與黃巾守軍。').replace("if(window.SceneTest?.holdNavigation('黃巾六波戰鬥：'+kind))return;",'').replace("location.href='戰場直版.html?yellowBattle='+kind+'&run='+encodeURIComponent(run)+'&returnTo='+encodeURIComponent('黃巾前線.html');","const url='戰場直版.html?yellowBattle='+kind+'&run='+encodeURIComponent(run);if(!window.SceneTest?.holdNavigation(url))location.href=url;").replace('初戰黃巾完成：副章節玩家碎片10片可至成就領取。黃巾主章尚未結束。','初戰黃巾完成，已向陶謙報捷。黃巾主章尚未結束。');
+  if(name==='黃巾前線進度.js')text=text.replace('字卡經驗書（120）','武將訓練經驗（120）').replace('打開前哨寶箱，獲得字卡經驗書（120）一本，已收入背包。','打開前哨寶箱，獲得可分配武將訓練經驗120。').replace('出戰前選入隊伍丹藥配置即可生效，不會消耗。','可從背包或戰鬥道具使用，恢復單名存活武將40生命，使用後消耗。').replace('if(d.item){s.storyItems',"if(d.item==='letterXPBook120'){s.chests??={};s.chests.story??={};s.chests.story.trainingXP=(s.chests.story.trainingXP||0)+120;}else if(d.item){s.storyItems");
   if(name==='徐州劇情.js')text=text.replace('住宿後士氣恢復至 100。','住宿後恢復存活武將生命與計策值；死亡武將仍需復活丹。').replace("location.href='雲龍山場景預覽.html';","if(!SceneTest.holdNavigation('雲龍山場景預覽.html'))location.href='雲龍山場景預覽.html';");
   fs.mkdirSync(path.dirname(path.join(out,name)),{recursive:true});fs.writeFileSync(path.join(out,name),text);
  }
@@ -14,7 +16,7 @@ module.exports=async function(out){
  const tag=n=>'<script src="'+n+'"></script>';
  let html=source.replace(/<script\b[^>]*src="[^"]*"[^>]*><\/script>/g,'');
  html=html.replace('</body>','<script>window.SWALLOW_CAMPAIGN=true;</script>'+tag('shared/grain-route.js')+deps.map(tag).join('')+originals.filter(n=>n!=='shared/grain-route.js').map(tag).join('')+tag('吞食銜接.js')+tag('吞食徐州.js')+tag('徐州劇情.js')+'</body>').replace('</head>','<script src="背景音樂.js" data-standalone="true" data-scene="story"></script></head>');
- fs.writeFileSync(path.join(out,'徐州劇情.html'),html);fs.copyFileSync(path.join(variant,'吞食徐州.js'),path.join(out,'吞食徐州.js'));
- const scenes=['徐州城內城-v3-王宮役所對調.png','徐州城西-v1.png','曹豹家居室-v1.png','糜家居室-v1.png','藥師家居室-v1.png',...['役所','客棧','酒樓','武器店','防具店','道具店','編輯所','訓練店','驛站','城主府大堂一-v2-側通道','茶站'].map(n=>'共用室內場景/'+n+(n.includes('-v2-')?'':'-v1')+'.png')];
+ fs.writeFileSync(path.join(out,'徐州劇情.html'),html);fs.writeFileSync(path.join(out,'黃巾前線入口.js'),transform(fs.readFileSync(path.join(root,'黃巾前線入口.js'),'utf8')));fs.writeFileSync(path.join(out,'黃巾前線.html'),html.replace('<title>徐州城</title>','<title>初戰黃巾</title>').replace(tag('徐州劇情.js'),tag('黃巾前線入口.js')+tag('徐州劇情.js')));fs.copyFileSync(path.join(variant,'吞食徐州.js'),path.join(out,'吞食徐州.js'));
+ const scenes=['黃巾前線營地-v1.png','黃巾前哨-v1.png','黃巾主營-v1.png','徐州城內城-v3-王宮役所對調.png','徐州城西-v1.png','曹豹家居室-v1.png','糜家居室-v1.png','藥師家居室-v1.png',...['役所','客棧','酒樓','武器店','防具店','道具店','編輯所','訓練店','驛站','城主府大堂一-v2-側通道','茶站'].map(n=>'共用室內場景/'+n+(n.includes('-v2-')?'':'-v1')+'.png')];
  for(const name of scenes){const target=path.join(out,name.replace('.png','.webp'));fs.mkdirSync(path.dirname(target),{recursive:true});await sharp(path.join(root,name)).webp({quality:88,effort:5}).toFile(target);}
 };

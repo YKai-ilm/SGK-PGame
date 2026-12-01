@@ -6,6 +6,7 @@
  const write=p=>localStorage.setItem(key,JSON.stringify(p));
  function prepareWallet(){SwallowCampaign.syncParty();const s=g.read(),p=read();SharedWallet.init(p).coins=s.coins;s.villageCoinsReceived=s.coins;write(p);localStorage.setItem(g.key,JSON.stringify(s));}
  for(const name of ['advance','repair','formArmy','recruitMi']){const original=GrainQuest[name];GrainQuest[name]=(...args)=>{prepareWallet();const result=original(...args);SwallowCampaign.syncParty();return result;};}
+ for(const name of ['advance','collect']){const original=YellowQuest[name];YellowQuest[name]=(...args)=>{prepareWallet();const result=original(...args);SwallowCampaign.syncParty();return result;};}
  const freeAvailable=()=>{const city=JSON.parse(localStorage.getItem(cityKey)||'{}');return !!city.flags?.steward&&!city.flags?.slept&&!g.read().townLodging?.freeUsed;};
  const quote=()=>{const s=g.read(),count=new Set([...s.party.map(u=>u.name),...Object.values(s.support||{}).filter(Boolean)]).size;return {base:20,perMember:2,count,total:20+count*2};};
  window.TownLodging={quote,freeAvailable,pending:()=>g.read().townLodging?.pending||null,
@@ -13,9 +14,9 @@
   complete:async id=>{const s=g.read();if(s.townLodging?.pending?.id!==id)return false;for(const u of [...s.party,...Object.values(s.reserves||{})])if(u.hp>0)u.hp=u.max;s.sp=s.spMax;s.townLodging.pending=null;localStorage.setItem(g.key,JSON.stringify(s));return true;}};
  window.WorldTravel={enabled:()=>true,consumeArrival:()=>false,recordScene:()=>{},open:()=>{location.href='三國大地圖.html';}};
  window.RegionalSweep={option:()=>['掃蕩賊寇',()=>{SwallowCampaign.syncParty();const s=g.read();s.scene='徐州';localStorage.setItem(g.key,JSON.stringify(s));g.sweep();const next=g.read();next.battle.returnPage='徐州劇情.html';localStorage.setItem(g.key,JSON.stringify(next));location.href='index.html?campaign=1';}]};
- window.SceneTest={active:()=>false,holdNavigation:url=>{if(url.startsWith('戰場直版.html')){const q=new URL(url,location.href).searchParams;if(q.has('grainBattle')){SwallowCampaign.syncParty();g.beginGrain(q.get('grainBattle'),q.get('run'));location.href='index.html?campaign=1';}else alert('這段後續戰鬥尚在銜接；目前進度已保存。');return true;}if(!url.includes('.html')&&!['內城','城西','城主府','役所','客棧','酒樓','武器店','防具店','道具店','編輯所','訓練店','驛站','糜家','曹豹家','藥師家','糧道谷關','茶站','盜糧匪寨','離開徐州城'].includes(url)){alert('這段後續場景尚在銜接；目前進度已保存。');return true;}if(/^(漢軍會師|討董會盟|字卡泡泡球|雲龍山場景預覽).*\.html/.test(url)){alert('這段內容尚在銜接；目前進度已保存。');return true;}return false;}};
- // Do not announce an unopened frontier while its combat adapter is still pending.
- const yellowNpc=YellowQuestUI.npc;YellowQuestUI.npc=id=>id==='taoqian'&&!YellowQuest.progress().launched?false:yellowNpc(id);
+ window.SceneTest={active:()=>false,holdNavigation:url=>{if(url.startsWith('戰場直版.html')){const q=new URL(url,location.href).searchParams;if(q.has('grainBattle')){SwallowCampaign.syncParty();g.beginGrain(q.get('grainBattle'),q.get('run'));location.href='index.html?campaign=1';}else if(q.has('yellowBattle')){SwallowCampaign.syncParty();g.beginYellow(q.get('yellowBattle'),q.get('run'));location.href='index.html?campaign=1';}else alert('這段後續戰鬥尚在銜接；目前進度已保存。');return true;}if(!url.includes('.html')&&!['內城','城西','城主府','役所','客棧','酒樓','武器店','防具店','道具店','編輯所','訓練店','驛站','糜家','曹豹家','藥師家','糧道谷關','茶站','盜糧匪寨','離開徐州城','返回徐州城','前往黃巾前線','前線營地','黃巾前哨','黃巾主營'].includes(url)){alert('這段後續場景尚在銜接；目前進度已保存。');return true;}if(/^(漢軍會師|討董會盟|字卡泡泡球|雲龍山場景預覽).*\.html/.test(url)){alert('這段內容尚在銜接；目前進度已保存。');return true;}return false;}};
+ // Preserve the next chapter until its battle adapter is ready.
+ const hanNpc=HanQuestUI.npc;HanQuestUI.npc=id=>id==='taoqian'&&!HanQuest.progress().departed?false:hanNpc(id);
  SwallowCampaign.syncParty();
  const s=g.read();if(s.battle)location.replace('index.html?campaign=1');else if(g.worldCurrent(s)!=='徐州')location.replace('三國大地圖.html');
 })();
