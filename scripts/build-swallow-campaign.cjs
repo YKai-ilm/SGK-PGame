@@ -31,6 +31,7 @@ module.exports=async function(out){
  fs.copyFileSync(path.join(root,'三國大地圖-候選-v1.webp'),path.join(out,'三國大地圖-候選-v1.webp'));
  const images=['劉備家居室-v1.png','桃園村背景-無字牌-v1.png','桃源村東-v1.png','桃源村西-v1.png','村長家居室-v1.png','張飛家居室-v1.png','主城草地背景-v1.png','場景共用物件-v1.png'];
  for(const name of images)await sharp(path.join(root,name)).webp({quality:88,effort:5}).toFile(path.join(out,name.replace('.png','.webp')));
+ await require('./build-swallow-xuzhou.cjs')(out);
  fs.copyFileSync(path.join(root,'背景音樂.js'),path.join(out,'背景音樂.js'));
  fs.mkdirSync(path.join(out,'音樂'),{recursive:true});
  for(const name of ['主頁.mp3','劇情.mp3','戰鬥.mp3'])fs.copyFileSync(path.join(root,'音樂',name),path.join(out,'音樂',name));
