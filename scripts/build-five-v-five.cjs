@@ -9,8 +9,9 @@ const root=path.resolve(__dirname,'..'),out=path.join(root,'.preview-five-v-five
  for(const file of ['糧道谷關-v1.png','盜糧匪寨-v2-黑風寨.png','共用室內場景/茶站-v1.png','共用室內場景/客棧-v1.png','共用室內場景/城主府大堂三-v2-方正議事廳.png']){const target=path.join(out,file.replace(/\.png$/,'.webp'));fs.mkdirSync(path.dirname(target),{recursive:true});const data=await sharp(path.join(root,file)).webp({quality:88,effort:5}).toBuffer();fs.writeFileSync(target,data);}
  await require('./build-swallow-campaign.cjs')(out);
  fs.writeFileSync(path.join(out,'玩家武將.js'),fs.readFileSync(path.join(root,'玩家武將.js'),'utf8').replaceAll('three-kingdoms-interface-preview-v1','sgk-swallow-interface-preview-v1').replace('skills:skillSets[p.style].map(x=>({...x}))','skills:[]'));
+ fs.copyFileSync(path.join(source,'吞食劇情編制.js'),path.join(out,'吞食劇情編制.js'));
  fs.copyFileSync(path.join(source,'吞食玩家編制.js'),path.join(out,'吞食玩家編制.js'));
- for(const name of fs.readdirSync(out).filter(n=>n.endsWith('.html'))){const file=path.join(out,name);fs.writeFileSync(file,fs.readFileSync(file,'utf8').replace('<script src="吞食養成.js">','<script src="玩家武將.js"></script><script src="吞食玩家編制.js"></script><script src="吞食養成.js">'));}
+ for(const name of fs.readdirSync(out).filter(n=>n.endsWith('.html'))){const file=path.join(out,name);fs.writeFileSync(file,fs.readFileSync(file,'utf8').replace('<script src="吞食養成.js">','<script src="玩家武將.js"></script><script src="吞食劇情編制.js"></script><script src="吞食玩家編制.js"></script><script src="吞食養成.js">'));}
 
  fs.writeFileSync(path.join(out,'build-info.json'),JSON.stringify({variant:'five-v-five-preview',sharedContent:hashes['shared/grain-route.js'],saveKey:'sgk-five-v-five-preview-v1',production:false},null,2));console.log('Built isolated five-v-five preview; shared content hash '+hashes['shared/grain-route.js'].slice(0,12));
 })().catch(e=>{console.error(e);process.exitCode=1;});
