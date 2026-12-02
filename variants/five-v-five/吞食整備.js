@@ -72,7 +72,7 @@ window.SwallowMenus=(()=>{
    const grid=document.createElement('div');grid.className='bag-equipment-list';list.append(grid);for(const item of all.filter(i=>(equipmentFilter==='all'||i.slot===equipmentFilter)&&(equipmentFilter!=='weapon'||weaponFilter==='all'||i.weaponType===weaponFilter))){const holder=E.owner(data,'story',item.id),button=document.createElement('button');button.className='bag-equipment';button.innerHTML='<span class="bag-equipment-heading"><strong>'+esc(item.name)+'</strong><small class="bag-equipment-type">'+esc(E.typeText(item))+'</small></span>'+equipmentPowerHTML(item,'equal',null,holder)+'<small class="bag-equipment-owner">'+esc(holder||'可裝備')+'</small>';button.onclick=()=>bagEquipment(root,item.id);grid.append(button);}if(!grid.children.length)grid.innerHTML='<section class="panel"><p>'+ (all.length?'沒有符合篩選的裝備。':'目前沒有裝備。')+'</p></section>';
   }
   else{
-   for(const [id,n]of Object.entries(s.items)){const item=g.items[id];if(item&&n>0)list.insertAdjacentHTML('beforeend',row(item.name,'丹',n,item.revive?'復活一名死亡武將':'恢復一名存活武將 '+item.heal+' 生命',id));}
+   for(const [id,n]of Object.entries(s.items)){const item=g.items[id];if(item&&n>0)list.insertAdjacentHTML('beforeend',row(item.name,'丹',n,item.revive?'復活一名死亡武將':item.cure?'解除單名武將的毒傷':'恢復一名存活武將 '+item.heal+' 生命',id));}
    const names={waterBucket:['一桶水','水'],foodVoucher:['軍糧兌換卡','糧'],damagedLeatherArmor:['破損皮甲','甲'],surrenderLetter:['勸降書','書'],letterXPBook120:['字卡經驗書','書'],attributeCardLow:['自由屬性卡（低）','屬'],attributeCard:['自由屬性分配卡','屬']};
    for(const [id,[name,mark]]of Object.entries(names)){const n=Number(profile.storyItems?.[id]||s.items[id]||0);if(n>0)list.insertAdjacentHTML('beforeend',row(name,mark,n,'劇情道具'));}
   }
