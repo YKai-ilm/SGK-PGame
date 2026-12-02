@@ -108,7 +108,12 @@ body:has(#battle:not([hidden])) main{min-height:100svh;display:flex;flex-directi
 #battle:not([hidden]){display:flex;flex-direction:column;flex:1}
 #battle:not([hidden])>*{flex-shrink:0}
 #battle:not([hidden]) #arena{flex:1 0 auto}
-#battle:not([hidden]) #battleLog{flex:0 0 42px;height:42px;min-height:42px}
+#battle:not([hidden]) #battleLog{flex:0 0 calc(42px + var(--battle-header-space,24px));height:calc(42px + var(--battle-header-space,24px));min-height:calc(42px + var(--battle-header-space,24px))}
+/* Transfer header whitespace to the message area without changing type sizes. */
+body:has(#battle:not([hidden])) main{padding-top:4px}
+#battle:not([hidden]){padding-top:6px}
+.battleHeading h2{margin-block:2px}
+@media(max-width:360px){#battle{--battle-header-space:15px}}
 body:has(#battle:not([hidden])) main>footer{display:none}
 
 .battleResults{display:none;grid-template-columns:max-content minmax(16px,1fr) max-content;align-items:center;margin-top:10px}.battleResults:has(button:not([hidden])){display:grid}.battleResults button{font-size:14px;white-space:nowrap;padding:8px 12px}#continueSweep{grid-column:1;background:#355b49;color:#fffaf0}#returnBattle{grid-column:3}
