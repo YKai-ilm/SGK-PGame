@@ -16,7 +16,7 @@
 
 /* 軍陣沿用走防的黃底位置與白底姓名牌。 */
 .swallow-grid .slot{background:#efe6cf;border:1px solid #9c834c}
-.swallow-grid .slot .nameplate,.army-support .slot .nameplate{display:block;background:#fff;border:1px solid #000;color:#000;text-align:center;margin:5px auto 3px;line-height:1.7;padding:1px 2px}
+.swallow-grid .slot .nameplate,.army-support .slot .nameplate{display:block;background:#fff;border:2px solid var(--nameplate-quality,#000);color:#000;text-align:center;margin:5px auto 3px;line-height:1.7;padding:1px 2px}
 .swallow-grid .slot .nameplate{width:calc(100% - 4px)}
 .army-support .slot{text-align:center}.army-support .slot .nameplate{width:calc(100% - 8px);max-width:110px}
 
