@@ -25,7 +25,7 @@ window.SwallowChests=(()=>{
   localStorage.setItem(FiveVFiveGame.key,JSON.stringify(s));return receipt;
  }
  function owned(){const s=FiveVFiveGame.read();return new Map([...(s.shop?.heroes||[]).map(name=>[name,{name,stars:1,collected:true}]),...Object.entries(s.reserves||{}),...s.party.map(u=>[u.name,u])]);}
- function deploy(name,replaceIndex){
+ function deploy(name,replaceIndex){if(window.SwallowRoster&&(!SwallowRoster.canEdit()||!SwallowRoster.eligible(name)))throw Error('請於編輯所配置本劇情已解鎖的武將');
   const s=FiveVFiveGame.read(),person=OFFICER_PROPOSAL.entries.find(p=>p.name===name);
   if(!person||person.holdingOnly||person.playerCard||!owned().has(name))throw Error('此武將不能編入隊伍');
   if(s.battle)throw Error('請先結束並離開目前戰鬥');

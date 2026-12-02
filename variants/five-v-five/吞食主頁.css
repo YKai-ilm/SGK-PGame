@@ -23,3 +23,7 @@
 #officerList .officer-progress{letter-spacing:0;margin-top:5px;line-height:1.5;font-size:11px}#officerList .officer-progress span{display:block;white-space:nowrap}#officerList .officer-level{font-size:12px}
 
 .swallow-grid .slot.unavailable{background:#d5d6d2;border-color:#b5b8b0;opacity:1;color:#8b8f87;cursor:not-allowed}.swallow-grid .slot.unavailable .plus{visibility:hidden}
+
+.army-readonly .slot:disabled{opacity:1;cursor:default}.army-readonly .slot.unavailable{color:#8b8f87}#armyCandidates button:disabled{filter:grayscale(1);opacity:.45}#nav[hidden]{display:none}
+
+#returnOffice{display:block;flex-shrink:0;align-self:flex-start;margin:8px 20px 0;padding:8px 12px;border:1px solid #a3b193;border-radius:6px;color:#294e38;background:#f8f5e9;text-decoration:none;font-size:13px}
