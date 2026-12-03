@@ -3,7 +3,47 @@
 window.SwallowStrategyEffect=(()=>{
  const ultimates=new Set(['火神計','水龍計','激石計']),clamp=x=>Math.max(0,Math.min(1,x));
  const mode=d=>d.visualMode&&d.visualMode!=='auto'?d.visualMode:ultimates.has(d.name)?'ultimate':'normal';
- const duration=d=>mode(d)==='ultimate'?1900:1150;
+ const duration=d=>mode(d)==='ultimate'?1900:d.name==='練火計'?1450:1150;
+ // 練火試樣：連續扭動的火舌由卡片腳下生長，煙與餘燼最後消退。
+ function practiceFire(c,p,x,y,s){
+  c.save();c.translate(x,y+27*s);c.scale(s,s);
+  const rise=clamp(p/.24),fade=clamp((.88-p)/.24),heat=rise*fade;
+  for(let i=0;i<3;i++){
+   const t=clamp((p-.12-i*.09)/.8),xx=Math.sin(t*4+i*2.3)*(8+t*13),yy=-15-t*77;
+   c.save();c.globalAlpha*=Math.sin(t*Math.PI)*.23;
+   const smoke=c.createRadialGradient(xx,yy,0,xx,yy,8+t*13);
+   smoke.addColorStop(0,'#646056');smoke.addColorStop(.45,'#77746788');smoke.addColorStop(1,'#77746700');
+   c.fillStyle=smoke;c.beginPath();c.ellipse(xx,yy,8+t*13,12+t*17,-.3,0,Math.PI*2);c.fill();c.restore();
+  }
+  if(heat>0){
+   // 不對稱外焰與細亮芯共用同一個扭動輪廓，避免一排重複火瓣。
+   for(const [i,bx,height,width] of [[0,-18,31,7],[1,13,42,9],[2,-7,67,11],[3,4,53,9],[4,21,27,5]]){
+    const h=height*heat*(.88+.12*Math.sin(p*31+i*3.7)),w=width*(.7+.3*heat);
+    const bend=Math.sin(p*23+i*2.8)*8+Math.sin(p*41+i)*3;
+    for(let layer=0;layer<3;layer++){
+     const k=[1,.68,.3][layer],hh=h*[1,.79,.46][layer],ww=w*k;
+     const g=c.createLinearGradient(bx,4,bx,-hh);
+     g.addColorStop(0,['#722e24','#b44e28','#e6a34e'][layer]);
+     g.addColorStop(.35,['#ac4828','#df8a3c','#f4d38c'][layer]);
+     g.addColorStop(.78,['#c57738','#eab769','#fff0bb'][layer]);
+     g.addColorStop(1,['#c2925740','#eed29c66','#fff0bb00'][layer]);
+     c.fillStyle=g;c.beginPath();c.moveTo(bx-ww,1);
+     c.bezierCurveTo(bx-ww*1.5,-hh*.2,bx+bend-ww,-hh*.42,bx+bend*.45,-hh*.59);
+     c.bezierCurveTo(bx+bend*.8+ww*.4,-hh*.76,bx+bend*1.3-ww*.2,-hh*.86,bx+bend,-hh);
+     c.bezierCurveTo(bx+bend+ww*.3,-hh*.71,bx+bend+ww*1.2,-hh*.57,bx+ww*.7,-hh*.35);
+     c.bezierCurveTo(bx+ww*.1,-hh*.19,bx+ww*1.4,-hh*.09,bx+ww,0);
+     c.bezierCurveTo(bx+ww*.4,5,bx-ww*.5,4,bx-ww,1);c.fill();
+    }
+   }
+  }
+  for(let i=0;i<5;i++){
+   const t=clamp((p-.18-i*.075)/.55);if(t<=0||t>=1)continue;
+   c.save();c.globalAlpha*=Math.sin(t*Math.PI)*.65;c.strokeStyle='#c99b52';c.lineWidth=.8;
+   const xx=Math.sin(i*4.9)*16+Math.sin(t*5+i)*7,yy=-10-t*75;
+   c.beginPath();c.moveTo(xx,yy);c.lineTo(xx+1,yy+2.5);c.stroke();c.restore();
+  }
+  c.restore();
+ }
  function glow(c,x,y,r,color){const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,color);g.addColorStop(1,'transparent');c.fillStyle=g;c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fill();}
  function ring(c,x,y,r,color,width=2){c.strokeStyle=color;c.lineWidth=width;c.beginPath();c.ellipse(x,y,r,r*.26,0,0,Math.PI*2);c.stroke();}
  function rock(c,x,y,r,spin,wood=false){c.save();c.translate(x,y);c.rotate(spin);if(wood){const g=c.createLinearGradient(-r,0,r,0);g.addColorStop(0,'#37271b');g.addColorStop(.35,'#a18450');g.addColorStop(1,'#4c3520');c.fillStyle=g;c.fillRect(-r*.35,-r*1.4,r*.7,r*2.8);c.strokeStyle='#c1a36b';c.lineWidth=1;for(let i=0;i<3;i++){c.beginPath();c.moveTo(-r*.2+i*r*.18,-r*1.2);c.lineTo(-r*.3+i*r*.2,r*1.25);c.stroke();}}else{const pts=[[-.8,-.55],[-.2,-1],[.65,-.7],[1,.15],[.4,.85],[-.6,.7]];c.fillStyle='#4a4741';c.beginPath();pts.forEach(([a,b],i)=>i?c.lineTo(a*r,b*r):c.moveTo(a*r,b*r));c.closePath();c.fill();const colors=['#b3afa0','#938d7e','#666357','#494a44','#77766a','#a8a494'];for(let i=0;i<6;i++){const a=pts[i],b=pts[(i+1)%6];c.fillStyle=colors[i];c.beginPath();c.moveTo(-r*.12,-r*.16);c.lineTo(a[0]*r,a[1]*r);c.lineTo(b[0]*r,b[1]*r);c.closePath();c.fill();}c.strokeStyle='#d0cbb5';c.lineWidth=.8;c.beginPath();c.moveTo(-r*.8,-r*.55);c.lineTo(-r*.2,-r);c.lineTo(r*.65,-r*.7);c.stroke();}c.restore();}
@@ -26,6 +66,7 @@ window.SwallowStrategyEffect=(()=>{
   if(n==='洪水計'){for(let i=0;i<3;i++)water(c,clamp(p*1.1-i*.08),x+(i-1)*16*s,y+(i-1)*14*s,s*.85);return;}water(c,p,x,y,s*.8);return;
  }
  if(d.category==='火攻'){
+  if(n==='練火計'){practiceFire(c,p,x,y,s);return;}
   if(n==='大熱計'){const r=(10+Math.sin(Math.PI*p)*35)*s;glow(c,x,y,r*1.4,'#d8661a99');const g=c.createRadialGradient(x-r*.2,y-r*.2,0,x,y,r);g.addColorStop(0,'#fff2b0');g.addColorStop(.35,'#f6bc43');g.addColorStop(.7,'#c35321');g.addColorStop(1,'#752a1100');c.fillStyle=g;c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fill();if(p>.5)for(let i=0;i<10;i++){const a=i*.628,rr=(p-.5)*130*s;line(c,[[x+Math.cos(a)*rr,y+Math.sin(a)*rr],[x+Math.cos(a)*(rr+12*s),y+Math.sin(a)*(rr+12*s)]],'#efad4d',2*s);}return;}
   if(n==='業火計'){for(let i=0;i<3;i++)fire(c,clamp(p*1.3-i*.12),x+(i-1)*26*s,y+(i%2)*8*s,s*.7);return;}
   if(n==='炎熱計'){ring(c,x,y+20*s,(12+p*50)*s,'#cd682c',5*s);for(let i=0;i<5;i++){const a=i*1.26;fire(c,p,x+Math.cos(a)*30*s,y+Math.sin(a)*12*s,s*.45);}return;}
