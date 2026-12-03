@@ -6,7 +6,7 @@ window.SwallowStrategyEffect=(()=>{
  const duration=d=>mode(d)==='ultimate'?1900:d.name==='練火計'?1450:1150;
  // 練火試樣：單一火苗上冒，沿用暗紅外焰、淡黃芯與灰煙。
  function practiceFire(c,p,x,y,s){
-  c.save();c.translate(x,y+27*s);c.scale(s,s);
+  c.save();c.translate(x,y+27*s);c.scale(s,s*.6);
   const rise=clamp(p/.24),fade=clamp((.88-p)/.24),heat=rise*fade;
   for(let i=0;i<3;i++){
    const t=clamp((p-.12-i*.09)/.8),xx=Math.sin(t*4+i*2.3)*(8+t*13),yy=-15-t*77;
