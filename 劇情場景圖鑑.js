@@ -2,7 +2,7 @@
 (()=>{
 const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const notes=StorySceneGuide.interiorNotes;
-const scenes=[...StorySceneGuide.places,...SharedInteriorScenes.map(s=>{const m=notes[s.id],reserve=s.id.startsWith('書院')||s.id==='煉丹房候選';return {id:s.id,name:s.name,image:s.image,group:reserve?'保留備用':'共用室內',status:s.status||(reserve?'保留備用':'建議圖'),desc:m[0],npc:m[1],guide:m[2],preview:'共用室內場景預覽.html?source=guide&scene='+encodeURIComponent(s.id)}})];
+const scenes=[...StorySceneGuide.places,...SharedInteriorScenes.map(s=>{const m=notes[s.id]||['共用室內場景，說明待補。',s.npc||'尚未配置','場景素材保留，實際人物與事件依各城劇情配置。'],reserve=s.id.startsWith('書院')||s.id==='煉丹房候選';return {id:s.id,name:s.name,image:s.image,group:reserve?'保留備用':'共用室內',status:s.status||(reserve?'保留備用':'建議圖'),desc:m[0],npc:m[1],guide:m[2],preview:'共用室內場景預覽.html?source=guide&scene='+encodeURIComponent(s.id)}})];
 // 圖鑑專用的徐州人物配置；不改遊戲存檔或觸發劇情。
 window.XuzhouGuideNotes={};
 for(const [id,c] of Object.entries(XuzhouNpcPlacement)){

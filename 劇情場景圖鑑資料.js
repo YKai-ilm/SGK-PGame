@@ -26,3 +26,5 @@ for(const town of ['長社','廣宗','宛城','下曲陽','陳留']){const old=S
 for(const town of ['宛城','陳留']){const hall=StorySceneGuide.places.find(p=>p.id===town+'・縣衙'),base=SharedInteriorScenes.find(x=>x.id==='城主府三');if(hall)Object.assign(hall,{id:town+'・城主府',name:town+'・城主府',image:base.image,npc:'暫無NPC',desc:'郡治城池採城主府，沿用保存的議事廳素材。',guide:'書吏在獨立役所；離開返回本城。'});}
 
 StorySceneGuide.places.push({id:'接應前線',name:'接應前線',image:'漢軍驛道-v1.png',group:'討董會盟',status:'4-2已接入／沿用外景',desc:'驛道岔口，接應傷兵與後隊。',npc:'斥候、孫堅、董軍追兵（戰勝後消失）',guide:'軍需吏領令，六波接戰，與孫堅交接後回營覆命。',preview:'接應先鋒攻略.html'});
+
+StorySceneGuide.interiorNotes["縣衙"]=["小型城池與城鎮共用的縣衙室內，與大型城池的城主府分開配置。","暫不配置常駐人物；書吏設於役所。","已完成城鎮可沿用此底圖；縣衙人物與任務依後續劇情補入，不代表已有縣衙任務。"];
