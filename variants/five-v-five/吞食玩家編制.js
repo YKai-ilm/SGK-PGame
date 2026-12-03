@@ -5,9 +5,8 @@ window.SwallowRoster=(()=>{
  const policy=()=>window.SwallowStoryRoster?.current(read(),JSON.parse(localStorage.getItem('sgk-swallow-taoyuan-dialogue-v1')||'{}'))||{required:[],absent:[]};
  const required=name=>policy().required.includes(name);
  function faction(){const p=read();return p.storyFaction||p.faction||'蜀';}
- function unlocked(name){const p=read(),hero=player();if(hero?.name===name||required(name))return true;const village=JSON.parse(localStorage.getItem('sgk-swallow-taoyuan-dialogue-v1')||'{}');return (faction()==='蜀'&&name==='劉備')||(faction()==='蜀'&&['關羽','張飛'].includes(name)&&village.party?.includes(name))||(p.unlocks?.story?.heroes||[]).includes(name);}
- function eligible(name){const p=OFFICER_PROPOSAL.entries.find(p=>p.name===name);return !!p&&!p.holdingOnly&&!policy().absent.includes(name)&&unlocked(name)&&(p.playerCard||p.faction==='特殊'||p.faction===faction());}
- function reason(name){const p=OFFICER_PROPOSAL.entries.find(p=>p.name===name);return policy().absent.includes(name)?'劇情暫離 · 暫不能上陣':p?.holdingOnly?'持有型人物':p&&!p.playerCard&&!['特殊',faction()].includes(p.faction)?'非本劇情陣營':!unlocked(name)?'劇情尚未解鎖':'';}
+ function eligible(name){const p=OFFICER_PROPOSAL.entries.find(p=>p.name===name);return !!p&&!p.holdingOnly&&!policy().absent.includes(name);}
+ function reason(name){const p=OFFICER_PROPOSAL.entries.find(p=>p.name===name);return policy().absent.includes(name)?'劇情暫離 · 暫不能上陣':p?.holdingOnly?'持有型人物':'';}
  function canEdit(){const city=JSON.parse(localStorage.getItem('sgk-swallow-xuzhou-story-v1')||'{}');return new URLSearchParams(location.search).get('storyTeam')==='1'&&(city.scene==='編輯所'||city.scene?.endsWith('・編輯所'))&&!!sessionStorage.getItem('sgk-swallow-story-return');}
  function reconcile(s){if(s.battle)return;s.reserves??={};const before=s.party.map(u=>u.name).join(),must=policy().required;for(const u of s.party)if(!eligible(u.name))s.reserves[u.name]=u;s.party=s.party.filter(u=>eligible(u.name));
   for(const name of must){if(!eligible(name)||s.party.some(u=>u.name===name))continue;const unit=s.reserves[name]||{name,hp:1,max:1,xp:0};if(s.party.length>=5){const index=s.party.findLastIndex(u=>!must.includes(u.name));if(index<0)throw Error('劇情必上陣人數超過五人');const displaced=s.party[index];s.reserves[displaced.name]=displaced;s.party[index]=unit;}else s.party.push(unit);delete s.reserves[name];}
