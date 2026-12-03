@@ -1,11 +1,23 @@
 'use strict';
 // 展示與實戰共用：局部計策原地生成，指定大招從河界蓄勢。
 window.SwallowStrategyEffect=(()=>{
+ const flameAtlas=new Image();
+ flameAtlas.src=new URL('吞食特效素材/練火序列-v1.png',document.currentScript?.src||location.href).href;
+ const ready=flameAtlas.decode().catch(()=>{});
  const ultimates=new Set(['火神計','水龍計','激石計']),clamp=x=>Math.max(0,Math.min(1,x));
  const mode=d=>d.visualMode&&d.visualMode!=='auto'?d.visualMode:ultimates.has(d.name)?'ultimate':'normal';
- const duration=d=>mode(d)==='ultimate'?1900:d.name==='練火計'?1450:1150;
+ const duration=d=>mode(d)==='ultimate'?1900:d.name==='練火計'?800:1150;
  // 練火試樣：單一火苗上冒，沿用暗紅外焰、淡黃芯與灰煙。
  function practiceFire(c,p,x,y,s){
+  if(flameAtlas.complete&&flameAtlas.naturalWidth){
+   const cw=flameAtlas.naturalWidth/4,ch=flameAtlas.naturalHeight/2;
+   // 每幀約 100ms；只在幀尾短接，避免整段互溶造成拖影與慢拍感。
+   const frame=clamp(p)*8,first=Math.min(7,Math.floor(frame)),mix=first<7?clamp(((frame-first)-.8)/.2):0;
+   const size=68*s,left=x-size/2,top=y+27*s-size*.89;
+   const draw=(index,opacity)=>{if(opacity<=0)return;c.save();c.globalAlpha*=opacity;c.drawImage(flameAtlas,(index%4)*cw,Math.floor(index/4)*ch,cw,ch,left,top,size,size);c.restore();};
+   draw(first,1-mix);if(first<7)draw(first+1,mix);return;
+  }
+
   c.save();c.translate(x,y+27*s);c.scale(s,s*.6);
   const rise=clamp(p/.24),fade=clamp((.88-p)/.24),heat=rise*fade;
   for(let i=0;i<3;i++){
@@ -56,7 +68,7 @@ window.SwallowStrategyEffect=(()=>{
  function water(c,p,x,y,s){const a=Math.sin(Math.PI*clamp(p));glow(c,x,y,52*s,'#3c7d8d30');for(let k=0;k<3;k++){const t=clamp(p*1.3-k*.12),w=(24+t*36)*s,yy=y+(k*8-12)*s;const g=c.createLinearGradient(x,yy-25*s,x,yy+20*s);g.addColorStop(0,'#c5e9e6');g.addColorStop(.3,'#559ca9');g.addColorStop(.7,'#225f78');g.addColorStop(1,'#153c5540');c.fillStyle=g;c.beginPath();c.moveTo(x-w,yy+15*s);c.bezierCurveTo(x-w*.6,yy-40*s*a,x+w*.25,yy-34*s*a,x+w*.6,yy-4*s);c.bezierCurveTo(x+w*.25,yy-14*s,x+w*.35,yy+3*s,x+w,yy+15*s);c.closePath();c.fill();c.strokeStyle='#e0f2e5';c.lineWidth=2*s;c.beginPath();c.moveTo(x-w*.8,yy+2*s);c.bezierCurveTo(x-w*.4,yy-25*s*a,x+w*.2,yy-26*s*a,x+w*.55,yy-4*s);c.stroke();}for(let i=0;i<18;i++){const t=clamp((p-.25)*1.6),angle=i*2.4,dx=Math.cos(angle)*(20+t*45)*s,dy=-(Math.sin(i*3)**2)*55*s*t+35*s*t*t;c.fillStyle=i%2?'#d6eee8':'#71acb7';c.beginPath();c.ellipse(x+dx,y+dy,1.8*s,3.5*s,-angle,0,Math.PI*2);c.fill();}ring(c,x,y+24*s,(20+p*40)*s,'#a8d6d8',1.4*s);}
  function stone(c,p,x,y,s,wood){for(let i=0;i<4;i++){const t=clamp((p-i*.06)*1.65),dx=Math.sin(i*8)*23*s,impact=t>=.72;ring(c,x+dx,y+22*s,(8+t*9)*s,'#4c493a55',3*s);if(!impact)rock(c,x+dx,y-105*s+125*s*(t/.72)**2,(10+i%2*5)*s,t*2+i,wood);else{const q=(t-.72)/.28;for(let j=0;j<6;j++){const a=j*1.05+i;rock(c,x+dx+Math.cos(a)*q*35*s,y+12*s-Math.sin(a)*q*20*s+q*q*20*s,(3-q)*s,a+q,wood);}glow(c,x+dx,y+15*s,(12+q*24)*s,'#aa987350');}}}
  function aura(c,p,x,y,s,d){const healing=d.category==='恢復',hostile=d.category==='妨害',color=healing?'#a9e6bf':hostile?'#c8b3d8':'#bbdbe3';glow(c,x,y,43*s,color+'55');ring(c,x,y+23*s,(18+p*22)*s,color,2*s);for(let i=0;i<3;i++){c.save();c.translate(x,y);c.rotate(p*(hostile?-2:2)+i*2.1);c.strokeStyle=color;c.lineWidth=(3-i*.6)*s;c.beginPath();c.ellipse(0,0,(22+i*6)*s,(35-i*6)*s,0,0,Math.PI*1.4);c.stroke();c.restore();}if(hostile){for(let i=0;i<7;i++)glow(c,x+Math.sin(i*4+p*5)*30*s,y+Math.cos(i*3+p*5)*30*s,8*s,'#51445b50');}else for(let i=0;i<10;i++){const t=(p+i*.1)%1;c.fillStyle=color;c.beginPath();c.ellipse(x+Math.sin(i*4)*24*s,y+25*s-t*65*s,1.4*s,4*s,0,0,Math.PI*2);c.fill();}}
- const looks={練火計:'目標腳下燃起窄火舌',業火計:'三道地火先後竄起',炎熱計:'火環擴散並燃起餘燼',大熱計:'熾熱火球膨脹爆裂',火神計:'中央火冠與雙翼火勢',水途計:'一道低浪捲起水花',水星計:'水珠凝聚成球後爆散',水雷計:'直立水柱伴隨折線雷光',洪水計:'三層連續浪頭淹過目標',水龍計:'有龍首與角鬚的水龍盤旋',落木計:'單根木柱直落',流木計:'橫向滾木逐根碾過',落石計:'多顆小岩塊垂直落下',投石計:'單顆巨石旋轉砸落',激石計:'中央岩陣崩裂、碎石震波',赤心計:'暖色心光脈動',銅仙計:'銅色光珠盤繞上升',銀仙計:'銀色光雨灑落',金仙計:'金環與蓮瓣展開',完復計:'完整光罩收束回身',招魂計:'魂光由地面升起凝成人形',擊柔計:'柔性圓幕卸力',策減計:'六角護幕逐層展開',倍擊計:'雙重交叉鋒芒',解策計:'結界裂解成散光',火減計:'冷色屏障包住熄滅火苗',水減計:'土色堤壩截斷水浪',奇襲計:'三道向前疾風',擊免計:'金屬盾牌合攏',策免計:'星紋法罩閉合',策返計:'鏡面回旋折光',殺毒計:'紫霧消散、淨化光上升',疑心計:'眼狀漩渦左右游移',伏兵計:'兩側槍影交錯伏擊',離間計:'相反方向的雙色旋渦',暗殺計:'暗影閃過後一道短斬',嘲罵計:'尖銳音波震向中心',偽退計:'退去足跡與反向箭影',心亂計:'不規則折線脈衝',縛殺計:'鎖鏈從四面扣住',陷阱計:'地面裂口與尖刺',離反計:'雙色旗幟翻轉',城內計:'城門輪廓崩開',解陣計:'陣位連線破碎散開',退路計:'灰白煙幕掩護退去',血路計:'赤色裂隙撕開煙幕'};
+ const looks={練火計:'擬真火焰序列：燃起、微擺、熄滅',業火計:'三道地火先後竄起',炎熱計:'火環擴散並燃起餘燼',大熱計:'熾熱火球膨脹爆裂',火神計:'中央火冠與雙翼火勢',水途計:'一道低浪捲起水花',水星計:'水珠凝聚成球後爆散',水雷計:'直立水柱伴隨折線雷光',洪水計:'三層連續浪頭淹過目標',水龍計:'有龍首與角鬚的水龍盤旋',落木計:'單根木柱直落',流木計:'橫向滾木逐根碾過',落石計:'多顆小岩塊垂直落下',投石計:'單顆巨石旋轉砸落',激石計:'中央岩陣崩裂、碎石震波',赤心計:'暖色心光脈動',銅仙計:'銅色光珠盤繞上升',銀仙計:'銀色光雨灑落',金仙計:'金環與蓮瓣展開',完復計:'完整光罩收束回身',招魂計:'魂光由地面升起凝成人形',擊柔計:'柔性圓幕卸力',策減計:'六角護幕逐層展開',倍擊計:'雙重交叉鋒芒',解策計:'結界裂解成散光',火減計:'冷色屏障包住熄滅火苗',水減計:'土色堤壩截斷水浪',奇襲計:'三道向前疾風',擊免計:'金屬盾牌合攏',策免計:'星紋法罩閉合',策返計:'鏡面回旋折光',殺毒計:'紫霧消散、淨化光上升',疑心計:'眼狀漩渦左右游移',伏兵計:'兩側槍影交錯伏擊',離間計:'相反方向的雙色旋渦',暗殺計:'暗影閃過後一道短斬',嘲罵計:'尖銳音波震向中心',偽退計:'退去足跡與反向箭影',心亂計:'不規則折線脈衝',縛殺計:'鎖鏈從四面扣住',陷阱計:'地面裂口與尖刺',離反計:'雙色旗幟翻轉',城內計:'城門輪廓崩開',解陣計:'陣位連線破碎散開',退路計:'灰白煙幕掩護退去',血路計:'赤色裂隙撕開煙幕'};
  function line(c,points,color,width=2){c.strokeStyle=color;c.lineWidth=width;c.lineJoin='round';c.lineCap='round';c.beginPath();points.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.stroke();}
  function dragon(c,p,x,y,s){const a=p*4.5,pts=[];for(let i=0;i<55;i++){const t=i/54,r=(12+t*36)*s;pts.push([x+Math.cos(a+t*7)*r,y+Math.sin(a+t*7)*r*.55-t*55*s]);}line(c,pts,'#23556f',12*s);line(c,pts.map(([a,b])=>[a-2*s,b-2*s]),'#6badb9',8*s);line(c,pts.map(([a,b])=>[a-3*s,b-3*s]),'#c7e7de',2*s);const h=pts.at(-1);c.save();c.translate(...h);c.rotate(a+7);c.fillStyle='#478da0';c.beginPath();c.moveTo(-12*s,0);c.lineTo(-5*s,-9*s);c.lineTo(10*s,-6*s);c.lineTo(18*s,0);c.lineTo(8*s,7*s);c.lineTo(-7*s,8*s);c.closePath();c.fill();line(c,[[-6*s,-6*s],[-10*s,-19*s],[-2*s,-12*s]],'#d5dfb9',2*s);line(c,[[6*s,5*s],[17*s,15*s],[25*s,10*s]],'#bce0d5',1.5*s);glow(c,5*s,-3*s,3*s,'#fff6c5');c.restore();ring(c,x,y+22*s,40*s,'#8abfcb');}
  function elemental(c,p,x,y,s,d){const n=d.name;
@@ -111,6 +123,6 @@ window.SwallowStrategyEffect=(()=>{
  }
  function local(c,p,to,d,s){if(p<=0||p>=1)return;c.save();c.globalAlpha=Math.min(1,p*6,(1-p)*5);if(['火攻','水攻','落石'].includes(d.category))elemental(c,p,to.x,to.y,s,d);else support(c,p,to.x,to.y,s,d);c.restore();}
  function render(c,p,targets,d,scene){c.save();const s=Math.max(.6,Math.min(1.2,scene.width/500)),big=mode(d)==='ultimate';if(big){const q=clamp(p/.65),center=scene.center;c.globalAlpha=Math.min(1,p*7,(1-p)*4);ring(c,center.x,center.y,Math.sin(Math.PI*q)*100*s,'#7f8c7655',6*s);local(c,q,center,d,s*1.8);if(p>.46){const t=(p-.46)/.54;for(const target of targets)local(c,t,target,d,s*1.05);}}else for(const target of targets)local(c,p,target,d,s);c.restore();}
- return {mode,duration,render,looks};
+ return {mode,duration,render,looks,ready};
 })();
 

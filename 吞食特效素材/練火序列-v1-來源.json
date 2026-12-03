@@ -1,0 +1,12 @@
+{
+  "status": "使用者確認畫風，已接入練火計",
+  "tool": "image_gen built-in",
+  "reference": "C:/Users/user/AI-claude/修仙遊戲設計/gpt配合修正圖/戰鬥畫面/火法特效.png",
+  "source": "C:/Users/user/.codex/generated_images/01a1953c-9d2a-7db2-aecd-7a0b2dcdabd0/exec-d5c0b040-b60e-4f3b-9ad3-9959b2572332.png",
+  "layout": {
+    "columns": 4,
+    "rows": 2,
+    "frames": 8
+  },
+  "prompt": "Create one production game VFX sprite atlas, 4 columns by 2 rows. Transparent real alpha. Reference is ONLY for realistic fiery fluid texture, incandescent fine cores and orange/dark crimson translucent filaments. The same single upright flame in eight chronological stages: ignition, growing, established, left bend, right bend, subsiding, low, last ember. Identical root location, generous safe padding; microscopic natural ragged edges, spatial depth, sparse embers and gray smoke. No icons, vector shapes, outlines, neat teardrops, text, ground, projectiles or beams."
+}

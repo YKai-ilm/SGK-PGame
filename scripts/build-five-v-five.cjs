@@ -6,8 +6,8 @@ const root=path.resolve(__dirname,'..'),out=path.join(root,'.preview-five-v-five
  files['吞食計策特效.js']=path.join(root,'吞食計策特效.js');
  files['攻擊美術.js']=path.join(root,'攻擊美術.js');
  for(const name of ["人物評定草案.js","武將品質草案.js","測試角色.js","武將戰鬥能力資料.js","武將戰鬥換算.js","武將裝備.js","裝備戰鬥.js","武將升星需求資料.js","軍師計策值.js"])files[name]=path.join(root,name);files['吞食養成.js']=path.join(source,'吞食養成.js');
- const hashes={};for(const [target,from]of Object.entries(files)){const data=fs.readFileSync(from);fs.mkdirSync(path.dirname(path.join(out,target)),{recursive:true});fs.writeFileSync(path.join(out,target),data);hashes[target]=crypto.createHash('sha256').update(data).digest('hex');}
- for(const file of ['糧道谷關-v1.png','盜糧匪寨-v2-黑風寨.png','共用室內場景/茶站-v1.png','共用室內場景/客棧-v1.png','共用室內場景/城主府大堂三-v2-方正議事廳.png']){const target=path.join(out,file.replace(/\.png$/,'.webp'));fs.mkdirSync(path.dirname(target),{recursive:true});const data=await sharp(path.join(root,file)).webp({quality:88,effort:5}).toBuffer();fs.writeFileSync(target,data);}
+ const hashes={};for(const [target,from]of Object.entries(files)){const data=target==='吞食計策特效.js'?Buffer.from(fs.readFileSync(from,'utf8').replaceAll('練火序列-v1.png','練火序列-v1.webp')):fs.readFileSync(from);fs.mkdirSync(path.dirname(path.join(out,target)),{recursive:true});fs.writeFileSync(path.join(out,target),data);hashes[target]=crypto.createHash('sha256').update(data).digest('hex');}
+ for(const file of ['吞食特效素材/練火序列-v1.png','糧道谷關-v1.png','盜糧匪寨-v2-黑風寨.png','共用室內場景/茶站-v1.png','共用室內場景/客棧-v1.png','共用室內場景/城主府大堂三-v2-方正議事廳.png']){const target=path.join(out,file.replace(/\.png$/,'.webp'));fs.mkdirSync(path.dirname(target),{recursive:true});const data=await sharp(path.join(root,file)).webp({quality:88,effort:5}).toBuffer();fs.writeFileSync(target,data);}
  await require('./build-swallow-campaign.cjs')(out);
  fs.writeFileSync(path.join(out,'玩家武將.js'),fs.readFileSync(path.join(root,'玩家武將.js'),'utf8').replaceAll('three-kingdoms-interface-preview-v1','sgk-swallow-interface-preview-v1').replace('skills:skillSets[p.style].map(x=>({...x}))','skills:[]'));
  fs.copyFileSync(path.join(source,'吞食劇情編制.js'),path.join(out,'吞食劇情編制.js'));
