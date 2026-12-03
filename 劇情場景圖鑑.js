@@ -28,7 +28,7 @@ for(const [name,rows]of Object.entries({"宛城外圍":[["避難老者",29,51],[
 
 // 城鎮基本設施沿用正式場景的室內素材與人物位置。
 const townServices={縣衙:'書吏提供日常交談，軍務依城外劇情進行。',驛站:'依州選擇目的地，確認路程與費用後傳送；每段20金幣。',客棧:'無編制收20金幣；有編制為22金幣加每名武將2金幣。住宿恢復士氣至100。',道具鋪:'可與掌櫃交談及查看服務，買賣尚未開放。',武器鋪:'可與鐵匠交談及查看服務，買賣尚未開放。',防具鋪:'可與甲匠交談及查看服務，買賣尚未開放。',編輯所:'可進入候選隊伍編輯，安排同行武將。'};
-for(const town of ['長社','廣宗','宛城'])for(const [label,guide]of Object.entries({...townServices,縣衙:undefined,[town==='宛城'?'城主府':'縣衙']:'獨立公堂，暫不配置人物；書吏在役所。',役所:'書吏提供日常交談，軍務依城外劇情進行。'}).filter(([,guide])=>guide)){
+for(const town of ['長社','廣宗','宛城','下曲陽'])for(const [label,guide]of Object.entries({...townServices,縣衙:undefined,[town==='宛城'?'城主府':'縣衙']:'獨立公堂，暫不配置人物；書吏在役所。',役所:'書吏提供日常交談，軍務依城外劇情進行。'}).filter(([,guide])=>guide)){
  const base=SharedInteriorScenes.find(s=>s.id===({城主府:'城主府三',道具鋪:'道具店',武器鋪:'武器店',防具鋪:'防具店'}[label]||label)),id=town+'・'+label,npcKey='townNpc:'+id,exitKey='townExit:'+id;
  XuzhouGuideNotes[npcKey]=guide;XuzhouGuideNotes[exitKey]='離開室內，返回'+town+'。';
  const emptyHall=['縣衙','城主府'].includes(label);
@@ -38,6 +38,7 @@ for(const town of ['長社','廣宗','宛城'])for(const [label,guide]of Object.
 }
 
 const townEntrances={長社:[['役所',57,26],['縣衙',42,23],['驛站',23,50],['客棧',25,37],['道具鋪',76,53],['武器鋪',75,36],['防具鋪',64,44],['編輯所',25,65],['長社軍營',85,18],['離開',50,89]],廣宗:[['役所',58,28],['縣衙',75,30],['驛站',29,74],['客棧',21,37],['道具鋪',24,48],['武器鋪',64,39],['防具鋪',84,41],['編輯所',44,40],['盧植軍營',85,14],['農婦',64,65],['老農',78,73],['離開',50,93]]};
+townEntrances['下曲陽']=[['役所',50,25],['縣衙',34,21],['驛站',25,44],['客棧',80,39],['道具鋪',66,49],['武器鋪',75,58],['防具鋪',25,56],['編輯所',25,33],['老農',49,68],['離開',50,94]];
 for(const [town,rows]of Object.entries(townEntrances))StoryGuidePoints[town]=rows.map(([label,x,y])=>{
  const key='townEntrance:'+town+':'+label;
  XuzhouGuideNotes[key]=label==='農婦'?'民房住戶，常駐閒聊晾衣與曬糧，不推進任務。':label==='老農'?'民房住戶，常駐閒聊菜圃、柴火與歇腳，不推進任務。':label==='離開'?'開啟去向選單：前往大地圖；符合劇情時另有軍營任務入口。':label==='長社軍營'?'劇情入口：盧植交付赴長社軍令後才出現。':label==='盧植軍營'?'劇情入口：接下漢軍會師出征任務後才出現。':'進入'+town+'・'+label+'。'+(label==='役所'?'書吏於室內。':label==='縣衙'?'獨立公堂，暫無人物。':townServices[label]||'');
