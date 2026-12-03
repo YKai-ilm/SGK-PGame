@@ -1,0 +1,281 @@
+[
+  {
+    "group": "火系",
+    "tool": "image_gen built-in",
+    "file": "吞食特效素材/火系序列-v1.png",
+    "reference": "C:\\Users\\user\\AI-claude\\修仙遊戲設計\\gpt配合修正圖\\戰鬥畫面\\火法特效.png",
+    "prompt": "Create ONE production VFX SPRITE ATLAS with real transparent alpha background, no black or white matte, no checkerboard, NO labels, NO borders. Layout EXACTLY 6 equally sized columns and 4 equally sized rows, all cells same size. Each ROW is one DIFFERENT spell animation specified below. Each row's SIX columns are consecutive stages: onset, growth, peak, action, decay, fading aftermath. Same camera and consistent anchor for each row, effect centered at x50% y55%, ground contact y80%, stays within central 75% of each cell, safe transparent padding on all four sides. NO effect crosses cell boundary. Reference image is STYLE/MATERIAL only: high fidelity realistic cinematic VFX with intricate natural texture, light scatter, luminous fine highlights, shaded depth, translucent fluid/smoke, physical material; NOT vector art, icons, clipart, smooth flat shapes or generic neon circles. All rows MUST differ dramatically in silhouette, material and action as specified. The atlas will animate in a tiny 5v5 card battlefield: keep the main shape legible and rich, no environment, no characters, no decorative frame, no camera movement. Use restrained peripheral glow, strong local material detail. ROW 1 (業火計, do NOT write this label): A narrow pressurized vertical fire jet erupts from a glowing crack, ragged turbulent red-orange flame, scorched embers.\nROW 2 (炎熱計, do NOT write this label): A LOW WIDE sheet of realistic fire spreads horizontally across the ground contact, curling tongues and fine smoky embers.\nROW 3 (大熱計, do NOT write this label): A dense three-dimensional fire explosion blooms radially, white-hot core, rolling orange fire and dark smoke, then scattered cinders.\nROW 4 (火神計, do NOT write this label): A tall twisting inferno vortex with fine flaming filaments spiraling around a dark core, at peak crown curls outward, then fiery ash rain.",
+    "source": "C:\\Users\\user\\.codex\\generated_images\\01a1953c-9d2a-7db2-aecd-7a0b2dcdabd0\\exec-1b1f9ad8-710e-442c-a6c4-b1be5344cbcf.png",
+    "columns": 6,
+    "rows": [
+      {
+        "name": "業火計",
+        "row": 0
+      },
+      {
+        "name": "炎熱計",
+        "row": 1
+      },
+      {
+        "name": "大熱計",
+        "row": 2
+      },
+      {
+        "name": "火神計",
+        "row": 3
+      }
+    ]
+  },
+  {
+    "group": "水系",
+    "tool": "image_gen built-in",
+    "file": "吞食特效素材/水系序列-v1.png",
+    "reference": "C:\\Users\\user\\AI-claude\\修仙遊戲設計\\gpt配合修正圖\\戰鬥畫面\\水法特效.png",
+    "prompt": "Create ONE production VFX SPRITE ATLAS with real transparent alpha background, no black or white matte, no checkerboard, NO labels, NO borders. Layout EXACTLY 6 equally sized columns and 5 equally sized rows, all cells same size. Each ROW is one DIFFERENT spell animation specified below. Each row's SIX columns are consecutive stages: onset, growth, peak, action, decay, fading aftermath. Same camera and consistent anchor for each row, effect centered at x50% y55%, ground contact y80%, stays within central 75% of each cell, safe transparent padding on all four sides. NO effect crosses cell boundary. Reference image is STYLE/MATERIAL only: high fidelity realistic cinematic VFX with intricate natural texture, light scatter, luminous fine highlights, shaded depth, translucent fluid/smoke, physical material; NOT vector art, icons, clipart, smooth flat shapes or generic neon circles. All rows MUST differ dramatically in silhouette, material and action as specified. The atlas will animate in a tiny 5v5 card battlefield: keep the main shape legible and rich, no environment, no characters, no decorative frame, no camera movement. Use restrained peripheral glow, strong local material detail. ROW 1 (水途計, do NOT write this label): A single shallow curling translucent water wave strikes locally, small crisp splash.\nROW 2 (水星計, do NOT write this label): A cluster of jewel-like water droplets condenses above and falls, bursts into individual micro splashes; no wave or dragon.\nROW 3 (水雷計, do NOT write this label): A narrow rising WATER GEYSER pierced by brief fine lightning forks; transparent fluid column shatters into spray.\nROW 4 (洪水計, do NOT write this label): A broad heavy flood surges from left across contact area, foaming front with long flowing wake, wide low composition.\nROW 5 (水龍計, do NOT write this label): An unmistakable Chinese dragon made ENTIRELY of translucent swirling water with snarling dragon head, horns, flowing mane and S-shaped body; coils and crashes into spray.",
+    "source": "C:\\Users\\user\\.codex\\generated_images\\01a1953c-9d2a-7db2-aecd-7a0b2dcdabd0\\exec-429b1cb9-5ab6-448b-a8a1-3c03764d5f53.png",
+    "columns": 6,
+    "rows": [
+      {
+        "name": "水途計",
+        "row": 0
+      },
+      {
+        "name": "水星計",
+        "row": 1
+      },
+      {
+        "name": "水雷計",
+        "row": 2
+      },
+      {
+        "name": "洪水計",
+        "row": 3
+      },
+      {
+        "name": "水龍計",
+        "row": 4
+      }
+    ]
+  },
+  {
+    "group": "岩木",
+    "tool": "image_gen built-in",
+    "file": "吞食特效素材/岩木序列-v1.png",
+    "reference": "C:\\Users\\user\\AI-claude\\修仙遊戲設計\\gpt配合修正圖\\戰鬥畫面\\土法特效.png",
+    "prompt": "Create ONE production VFX SPRITE ATLAS with real transparent alpha background, no black or white matte, no checkerboard, NO labels, NO borders. Layout EXACTLY 6 equally sized columns and 5 equally sized rows, all cells same size. Each ROW is one DIFFERENT spell animation specified below. Each row's SIX columns are consecutive stages: onset, growth, peak, action, decay, fading aftermath. Same camera and consistent anchor for each row, effect centered at x50% y55%, ground contact y80%, stays within central 75% of each cell, safe transparent padding on all four sides. NO effect crosses cell boundary. Reference image is STYLE/MATERIAL only: high fidelity realistic cinematic VFX with intricate natural texture, light scatter, luminous fine highlights, shaded depth, translucent fluid/smoke, physical material; NOT vector art, icons, clipart, smooth flat shapes or generic neon circles. All rows MUST differ dramatically in silhouette, material and action as specified. The atlas will animate in a tiny 5v5 card battlefield: keep the main shape legible and rich, no environment, no characters, no decorative frame, no camera movement. Use restrained peripheral glow, strong local material detail. ROW 1 (落木計, do NOT write this label): One thick rough-barked timber falls vertically, impacts and splinters; brown real wood grain, dust.\nROW 2 (流木計, do NOT write this label): Two large horizontal round logs roll diagonally across the contact patch, rough bark and fresh cut ends, rolling dust trail.\nROW 3 (落石計, do NOT write this label): Several small irregular gray stones rain from above, each casts dark shaded facets, ricochet and dust.\nROW 4 (投石計, do NOT write this label): ONE large heavy cracked boulder flies in an arc from upper left to center then shatters into shards and dust.\nROW 5 (激石計, do NOT write this label): Jagged stone pillars erupt UPWARD from a fissure, form an imposing crown of fractured rocks with deep shadows then collapse into debris.",
+    "source": "C:\\Users\\user\\.codex\\generated_images\\01a1953c-9d2a-7db2-aecd-7a0b2dcdabd0\\exec-0ad870b0-5a4a-4e33-a691-098995f0f727.png",
+    "columns": 6,
+    "rows": [
+      {
+        "name": "落木計",
+        "row": 0
+      },
+      {
+        "name": "流木計",
+        "row": 1
+      },
+      {
+        "name": "落石計",
+        "row": 2
+      },
+      {
+        "name": "投石計",
+        "row": 3
+      },
+      {
+        "name": "激石計",
+        "row": 4
+      }
+    ]
+  },
+  {
+    "group": "恢復",
+    "tool": "image_gen built-in",
+    "file": "吞食特效素材/恢復序列-v1.png",
+    "reference": "C:\\Users\\user\\AI-claude\\修仙遊戲設計\\gpt配合修正圖\\戰鬥畫面\\防護功效.png",
+    "prompt": "Create ONE production VFX SPRITE ATLAS with real transparent alpha background, no black or white matte, no checkerboard, NO labels, NO borders. Layout EXACTLY 6 equally sized columns and 6 equally sized rows, all cells same size. Each ROW is one DIFFERENT spell animation specified below. Each row's SIX columns are consecutive stages: onset, growth, peak, action, decay, fading aftermath. Same camera and consistent anchor for each row, effect centered at x50% y55%, ground contact y80%, stays within central 75% of each cell, safe transparent padding on all four sides. NO effect crosses cell boundary. Reference image is STYLE/MATERIAL only: high fidelity realistic cinematic VFX with intricate natural texture, light scatter, luminous fine highlights, shaded depth, translucent fluid/smoke, physical material; NOT vector art, icons, clipart, smooth flat shapes or generic neon circles. All rows MUST differ dramatically in silhouette, material and action as specified. The atlas will animate in a tiny 5v5 card battlefield: keep the main shape legible and rich, no environment, no characters, no decorative frame, no camera movement. Use restrained peripheral glow, strong local material detail. ROW 1 (赤心計, do NOT write this label): A warm pale rose-gold translucent breath-like ribbon flows upward in a gentle S curve, soft fine glowing motes, no heart symbol.\nROW 2 (銅仙計, do NOT write this label): Three amber-gold medicinal liquid droplets condense, fall and dissolve into small warm circular vapor puffs, detailed refraction.\nROW 3 (銀仙計, do NOT write this label): A shower of fine silver-white restorative rain falls diagonally, crisp threads and luminous tiny splashes.\nROW 4 (金仙計, do NOT write this label): A rich golden flowing silk-like energy ribbon spirals upward in a helix, with fine shimmering dust and luminous layered depth.\nROW 5 (完復計, do NOT write this label): A broad pale jade translucent cleansing curtain sweeps bottom to top, liquid-like folds, bright advancing rim and trailing fine vapor.\nROW 6 (招魂計, do NOT write this label): Two silver-blue wisps of volumetric spirit smoke converge from left and right, gather into an elongated bright soul glow, rise and fade; no human figures.",
+    "source": "C:\\Users\\user\\.codex\\generated_images\\01a1953c-9d2a-7db2-aecd-7a0b2dcdabd0\\exec-8b54a368-f60f-4b94-ad7e-794fc37005f3.png",
+    "columns": 6,
+    "rows": [
+      {
+        "name": "赤心計",
+        "row": 0
+      },
+      {
+        "name": "銅仙計",
+        "row": 1
+      },
+      {
+        "name": "銀仙計",
+        "row": 2
+      },
+      {
+        "name": "金仙計",
+        "row": 3
+      },
+      {
+        "name": "完復計",
+        "row": 4
+      },
+      {
+        "name": "招魂計",
+        "row": 5
+      }
+    ]
+  },
+  {
+    "group": "防護",
+    "tool": "image_gen built-in",
+    "file": "吞食特效素材/防護序列-v1.png",
+    "reference": "C:\\Users\\user\\AI-claude\\修仙遊戲設計\\gpt配合修正圖\\戰鬥畫面\\防護功效.png",
+    "prompt": "Create ONE production VFX SPRITE ATLAS with real transparent alpha background, no black or white matte, no checkerboard, NO labels, NO borders. Layout EXACTLY 6 equally sized columns and 5 equally sized rows, all cells same size. Each ROW is one DIFFERENT spell animation specified below. Each row's SIX columns are consecutive stages: onset, growth, peak, action, decay, fading aftermath. Same camera and consistent anchor for each row, effect centered at x50% y55%, ground contact y80%, stays within central 75% of each cell, safe transparent padding on all four sides. NO effect crosses cell boundary. Reference image is STYLE/MATERIAL only: high fidelity realistic cinematic VFX with intricate natural texture, light scatter, luminous fine highlights, shaded depth, translucent fluid/smoke, physical material; NOT vector art, icons, clipart, smooth flat shapes or generic neon circles. All rows MUST differ dramatically in silhouette, material and action as specified. The atlas will animate in a tiny 5v5 card battlefield: keep the main shape legible and rich, no environment, no characters, no decorative frame, no camera movement. Use restrained peripheral glow, strong local material detail. ROW 1 (擊柔計, do NOT write this label): A flexible translucent greenish wind membrane curves around contact area, ripples under an invisible hit, returns softly, organic NOT perfect geometric.\nROW 2 (策減計, do NOT write this label): Three layered smoky jade veils slide across each other forming a dense translucent protective curtain, fine texture.\nROW 3 (擊免計, do NOT write this label): A realistic weathered steel and bronze shield materializes, receives a sharp shower of sparks on its surface, then dissolves, perspective and bevels.\nROW 4 (策免計, do NOT write this label): A hemispherical transparent blue-gold barrier dome swells into place, brilliant arcing energy runs along curved surface, flakes of light dissipate; distinct from steel shield.\nROW 5 (策返計, do NOT write this label): An antique polished bronze ROUND MIRROR with dimensional bevel turns to catch a glancing beam which visibly ricochets, metallic reflections.",
+    "source": "C:\\Users\\user\\.codex\\generated_images\\01a1953c-9d2a-7db2-aecd-7a0b2dcdabd0\\exec-5596448f-6179-4b08-b0e0-7bf99079c5c8.png",
+    "columns": 6,
+    "rows": [
+      {
+        "name": "擊柔計",
+        "row": 0
+      },
+      {
+        "name": "策減計",
+        "row": 1
+      },
+      {
+        "name": "擊免計",
+        "row": 2
+      },
+      {
+        "name": "策免計",
+        "row": 3
+      },
+      {
+        "name": "策返計",
+        "row": 4
+      }
+    ]
+  },
+  {
+    "group": "助攻",
+    "tool": "image_gen built-in",
+    "file": "吞食特效素材/助攻序列-v1.png",
+    "reference": "C:\\Users\\user\\AI-claude\\修仙遊戲設計\\gpt配合修正圖\\戰鬥畫面\\金法特效.png",
+    "prompt": "Create ONE production VFX SPRITE ATLAS with real transparent alpha background, no black or white matte, no checkerboard, NO labels, NO borders. Layout EXACTLY 6 equally sized columns and 5 equally sized rows, all cells same size. Each ROW is one DIFFERENT spell animation specified below. Each row's SIX columns are consecutive stages: onset, growth, peak, action, decay, fading aftermath. Same camera and consistent anchor for each row, effect centered at x50% y55%, ground contact y80%, stays within central 75% of each cell, safe transparent padding on all four sides. NO effect crosses cell boundary. Reference image is STYLE/MATERIAL only: high fidelity realistic cinematic VFX with intricate natural texture, light scatter, luminous fine highlights, shaded depth, translucent fluid/smoke, physical material; NOT vector art, icons, clipart, smooth flat shapes or generic neon circles. All rows MUST differ dramatically in silhouette, material and action as specified. The atlas will animate in a tiny 5v5 card battlefield: keep the main shape legible and rich, no environment, no characters, no decorative frame, no camera movement. Use restrained peripheral glow, strong local material detail. ROW 1 (倍擊計, do NOT write this label): Two successive bright metallic blade streaks sweep upward at different angles, sharp volumetric gleaming trails and tiny sparks, NOT a static X symbol.\nROW 2 (解策計, do NOT write this label): A cracked translucent magical membrane breaks APART into floating glass-like luminous fragments, shimmer then dissolve.\nROW 3 (火減計, do NOT write this label): A small orange fire is enveloped by cool gray vapor, rapidly extinguishes and leaves a thin smoke wisp.\nROW 4 (水減計, do NOT write this label): An earthen stone embankment rises and blocks a blue water splash, water separates to sides then settles, chunky tangible stone.\nROW 5 (奇襲計, do NOT write this label): A fast low gust curls around, carrying fine golden dust and streaking leaves forward, flowing turbulent wind trails, no arrows or symbols.",
+    "source": "C:\\Users\\user\\.codex\\generated_images\\01a1953c-9d2a-7db2-aecd-7a0b2dcdabd0\\exec-70870b2e-3fdc-45db-959d-c3ea87853bb0.png",
+    "columns": 6,
+    "rows": [
+      {
+        "name": "倍擊計",
+        "row": 0
+      },
+      {
+        "name": "解策計",
+        "row": 1
+      },
+      {
+        "name": "火減計",
+        "row": 2
+      },
+      {
+        "name": "水減計",
+        "row": 3
+      },
+      {
+        "name": "奇襲計",
+        "row": 4
+      }
+    ]
+  },
+  {
+    "group": "心術",
+    "tool": "image_gen built-in",
+    "file": "吞食特效素材/心術序列-v1.png",
+    "reference": "C:\\Users\\user\\AI-claude\\修仙遊戲設計\\gpt配合修正圖\\戰鬥畫面\\防護功效.png",
+    "prompt": "Create ONE production VFX SPRITE ATLAS with real transparent alpha background, no black or white matte, no checkerboard, NO labels, NO borders. Layout EXACTLY 6 equally sized columns and 5 equally sized rows, all cells same size. Each ROW is one DIFFERENT spell animation specified below. Each row's SIX columns are consecutive stages: onset, growth, peak, action, decay, fading aftermath. Same camera and consistent anchor for each row, effect centered at x50% y55%, ground contact y80%, stays within central 75% of each cell, safe transparent padding on all four sides. NO effect crosses cell boundary. Reference image is STYLE/MATERIAL only: high fidelity realistic cinematic VFX with intricate natural texture, light scatter, luminous fine highlights, shaded depth, translucent fluid/smoke, physical material; NOT vector art, icons, clipart, smooth flat shapes or generic neon circles. All rows MUST differ dramatically in silhouette, material and action as specified. The atlas will animate in a tiny 5v5 card battlefield: keep the main shape legible and rich, no environment, no characters, no decorative frame, no camera movement. Use restrained peripheral glow, strong local material detail. ROW 1 (疑心計, do NOT write this label): Two asymmetric violet-gray ghostly wisps hover near upper center and drift apart uneasily, fine volumetric smoke, restrained.\nROW 2 (離間計, do NOT write this label): Two distinctly copper and indigo smoky ribbons collide from opposing sides, twist around each other then recoil, translucent depth.\nROW 3 (嘲罵計, do NOT write this label): A tight compressed violet air shockwave pulses outward in three rough rippling shells, dusty pressure waves, no text or mouth icon.\nROW 4 (心亂計, do NOT write this label): Erratic violet energy filaments flicker around a disordered turbulent cloud, uneven lightning-like internal pulses, no smooth orbit.\nROW 5 (離反計, do NOT write this label): Two realistic torn fabric pennants, one dark red and one muted blue, whip in opposing winds then the red falls and blue rises; weathered cloth and dust, no text.",
+    "source": "C:\\Users\\user\\.codex\\generated_images\\01a1953c-9d2a-7db2-aecd-7a0b2dcdabd0\\exec-fc8c5873-6160-4277-894b-2fa0b5bfffa3.png",
+    "columns": 6,
+    "rows": [
+      {
+        "name": "疑心計",
+        "row": 0
+      },
+      {
+        "name": "離間計",
+        "row": 1
+      },
+      {
+        "name": "嘲罵計",
+        "row": 2
+      },
+      {
+        "name": "心亂計",
+        "row": 3
+      },
+      {
+        "name": "離反計",
+        "row": 4
+      }
+    ]
+  },
+  {
+    "group": "伏擊",
+    "tool": "image_gen built-in",
+    "file": "吞食特效素材/伏擊序列-v1.png",
+    "reference": "C:\\Users\\user\\AI-claude\\修仙遊戲設計\\gpt配合修正圖\\戰鬥畫面\\土法特效.png",
+    "prompt": "Create ONE production VFX SPRITE ATLAS with real transparent alpha background, no black or white matte, no checkerboard, NO labels, NO borders. Layout EXACTLY 6 equally sized columns and 5 equally sized rows, all cells same size. Each ROW is one DIFFERENT spell animation specified below. Each row's SIX columns are consecutive stages: onset, growth, peak, action, decay, fading aftermath. Same camera and consistent anchor for each row, effect centered at x50% y55%, ground contact y80%, stays within central 75% of each cell, safe transparent padding on all four sides. NO effect crosses cell boundary. Reference image is STYLE/MATERIAL only: high fidelity realistic cinematic VFX with intricate natural texture, light scatter, luminous fine highlights, shaded depth, translucent fluid/smoke, physical material; NOT vector art, icons, clipart, smooth flat shapes or generic neon circles. All rows MUST differ dramatically in silhouette, material and action as specified. The atlas will animate in a tiny 5v5 card battlefield: keep the main shape legible and rich, no environment, no characters, no decorative frame, no camera movement. Use restrained peripheral glow, strong local material detail. ROW 1 (伏兵計, do NOT write this label): Two realistic sharp spear tips with wooden shafts thrust suddenly inward from left and right out of dust, crossed in depth, recoil.\nROW 2 (暗殺計, do NOT write this label): A cold steel dagger glint sweeps out of dense dark smoke, one fast oblique slash and black wisps; no person.\nROW 3 (縛殺計, do NOT write this label): Heavy detailed iron chain links coil from opposite sides and SNAP taut around an empty central space, metal glints and tension.\nROW 4 (陷阱計, do NOT write this label): An irregular earth fissure opens at contact, rough wooden spikes spring upward from within, dust and dark cavity with depth.\nROW 5 (城內計, do NOT write this label): A small dimensional wooden city gate with worn iron bands cracks and falls outward, broken planks and dust, no whole city background.",
+    "source": "C:\\Users\\user\\.codex\\generated_images\\01a1953c-9d2a-7db2-aecd-7a0b2dcdabd0\\exec-e135b223-e631-43f4-a9d6-31b22da4053f.png",
+    "columns": 6,
+    "rows": [
+      {
+        "name": "伏兵計",
+        "row": 0
+      },
+      {
+        "name": "暗殺計",
+        "row": 1
+      },
+      {
+        "name": "縛殺計",
+        "row": 2
+      },
+      {
+        "name": "陷阱計",
+        "row": 3
+      },
+      {
+        "name": "城內計",
+        "row": 4
+      }
+    ]
+  },
+  {
+    "group": "轉圜",
+    "tool": "image_gen built-in",
+    "file": "吞食特效素材/轉圜序列-v1.png",
+    "reference": "C:\\Users\\user\\AI-claude\\修仙遊戲設計\\gpt配合修正圖\\戰鬥畫面\\防護功效.png",
+    "prompt": "Create ONE production VFX SPRITE ATLAS with real transparent alpha background, no black or white matte, no checkerboard, NO labels, NO borders. Layout EXACTLY 6 equally sized columns and 5 equally sized rows, all cells same size. Each ROW is one DIFFERENT spell animation specified below. Each row's SIX columns are consecutive stages: onset, growth, peak, action, decay, fading aftermath. Same camera and consistent anchor for each row, effect centered at x50% y55%, ground contact y80%, stays within central 75% of each cell, safe transparent padding on all four sides. NO effect crosses cell boundary. Reference image is STYLE/MATERIAL only: high fidelity realistic cinematic VFX with intricate natural texture, light scatter, luminous fine highlights, shaded depth, translucent fluid/smoke, physical material; NOT vector art, icons, clipart, smooth flat shapes or generic neon circles. All rows MUST differ dramatically in silhouette, material and action as specified. The atlas will animate in a tiny 5v5 card battlefield: keep the main shape legible and rich, no environment, no characters, no decorative frame, no camera movement. Use restrained peripheral glow, strong local material detail. ROW 1 (偽退計, do NOT write this label): A pair of dusty receding bootprint traces lead away then a sharp returning crescent of wind sweeps back, no figures.\nROW 2 (退路計, do NOT write this label): A thick WHITE GRAY billowing smoke bank expands sideways to conceal the center, layered natural volume then clears.\nROW 3 (血路計, do NOT write this label): A jagged crimson slash cuts a narrow opening through heavy gray smoke, brief red sparks then smoke parts; no blood or bodies.\nROW 4 (殺毒計, do NOT write this label): A poisonous violet miasma is pushed outward and evaporates as a clean mint-silver mist rises through it, no checkmark or symbol.\nROW 5 (解陣計, do NOT write this label): Five small weathered military standards arranged in formation topple outward and their connecting dusty energy lines snap into fragments; realistic cloth and poles, no text.",
+    "source": "C:\\Users\\user\\.codex\\generated_images\\01a1953c-9d2a-7db2-aecd-7a0b2dcdabd0\\exec-3235e1ba-dade-4bff-8f30-3bd43f42af39.png",
+    "columns": 6,
+    "rows": [
+      {
+        "name": "偽退計",
+        "row": 0
+      },
+      {
+        "name": "退路計",
+        "row": 1
+      },
+      {
+        "name": "血路計",
+        "row": 2
+      },
+      {
+        "name": "殺毒計",
+        "row": 3
+      },
+      {
+        "name": "解陣計",
+        "row": 4
+      }
+    ]
+  }
+]
