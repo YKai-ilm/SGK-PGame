@@ -4,7 +4,7 @@ window.SwallowStrategyEffect=(()=>{
  const ultimates=new Set(['火神計','水龍計','激石計']),clamp=x=>Math.max(0,Math.min(1,x));
  const mode=d=>d.visualMode&&d.visualMode!=='auto'?d.visualMode:ultimates.has(d.name)?'ultimate':'normal';
  const duration=d=>mode(d)==='ultimate'?1900:d.name==='練火計'?1450:1150;
- // 練火試樣：連續扭動的火舌由卡片腳下生長，煙與餘燼最後消退。
+ // 練火試樣：單一火苗上冒，沿用暗紅外焰、淡黃芯與灰煙。
  function practiceFire(c,p,x,y,s){
   c.save();c.translate(x,y+27*s);c.scale(s,s);
   const rise=clamp(p/.24),fade=clamp((.88-p)/.24),heat=rise*fade;
@@ -16,10 +16,12 @@ window.SwallowStrategyEffect=(()=>{
    c.fillStyle=smoke;c.beginPath();c.ellipse(xx,yy,8+t*13,12+t*17,-.3,0,Math.PI*2);c.fill();c.restore();
   }
   if(heat>0){
-   // 不對稱外焰與細亮芯共用同一個扭動輪廓，避免一排重複火瓣。
-   for(const [i,bx,height,width] of [[0,-18,31,7],[1,13,42,9],[2,-7,67,11],[3,4,53,9],[4,21,27,5]]){
-    const h=height*heat*(.88+.12*Math.sin(p*31+i*3.7)),w=width*(.7+.3*heat);
-    const bend=Math.sin(p*23+i*2.8)*8+Math.sin(p*41+i)*3;
+   // 外焰與亮芯是同一束火的層次；不分散生成、不週期跳回原點。
+   {
+    const bx=0,yy=-p*10;
+    const h=59*heat*(.96+.04*Math.sin(p*18)),w=15*(.7+.3*heat);
+    const bend=Math.sin(p*10)*2.5;
+    c.save();c.translate(0,yy);c.globalAlpha*=.92;
     for(let layer=0;layer<3;layer++){
      const k=[1,.68,.3][layer],hh=h*[1,.79,.46][layer],ww=w*k;
      const g=c.createLinearGradient(bx,4,bx,-hh);
@@ -28,12 +30,11 @@ window.SwallowStrategyEffect=(()=>{
      g.addColorStop(.78,['#c57738','#eab769','#fff0bb'][layer]);
      g.addColorStop(1,['#c2925740','#eed29c66','#fff0bb00'][layer]);
      c.fillStyle=g;c.beginPath();c.moveTo(bx-ww,1);
-     c.bezierCurveTo(bx-ww*1.5,-hh*.2,bx+bend-ww,-hh*.42,bx+bend*.45,-hh*.59);
-     c.bezierCurveTo(bx+bend*.8+ww*.4,-hh*.76,bx+bend*1.3-ww*.2,-hh*.86,bx+bend,-hh);
-     c.bezierCurveTo(bx+bend+ww*.3,-hh*.71,bx+bend+ww*1.2,-hh*.57,bx+ww*.7,-hh*.35);
-     c.bezierCurveTo(bx+ww*.1,-hh*.19,bx+ww*1.4,-hh*.09,bx+ww,0);
+     c.bezierCurveTo(bx-ww*1.25,-hh*.3,bx+bend-ww*.4,-hh*.65,bx+bend,-hh);
+     c.bezierCurveTo(bx+bend+ww*.25,-hh*.72,bx+ww*1.25,-hh*.36,bx+ww,0);
      c.bezierCurveTo(bx+ww*.4,5,bx-ww*.5,4,bx-ww,1);c.fill();
     }
+    c.restore();
    }
   }
   for(let i=0;i<5;i++){
