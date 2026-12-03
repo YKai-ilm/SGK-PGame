@@ -2,6 +2,7 @@
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const root=path.resolve(__dirname,'..'),c={SWALLOW_CAMPAIGN:true,SharedGrainStory:{},location:{search:''},URLSearchParams};c.window=c;vm.createContext(c);vm.runInContext(fs.readFileSync(path.join(root,'variants/five-v-five/game.js'),'utf8'),c);
 const {strategies,strategyReference:r}=c.FiveVFiveGame,all=Object.values(strategies),active=all.filter(d=>!d.planned),pending=all.filter(d=>d.planned);
+fs.writeFileSync(path.join(root,'吞食計策展示資料.js'),'window.SwallowTacticsCatalogue='+JSON.stringify(strategies)+';\n');
 const groups=['火攻','水攻','落石','恢復','輔助','妨害','特殊','行旅'];
 const source=name=>[r.first.includes(name)?'一代':'',r.second.includes(name)?'二代':''].filter(Boolean).join('、');
 const tables=groups.map(category=>`<h3>${category}</h3><div class="table"><table><thead><tr><th>計策／參考版本</th><th>消耗</th><th>軍師等級／智力</th><th>吞食版實際效果</th></tr></thead><tbody>${active.filter(d=>d.category===category).sort((a,b)=>a.level-b.level).map(d=>`<tr><td>${d.name}<small>${source(d.name)}</small></td><td>${d.cost}</td><td>${d.level}／${d.intelligence}</td><td>${d.description}</td></tr>`).join('')}</tbody></table></div>`).join('');
