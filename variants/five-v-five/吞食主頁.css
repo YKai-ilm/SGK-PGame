@@ -1,5 +1,8 @@
 .swallow-factions{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
 .swallow-factions button{flex:1;min-width:52px;padding:8px 5px}
+#armyFactions{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;flex-wrap:nowrap}
+#armyFactions button{min-width:0;padding:7px 0;font-size:13px;letter-spacing:0;white-space:nowrap}
+#armyCandidates button{border:2px solid var(--candidate-quality,#9aa987);background:color-mix(in srgb,var(--candidate-quality,#fffaf0) 28%,#fffaf0);color:#263e32}
 .swallow-factions button.active,.swallow-factions button[aria-pressed=true],.swallow-grid button[aria-pressed=true]{background:#315744;color:#fff8e5}
 .swallow-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin:16px 0}
 .swallow-grid button{min-width:0;min-height:70px;padding:6px 2px;font-size:16px}
