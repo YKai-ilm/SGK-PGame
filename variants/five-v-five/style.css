@@ -137,3 +137,9 @@ body:has(#battle:not([hidden])) main>footer{display:none}
 #enemies .unit .heldWeapon[data-hand="left"]{left:calc(100% + 7px - var(--weapon-inset))}
 #allies .unit canvas.heldWeapon[data-horizontal="true"]{left:50%;top:calc(12px + var(--weapon-drop))!important}
 #enemies .unit canvas.heldWeapon[data-horizontal="true"]{left:50%;top:calc(100% - 12px - var(--weapon-drop))}
+
+/* Small speed toggle at the left edge of the river; terrain remains centered. */
+.battleSeal #battleSpeed{position:absolute;left:4px;top:50%;transform:translateY(-50%);pointer-events:auto;padding:2px 5px;min-width:30px;min-height:24px;font-size:11px;line-height:18px;letter-spacing:0;border:1px solid #99a889;border-radius:5px;background:#fff9e9;color:#38513e}
+#arena .unit{transition-duration:calc(.35s / var(--battle-speed,1))}#arena .formation{transition-duration:calc(.65s / var(--battle-speed,1))}
+#arena #allies .acting,#arena #enemies .acting,#arena .hit,#arena .healed{animation-duration:calc(.45s / var(--battle-speed,1))}#arena .hit,#arena .healed{animation-delay:calc(.22s / var(--battle-speed,1))}
+@media(prefers-reduced-motion:reduce){#arena .formation,#arena .unit{transition:none}}
