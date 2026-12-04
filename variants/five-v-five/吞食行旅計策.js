@@ -9,7 +9,37 @@ window.SwallowField=(()=>{
  }
  function records(record){const s=g.read();menu(record?'記錄目前地點':'歸還至記錄地點',record?'目前：'+g.worldCurrent(s)+'。記錄不消耗計策值；點已有記錄的格子即可替換。':'傳送消耗8點計策值，立即抵達；不扣縮地或煙遁次數。',Array.from({length:3},(_,i)=>['第'+(i+1)+'格：'+(s.returnPlaces?.[i]||'尚未記錄')+(record?' → 記錄'+g.worldCurrent(s):''),()=>{if(record){g.markReturn(i);records(true);}else{g.useFieldStrategy('return',i);arrive();}},!record&&(!s.returnPlaces?.[i]||s.returnPlaces[i]===g.worldCurrent(s)||s.sp<g.strategies.return.cost)]).concat([['返回歸還選單',returnMenu]]));}
  function returnMenu(){menu('歸還計','三個地點記錄會隨存檔保存。',[['一、記錄目前停留地點',()=>records(true)],['二、傳送至記錄地點',()=>records(false)],['返回行旅計策',open]]);}
- function open(){const s=g.read(),f=s.fieldEffects||{},busy=!!(s.battle||s.journey||s.active),choices=['return','poison','shrink','smoke'].map(id=>{const d=g.strategies[id];return [d.name+' · '+d.cost+'點｜'+d.description,()=>{if(id==='return')returnMenu();else{g.useFieldStrategy(id);open();}},busy||!g.strategyAllowed(s,id)||(id!=='return'&&s.sp<d.cost)];});choices.push(['前往大地圖',()=>{if(s.battle)throw Error('請先結束戰鬥');const story=JSON.parse(localStorage.getItem('sgk-swallow-taoyuan-dialogue-v1')||'null');if(story?.active)throw Error('請先結束對話');location.href='三國大地圖.html';},!!s.battle]);menu('行旅計策','目前：'+g.worldCurrent(s)+'｜計策 '+s.sp+'/'+s.spMax+'。縮地剩'+(f.shrink||0)+'次、煙遁剩'+(f.smoke||0)+'次；毒氣防護：'+(f.poison?'生效至下一場戰鬥':'未啟用')+'。',choices);}
+ let category='行旅';
+ function recoveryTargets(id,caster){
+  const s=g.read(),d=g.strategies[id];
+  menu(d.name+' · '+d.cost+'點','施放武將：'+s.party[caster].name+'。選擇恢復目標。',s.party.map((u,i)=>[
+   u.name+'｜生命 '+u.hp+'/'+u.max,
+   ()=>{g.useFieldRecovery(id,caster,i);open('已對'+u.name+'使用'+d.name+'。');},
+   d.effect==='revive'?u.hp>0:u.hp<=0||u.hp>=u.max
+  ]),()=>recoveryCasters(id));
+ }
+ function recoveryCasters(id){
+  const s=g.read(),d=g.strategies[id];
+  menu(d.name+' · '+d.cost+'點','選擇施放武將；恢復量依該武將的謀攻與輔助力計算。'+(d.all?'本計策會恢復全隊存活武將。':''),s.party.map((u,i)=>[
+   u.name+'｜謀攻 '+Math.round(u.magicAttack??u.attack??0)+'・輔助 '+Math.round(u.support||0),
+   ()=>{if(d.all){g.useFieldRecovery(id,i);open('已使用'+d.name+'恢復全隊。');}else recoveryTargets(id,i);},u.hp<=0
+  ]),()=>open());
+ }
+ function open(message){
+  window.SwallowCampaign?.syncParty?.();
+  const s=g.read(),f=s.fieldEffects||{},busy=!!(s.battle||s.journey||s.active);
+  const choices=Object.entries(g.strategies).filter(([id,d])=>d.category==='恢復'||['return','poison','shrink','smoke'].includes(id)).filter(([,d])=>d.category===category).map(([id,d])=>{
+   const recovery=d.category==='恢復',hasTarget=s.party.some(u=>d.effect==='revive'?u.hp<=0:u.hp>0&&u.hp<u.max);
+   return [d.name+' · '+d.cost+'點｜'+(id==='revive'?'復活一名死亡武將，恢復25%生命':d.description),()=>{
+    if(recovery)recoveryCasters(id);else if(id==='return')returnMenu();else{g.useFieldStrategy(id);open();}
+   },busy||!g.strategyAllowed(s,id)||(id!=='return'&&s.sp<d.cost)||(recovery&&(!hasTarget||!s.party.some(u=>u.hp>0)))];
+  });
+  choices.push(['前往大地圖',()=>{if(s.battle)throw Error('請先結束戰鬥');const story=JSON.parse(localStorage.getItem('sgk-swallow-taoyuan-dialogue-v1')||'null');if(story?.active)throw Error('請先結束對話');location.href='三國大地圖.html';},!!s.battle]);
+  menu('行旅計策',(typeof message==='string'?message+'\n':'')+'目前：'+g.worldCurrent(s)+'｜計策 '+s.sp+'/'+s.spMax+'。縮地剩'+(f.shrink||0)+'次、煙遁剩'+(f.smoke||0)+'次；毒氣防護：'+(f.poison?'生效至下一場戰鬥':'未啟用')+'。',choices);
+  const tabs=document.createElement('nav');tabs.setAttribute('aria-label','計策類別');tabs.style.cssText='display:flex;gap:6px';
+  for(const name of ['行旅','恢復','輔助']){const button=document.createElement('button');button.textContent=name;button.setAttribute('aria-pressed',String(category===name));button.style.cssText='flex:1;padding:6px 4px;margin:0 0 8px';if(category===name){button.style.background='#345c4a';button.style.color='#fff9e9';}button.onclick=()=>{category=name;open();};tabs.append(button);}
+  dialog.querySelector('p').after(tabs);
+ }
  function itemTargets(id,message=''){
   const s=g.read(),d=g.items[id],busy=!!(s.battle||s.journey||s.active);
   menu(d.name+' · '+(s.items[id]||0)+'個',message||'選擇使用道具的武將。',s.party.map((u,i)=>[
