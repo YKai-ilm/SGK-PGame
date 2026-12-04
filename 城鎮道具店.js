@@ -12,7 +12,7 @@ window.TownItemShop=(()=>{
  function description(id){
   if(id==='protectionSmoke')return swallow()?'戰鬥中使用，100%撤退、不扣生命；劇情或背水陣禁止撤退時不可用。':'戰鬥中使當時場上的存活友軍免受傷害3秒；不保護城門。';
   if(id==='antidotePowder')return swallow()?'解除單名存活武將的毒傷。':'解除場上存活友軍的中毒。';
-  return swallow()?'復活一名死亡武將，恢復50%生命。':'已上架；走防的復活使用效果尚未開放。';
+  return swallow()?'復活一名死亡武將，恢復50%生命。':'隨機復活本場一名已陣亡我方武將，以50%生命回到招募區；需有空格，劇情援軍不列入。';
  }
  function account(){
   if(swallow()){window.SwallowCampaign?.syncParty();const s=FiveVFiveGame.read();if(s.battle)throw Error('請先結束戰鬥再購買。');return {state:s,key:FiveVFiveGame.key,wallet:s,items:s.items??={}};}
