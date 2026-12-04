@@ -24,7 +24,7 @@ window.SwallowStrategyEffect=(()=>{
  function draw(c,p,to,d,s,central){
   const spec=index.get(d.name),entry=spec&&cache.get(spec.atlas.id);if(!entry?.loaded||p<=0||p>=1)return;
   const image=entry.image,cw=image.naturalWidth/spec.atlas.columns,ch=image.naturalHeight/spec.atlas.rows;
-  const isFlame=d.name==='練火計',size=(central?210:isFlame?68:84)*s;
+  const isFlame=d.name==='練火計',size=(central?157.5:isFlame?68:84)*s;
   const phase=clamp(p)*spec.frames,frame=Math.min(spec.frames-1,Math.floor(phase));
   // 短接換幀，不把整幀互溶拉成慢動作；淡出只留最後少量時間。
   const mix=frame<spec.frames-1?clamp(((phase-frame)-.82)/.18):0;
@@ -40,4 +40,3 @@ window.SwallowStrategyEffect=(()=>{
  const ready=prepare({name:'練火計'});
  return {mode,duration,prepare,ready,render,looks,hasRaster:name=>index.has(name)};
 })();
-

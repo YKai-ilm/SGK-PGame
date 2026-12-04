@@ -119,3 +119,6 @@ body:has(#battle:not([hidden])) main>footer{display:none}
 .battleResults{display:none;grid-template-columns:max-content minmax(16px,1fr) max-content;align-items:center;margin-top:10px}.battleResults:has(button:not([hidden])){display:grid}.battleResults button{font-size:14px;white-space:nowrap;padding:8px 12px}#continueSweep{grid-column:1;background:#355b49;color:#fffaf0}#returnBattle{grid-column:3}
 
 .battleSeal #battleTerrain{pointer-events:auto;min-height:24px;width:26px;height:26px;padding:0;border:1px solid #879979;border-radius:4px;background:#fff9e9;color:#38513e;font-size:16px;line-height:24px;letter-spacing:0}.battleSeal{z-index:3}
+
+/* 全場特效高於整隊、武器與行動中的字卡。 */
+#arena{isolation:isolate}#arena>.combatEffect{z-index:10;pointer-events:none}
