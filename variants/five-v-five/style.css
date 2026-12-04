@@ -122,3 +122,18 @@ body:has(#battle:not([hidden])) main>footer{display:none}
 
 /* 全場特效高於整隊、武器與行動中的字卡。 */
 #arena{isolation:isolate}#arena>.combatEffect{z-index:10;pointer-events:none}
+
+/* Spread three ranks across the available half-field, keeping weapon tips off the river. */
+#arena{--rank-gap:clamp(60px,8svh,76px);height:clamp(600px,calc(100svh - 220px),680px)}
+.formation{height:calc(2 * var(--rank-gap) + 50.025px)}
+#allies{top:calc(50% + 64px)}
+#enemies{top:calc(50% - 64px - 50.025px - 2 * var(--rank-gap))}
+.charging #enemies .unit{margin-top:calc(2 * var(--rank-gap))}
+/* Fixed pixel grip adjustment: mirrored toward each card, independent of weapon size. */
+#arena{--weapon-inset:8px;--weapon-drop:10px}
+#allies .unit .heldWeapon{left:calc(100% + 7px - var(--weapon-inset));top:calc(-2px + var(--weapon-drop))!important}
+#allies .unit .heldWeapon[data-dual="true"][data-hand="left"]{left:calc(-7px + var(--weapon-inset))}
+#enemies .unit .heldWeapon{left:calc(-7px + var(--weapon-inset));top:calc(100% + 2px - var(--weapon-drop))}
+#enemies .unit .heldWeapon[data-hand="left"]{left:calc(100% + 7px - var(--weapon-inset))}
+#allies .unit canvas.heldWeapon[data-horizontal="true"]{left:50%;top:calc(12px + var(--weapon-drop))!important}
+#enemies .unit canvas.heldWeapon[data-horizontal="true"]{left:50%;top:calc(100% - 12px - var(--weapon-drop))}
