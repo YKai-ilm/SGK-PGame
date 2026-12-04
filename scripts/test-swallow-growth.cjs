@@ -13,6 +13,8 @@ map.clear();s=c.FiveVFiveGame.read();s.shop={heroes:['關羽','張飛'],fragment
 
 // Swallow-only strategy execution: AoE cost, gates, status duration and save compatibility.
 const g=c.FiveVFiveGame;
+// Keep damage assertions deterministic and outside the ordinary critical range.
+vm.runInContext('Math.random=()=>0.5',c);
 function tacticsFixture(id,index=0){const u=(name,hp=900)=>({name,intelligence:80,hp,max:1000,attack:100,magicAttack:100,support:100,def:0,mdef:0,rate:1,level:30});const z={...g.read(),party:[u('關羽'),u('張飛'),u('趙雲',0)],support:{strategist:'諸葛亮'},reserves:{諸葛亮:u('諸葛亮')},sp:50,spMax:50};z.battle={id:'tactic-test',round:1,phase:'executing',mode:'manual',outcome:null,enemies:[u('黃巾賊'),u('黃巾賊')],orders:{0:{kind:'strategy',id,index}},queue:[{side:'ally',index:0},{side:'enemy',index:0}],cursor:0,fallen:[],log:[],turn:0};return z;}
 s=tacticsFixture('blaze');save(s);g.step();s=g.read();assert.equal(s.sp,43);assert.equal(s.battle.enemies[0].hp,785);assert.equal(s.battle.enemies[1].hp,785);
 s=tacticsFixture('silver');save(s);g.step();s=g.read();assert.equal(s.sp,43);assert.equal(s.party[0].hp,1000);assert.equal(s.party[1].hp,1000);assert.equal(s.party[2].hp,0);

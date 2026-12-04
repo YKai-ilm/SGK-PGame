@@ -18,7 +18,7 @@ window.SwallowGrowth=(()=>{
    while(r.level<100&&r.xp>=100*r.level){r.xp-=100*r.level;r.level++;}if(r.level===100)r.xp=0;}unit.growthVersion=1;
    const value=stats(s,name),ratio=unit.max>0?Math.min(1,Math.max(0,unit.hp/unit.max)):1;
    const hp=unit.max===value.hp?unit.hp:unit.hp<=0?0:Math.max(1,Math.round(value.hp*ratio));
-   Object.assign(unit,{playerCard:!!p.playerCard,intelligence:p.int,max:value.hp,hp,attack:value.physical,magicAttack:value.magic,def:value.def,mdef:value.mdef,support:value.support,speed:value.rate,rate:value.rate,quality:OFFICER_QUALITY.evaluate(p).quality,level:r.level,stars:r.stars,xp:r.xp,combatStats:value,equipmentEffects:value.effects});
+   Object.assign(unit,{playerCard:!!p.playerCard,intelligence:p.int,agility:p.agi,max:value.hp,hp,attack:value.physical,magicAttack:value.magic,def:value.def,mdef:value.mdef,support:value.support,speed:value.rate,rate:value.rate,quality:OFFICER_QUALITY.evaluate(p).quality,level:r.level,stars:r.stars,xp:r.xp,combatStats:value,equipmentEffects:value.effects});
   }
   s.spMax=support(s).total;s.sp=Math.min(s.sp,s.spMax);
  }

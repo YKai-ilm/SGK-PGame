@@ -2,15 +2,36 @@
 window.SwallowField=(()=>{
  const g=FiveVFiveGame;let dialog;
  function arrive(){const s=g.read();if(g.worldCurrent(s)==='桃源村'){const key='sgk-swallow-taoyuan-dialogue-v1',story=JSON.parse(localStorage.getItem(key)||'{}');if(!story.active)story.scene='village';localStorage.setItem(key,JSON.stringify(story));location.href='桃園起兵.html';}else if(g.worldCurrent(s)==='下曲陽'&&JSON.parse(localStorage.getItem('sgk-swallow-interface-preview-v1')||'{}').storyEvents?.threeZhang?.quyangOrdered)location.href='漢軍會師.html?town='+encodeURIComponent('下曲陽');else if(g.worldCurrent(s)==='廣宗'&&JSON.parse(localStorage.getItem('sgk-swallow-interface-preview-v1')||'{}').storyEvents?.threeZhang?.ordered)location.href='漢軍會師.html?town='+encodeURIComponent('廣宗');else if(g.worldCurrent(s)==='宛城'&&JSON.parse(localStorage.getItem('sgk-swallow-interface-preview-v1')||'{}').storyEvents?.wancheng?.shown)location.href='漢軍會師.html?town='+encodeURIComponent('宛城');else if(g.worldCurrent(s)==='長社'&&JSON.parse(localStorage.getItem('sgk-swallow-interface-preview-v1')||'{}').storyEvents?.hanCampaign?.dispatched)location.href='漢軍會師.html?town='+encodeURIComponent('長社');else location.href=g.worldCurrent(s)==='徐州'?'徐州劇情.html':'三國大地圖.html';}
- function menu(title,description,choices){
+ function menu(title,description,choices,back){
   if(!dialog){const style=document.createElement('style');style.textContent='#swallowField{box-sizing:border-box;width:min(94vw,480px);max-height:85svh;overflow:auto;border:1px solid #a8b69a;border-radius:12px;padding:18px;background:#fff9e9;color:#294236;font:16px/1.65 system-ui}#swallowField h2{font-size:22px;margin:0}#swallowField header{display:flex;justify-content:space-between;gap:12px}#swallowField button{display:block;box-sizing:border-box;white-space:normal;width:100%;padding:12px;margin:8px 0;background:#fffdf5;border:1px solid #a8b69a;border-radius:8px;color:inherit;font:inherit}#swallowField header button{width:auto;margin:0}#swallowField button:disabled{opacity:.45}#swallowField::backdrop{background:#1c302a88}';document.head.append(style);dialog=document.createElement('dialog');dialog.id='swallowField';dialog.setAttribute('aria-label','行旅計策');document.body.append(dialog);}
-  dialog.replaceChildren();const header=document.createElement('header'),heading=document.createElement('h2'),close=document.createElement('button');heading.textContent=title;close.textContent='返回';close.onclick=()=>dialog.close();header.append(heading,close);const text=document.createElement('p');text.textContent=description;dialog.append(header,text);
-  for(const [label,fn,disabled]of choices){const button=document.createElement('button');button.textContent=label;button.disabled=!!disabled;button.onclick=()=>{try{fn();}catch(e){menu('提示',e.message,[['返回行旅計策',open]]);}};dialog.append(button);}if(!dialog.open)dialog.showModal();
+  dialog.setAttribute('aria-label',title);dialog.replaceChildren();const header=document.createElement('header'),heading=document.createElement('h2'),close=document.createElement('button');heading.textContent=title;close.textContent='返回';close.onclick=back||(()=>dialog.close());header.append(heading,close);const text=document.createElement('p');text.textContent=description;dialog.append(header,text);
+  for(const [label,fn,disabled]of choices){const button=document.createElement('button');button.textContent=label;button.disabled=!!disabled;button.onclick=()=>{try{fn();}catch(e){menu('提示',e.message,[['返回',back||open]],back||open);}};dialog.append(button);}if(!dialog.open)dialog.showModal();
  }
  function records(record){const s=g.read();menu(record?'記錄目前地點':'歸還至記錄地點',record?'目前：'+g.worldCurrent(s)+'。記錄不消耗計策值；點已有記錄的格子即可替換。':'傳送消耗8點計策值，立即抵達；不扣縮地或煙遁次數。',Array.from({length:3},(_,i)=>['第'+(i+1)+'格：'+(s.returnPlaces?.[i]||'尚未記錄')+(record?' → 記錄'+g.worldCurrent(s):''),()=>{if(record){g.markReturn(i);records(true);}else{g.useFieldStrategy('return',i);arrive();}},!record&&(!s.returnPlaces?.[i]||s.returnPlaces[i]===g.worldCurrent(s)||s.sp<g.strategies.return.cost)]).concat([['返回歸還選單',returnMenu]]));}
  function returnMenu(){menu('歸還計','三個地點記錄會隨存檔保存。',[['一、記錄目前停留地點',()=>records(true)],['二、傳送至記錄地點',()=>records(false)],['返回行旅計策',open]]);}
  function open(){const s=g.read(),f=s.fieldEffects||{},busy=!!(s.battle||s.journey||s.active),choices=['return','poison','shrink','smoke'].map(id=>{const d=g.strategies[id];return [d.name+' · '+d.cost+'點｜'+d.description,()=>{if(id==='return')returnMenu();else{g.useFieldStrategy(id);open();}},busy||!g.strategyAllowed(s,id)||(id!=='return'&&s.sp<d.cost)];});choices.push(['前往大地圖',()=>{if(s.battle)throw Error('請先結束戰鬥');const story=JSON.parse(localStorage.getItem('sgk-swallow-taoyuan-dialogue-v1')||'null');if(story?.active)throw Error('請先結束對話');location.href='三國大地圖.html';},!!s.battle]);menu('行旅計策','目前：'+g.worldCurrent(s)+'｜計策 '+s.sp+'/'+s.spMax+'。縮地剩'+(f.shrink||0)+'次、煙遁剩'+(f.smoke||0)+'次；毒氣防護：'+(f.poison?'生效至下一場戰鬥':'未啟用')+'。',choices);}
- function mount(){if(document.getElementById('hotspots')){const button=document.createElement('button');button.textContent='行旅計策';button.id='fieldStrategyButton';button.onclick=open;document.querySelector('main.story>header')?.append(button);}}
+ function itemTargets(id,message=''){
+  const s=g.read(),d=g.items[id],busy=!!(s.battle||s.journey||s.active);
+  menu(d.name+' · '+(s.items[id]||0)+'個',message||'選擇使用道具的武將。',s.party.map((u,i)=>[
+   u.name+'｜生命 '+u.hp+'/'+u.max,
+   ()=>{const current=g.read();if(current.battle||current.journey||current.active)throw Error('請先結束戰鬥或移動');g.useItem(id,i);itemTargets(id,'已對'+u.name+'使用'+d.name+'。');},
+   busy||!(s.items[id]>0)||(d.revive?u.hp>0:u.hp<=0||!!d.heal&&u.hp>=u.max)
+  ]),openItems);
+ }
+ function openItems(){
+  window.SwallowCampaign?.syncParty?.();
+  const s=g.read(),busy=!!(s.battle||s.journey||s.active),choices=Object.entries(g.items).filter(([id])=>s.items[id]>0).map(([id,d])=>[
+   d.name+' · '+s.items[id]+'個｜'+(d.description||(d.revive?'復活一名武將，恢復50%生命':d.cure?'解除一名武將的毒傷':'恢復'+d.heal+'生命')),
+   ()=>itemTargets(id),busy||d.battleOnly
+  ]);
+  menu('行囊道具',busy?'戰鬥或移動中暫不能使用行囊道具。':choices.length?'選擇道具，再選擇使用的武將。':'行囊內暫無道具，可到道具店購買。',choices);
+ }
+ function mountActions(parent){
+  if(!parent||document.getElementById('fieldStrategyButton'))return;
+  parent.classList.add('has-field-actions');const style=document.createElement('style');style.textContent='main.story>header.has-field-actions::after{display:none}.swallow-field-actions{display:flex;flex-direction:column;gap:2px;flex:0 0 auto;margin-left:auto;align-self:center}.swallow-field-actions>button{box-sizing:border-box;width:100px;min-width:0;min-height:0;margin:0;height:18px;padding:0 6px;font:inherit;font-size:13px;line-height:16px;letter-spacing:0;white-space:nowrap}';document.head.append(style);
+  const group=document.createElement('div');group.className='swallow-field-actions';const coins=document.createElement('span');coins.id='fieldCoins';coins.style.cssText='font-size:13px;line-height:16px;white-space:nowrap;text-align:center';const refreshCoins=()=>{coins.textContent='金幣 '+Math.floor(g.read().coins||0).toLocaleString('zh-TW');};refreshCoins();group.append(coins);setInterval(refreshCoins,1000);for(const [id,label,fn]of [['fieldStrategyButton','行旅計策',open],['fieldItemsButton','行囊道具',openItems]]){const button=document.createElement('button');button.id=id;button.textContent=label;button.onclick=fn;group.append(button);}parent.append(group);
+ }
+ function mount(){if(document.getElementById('hotspots'))mountActions(document.querySelector('main.story>header'));}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();
- return {open,arrive};
+ return {open,openItems,mountActions,arrive};
 })();
