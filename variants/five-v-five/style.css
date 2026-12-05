@@ -143,3 +143,16 @@ body:has(#battle:not([hidden])) main>footer{display:none}
 #arena .unit{transition-duration:calc(.35s / var(--battle-speed,1))}#arena .formation{transition-duration:calc(.65s / var(--battle-speed,1))}
 #arena #allies .acting,#arena #enemies .acting,#arena .hit,#arena .healed{animation-duration:calc(.45s / var(--battle-speed,1))}#arena .hit,#arena .healed{animation-delay:calc(.22s / var(--battle-speed,1))}
 @media(prefers-reduced-motion:reduce){#arena .formation,#arena .unit{transition:none}}
+
+/* Reserve one control row across planning, targeting, execution and automatic modes. */
+body:has(#battle:not([hidden])) main{height:100svh;min-height:640px}
+#battle:not([hidden]){display:grid;min-height:0;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(450px,1fr) 54px 41px auto auto}
+#battle .battleHeading{grid-row:1}
+#battle:not([hidden]) #arena{grid-row:2;height:auto;min-height:0;container-type:size}
+#battle #commands{grid-row:3}
+#battle #roundControls,#battle #targetControls,#battle #executionControls{grid-column:1;grid-row:4;align-self:start}
+#battle:not([hidden]) #battleLog{grid-row:5}
+#battle .battleResults{grid-row:6}
+/* Rank spacing follows the actual field height, not a changing action mode. */
+#arena{--rank-gap:clamp(40px,calc((100cqh - 316px)/4),76px)}
+@media(max-height:740px){#battle:not([hidden]) #battleLog{height:36px;min-height:36px;flex-basis:36px}}
