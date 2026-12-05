@@ -7,7 +7,8 @@ window.TownItemShop=(()=>{
  ];
  // 城鎮追加商品置於此處；共通商品不必逐城複製。
  const townExtras={};
- const catalogue=city=>[...basic,...(townExtras[city]||[])];
+ const swallowPrices={revivalPill:60,antidotePowder:10,protectionSmoke:30};
+ const catalogue=city=>[...basic.map(d=>({...d,price:swallow()?swallowPrices[d.id]:d.price})),...(townExtras[city]||[])];
  const swallow=()=>!!window.SWALLOW_CAMPAIGN;
  function description(id){
   if(id==='protectionSmoke')return swallow()?'戰鬥中使用，100%撤退、不扣生命；劇情或背水陣禁止撤退時不可用。':'戰鬥中使當時場上的存活友軍免受傷害3秒；不保護城門。';
