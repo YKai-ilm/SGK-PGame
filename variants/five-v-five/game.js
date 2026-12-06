@@ -170,18 +170,25 @@ window.FiveVFiveGame=(()=>{
  function troopTeam(pool,count=campaign?1+Math.floor(Math.random()*5):5,level=troopLevels[pool]){return Array.from({length:count},()=>troop(pick(troopPools[pool]),null,level));}
  const travelRoutes=[{places:['徐州驗證區','糧道谷關'],name:'徐州糧道',chance:.3,pool:'road'},{places:['糧道谷關','盜糧匪寨'],name:'黑風寨山道',chance:.3,pool:'mountain'}];
  function enemyFormationFor(enemies){return campaign&&!enemies.some(u=>!u.troop&&!basicTroops[u.name])?'line':pick(Object.keys(formations).filter(id=>id!=='free'&&!formations[id].legacy));}
- // Geographic baselines do not depend on the order in which a city becomes playable.
- const regionLevels={'桃源村':1,'幽州':2,'幽州城':2,'廣宗':3,'下曲陽':3,'徐州':4,'長社':5,'宛城':7,'糧道谷關':3,'盜糧匪寨':3};
- function regionEnemyLabel(place){const r=regionEncounter(place);return "敵人等級："+r.level+(Object.hasOwn(regionLevels,place)?"（"+r.phase+"）":"（暫定）");}
- function regionEncounter(place,events=JSON.parse(localStorage.getItem('sgk-swallow-interface-preview-v1')||'{}').storyEvents||{},pool='road'){
-  const normal=regionLevels[place]??troopLevels[pool]??1;let level=normal,phase='常態';
+ // Campaign regions share one resolver for fresh battles and destination previews.
+ const regionBlocks=[{"id":"桃源起兵","places":["桃源村"],"levels":{"蜀":1,"魏":1,"吳":1}},{"id":"幽州邊地","places":["幽州","北平"],"levels":{"蜀":2,"魏":8,"吳":10}},{"id":"黃巾河北","places":["廣宗","下曲陽"],"levels":{"蜀":3,"魏":5,"吳":8}},{"id":"徐州腹地","places":["徐州","下邳","小沛","東海","雲龍山","黑風寨"],"levels":{"蜀":4,"魏":6,"吳":10}},{"id":"徐州糧道","places":["糧道谷關","盜糧匪寨"],"levels":{"蜀":3,"魏":5,"吳":9}},{"id":"長社潁川","places":["長社"],"levels":{"蜀":5,"魏":3,"吳":6}},{"id":"宛城南陽","places":["宛城"],"levels":{"蜀":7,"魏":8,"吳":12}},{"id":"中原起兵","places":["陳留","許昌","汝南","官渡","古城"],"levels":{"蜀":9,"魏":4,"吳":24}},{"id":"關東關隘","places":["虎牢關","宜陽"],"levels":{"蜀":8,"魏":6,"吳":25}},{"id":"河北青州","places":["冀州","鄴","平原","北海"],"levels":{"蜀":10,"魏":10,"吳":22}},{"id":"并州邊塞","places":["太原","上黨","雁門","朔方"],"levels":{"蜀":11,"魏":12,"吳":23}},{"id":"荊北","places":["新野","襄陽","樊城","長坂坡"],"levels":{"蜀":12,"魏":15,"吳":13}},{"id":"荊州江漢","places":["江夏","赤壁","華容道","江陵","麥城"],"levels":{"蜀":14,"魏":17,"吳":12}},{"id":"荊南","places":["長沙","武陵","桂陽","零陵"],"levels":{"蜀":15,"魏":18,"吳":14}},{"id":"江淮","places":["合肥","壽春","廬江"],"levels":{"蜀":16,"魏":20,"吳":16}},{"id":"江東","places":["建業","會稽","豫章","柴桑","建安","夷洲"],"levels":{"蜀":16,"魏":28,"吳":4}},{"id":"入蜀","places":["江州","葭萌","涪城","雒城","成都","江陽","綿虒"],"levels":{"蜀":18,"魏":28,"吳":22}},{"id":"夷陵白帝","places":["夷陵","白帝城"],"levels":{"蜀":20,"魏":24,"吳":18}},{"id":"漢中","places":["漢中","定軍山","漢水"],"levels":{"蜀":21,"魏":22,"吳":23}},{"id":"南中","places":["建寧","雲南","朱提"],"levels":{"蜀":22,"魏":26,"吳":21}},{"id":"交州","places":["南海","交趾"],"levels":{"蜀":19,"魏":24,"吳":15}},{"id":"北伐隴右","places":["武都","祁山","天水","街亭","陰平"],"levels":{"蜀":24,"魏":18,"吳":25}},{"id":"西涼","places":["武威","安定","金城"],"levels":{"蜀":25,"魏":16,"吳":24}},{"id":"北伐關中","places":["長安","陳倉","五丈原","弘農"],"levels":{"蜀":28,"魏":14,"吳":26}},{"id":"洛陽決戰","places":["洛陽"],"levels":{"蜀":28,"魏":7,"吳":28}}];
+ const regionAliases={'幽州城':'幽州','宛成':'宛城','桃園村':'桃源村'};
+ const regionLevels=Object.fromEntries(regionBlocks.flatMap(b=>b.places.map(p=>[p,b.levels.蜀])));regionLevels.幽州城=regionLevels.幽州;
+ const regionProfile=()=>JSON.parse(localStorage.getItem('sgk-swallow-interface-preview-v1')||'{}');
+ function regionEnemyLabel(place){const r=regionEncounter(place);return '敵人等級：'+r.level+'（'+(r.configured?r.phase:'暫定')+'）';}
+ function regionEncounter(place,events=regionProfile().storyEvents||{},pool='road',faction=regionProfile().storyFaction||regionProfile().faction||'蜀'){
+  const normalized=regionAliases[place]||place,block=regionBlocks.find(b=>b.places.includes(normalized)),supported=['蜀','魏','吳'].includes(faction);
+  const normal=block?.levels[supported?faction:'蜀']??troopLevels[pool]??1;let level=normal,phase='常態';
+  place=normalized;
+  if(faction==='蜀'){
   const grain=events.grainRoute||{},yellow=events.yellowOpening||{},han=events.hanCampaign||{},wan=events.wancheng||{},zhang=events.threeZhang||{};
   if(['徐州','糧道谷關','盜糧匪寨'].includes(place)&&!yellow.completed){level=place==='盜糧匪寨'?3:yellow.launched?3:grain.armyFormed?2:1;phase=yellow.launched?'初戰黃巾':grain.armyFormed?'成軍待命':'徐州成軍';}
   if(place==='長社'&&han.departed&&!han.completed){level=4;phase='長社會師';}
   if(place==='宛城'&&wan.ordered&&!wan.completed){level=6;phase='宛城討伐';}
   if(place==='廣宗'){if(zhang.ordered&&!zhang.reported){level=7;phase='收復廣宗';}else if(han.departed&&!han.reliefShown&&!han.completed&&!zhang.reported){level=2;phase='廣宗接應';}}
   if(place==='下曲陽'&&zhang.quyangOrdered&&!zhang.chapterCompleted){level=8;phase='收復下曲陽';}
-  return {place,normal,level,phase};
+  }
+  return {place,normal,level,phase,faction,block:block?.id||null,configured:!!block&&supported,mission:phase!=='常態'};
  }
  const sweepGoldRates={'桃源村':1,'徐州':1.5,'長社':2,'宛城':2.5,'廣宗':3,'下曲陽':3.5};
  function encounter(s,route,to,kind='encounter'){restoreSubstitutes(s);if(s.fieldEffects)s.fieldEffects.poison=false;
@@ -304,5 +311,5 @@ window.FiveVFiveGame=(()=>{
  function showRescue(){return change(s=>{if(s.progress.rescueWon&&!s.progress.rescueShown)advance(s,'rescueShown');});}
  function retreat(){return change(s=>{if(!s.battle||s.battle.outcome)throw Error('目前沒有進行中的戰鬥');if(retreatBlocked(s))throw Error('本場劇情或背水陣禁止撤退');finish(s,'retreat');});}
  function rest(){return change(s=>{if(s.scene!=='客棧'||s.battle&&!s.battle.outcome)throw Error('請先回客棧休息');if(!s.party.some(u=>u.hp>0))throw Error('全隊已死亡，請先使用復活丹');if(s.coins<20)throw Error('住宿需要20金幣');if(s.party.every(u=>u.hp<=0||u.hp===u.max)&&s.sp===s.spMax)throw Error('存活武將已恢復健康');s.coins-=20;for(const u of s.party)if(u.hp>0)u.hp=u.max;s.sp=s.spMax;});}
- return {regionEnemyLabel,regionLevels,regionEncounter,sweepGoldRates,useFieldRecovery,criticalChance,retreatBlocked,campaign,terrains,terrainFor,terrainBonus,formationModifiers,supportAvailable,battleReward,enemyFormationFor,canContinueSweep,continueSweep,actionSpeed,strategyReference,interferenceFailureChance,cityFailureChance,worldNetwork,worldCurrent,markReturn,useFieldStrategy,beginWorldMove,cancelWorldMove,finishWorldMove,fieldPoisonDamage,strategyUsable,canTargetStrategy,strategyAllowed,travelSupply,beginLords,beginQuyang,beginGuang,beginWan,beginHan,beginYellow,beginGrain,beginVillage,demo232,key,basicTroops,troopAbilities,troopLevels,sweep,formations,strategies,items,read,talk,next,go,begin,act,available,previous,nextPlanner,executeRound,attack:index=>act('attack',null,index),setMode,cancelAutomatic,step,setFormation,useItem,retreat,returnFromBattle,showRescue,rest};
+ return {regionBlocks,regionEnemyLabel,regionLevels,regionEncounter,sweepGoldRates,useFieldRecovery,criticalChance,retreatBlocked,campaign,terrains,terrainFor,terrainBonus,formationModifiers,supportAvailable,battleReward,enemyFormationFor,canContinueSweep,continueSweep,actionSpeed,strategyReference,interferenceFailureChance,cityFailureChance,worldNetwork,worldCurrent,markReturn,useFieldStrategy,beginWorldMove,cancelWorldMove,finishWorldMove,fieldPoisonDamage,strategyUsable,canTargetStrategy,strategyAllowed,travelSupply,beginLords,beginQuyang,beginGuang,beginWan,beginHan,beginYellow,beginGrain,beginVillage,demo232,key,basicTroops,troopAbilities,troopLevels,sweep,formations,strategies,items,read,talk,next,go,begin,act,available,previous,nextPlanner,executeRound,attack:index=>act('attack',null,index),setMode,cancelAutomatic,step,setFormation,useItem,retreat,returnFromBattle,showRescue,rest};
 })();
