@@ -10,13 +10,13 @@ window.SwallowField=(()=>{
  function records(record){const s=g.read();menu(record?'記錄目前地點':'歸還至記錄地點',record?'目前：'+g.worldCurrent(s)+'。記錄不消耗計策值；點已有記錄的格子即可替換。':'傳送消耗8點計策值，立即抵達；不扣縮地或煙遁次數。',Array.from({length:3},(_,i)=>['第'+(i+1)+'格：'+(s.returnPlaces?.[i]||'尚未記錄')+(!record&&s.returnPlaces?.[i]?' · '+g.regionEnemyLabel(s.returnPlaces[i]):'')+(record?' → 記錄'+g.worldCurrent(s):''),()=>{if(record){g.markReturn(i);records(true);}else{g.useFieldStrategy('return',i);arrive();}},!record&&(!s.returnPlaces?.[i]||s.returnPlaces[i]===g.worldCurrent(s)||s.sp<g.strategies.return.cost)]).concat([['返回歸還選單',returnMenu]]));}
  function returnMenu(){menu('歸還計','三個地點記錄會隨存檔保存。',[['一、記錄目前停留地點',()=>records(true)],['二、傳送至記錄地點',()=>records(false)],['返回行旅計策',open]]);}
  let category='行旅';
- function recoveryTargets(id,caster){
-  const s=g.read(),d=g.strategies[id];
-  menu(d.name+' · '+d.cost+'點','施放武將：'+s.party[caster].name+'。選擇恢復目標。',s.party.map((u,i)=>[
+ function recoveryTargets(id,caster,message=''){
+  const s=g.read(),d=g.strategies[id],busy=!!(s.battle||s.journey||s.active),unavailable=busy||!g.strategyAllowed(s,id)||s.sp<d.cost||!(s.party[caster]?.hp>0);
+  menu(d.name+' · '+d.cost+'點',(message?message+'\n':'')+'施放武將：'+s.party[caster].name+'｜計策 '+s.sp+'/'+s.spMax+'。'+(s.sp<d.cost?'計策值不足，請返回選擇其他計策。':'選擇恢復目標，可連續施放。'),s.party.map((u,i)=>[
    u.name+'｜生命 '+u.hp+'/'+u.max,
-   ()=>{g.useFieldRecovery(id,caster,i);open('已對'+u.name+'使用'+d.name+'。');},
-   d.effect==='revive'?u.hp>0:u.hp<=0||u.hp>=u.max
-  ]),()=>recoveryCasters(id));
+   ()=>{try{g.useFieldRecovery(id,caster,i);recoveryTargets(id,caster,'已對'+u.name+'使用'+d.name+'。');}catch(e){recoveryTargets(id,caster,e.message);}},
+   unavailable||(d.effect==='revive'?u.hp>0:u.hp<=0||u.hp>=u.max)
+  ]),()=>open());
  }
  function recoveryCasters(id){
   const s=g.read(),d=g.strategies[id];
