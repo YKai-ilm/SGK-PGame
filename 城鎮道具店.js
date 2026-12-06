@@ -42,8 +42,8 @@ window.TownItemShop=(()=>{
   const h=f==='蜀'?e.hanCampaign||{}:{},d=f==='蜀'?e.dongCoalition||{}:{},z=f==='蜀'?e.threeZhang||{}:{};
   const late=!!(d.ordered||d.registered||d.introduced||d.briefed||d.completed),campaignChapter=Math.max(chapter,late?4:f==='蜀'&&(e.yellowOpening?.completed||h.departed||h.dispatched||h.completed||e.wancheng?.ordered||e.wancheng?.completed||z.ordered||z.reported||z.chapterCompleted)?3:1);
   const formed=f==='蜀'&&!!(e.grainRoute?.armyFormed||e.yellowOpening?.completed)||campaignChapter>=3;
-  // 走防成軍後可經大地圖到長社；吞食依長社軍令。能跨城補貨後兩城合計完整九類。
-  const distributed=(!swallow()&&f==='蜀'&&e.grainRoute?.armyFormed===true)||campaignChapter>=4||!!(h.dispatched||h.completed||e.wancheng&&f==='蜀'&&(e.wancheng.ordered||e.wancheng.completed)||z.ordered||z.chapterCompleted)||Array.isArray(authored.openCities)&&authored.openCities.includes('changshe');
+  // 大地圖抵達不等於進城；長社軍令解鎖進城後，兩城合計完整九類。
+  const distributed=campaignChapter>=4||!!(h.dispatched||h.completed||e.wancheng&&f==='蜀'&&(e.wancheng.ordered||e.wancheng.completed)||z.ordered||z.chapterCompleted)||Array.isArray(authored.openCities)&&authored.openCities.includes('changshe');
   return {faction:f,chapter:campaignChapter,formed,distributed};
  }
  function shopTier(city){if(!cityWeapons[cityId(city)])return null;const state=supplyState();return state.chapter>=7?3:state.chapter>=4?2:state.formed?1:0;}
