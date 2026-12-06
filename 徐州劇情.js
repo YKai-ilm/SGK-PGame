@@ -69,7 +69,7 @@
   if(id==='客棧'){const q=TownLodging.quote(city),free=city==='xuzhou'&&TownLodging.freeAvailable(),cost=free?0:q.total;menu('確認住宿',`編制 ${q.count} 名武將。${free?'此次劇情招待免費住宿。':`基本 ${q.base}＋每人 ${q.perMember}，共 ${cost} 金幣。`}住宿後士氣恢復至 100。是否住宿？`,[['是',()=>free?talk([['客棧掌櫃','糜別駕已有照會，貴客此次住宿不用花費。']],'sleep'):startStay(cost,city)],['否',()=>{}]]);return;}
   if(id==='酒樓'){menu('店小二','',[['花費10金幣，聽取小道消息。',()=>notice('無相關消息')],leave]);return;}
   if(id==='道具店'){TownItemShop.open(city,menu);return;}
-  if(['武器店','防具店'].includes(id)){const type=id.replace('店','');menu(id,'',[['買'+type,()=>notice('商品尚未上架。')],['賣'+type,()=>notice('收購服務尚未開放。')],leave]);return;}
+  if(['武器店','防具店'].includes(id)){TownItemShop.openEquipment(city,id==='武器店'?'weapon':'armor',menu);return;}
   if(id==='編輯所'){menu('編籍吏','',[['進入編輯候選隊伍',()=>{sessionStorage.setItem('three-kingdoms-story-return',window.DongQuestUI?.ownsScene(state.scene)?'討董會盟.html':window.HanQuest?.canEnter(state.scene)?'漢軍會師.html':'徐州劇情.html');if(!window.SceneTest?.holdNavigation('主介面流程預覽.html?storyTeam=1'))location.href='主介面流程預覽.html?storyTeam=1';}],leave]);return;}
   if(id==='訓練店'){menu('教頭','字卡泡泡球：45秒，組成武將名字取得積分與獎勵。',[['花費100金幣訓練（小遊戲）',()=>{if(!window.SceneTest?.holdNavigation('字卡泡泡球.html'))location.href='字卡泡泡球.html';}],['花費50金幣訓練（可分配經驗）',()=>{},true],leave]);return;}
   if(id==='驛站')menu('驛丞','先選州，再選擇目的地。',[['查看可前往城鎮',()=>WorldTravel.enabled()?WorldTravel.open('徐州',true):notice('義勇成軍後開放驛站路線。')],leave]);
