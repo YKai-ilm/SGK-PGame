@@ -44,7 +44,7 @@ for(const swallow of [false,true]){
  const saves=new Map(),key=(swallow?'sgk-swallow-':'three-kingdoms-')+'interface-preview-v1',c={SWALLOW_CAMPAIGN:swallow,localStorage:{getItem:k=>saves.get(k)||null}};c.window=c;vm.createContext(c);for(const f of ['武將裝備.js','城鎮道具店.js'])vm.runInContext(fs.readFileSync(f,'utf8'),c);const shop=c.TownItemShop;
  const set=(f,storyEvents)=>saves.set(key,JSON.stringify({storyFaction:f,storyEvents}));
  set('蜀',{});assert.equal(shop.equipmentCatalogue('徐州','weapon').length,9);
- set('蜀',{grainRoute:{armyFormed:true}});assert.equal(shop.equipmentCatalogue('徐州','weapon').length,9);assert.equal(shop.equipmentCatalogue('徐州','weapon')[0].name,'短劍');
+ set('蜀',{grainRoute:{armyFormed:true}});assert.equal(shop.equipmentCatalogue('徐州','weapon').length,swallow?9:4);assert.equal(shop.equipmentCatalogue('徐州','weapon')[0].name,'短劍');
  set('蜀',{hanCampaign:{dispatched:true}});assert.equal(shop.equipmentCatalogue('徐州','weapon').length,4);assert.equal(shop.equipmentCatalogue('長社','weapon').length,5);
  set('蜀',{hanCampaign:{completed:true},threeZhang:{reported:true,chapterCompleted:true}});assert.equal(shop.shopTier('廣宗'),1);assert.equal(shop.shopTier('宛城'),1);
  set('蜀',{dongCoalition:{ordered:true}});assert.equal(shop.shopTier('陳留'),2);assert.equal(shop.equipmentCatalogue('陳留','weapon').filter(d=>d.weaponType==='sword')[0].name,'青銅劍');assert(!shop.equipmentCatalogue('陳留','weapon').some(d=>d.name==='短劍'));assert(!shop.equipmentCatalogue('陳留','armor').some(d=>d.name==='布衣'));
@@ -54,3 +54,21 @@ for(const swallow of [false,true]){
  for(const f of ['蜀','魏','吳'])for(const chapter of [1,3,4,7,20]){set(f,{shopSupply:{[f]:{chapter}}});for(const city of Object.keys(shop.cityWeapons)){for(const slot of ['weapon','armor']){const goods=shop.equipmentCatalogue(city,slot);assert(goods.length);for(const d of goods){const def=(slot==='weapon'?c.EquipmentSystem.weaponCatalog:c.EquipmentSystem.armorCatalog).find(v=>v.name===d.name);assert(['綠','藍'].includes(def.quality));}}}}
 }
 console.log('PASS chapter-specific current-only stock, city coverage, four-type minimum, faction isolation, no rare gear and no enemy-level-driven downgrade');
+
+// Exercise the actual travel adapters, not a hand-picked list of complementary cities.
+for(const swallow of [false,true]){
+ const saves=new Map(),key=(swallow?'sgk-swallow-':'three-kingdoms-')+'interface-preview-v1';let events={};
+ const c={SWALLOW_CAMPAIGN:swallow,localStorage:{getItem:k=>saves.get(k)||null,setItem:(k,v)=>saves.set(k,v)},location:{replace(){}},FiveVFiveGame:{read:()=>({}),worldCurrent:()=> '徐州'},SwallowCampaign:{syncParty(){}},GrainQuest:{},YellowQuest:{},HanQuest:{progress:()=>events.hanCampaign||{}},WanQuest:{progress:()=>events.wancheng||{}},ThreeZhangQuest:{progress:()=>events.threeZhang||{}},ThreeLordsQuest:{}};c.window=c;vm.createContext(c);
+ for(const f of ['武將裝備.js','城鎮道具店.js',swallow?'variants/five-v-five/吞食徐州.js':'大地圖通行.js'])vm.runInContext(fs.readFileSync(f,'utf8'),c,{filename:f});
+ const cityIds={徐州:'xuzhou',長社:'changshe',宛城:'wancheng',廣宗:'guangzong',下曲陽:'xiaquyang',陳留:'chenliu'},shop=c.TownItemShop;
+ if(!swallow){for(const town of c.WorldTravel.fareNetwork().towns.filter(t=>!t.transitOnly&&t.name!=='桃源村'))assert(cityIds[town.name]&&shop.cityWeapons[cityIds[town.name]],'新增場景城市須配置商店與章節供貨測試：'+town.name);}
+ const steps=[{}, {grainRoute:{armyFormed:true}}, {yellowOpening:{completed:true},hanCampaign:{departed:true,luHeard:true}}, {hanCampaign:{departed:true,luHeard:true,dispatched:true}}, {hanCampaign:{dispatched:true,completed:true},wancheng:{ordered:true}}, {wancheng:{ordered:true,won:true,shown:true,completed:true}}, {threeZhang:{ordered:true}}, {threeZhang:{ordered:true,guangzongRecovered:true,reported:true,quyangOrdered:true}}, {threeZhang:{guangzongRecovered:true,reported:true,quyangOrdered:true,quyangRecovered:true,chapterCompleted:true}}, {dongCoalition:{ordered:true}}];
+ let previousTier=0;
+ for(const step of steps){for(const [k,v]of Object.entries(step))events[k]={...events[k],...v};saves.set(key,JSON.stringify({storyFaction:'蜀',storyEvents:events}));
+  const available=Object.keys(cityIds).filter(n=>n==='徐州'||c.WorldTravel.unlocked(n)&&(!c.WorldTravel.hasScene||c.WorldTravel.hasScene(n)));
+  const types=new Set();for(const n of available){const goods=shop.equipmentCatalogue(cityIds[n],'weapon');assert(goods.length>=4,n);assert.equal(new Set(goods.map(d=>d.weaponType)).size,goods.length,n);goods.forEach(d=>types.add(d.weaponType));assert(shop.equipmentCatalogue(cityIds[n],'armor').length>0,n);assert(shop.catalogue(cityIds[n]).length>=3,n);}
+  assert.equal(types.size,9,JSON.stringify({swallow,available,events}));const tier=shop.shopTier('xuzhou');assert(tier>=previousTier);previousTier=tier;
+  if(c.WorldTravel.unlocked('長社'))assert.equal(shop.equipmentCatalogue('xuzhou','weapon').length,4);else assert.equal(shop.equipmentCatalogue('xuzhou','weapon').length,9);
+ }
+}
+console.log('PASS actual travel adapters across 20 campaign snapshots: reachable-store coverage, siege exclusions, city registration and monotonic stock');
