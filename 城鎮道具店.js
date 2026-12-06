@@ -12,17 +12,44 @@ window.TownItemShop=(()=>{
  const swallow=()=>!!window.SWALLOW_CAMPAIGN;
  const cityNames={徐州:'xuzhou',長社:'changshe',宛城:'wancheng',廣宗:'guangzong',下曲陽:'xiaquyang',陳留:'chenliu'};
  const cityId=city=>cityNames[city]||city;
- const story=()=>JSON.parse(localStorage.getItem((swallow()?'sgk-swallow-':'three-kingdoms-')+'interface-preview-v1')||'{}').storyEvents||{};
- function horseStock(city){city=cityId(city);const e=story(),h=e.hanCampaign||{},z=e.threeZhang||{},formed=e.grainRoute?.armyFormed||e.yellowOpening?.completed;let name=null;
+ const profile=()=>JSON.parse(localStorage.getItem((swallow()?'sgk-swallow-':'three-kingdoms-')+'interface-preview-v1')||'{}');
+ const story=()=>profile().storyEvents||{};
+ const faction=()=>profile().storyFaction||profile().faction||'蜀';
+ function horseStock(city){if(faction()!=='蜀')return [];city=cityId(city);const e=story(),h=e.hanCampaign||{},z=e.threeZhang||{},formed=e.grainRoute?.armyFormed||e.yellowOpening?.completed;let name=null;
   if(city==='xuzhou'&&formed||city==='changshe'&&(h.dispatched||h.departed||h.completed))name='驛馬';
   if(city==='wancheng'&&e.wancheng?.completed||city==='guangzong'&&z.reported||['xiaquyang','chenliu'].includes(city)&&z.chapterCompleted)name='良馬';
   return name?[{id:'mount:'+name,name,slot:'mount',price:name==='驛馬'?180:300}]:[];
  }
- const weaponRows=[['新兵木劍','新兵短木刀','新兵木槍','木柄矛','新兵木戟','新兵木斧','新兵木弓','新兵竹扇','新兵木杖'],['短劍','環首刀','長槍','鐵矛','長戟','斧頭','獵弓','羽扇','竹節杖'],['青銅劍','青銅刀','青銅槍','精鋼矛','青銅戟','青銅斧','青銅弓','白羽扇','銅飾杖'],['鐵劍','鐵刀','鐵槍','長刃矛','鐵戟','鐵斧','鐵弓','鶴羽扇','鐵芯杖']];
+ // 同章依城市分工供貨；每類只列當期一款，不累積前階商品。
+ const weaponTypes=['sword','blade','spear','lance','halberd','axe','bow','fan','staff'];
+ const cityWeapons={
+  xuzhou:['sword','blade','spear','axe'],
+  changshe:['lance','halberd','bow','fan','staff'],
+  wancheng:['blade','sword','lance','fan'],
+  guangzong:['spear','halberd','axe','bow','staff'],
+  xiaquyang:['spear','lance','halberd','fan','staff'],
+  chenliu:['sword','blade','axe','bow','fan']
+ };
+ const weaponRows=[
+  ['新兵木劍','新兵短木刀','新兵木槍','木柄矛','新兵木戟','新兵木斧','新兵木弓','新兵竹扇','新兵木杖'],
+  ['短劍','環首刀','長槍','鐵矛','長戟','斧頭','獵弓','羽扇','竹節杖'],
+  ['青銅劍','青銅刀','青銅槍','精鋼矛','青銅戟','青銅斧','青銅弓','白羽扇','銅飾杖'],
+  ['鐵劍','鐵刀','鐵槍','長刃矛','鐵戟','鐵斧','鐵弓','鶴羽扇','鐵芯杖']
+ ];
  const armorRows=[['布衣','布袍'],['厚布衣','厚布袍'],['皮甲','銅甲','青紋袍'],['硬皮甲','鐵甲','雲紋袍']];
- function shopTier(city){const e=story();city=cityId(city);if(city==='xuzhou')return e.yellowOpening?.completed?2:e.grainRoute?.armyFormed?1:0;if(city==='wancheng')return e.wancheng?.completed?3:2;return ({changshe:2,guangzong:2,xiaquyang:3,chenliu:3})[city]??0;}
- function equipmentCatalogue(city,slot){if(!['weapon','armor'].includes(slot))throw Error('商店類別無效。');const E=window.EquipmentSystem;if(!E)throw Error('裝備資料尚未載入。');const rows=slot==='weapon'?weaponRows:armorRows,catalog=slot==='weapon'?E.weaponCatalog:E.armorCatalog;
-  return rows.slice(0,shopTier(city)+1).flatMap((names,tier)=>names.map(name=>{const d=catalog.find(d=>d.name===name);if(!d)throw Error('缺少裝備資料：'+name);return {id:slot+':'+name,name,slot,price:(slot==='weapon'?[60,100,220,420]:[60,120,240,400])[tier],...(slot==='weapon'?{weaponType:d.type}:{})};}));
+ // 後續劇情使用獨立陣營供貨章節；尚未接入的章節不靠敵人等級、所在城市或蜀線旗標猜測。
+ function supplyState(){const p=profile(),e=p.storyEvents||{},f=p.storyFaction||p.faction||'蜀',authored=e.shopSupply?.[f]||{},chapter=Number.isInteger(authored.chapter)&&authored.chapter>=1&&authored.chapter<=20?authored.chapter:1;
+  const h=f==='蜀'?e.hanCampaign||{}:{},d=f==='蜀'?e.dongCoalition||{}:{},z=f==='蜀'?e.threeZhang||{}:{};
+  const late=!!(d.ordered||d.registered||d.introduced||d.briefed||d.completed),campaignChapter=Math.max(chapter,late?4:f==='蜀'&&(e.yellowOpening?.completed||h.departed||h.dispatched||h.completed||e.wancheng?.ordered||e.wancheng?.completed||z.ordered||z.reported||z.chapterCompleted)?3:1);
+  const formed=f==='蜀'&&!!(e.grainRoute?.armyFormed||e.yellowOpening?.completed)||campaignChapter>=3;
+  // 長社尚未開放時徐州為唯一補貨點，暫供九類；開放後兩城合計完整九類。
+  const distributed=campaignChapter>=4||!!(h.dispatched||h.completed||e.wancheng&&f==='蜀'&&(e.wancheng.ordered||e.wancheng.completed)||z.ordered||z.chapterCompleted)||Array.isArray(authored.openCities)&&authored.openCities.includes('changshe');
+  return {faction:f,chapter:campaignChapter,formed,distributed};
+ }
+ function shopTier(city){if(!cityWeapons[cityId(city)])return null;const state=supplyState();return state.chapter>=7?3:state.chapter>=4?2:state.formed?1:0;}
+ function equipmentCatalogue(city,slot){if(!['weapon','armor'].includes(slot))throw Error('商店類別無效。');const E=window.EquipmentSystem;if(!E)throw Error('裝備資料尚未載入。');city=cityId(city);const tier=shopTier(city);if(tier===null)return [];
+  const state=supplyState(),types=city==='xuzhou'&&!state.distributed?weaponTypes:cityWeapons[city],names=slot==='weapon'?weaponRows[tier].filter((_,i)=>types.includes(weaponTypes[i])):armorRows[tier],catalog=slot==='weapon'?E.weaponCatalog:E.armorCatalog;
+  return names.map(name=>{const d=catalog.find(d=>d.name===name);if(!d)throw Error('缺少裝備資料：'+name);return {id:slot+':'+name,name,slot,price:(slot==='weapon'?[60,100,220,420]:[60,120,240,400])[tier],...(slot==='weapon'?{weaponType:d.type}:{})};});
  }
  function inventory(a){a.state.equipment??={};a.state.equipment.story??={items:[],loadouts:{}};return a.state.equipment.story.items??=[];}
  const productCount=(a,d)=>d.slot?inventory(a).filter(i=>i.name===d.name&&i.slot===d.slot).length:a.items[d.id]||0;
@@ -60,5 +87,5 @@ window.TownItemShop=(()=>{
   menu('道具店',`${message?message+'\n':''}持有金幣：${s.coins}`,s.items.map(d=>[`${d.name}　${d.price}金幣／個　持有${d.count}`,()=>choose(d),s.coins<d.price]).concat([['離開',()=>{}]]));
   function choose(d){const current=stock(city);menu(d.name,`${productDescription(d)}\n單價 ${d.price} 金幣；持有金幣 ${current.coins}。`,[...(d.slot?[1]:[1,5,10]).map(n=>[`購買${n}個（${n*d.price}金幣）`,()=>{try{const r=buy(city,d.id,n);open(city,menu,`已購買${r.name}×${r.quantity}，花費${r.cost}金幣。`);}catch(e){open(city,menu,e.message);}},current.coins<d.price*n]),['返回道具店',()=>open(city,menu)]]);}
  }
- return {basic,catalogue,stock,buy,open,horseStock,shopTier,equipmentCatalogue,buyEquipment,openEquipment};
+ return {basic,catalogue,stock,buy,open,horseStock,shopTier,supplyState,cityWeapons,equipmentCatalogue,buyEquipment,openEquipment};
 })();

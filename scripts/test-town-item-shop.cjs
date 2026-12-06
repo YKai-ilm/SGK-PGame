@@ -20,12 +20,37 @@ for(const swallow of [false,true]){
  const setEvents=events=>{const p=JSON.parse(saves.get(profileKey));p.storyEvents=events;saves.set(profileKey,JSON.stringify(p));};
  assert.equal(shop.horseStock('xuzhou').length,0);assert.equal(shop.shopTier('xuzhou'),0);assert(!shop.equipmentCatalogue('xuzhou','weapon').some(d=>d.name==='鐵劍'));
  setEvents({grainRoute:{armyFormed:true}});assert.equal(shop.horseStock('徐州')[0].name,'驛馬');assert.equal(shop.shopTier('xuzhou'),1);shop.buy('xuzhou','mount:驛馬',1);
- setEvents({yellowOpening:{completed:true},hanCampaign:{departed:true},wancheng:{won:true}});assert.equal(shop.shopTier('xuzhou'),2);assert.equal(shop.horseStock('wancheng').length,0);assert.equal(shop.horseStock('changshe')[0].name,'驛馬');
- setEvents({grainRoute:{armyFormed:true},wancheng:{completed:true},threeZhang:{reported:true,chapterCompleted:true}});assert.equal(shop.shopTier('wancheng'),3);for(const city of ['wancheng','guangzong','xiaquyang','chenliu'])assert.equal(shop.horseStock(city)[0].name,'良馬');shop.buy('wancheng','mount:良馬',1);
+ setEvents({yellowOpening:{completed:true},hanCampaign:{departed:true},wancheng:{won:true}});assert.equal(shop.shopTier('xuzhou'),1);assert.equal(shop.horseStock('wancheng').length,0);assert.equal(shop.horseStock('changshe')[0].name,'驛馬');
+ setEvents({grainRoute:{armyFormed:true},wancheng:{completed:true},threeZhang:{reported:true,chapterCompleted:true}});assert.equal(shop.shopTier('wancheng'),1);for(const city of ['wancheng','guangzong','xiaquyang','chenliu'])assert.equal(shop.horseStock(city)[0].name,'良馬');shop.buy('wancheng','mount:良馬',1);
+ // Current chapter city pairs cover all nine types; each store has four or more, no duplicate type or old tiers.
+ for(const pair of [['xuzhou','changshe'],['wancheng','guangzong'],['xiaquyang','chenliu']]){
+  const union=new Set();for(const city of pair){const goods=shop.equipmentCatalogue(city,'weapon');assert(goods.length>=4&&goods.length<=5);assert.equal(new Set(goods.map(d=>d.weaponType)).size,goods.length);goods.forEach(d=>{union.add(d.weaponType);assert.equal(E.weaponCatalog.find(w=>w.name===d.name).quality,'綠');});}assert.equal(union.size,9);
+ }
+ assert.equal(shop.equipmentCatalogue('future-town','weapon').length,0);
+ assert.throws(()=>shop.buyEquipment('xuzhou','weapon','weapon:羽扇'));
+ assert.throws(()=>shop.buyEquipment('xuzhou','weapon','weapon:新兵木劍'));
+ assert.throws(()=>shop.buyEquipment('xuzhou','armor','armor:布衣'));
  for(const city of ['xuzhou','changshe','wancheng','guangzong','xiaquyang','chenliu','future-town']){assert(shop.horseStock(city).length<=1);for(const slot of ['weapon','armor'])for(const d of shop.equipmentCatalogue(city,slot)){assert(E.effects(d));assert(E.effectText(d));}}
- shop.buyEquipment('xuzhou','weapon','weapon:短劍');shop.buyEquipment('xuzhou','weapon','weapon:短劍');shop.buyEquipment('xuzhou','armor','armor:布衣');let state=JSON.parse(saves.get(key)),bag=state.equipment.story.items;assert.equal(bag.length,5);assert.equal(new Set(bag.map(i=>i.id)).size,5);assert.equal(shop.stock('xuzhou').items.find(d=>d.name==='驛馬').count,1);assert.equal(shop.stock('xuzhou').coins,4260);
- state.unlocks={story:{heroes:['劉備']}};E.equip(state,'story','劉備','weapon',bag.find(i=>i.name==='短劍').id);E.equip(state,'story','劉備','armor',bag.find(i=>i.name==='布衣').id);E.equip(state,'story','劉備','mount',bag.find(i=>i.name==='良馬').id);assert.equal(E.effects(E.equipped(state,'story','劉備','mount')).haste,.05);
+ shop.buyEquipment('xuzhou','weapon','weapon:短劍');shop.buyEquipment('xuzhou','weapon','weapon:短劍');shop.buyEquipment('xuzhou','armor','armor:厚布衣');let state=JSON.parse(saves.get(key)),bag=state.equipment.story.items;assert.equal(bag.length,5);assert.equal(new Set(bag.map(i=>i.id)).size,5);assert.equal(shop.stock('xuzhou').items.find(d=>d.name==='驛馬').count,1);assert.equal(shop.stock('xuzhou').coins,4200);
+ state.unlocks={story:{heroes:['劉備']}};E.equip(state,'story','劉備','weapon',bag.find(i=>i.name==='短劍').id);E.equip(state,'story','劉備','armor',bag.find(i=>i.name==='厚布衣').id);E.equip(state,'story','劉備','mount',bag.find(i=>i.name==='良馬').id);assert.equal(E.effects(E.equipped(state,'story','劉備','mount')).haste,.05);
  const before=saves.get(key);for(const [slot,id]of [['weapon','weapon:倚天劍'],['armor','armor:真龍鱗鎧'],['weapon','weapon:鐵劍']])assert.throws(()=>shop.buyEquipment('xuzhou',slot,id));assert.throws(()=>shop.buy('xuzhou','mount:赤兔馬',1));assert.throws(()=>shop.buyEquipment('xuzhou','weapon','weapon:短劍',99));assert.equal(saves.get(key),before);fail=true;assert.throws(()=>shop.buyEquipment('xuzhou','weapon','weapon:短劍'));assert.equal(saves.get(key),before);fail=false;
- setEvents({});assert.throws(()=>shop.buy('xuzhou','mount:驛馬',1));if(swallow){state=JSON.parse(saves.get(key));state.battle={};saves.set(key,JSON.stringify(state));assert.throws(()=>shop.buyEquipment('xuzhou','armor','armor:布衣'));}else assert.equal(JSON.parse(saves.get(key)).rewards.wallet.diamonds,9);
+ const savedGear=JSON.stringify(JSON.parse(saves.get(key)).equipment);setEvents({dongCoalition:{ordered:true}});assert.equal(shop.shopTier('xuzhou'),2);assert.throws(()=>shop.buyEquipment('xuzhou','weapon','weapon:短劍'));assert.equal(JSON.stringify(JSON.parse(saves.get(key)).equipment),savedGear);
+ setEvents({});assert.throws(()=>shop.buy('xuzhou','mount:驛馬',1));if(swallow){state=JSON.parse(saves.get(key));state.battle={};saves.set(key,JSON.stringify(state));assert.throws(()=>shop.buyEquipment('xuzhou','armor','armor:布衣'),/結束戰鬥/);}else assert.equal(JSON.parse(saves.get(key)).rewards.wallet.diamonds,9);
 }
 console.log('PASS story-gated one-horse stock, weapon/armor tiers, real equipment/equipping, exact wallet costs, unique items, no rare/locked purchases and atomic saves in both games');
+
+// Separate faction progress, stable chapter supply, and no implicit upgrades from region enemy levels.
+for(const swallow of [false,true]){
+ const saves=new Map(),key=(swallow?'sgk-swallow-':'three-kingdoms-')+'interface-preview-v1',c={SWALLOW_CAMPAIGN:swallow,localStorage:{getItem:k=>saves.get(k)||null}};c.window=c;vm.createContext(c);for(const f of ['武將裝備.js','城鎮道具店.js'])vm.runInContext(fs.readFileSync(f,'utf8'),c);const shop=c.TownItemShop;
+ const set=(f,storyEvents)=>saves.set(key,JSON.stringify({storyFaction:f,storyEvents}));
+ set('蜀',{});assert.equal(shop.equipmentCatalogue('徐州','weapon').length,9);
+ set('蜀',{grainRoute:{armyFormed:true}});assert.equal(shop.equipmentCatalogue('徐州','weapon').length,9);assert.equal(shop.equipmentCatalogue('徐州','weapon')[0].name,'短劍');
+ set('蜀',{hanCampaign:{dispatched:true}});assert.equal(shop.equipmentCatalogue('徐州','weapon').length,4);assert.equal(shop.equipmentCatalogue('長社','weapon').length,5);
+ set('蜀',{hanCampaign:{completed:true},threeZhang:{reported:true,chapterCompleted:true}});assert.equal(shop.shopTier('廣宗'),1);assert.equal(shop.shopTier('宛城'),1);
+ set('蜀',{dongCoalition:{ordered:true}});assert.equal(shop.shopTier('陳留'),2);assert.equal(shop.equipmentCatalogue('陳留','weapon').filter(d=>d.weaponType==='sword')[0].name,'青銅劍');assert(!shop.equipmentCatalogue('陳留','weapon').some(d=>d.name==='短劍'));assert(!shop.equipmentCatalogue('陳留','armor').some(d=>d.name==='布衣'));
+ set('魏',{dongCoalition:{completed:true},threeZhang:{chapterCompleted:true},grainRoute:{armyFormed:true}});assert.equal(shop.shopTier('徐州'),0);assert.equal(shop.horseStock('徐州').length,0);
+ set('魏',{shopSupply:{蜀:{chapter:20},魏:{chapter:7}}});assert.equal(shop.shopTier('徐州'),3);assert.equal(shop.equipmentCatalogue('徐州','weapon').filter(d=>d.weaponType==='spear')[0].name,'鐵槍');
+ set('吳',{shopSupply:{魏:{chapter:7}}});assert.equal(shop.shopTier('徐州'),0);
+ for(const f of ['蜀','魏','吳'])for(const chapter of [1,3,4,7,20]){set(f,{shopSupply:{[f]:{chapter}}});for(const city of Object.keys(shop.cityWeapons)){for(const slot of ['weapon','armor']){const goods=shop.equipmentCatalogue(city,slot);assert(goods.length);for(const d of goods){const def=(slot==='weapon'?c.EquipmentSystem.weaponCatalog:c.EquipmentSystem.armorCatalog).find(v=>v.name===d.name);assert(['綠','藍'].includes(def.quality));}}}}
+}
+console.log('PASS chapter-specific current-only stock, city coverage, four-type minimum, faction isolation, no rare gear and no enemy-level-driven downgrade');
