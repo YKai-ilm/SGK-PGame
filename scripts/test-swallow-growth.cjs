@@ -183,3 +183,15 @@ assert(g.regionEncounter('廣宗',{threeZhang:{ordered:true}},'road','蜀').leve
 assert.equal(g.regionEncounter('未知城',{},'road','蜀').configured,false);assert.equal(g.regionEncounter('成都',{},'road','群').configured,false);
 map.clear();map.set('sgk-swallow-interface-preview-v1',JSON.stringify({storyFaction:'魏',faction:'蜀',storyEvents:{threeZhang:{ordered:true}}}));assert.equal(g.regionEncounter('廣宗').level,5);assert.match(g.regionEnemyLabel('廣宗'),/5（常態）/);s=g.read();s.scene='廣宗';save(s);g.sweep();assert(g.read().battle.enemies.every(u=>u.level===5));const regionBattleSnapshot=JSON.stringify(g.read().battle.enemies);map.set('sgk-swallow-interface-preview-v1',JSON.stringify({storyFaction:'吳'}));assert.equal(g.regionEncounter('廣宗').level,8);assert.equal(JSON.stringify(g.read().battle.enemies),regionBattleSnapshot);
 console.log('PASS complete region coverage, unique blocks, faction precedence/isolation, both quest directions, new enemy level and saved battle stability');
+
+// Swallow strategist growth increases without changing tower-defense rules or refilling current SP.
+for(const name of ['劉備','諸葛亮'])for(let level=1;level<=100;level++){
+ const intelligence=c.HERO_COMBAT_DATA[name].abilities.int,b=c.SwallowGrowth.strategyBreakdown(name,level);
+ assert.equal(b.total,10+Math.floor(intelligence/10)+Math.floor((level-1)*intelligence*3/200));
+ assert.equal(c.StrategyPoints.breakdown(name,level).bonus,Math.floor((level-1)*intelligence/100));
+}
+assert.equal(c.SwallowGrowth.strategyBreakdown('未配置軍師',50).total,0);
+map.clear();s=g.read();s.shop={heroes:['諸葛亮']};save(s);s=g.read();s.support={strategist:'諸葛亮'};s.reserves.諸葛亮.hp=s.reserves.諸葛亮.max;s.officers.諸葛亮.level=20;s.sp=3;save(s);s=g.read();assert.equal(s.spMax,c.SwallowGrowth.strategyBreakdown('諸葛亮',20).total);assert.equal(s.sp,3);save(s);assert.equal(g.read().sp,3);
+s=g.read();s.trainingXP=2000;save(s);c.SwallowGrowth.train('諸葛亮',2000);s=g.read();assert.equal(s.officers.諸葛亮.level,21);assert.equal(s.spMax,c.SwallowGrowth.strategyBreakdown('諸葛亮',21).total);assert.equal(s.sp,3);
+s.reserves.諸葛亮.hp=0;save(s);assert.equal(g.read().spMax,0);
+console.log('PASS swallow strategist level growth, unchanged defense formula, old save/current SP preservation, training and dead strategist');
