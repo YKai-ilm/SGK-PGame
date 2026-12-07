@@ -52,5 +52,28 @@
     "status": "正式採用：宛城首戰勝利後持勸降書，先插畫再韓忠開門投降對話；兩款共用",
     "date": "2026-12-07",
     "productionFile": "宛城勸降插畫-v1.png"
+  },
+  {
+    "name": "桃園三結義・黑影直版",
+    "file": "桃園三結義-黑影直版-v1.png",
+    "source": "C:/Users/user/.codex/generated_images/01a1953c-9d2a-7db2-aecd-7a0b2dcdabd0/exec-10873358-6c76-46a3-bcf0-2b4c9e639acd.png",
+    "promptFile": "桃園三結義-黑影直版-v1-提示.txt",
+    "sha256": "65e993e0ef946fbb242b573b6fb32abb6e25dbb56ecc42f6dcc22ab3a5d12281",
+    "status": "正式採用：兩款桃園結義先顯示插畫，按繼續再開始結義對話",
+    "date": "2026-12-08",
+    "generator": "內建 image_gen",
+    "storyScene": "桃園三結義",
+    "productionFile": "桃園結義插畫-v1.png",
+    "adoptedDate": "2026-12-08"
+  },
+  {
+    "name": "釋放黃巾將領・鬆綁直版",
+    "file": "釋放黃巾將領-鬆綁直版-v1.png",
+    "source": "C:/Users/user/.codex/generated_images/01a1953c-9d2a-7db2-aecd-7a0b2dcdabd0/exec-9aeaea7a-009a-4c6b-ba72-ec1f27f998bf.png",
+    "promptFile": "釋放黃巾將領-鬆綁直版-v1-提示.txt",
+    "sha256": "d13d37da4a9a285650bd3dfa1aa7f77db7fe41dc337e69f5151bd122e6cebc1d",
+    "date": "2026-12-08",
+    "status": "候選；供釋放張寶、張梁兩段共用，待確認，未接入劇情",
+    "generator": "內建 image_gen"
   }
 ]

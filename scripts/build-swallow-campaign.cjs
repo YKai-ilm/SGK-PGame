@@ -29,7 +29,7 @@ module.exports=async function(out){
  world=world.replace('<script src="三國大地圖預覽.js">',dependencies+'<script src="三國大地圖預覽.js">').replace('驛站與任務入口立即抵達','歸還計與任務入口立即抵達；縮地、煙遁可從行旅計策使用');fs.writeFileSync(path.join(out,'三國大地圖.html'),world);
  for(const name of ['三國大地圖預覽.css','三國大地圖預覽.js'])fs.copyFileSync(path.join(root,name),path.join(out,name));
  fs.copyFileSync(path.join(root,'三國大地圖-候選-v1.webp'),path.join(out,'三國大地圖-候選-v1.webp'));
- const images=['劉備家居室-v1.png','桃園村背景-無字牌-v1.png','桃源村東-v1.png','桃源村西-v1.png','村長家居室-v1.png','張飛家居室-v1.png','主城草地背景-v1.png','場景共用物件-v1.png'];
+ const images=['桃園結義插畫-v1.png','劉備家居室-v1.png','桃園村背景-無字牌-v1.png','桃源村東-v1.png','桃源村西-v1.png','村長家居室-v1.png','張飛家居室-v1.png','主城草地背景-v1.png','場景共用物件-v1.png'];
  for(const name of images)await sharp(path.join(root,name)).webp({quality:88,effort:5}).toFile(path.join(out,name.replace('.png','.webp')));
  await require('./build-swallow-xuzhou.cjs')(out);
  const yunlongScripts=['雲龍山探索.js','雲龍山劇情進度.js','雲龍山華陀對話.js','雲龍山救援.js','雲龍山遭遇.js'];

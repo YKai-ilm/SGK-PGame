@@ -32,3 +32,5 @@ StorySceneGuide.interiorNotes["縣衙"]=["小型城池與城鎮共用的縣衙�
 (()=>{const mountain=StorySceneGuide.places.find(p=>p.id==='雲龍山');if(mountain)mountain.guide+=' 三哥吞食亦已接入：攔路戰為三名4級山賊，撤退可重試；救援寶箱改為武將訓練經驗120與驛馬，留宿恢復存活隊員生命及計策值，保留鑽石2與青囊書（殘）獎勵。主頁新增成就頁，可補領已達成的成就及章節二級寶箱；進度與走防分開保存。';})();
 
 (()=>{const gate=StorySceneGuide.places.find(p=>p.id==='宛城城門');Object.assign(gate,{npc:'韓忠、城門守軍、安置百姓',guide:'正常首戰後，持勸降書先看插畫，再由韓忠開門投降，取得韓忠卡與500金幣；無書進入正常第二戰，追加已出場黃巾將領，勝利得兩件裝備與赤心丹5顆。未接委任才直接十倍強攻。',preview:'宛城討伐攻略.html'});const city=StorySceneGuide.places.find(p=>p.id==='宛城城內');city.guide='韓忠投降或攻城勝利回場後開放城內與八項設施；正常首戰勝利尚不開城。店鋪已有買賣與章節供貨，客棧、驛站、編輯所沿用各遊戲規則。';StorySceneGuide.places.push({id:'宛城勸降插畫',name:'宛城・韓忠開門投降',image:'宛城勸降插畫-v1.png',group:'黃巾烽火',status:'正式採用／兩款已接入',npc:'劉備、韓忠',desc:'黑影直版城門勸降插畫，沿用使用者確認版本。',guide:'正常首戰後持勸降書觸發；先顯示插畫，按繼續才接開門投降對話。',preview:'宛城討伐攻略.html'});})();
+
+StorySceneGuide.places.push({id:'桃園結義插畫',name:'桃園三結義・盟誓插畫',image:'桃園結義插畫-v1.png',group:'桃園起兵',status:'正式採用／兩款已接入',npc:'劉備、關羽、張飛',desc:'沿用確認的黑影直版桃花盟誓圖。',guide:'張飛家飲宴後點桃園，先顯示插畫；按繼續再開始結義對話。插畫本身不完成結義、不發獎；讀檔接續原進度。',preview:'桃園結義插畫-v1.png'});
