@@ -1,0 +1,91 @@
+'use strict';
+// 攻略專用提案。遊戲戰鬥程式不得引用此檔；未審閱項目不視為實裝規則。
+window.SwallowSkillGuide=(()=>{
+ const pct=n=>Math.round(n*100)+'%',clamp=(n,a,b)=>Math.min(b,Math.max(a,n));
+ const approved={
+  '劉備:0':{cost:40,target:'我方單人（可選自己）',duration:'立即',text:'恢復謀攻 ×120%＋輔助力 ×30%生命。只能治療存活者；全自動優先選生命比例最低的受傷友軍。'},
+  '劉備:1':{cost:40,target:'我方單人（可選自己）',duration:'2 回合',text:'提供輔助力 ×150%護盾。取消生命低於60%的限制，可提前保護；同源護盾不累加。'},
+  '關羽:0':{cost:80,target:'敵方單人',duration:'立即；流血 2 回合',text:'連斬三刀，依序造成物攻 ×60%、×80%、×120%的物理傷害，每刀分別計算防禦。第三刀必定暴擊，採武將當前暴擊傷害倍率；另有8%機率直接擊殺普通士兵。對將領不直接擊殺，同一8%判定成功時，第三刀的暴擊傷害再乘1.5。第三刀令存活目標流血2回合，每回合結束造成物攻 ×20%的物理傷害；同源流血不疊加，重複施放刷新持續時間。不附帶降速。'},
+  '關羽:1':{cost:40,target:'敵方單人',duration:'傷害立即；減速 2 回合',text:'造成物攻 ×100%的物理傷害，出手速度降低35%，持續2回合。同類減速取較強者，不相加。'},
+  '張飛:0':{cost:80,target:'敵方全體',duration:'傷害立即；震懾至下次行動',text:'各造成物攻 ×100%的物理傷害；每名存活敵人獨立判定30%機率受到震懾，失去下一次行動。'},
+  '張飛:1':{cost:40,target:'自身',duration:'2 回合',text:'主動施放，受到的物理、謀略傷害降低35%，持續2回合。不必先受擊。'}
+ };
+ function proposal(name,index,s){
+  const exact=approved[name+':'+index];if(exact)return {...exact,status:'已確認方向',mode:'主動',notes:[]};
+  const type=s.effect||s.id,r=s.ratio||1.2,d={cost:40,target:'敵方單人',duration:'立即',mode:'主動',status:'待審閱提案',text:'',notes:[]};
+  const damage=(kind,ratio)=>`${kind} ×${pct(ratio)}的${kind==='物攻'?'物理':'謀略'}傷害`;
+  const heal=ratio=>`謀攻 ×${pct(ratio)}＋輔助力 ×30%生命`;
+  const timed=()=>{d.duration='2 回合';};
+  switch(type){
+   case 'strike':case 'magicStrike':d.cost=r>=2?60:40;d.text='造成'+damage(type==='strike'?'物攻':'謀攻',clamp(r,1,2.5))+'。';break;
+   case 'cleave':d.cost=60;d.target='選定敵人所在一排';d.text='橫掃同排存活敵人，各造成'+damage('物攻',clamp(r*.7,.8,1.5))+'。不再計算道路長寬。';break;
+   case 'magicBlast':d.cost=70;d.target='選定敵人所在一排';d.text='各造成'+damage('謀攻',clamp(r*.75,.8,1.5))+'。';break;
+   case 'hybridStrike':d.cost=60;d.text='先造成'+damage('物攻',r)+'，目標存活時再造成'+damage('謀攻',s.magicRatio)+'；分別計算物防與謀防。';break;
+   case 'multiStrike':d.cost=r*s.hits>2.5?80:60;d.text=`對同一敵人連擊${s.hits}次，每次造成${damage('物攻',r)}，各次分別計算防禦；目標死亡便停止，不轉移剩餘連擊。`;break;
+   case 'dragonBurst':d.cost=90;d.target='敵方單人，波及其同排其他敵人';d.text='原地連刺7次，主目標每刺物攻 ×40%，同排其他敵人每刺物攻 ×10%物理傷害；主目標不重複承受波及傷害。每刺分別計算防禦，主目標死亡便停止。';break;
+   case 'volley':d.cost=90;d.text='連射3箭，依序造成物攻 ×80%、×100%、×130%物理傷害，每箭分別計算防禦。目標死亡時，尚未射出的箭改選生命比例最低的存活敵人。';break;
+   case 'cavalry':case 'familyCavalry':d.cost=80;d.target='選定敵人所在一排';d.duration='傷害立即；壓退 1 回合';d.text=`騎兵連衝${type==='cavalry'?3:s.hits}次，每次對同排敵人造成${damage('物攻',type==='cavalry'?.55:Math.min(r,.65))}。擊退改為壓退：目標下一回合排在未受壓退者之後行動，不改動軍陣格位。`;break;
+   case 'inheritedTriple':case 'familyTriple':d.cost=70;d.text=`對單一敵人連斬三刀，倍率依序為物攻 ×${s.hitRatios.map(pct).join('、×')}，各刀分別計算防禦；目標死亡便停止。第三刀有20%機率震懾，令目標失去下一次行動；取消道路擊退，不繼承青龍斬的必定暴擊與必殺。`;d.duration='傷害立即；可能震懾至下次行動';if(s.finalArmorDuration)d.text+='第三刀結算前降低目標物防10%，持續2回合。';if(s.finalSlowDuration)d.text+='第三刀令目標出手速度降低20%，持續2回合。';break;
+   case 'lingStrike':d.cost=60;d.text='連擊同一敵人2次，每次物攻 ×100%物理傷害；自身或同排友軍自上次本人行動後曾受到敵方直接傷害時，每次提高至 ×130%。目標死亡便停止。';break;
+   case 'lingGuard':d.target='我方另一人';d.duration='2 回合';d.text='為生命低於60%的另一名友軍提供施放者最大生命12%的護盾，持續2回合；同源不累加。';break;
+   case 'fire':d.cost=90;d.target='敵方全體';d.duration='傷害立即；燃燒 2 回合';d.text='隕石對敵方全體各造成謀攻 ×100%謀略傷害，並附加燃燒2回合。回合末扣除目標最大生命3%，每次最多為施放者謀攻 ×50%；不受防禦與增減傷影響，可由護盾吸收。同源燃燒不疊加，重複施放刷新。';break;
+   case 'slow':if(!s.effect){d.cost=60;d.target='敵方全體';d.text='不造成直接傷害，敵方全體出手速度降低30%。';}else{d.cost=60;d.target='選定敵人所在一排';d.text='各造成'+damage('謀攻',Math.min(r,1.1))+'，出手速度降低25%。';}timed();break;
+   case 'physicalSlow':d.text='造成'+damage('物攻',Math.min(r,1.7))+'，出手速度降低30%。';timed();break;
+   case 'weaken':case 'weakenArea':d.cost=type==='weakenArea'?70:40;d.target=type==='weakenArea'?'選定敵人所在一排':'敵方單人';d.text='造成'+damage('謀攻',type==='weakenArea'?Math.min(r,1):r)+'，出手速度降低35%。';timed();break;
+   case 'break':case 'areaBreak':{const area=type==='areaBreak'||!s.effect;d.cost=area?70:50;d.target=area?'選定敵人所在一排':'敵方單人';d.text=`先降低${area?'同排敵人':'目標'}謀防${area?'20':'25'}%，持續2回合，再造成${damage('謀攻',!s.effect?1:area?Math.min(r,1.1):Math.min(r,1.6))}。本招傷害受破防影響。`;timed();break;}
+   case 'stunBlast':case 'magicStunBlast':d.cost=80;d.target='選定敵人所在一排';d.duration='傷害立即；可能震懾至下次行動';d.text='各造成'+damage(type==='stunBlast'?'物攻':'謀攻',Math.min(r,1.2))+'，每名存活目標獨立判定35%機率震懾，失去下一次行動。';break;
+   case 'rootStrike':case 'physicalRoot':case 'rootArea':d.cost=type==='rootArea'?60:40;d.target=type==='rootArea'?'選定敵人所在一排':'敵方單人';d.duration='傷害立即；牽制 1 回合';d.text='造成'+damage(type==='physicalRoot'?'物攻':'謀攻',type==='rootArea'?Math.min(r,1):r)+'；定身改為牽制，目標下一回合排在未受牽制者之後行動，仍可正常施放原指令，不當作暈眩。';break;
+   case 'confuse':d.cost=70;d.duration='傷害立即；可能倒戈一次行動';d.text='造成'+damage('謀攻',Math.min(r,1))+'，50%機率倒戈：目標下一次行動改為對隨機一名其他存活敵人普通攻擊，之後恢復。敵方只剩一人時，改為失去該次行動。';break;
+   case 'chainBolt':d.cost=70;d.target=`敵方最多 ${s.hits} 人`;d.text=`先指定一名敵人造成${damage('謀攻',r)}，再依生命比例由低至高接力至其他敵人，最多${s.hits}人、不重複；每跳保留前一跳${pct(s.falloff)}傷害倍率，防禦各自計算。`;break;
+   case 'heal':case 'healSelf':case 'healArea':case 'chainHeal':case 'regenSupport':case 'regenArea':case 'cleanseHeal':case 'cleanseArea':{
+    const area=['healArea','regenArea','cleanseArea'].includes(type),chain=type==='chainHeal';
+    d.cost=area?70:chain?60:40;d.target=area?'我方全體存活者':chain?`我方最多 ${s.hits} 人`:type==='healSelf'?'自身':'我方單人（可選自己）';
+    d.text=type==='healSelf'&&s.threshold<1?`自身生命低於${pct(s.threshold)}時才可施放。`:'';
+    if(type.startsWith('cleanse'))d.text+='解除受益者震懾、牽制、壓退、減速與倒戈。';
+    d.text+='恢復'+heal(clamp(r,area?.35:.5,area?1:1.5))+'。';
+    if(chain)d.text+=`先選一名友軍，其餘依生命比例由低至高接力，最多${s.hits}人、不重複。`;
+    if(type.startsWith('regen'))d.duration='立即治療＋續療 2 回合';break;
+   }
+   case 'shield':case 'areaShield':case 'selfWard':d.cost=type==='areaShield'?70:40;d.target=type==='areaShield'?'我方全體存活者':type==='selfWard'?'自身':'我方單人（可選自己）';timed();d.text=`提供輔助力 ×${pct(clamp(r,type==='areaShield'?.5:1,type==='areaShield'?1:2))}護盾，持續2回合。手動施放取消原生命門檻，護盾取較高值、不累加。`;break;
+   case 'guard':case 'allyGuard':case 'guardArea':d.cost=type==='guardArea'?70:40;d.target=type==='guard'?'自身':type==='guardArea'?'我方全體存活者':'我方單人（可選自己）';timed();d.text=`改為主動施放，不必先受擊或低生命；受到的物理與謀略傷害降低${type==='guardArea'?20:35}%，持續2回合。`;break;
+   case 'hasteSupport':case 'hasteArea':d.cost=type==='hasteArea'?60:40;d.target=type==='hasteArea'?'我方全體存活者':'我方單人（可選自己）';timed();d.text='鼓舞受益者，原攻速加成轉為出手速度加成，不增加每回合行動次數。';break;
+   case 'cleanse':d.cost=30;d.target='我方單人（可選自己）';d.text='解除震懾、牽制、壓退、減速與倒戈。不恢復已失去的行動，不復活。';break;
+   case 'cleanseSelf':d.cost=30;d.target='自身';d.text='主動解除自身牽制、壓退、減速與倒戈；震懾中不能自行施放，須靠友軍解控。';break;
+   case 'counterStance':d.cost=50;d.target='自身';timed();d.text=`主動進入反擊架勢2回合，遭敵方直接傷害後，若仍存活且未受震懾，對攻擊者反擊${damage('物攻',r)}。每回合最多反擊1次；反擊不觸發反擊、不額外獲怒，沒有附加減傷。`;break;
+   case 'blockSelf':d.cost=40;d.target='自身';d.duration='2 回合或格擋用盡';d.text='主動架弓防禦，不必先受擊。';break;
+   case 'block':d.cost=0;d.mode='被動';d.target='自身';d.duration='本場累積，格擋最多 3 次';d.text='每完成3次普通攻擊行動獲得1次物理格擋，下次受到物理傷害降低75%，最多儲存3次。連擊與武技不增加此計數；不耗怒、不占行動，格擋與計數戰後清空。';break;
+   case 'focus':d.cost=0;d.mode='被動';d.target='自身對當前普通攻擊目標';d.duration='連續攻擊同一目標期間';d.text='連續普通攻擊同一敵人，每次令後續對該目標的普通攻擊傷害提高8%，最多40%。每次行動只累積一次；更換目標、使用非普通攻擊指令或戰鬥結束時重置。不耗怒、不占行動，不強化武技。';break;
+   default:throw Error('攻略缺少技能轉換：'+name+' '+s.name+' '+type);
+  }
+  const extra=[];
+  if(type==='familyCavalry'&&s.finalSlowDuration)extra.push('末次衝擊令存活目標出手速度降低20%，持續2回合。');
+  if(s.executeBonus)extra.push(`目標生命低於${pct(s.threshold)}時，傷害再乘${s.executeBonus}；這是殘血增傷，不是一擊必殺。`);
+  if(s.slowDuration)extra.push('命中的存活敵人出手速度降低20%，持續2回合。');
+  if(s.damageBuffDuration)extra.push('命中後自身物理與謀略傷害提高5%，持續2回合。');
+  if(s.armorBreakDuration)extra.push('傷害結算前令目標物防降低10%，持續2回合，本招亦受益。');
+  if(s.paralyzeDuration)extra.push('存活目標有25%機率受到震懾，失去下一次行動。');
+  if(s.controlledBonus)extra.push(`目標已受震懾、牽制、壓退、減速或倒戈時，傷害提高${pct(s.controlledBonus)}。`);
+  if(s.shieldedBonus)extra.push(`自身仍有護盾時，本招傷害提高${pct(s.shieldedBonus)}。`);
+  if(s.selfLowBonus)extra.push(`自身生命低於${pct(s.selfLowThreshold)}時，本招傷害提高${pct(s.selfLowBonus)}。`);
+  if(s.pushDistance)extra.push('擊退改為壓退：目標下一回合排在未受壓退者之後行動，不改軍陣位置。');
+  if(s.shieldDispel)extra.push(`傷害前移除目標當前護盾${pct(s.shieldDispel)}，不直接扣生命。`);
+  if(s.lifesteal)extra.push(`本招實際扣除敵軍生命的${pct(s.lifesteal)}轉為自療，單次施放最多恢復自身最大生命5%。`);
+  if(s.weakenPower)extra.push(`目標造成的傷害降低${pct(s.weakenPower)}，持續2回合。`);
+  if(s.emergencyBonus)extra.push(`受治療者生命低於${pct(s.emergencyThreshold)}時，本次治療提高${pct(s.emergencyBonus)}。`);
+  if(s.regenRatio)extra.push(`另有續療2回合：每回合末恢復謀攻 ×${pct(s.regenRatio)}＋輔助力 ×10%生命；同類取強者，不增加跳數。`);
+  if(s.grantHaste)extra.push(`受益者出手速度提高${pct(s.grantHaste)}，持續2回合，不增加行動次數。`);
+  if(s.grantDamage)extra.push('受益者造成的傷害提高5%，持續2回合。');
+  if(s.grantShield)extra.push(`自身另獲輔助力 ×${pct(s.grantShield)}護盾，持續2回合，取高不累加。`);
+  if(s.grantBlocks)extra.push(`受益者取得${s.grantBlocks}次物理格擋，每次物理傷害降低75%；持續2回合或次數用盡，重複施放取較高剩餘次數，不累加。`);
+  if(s.cleanseSupport)extra.push('同時解除受益者震懾、牽制、壓退、減速與倒戈。');
+  d.text+=extra.join('');if(extra.length)d.duration+='；附加效果依下文';
+  if(s.targetMode)d.notes.push('全自動優先目標：'+({weak:'生命比例最低的敵人',controlled:'已受控制的敵人',shielded:'護盾最多的敵人'}[s.targetMode]||s.targetMode)+'；手動仍可自由指定合法目標。');
+  if(d.cost<80&&extra.length>=2&&d.mode==='主動')d.cost=Math.min(80,d.cost+10);
+  d.notes.push('回合制改寫為審閱提案；保留原特色，但尚未經實戰平衡驗證。');
+  return d;
+ }
+ const entries=OFFICER_PROPOSAL.entries.filter(p=>!p.holdingOnly).map(p=>{
+  const roster=TestRoster[p.name];return {name:p.name,faction:p.faction,quality:roster.quality,role:p.role,aliases:p.aliases||[],skills:roster.skills.map((s,i)=>({name:s.name,slot:i+1,source:{text:s.desc,cooldownSeconds:s.cd},...proposal(p.name,i,s)}))};
+ });
+ return {version:1,updated:'2026-12-08',implemented:false,entries};
+})();
