@@ -73,7 +73,18 @@
     "promptFile": "釋放黃巾將領-鬆綁直版-v1-提示.txt",
     "sha256": "d13d37da4a9a285650bd3dfa1aa7f77db7fe41dc337e69f5151bd122e6cebc1d",
     "date": "2026-12-08",
-    "status": "候選；供釋放張寶、張梁兩段共用，待確認，未接入劇情",
-    "generator": "內建 image_gen"
+    "status": "正式採用：兩款釋放張寶、張梁時先鬆綁插畫，再接放人對話",
+    "generator": "內建 image_gen",
+    "productionFile": "黃巾將領鬆綁插畫-v1.png"
+  },
+  {
+    "name": "儒將囚車押送・直版",
+    "file": "儒將囚車押送-直版-v1.png",
+    "source": "C:/Users/user/.codex/generated_images/01a1953c-9d2a-7db2-aecd-7a0b2dcdabd0/exec-3b5b1461-4b99-4d10-9354-ea22ce9082dc.png",
+    "promptFile": "儒將囚車押送-直版-v1-提示.txt",
+    "sha256": "3811bb94510a7ec41c54eec609f8390a16ee936296d8c44ffbb5249e6176a959",
+    "date": "2026-12-08",
+    "generator": "內建 image_gen",
+    "status": "囚車押送候選；供盧植被囚與後續同類劇情沿用，待確認，未接入遊戲"
   }
 ]

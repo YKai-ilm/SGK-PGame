@@ -5,3 +5,5 @@ const mountain=fs.readFileSync('dist/swallow/雲龍山遭遇.js','utf8');assert(
 console.log('PASS mountain offline package, isolated save keys, battle entry and achievement page');
 
 assert(m.assets.some(a=>a.file==='桃園結義插畫-v1.webp'));assert(JSON.parse(fs.readFileSync('dist/offline-manifest.json')).assets.some(a=>a.file==='桃園結義插畫-v1.webp'&&a.pack==='taoyuan'));
+
+assert(m.assets.some(a=>a.file==='黃巾將領鬆綁插畫-v1.webp'));assert(m.assets.some(a=>a.file==='黃巾釋放插畫.js'));assert(JSON.parse(fs.readFileSync('dist/offline-manifest.json')).assets.some(a=>a.file==='黃巾將領鬆綁插畫-v1.webp'&&a.pack==='yellow-turban'));
