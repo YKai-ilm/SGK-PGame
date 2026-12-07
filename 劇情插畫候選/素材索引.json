@@ -85,6 +85,18 @@
     "sha256": "3811bb94510a7ec41c54eec609f8390a16ee936296d8c44ffbb5249e6176a959",
     "date": "2026-12-08",
     "generator": "內建 image_gen",
-    "status": "囚車押送候選；供盧植被囚與後續同類劇情沿用，待確認，未接入遊戲"
+    "status": "正式採用：兩款盧植被囚先囚車圖，再接原對話；其他類似場景可沿用",
+    "productionFile": "盧植囚車插畫-v1.png",
+    "adoptedDate": "2026-12-08"
+  },
+  {
+    "name": "張角召喚天雷・黑影直版",
+    "file": "張角召喚天雷-黑影直版-v1.png",
+    "source": "C:/Users/user/.codex/generated_images/01a1953c-9d2a-7db2-aecd-7a0b2dcdabd0/exec-669b3a47-7446-425a-a309-636a5095b9f5.png",
+    "promptFile": "張角召喚天雷-黑影直版-v1-提示.txt",
+    "sha256": "a2c135faec239589e18994d8d134330dd1eeff1aa62966a95655177de902cc86",
+    "date": "2026-12-08",
+    "generator": "內建 image_gen",
+    "status": "待確認；人物以黑影呈現，未接入劇情"
   }
 ]

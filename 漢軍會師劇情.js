@@ -23,6 +23,20 @@ window.HanQuestUI=(()=>{
   if(name==='南陽軍前'){if(window.ThreeZhangQuest?.progress().ordered)points.push(['前往廣宗軍前',25,18,()=>travel('廣宗軍前')]);points.push(point('朱儁',40,43,'hanNanyang'),point('斥候',71,53,'hanNanyang'),point('軍需吏',28,73,'hanSouthSupply'));if(p.completed)points.push(point(window.WanQuest?.progress().ordered?'前往宛城':'宛城軍情',51,16,'hanWancheng'));}
   points.push(['離開',50,93,()=>name==='廣宗外圍'?travel('盧植軍營'):['長社側翼','驛道探訊'].includes(name)?travel('長社營地'):name==='長社營地'?travel('長社'):name==='南陽軍前'?api.menu('離開南陽軍前','請選擇去向。',[['返回徐州城',leave],['任務：前往長社',()=>travel('長社')],['留下',()=>{}]]):destinations()]);return {image,points};
  }
+ function escort(){
+  if(api.state.active?.action==='han:escortHeard'){if(!showEscortArt())document.getElementById('resume').click();return;}
+  if(api.state.flags.luPrisonArtSeen){talk('escort','escortHeard');return;}
+  api.state.active={lines:HanCampaignLines.escort,index:0,action:'han:escortHeard',recorded:[],artPending:true};api.save();showEscortArt();
+ }
+ function showEscortArt(){
+  if(api.state.active?.action!=='han:escortHeard'||!api.state.active.artPending)return false;
+  if(document.getElementById('luPrisonArt'))return true;
+  document.getElementById('dialogue').hidden=true;document.getElementById('resume').hidden=true;api.setBusy(true);
+  const d=document.createElement('dialog');d.id='luPrisonArt';d.setAttribute('aria-label','盧植被囚・囚車押送');d.style.cssText='padding:0;border:1px solid #7b6a4c;background:#171812;width:min(94vw,450px);max-width:94vw;max-height:94dvh;overflow:hidden';
+  const img=document.createElement('img');img.src='盧植囚車插畫-v1.png';img.alt='盧植坐於木製囚車內，由軍士沿驛道押送';img.style.cssText='display:block;width:100%;height:78dvh;object-fit:contain';
+  const b=document.createElement('button');b.textContent='繼續';b.style.cssText='display:block;margin:8px auto;min-height:42px;width:70%';b.onclick=()=>{try{api.state.active.artPending=false;api.state.flags.luPrisonArtSeen=true;api.save();d.close();d.remove();api.setBusy(false);talk('escort','escortHeard');}catch(e){api.notice('進度尚未保存，請重試。');}};
+  d.oncancel=e=>e.preventDefault();d.append(img,b);document.body.append(d);d.showModal();b.focus();return true;
+ }
  function choices(kind){api.menu(kind==='relief'?'守口接應':'長社解圍',kind==='relief'?'守住接應口，共四波。盧植於第二波前抵達。':'守住側翼，共六波。朱儁先行支援，皇甫嵩於第四波前抵達。',[['開始作戰',()=>start(kind)],['稍作準備',()=>{}]]);}
  async function start(kind){if(busy||window.SceneTest?.holdNavigation('漢軍會師戰鬥：'+kind))return;busy=true;api.setBusy(true);const fade=document.getElementById('fade');try{const run=HanQuest.begin(kind),b=document.createElement('button');b.className='hotspot scene-sign sign-common';b.dataset.name='漢軍戰前敵卡';b.textContent=kind==='relief'?'截路黃巾':'黃巾前隊';b.style.cssText='left:50%;top:30%;width:18%';document.getElementById('hotspots').append(b);await wait(900);fade.classList.add('busy');fade.style.opacity='1';await wait(1400);api.state.active=null;api.save();location.href='戰場直版.html?hanBattle='+kind+'&run='+encodeURIComponent(run)+'&returnTo='+encodeURIComponent('漢軍會師.html');}catch(e){api.notice(e.message);}finally{busy=false;api.setBusy(false);fade.classList.remove('busy');fade.style.opacity='0';}}
  function npc(id){
@@ -47,7 +61,7 @@ window.HanQuestUI=(()=>{
    case 'hanSupply':if(!p.zhuHeard)say('軍需吏','先聽將軍分派守備，才可領取這次補給。');else if(p.fireReported)say('軍需吏','戰後配發的硬皮甲已放在箱中，尚未領取的可自行取用。');else talk('supply');break;
    case 'hanFire':if(p.fireShown)say('朱儁',p.fireReported?'此處已交留守軍士照應，後續軍令回營再議。':'側路已通，去向皇甫將軍回報。');else if(p.fireBriefed)choices('fire');else talk('fire','fireBriefed');break;
    case 'hanFireReport':if(!p.fireReported)talk('fireReport','fireReported');else say('皇甫嵩','傷者已收治，回營整軍，再探問北路消息。');break;
-   case 'hanEscort':case 'hanEscortGuard':if(!p.escortHeard)talk('escort','escortHeard');break;
+   case 'hanEscort':case 'hanEscortGuard':if(!p.escortHeard)escort();break;
    case 'hanGone':say('劉備','先生已遠去。回營向朱將軍稟明此事，聽候軍令。');break;
    case 'hanNanyang':if(!p.completed)talk('nanyang','completed');else say('朱儁','宛城城堅，先查清城內外消息，攻城與勸降之策尚待商議。');break;
    case 'hanSouthSupply':say('軍需吏','遠行辛苦，若需住宿與補給，可由行程返回徐州整備。');break;
@@ -58,5 +72,5 @@ window.HanQuestUI=(()=>{
  function pending(){const p=q();return p.reliefWon&&!p.reliefShown||p.fireWon&&!p.fireShown;}
  async function arrival(){if(!pending())return;busy=true;api.setBusy(true);const kind=q().reliefWon&&!q().reliefShown?'relief':'fire';try{api.state.scene=kind==='relief'?'廣宗外圍':'長社側翼';api.state.active=null;api.save();api.render();const name=kind==='relief'?'截路黃巾':'黃巾前隊',el=document.querySelector('[data-name="'+name+'"]');await wait(400);if(el)await el.animate([{opacity:1},{opacity:0,transform:'translate(30px,-70px)'}],{duration:1200,fill:'forwards'}).finished;HanQuest.advance(kind+'Shown');api.render();say('劉備',kind==='relief'?'車隊已安全入營，但廣宗城仍在張梁手中。先回營向盧中郎將覆命。':'賊軍已退，先向皇甫將軍回報，再安置傷者。');}finally{busy=false;api.setBusy(false);}}
  function decorate(){if(api.state.scene==='長社側翼'&&q().fireShown){const smoke=document.createElement('div');smoke.setAttribute('aria-hidden','true');smoke.style.cssText='position:absolute;left:58%;top:3%;width:32%;height:12%;pointer-events:none;background:radial-gradient(ellipse at 50% 80%,#9d5b2877,transparent 48%),radial-gradient(ellipse at 50% 40%,#55544466,transparent 65%);filter:blur(5px)';document.getElementById('hotspots').append(smoke);}if(api.state.scene!=='長社營地')return;const p=q();for(const [id,gate,x,y,label,cls]of [['medicine','zhuHeard',32,80,'軍需行囊','travel-bag'],['armor','fireReported',29,61,'配發防具箱','treasure']]){if(!p[gate]||id==='medicine'&&p.loot?.[id])continue;const b=document.createElement('button');b.className='hotspot '+cls+(p.loot?.[id]?' opened':'');b.style.cssText='left:'+x+'%;top:'+y+'%';b.dataset.hanLoot=id;b.setAttribute('aria-label',label+(p.loot?.[id]?'（已領取）':''));b.onclick=()=>{try{const ok=HanQuest.collect(id);api.render();api.notice(ok?(id==='medicine'?'取得解毒散1份。':'取得硬皮甲1件，已放入裝備背包。'):'箱內已經空了。');}catch(e){api.notice('尚未領取：'+e.message);}};document.getElementById('hotspots').append(b);}}
- return {install:c=>{api=c;},scene,npc,finish,pending,arrival,decorate,enter};
+ return {showEscortArt,install:c=>{api=c;},scene,npc,finish,pending,arrival,decorate,enter};
 })();

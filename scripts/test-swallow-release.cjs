@@ -7,3 +7,5 @@ console.log('PASS mountain offline package, isolated save keys, battle entry and
 assert(m.assets.some(a=>a.file==='桃園結義插畫-v1.webp'));assert(JSON.parse(fs.readFileSync('dist/offline-manifest.json')).assets.some(a=>a.file==='桃園結義插畫-v1.webp'&&a.pack==='taoyuan'));
 
 assert(m.assets.some(a=>a.file==='黃巾將領鬆綁插畫-v1.webp'));assert(m.assets.some(a=>a.file==='黃巾釋放插畫.js'));assert(JSON.parse(fs.readFileSync('dist/offline-manifest.json')).assets.some(a=>a.file==='黃巾將領鬆綁插畫-v1.webp'&&a.pack==='yellow-turban'));
+
+assert(m.assets.some(a=>a.file==='盧植囚車插畫-v1.webp'));assert(JSON.parse(fs.readFileSync('dist/offline-manifest.json')).assets.some(a=>a.file==='盧植囚車插畫-v1.webp'&&a.pack==='yellow-turban'));
