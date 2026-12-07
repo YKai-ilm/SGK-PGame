@@ -49,7 +49,7 @@ window.ProgressRewards=(()=>{
 ['4-2','接應先鋒','sub',!!s.storyEvents?.dongRelief?.completed,'接應先鋒後與孫堅交接，再回聯軍營地向軍需吏覆命。'],
 ['4-1','檄文再起','sub',!!s.storyEvents?.dongCoalition?.completed,'黃巾覆命後找陶謙領令，陳留登記，再依序拜會公孫瓚、曹操、袁紹。'],
 ['3','黃巾烽火','main',!!s.storyEvents?.threeZhang?.chapterCompleted,'完成討伐三張後，回徐州向陶謙完整回報。'],
-['3-2','宛城討伐','sub',!!s.storyEvents?.wancheng?.completed,'擊退韓忠後安置百姓，再向朱儁完整覆命。'],
+['3-2','宛城討伐','sub',!!s.storyEvents?.wancheng?.completed,'韓忠投降或攻城獲勝後安置百姓，再向朱儁完整覆命。'],
 ['han-campaign','漢軍會師','sub',!!s.storyEvents?.hanCampaign?.completed,'奉盧植之命前往長社，完成接應與解圍，送別盧植後隨朱儁南下聽取軍情。'],
 ['3-1','初戰黃巾','sub',!!s.storyEvents?.yellowOpening?.completed,'擊退鄧茂、程遠志，向前線軍吏交代，再回徐州向陶謙完成回報。']
   ];

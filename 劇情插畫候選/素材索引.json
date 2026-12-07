@@ -1,0 +1,56 @@
+[
+  {
+    "name": "關羽斬華雄・黑影橫版",
+    "file": "關羽斬華雄-黑影橫版-v1.png",
+    "source": "C:/Users/user/.codex/generated_images/01a1953c-9d2a-7db2-aecd-7a0b2dcdabd0/exec-f191c0ef-cbf6-4a01-bb43-dc749ab3a827.png",
+    "sha256": "28b53b44bc330a95ef33df217da0ad194ec81330ed18abd4d3df6062c403f037",
+    "status": "使用者要求保留，未採用；未來走防橫版候選",
+    "date": "2026-12-07",
+    "prompt": "關羽斬華雄，橫向電影構圖，騎馬雙將黑影，長鬚與青龍偃月刀，寫實水墨、逆光、塵霧、淡赭宣紙，無字無血腥。"
+  },
+  {
+    "name": "關羽斬華雄・黑影直版",
+    "file": "關羽斬華雄-黑影直版-v1.png",
+    "source": "C:/Users/user/.codex/generated_images/01a1953c-9d2a-7db2-aecd-7a0b2dcdabd0/exec-f770c3ef-73f1-4cbc-aa9a-1ee9442dffb7.png",
+    "sha256": "785fde54b9884a504d8ac058d8fd81ae30c92b1fac417518c10cd97b282f178b",
+    "date": "2026-12-07",
+    "status": "手機直版構圖預覽，待確認，未接入遊戲",
+    "prompt": "9:16手機直版，關羽斬華雄。重畫縱向前後景構圖：關羽與戰馬近景左下，華雄敗退中遠景右上；長柄偃月刀貫穿對角線、刀尖完整。兩將黑影剪影、寫實水墨、淡赭宣紙、逆光日輪與塵霧，無文字無血腥。"
+  },
+  {
+    "name": "關羽斬華雄・直版近身斬擊第二版",
+    "file": "關羽斬華雄-黑影直版-v2.png",
+    "source": "C:/Users/user/.codex/generated_images/01a1953c-9d2a-7db2-aecd-7a0b2dcdabd0/exec-f7fdaa83-2d06-43b1-a5c9-93e841dd2dbf.png",
+    "reference": "關羽斬華雄-黑影直版-v1.png",
+    "promptFile": "關羽斬華雄-黑影直版-v2-提示.txt",
+    "sha256": "44d4fac23ddb92fa8f04c11ba34737f5e048bd85ef0415d827a1e587bff9ff77",
+    "status": "待使用者確認；保留前版，未接入遊戲",
+    "date": "2026-12-07"
+  },
+  {
+    "name": "關羽斬華雄・直版第三版黑影與青龍刀",
+    "file": "關羽斬華雄-黑影直版-v3.png",
+    "source": "C:/Users/user/.codex/generated_images/01a1953c-9d2a-7db2-aecd-7a0b2dcdabd0/exec-cb7c4a74-4914-4de7-a216-9f78736849f0.png",
+    "reference": "關羽斬華雄-黑影直版-v2.png",
+    "promptFile": "關羽斬華雄-黑影直版-v3-提示.txt",
+    "sha256": "71ca6cb9ea943da4db27817a0c7a3db2835a8344d608842f44345eb92f2ce62f",
+    "status": "使用者正式採用；指定關羽溫酒斬華雄直版劇情，待該段劇情接入",
+    "date": "2026-12-07",
+    "adoptedDate": "2026-12-07",
+    "storyScene": "關羽溫酒斬華雄",
+    "orientation": "portrait",
+    "reuseRule": "之後製作該劇情直接沿用本圖，不擅自重畫或覆寫；其他版本保留。"
+  },
+  {
+    "name": "城門勸降韓忠・黑影直版",
+    "file": "城門勸降韓忠-黑影直版-v1.png",
+    "source": "C:/Users/user/.codex/generated_images/01a1953c-9d2a-7db2-aecd-7a0b2dcdabd0/exec-5b816302-0153-48e0-a4aa-b7aee01b8c9f.png",
+    "reference": "關羽斬華雄-黑影直版-v3.png（僅畫風參考）",
+    "promptFile": "城門勸降韓忠-黑影直版-v1-提示.txt",
+    "storyScene": "宛城・勸降韓忠",
+    "sha256": "bc9873e29b819e34714ee7dcb653b892dd6d1c7bab72d08613dd2972b5e271f7",
+    "status": "正式採用：宛城首戰勝利後持勸降書，先插畫再韓忠開門投降對話；兩款共用",
+    "date": "2026-12-07",
+    "productionFile": "宛城勸降插畫-v1.png"
+  }
+]
