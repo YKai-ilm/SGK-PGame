@@ -158,3 +158,14 @@ body:has(#battle:not([hidden])) main{height:100svh;min-height:640px}
 @media(max-height:740px){#battle:not([hidden]) #battleLog{height:36px;min-height:36px;flex-basis:36px}}
 
 .qingnangSupport{flex:0 0 auto;white-space:nowrap;font:inherit;min-height:24px;padding:2px 5px;border-radius:5px}.qingnangSupport:enabled{color:#375d46}
+
+/* Keep automatic combat centered in the reserved second command row. */
+#battle #roundControls{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+#roundControls #previousOrder{grid-column:1}#roundControls #orderCount{grid-column:2;margin:0;font-size:11px}
+#roundControls #nextOrder{grid-column:5}#roundControls #executeRound{grid-column:6}
+#battle #autoCommand{grid-column:1;grid-row:4;justify-self:center;align-self:start;margin-top:7px;width:calc((100% - 20px)/6);height:32px;padding:2px 0;font-size:12px;line-height:14px;white-space:nowrap;z-index:1}
+#autoCommand.selected{background:#355b49;color:#fff}#autoCommand .cancelAction{font-size:9px;line-height:11px;color:inherit}
+@media(max-width:360px){#roundControls button{font-size:10px;padding:6px 1px}#roundControls #orderCount{font-size:10px}}
+
+#battle #commands button{height:38px;padding:8px 0}#battle #commands button.selected{padding:2px 0}
+#battle:not([hidden]){grid-template-rows:auto minmax(450px,1fr) 48px 41px auto auto}
