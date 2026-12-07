@@ -32,6 +32,19 @@ module.exports=async function(out){
  const images=['劉備家居室-v1.png','桃園村背景-無字牌-v1.png','桃源村東-v1.png','桃源村西-v1.png','村長家居室-v1.png','張飛家居室-v1.png','主城草地背景-v1.png','場景共用物件-v1.png'];
  for(const name of images)await sharp(path.join(root,name)).webp({quality:88,effort:5}).toFile(path.join(out,name.replace('.png','.webp')));
  await require('./build-swallow-xuzhou.cjs')(out);
+ const yunlongScripts=['雲龍山探索.js','雲龍山劇情進度.js','雲龍山華陀對話.js','雲龍山救援.js','雲龍山遭遇.js'];
+ for(const name of yunlongScripts){let text=fs.readFileSync(path.join(root,name),'utf8').replaceAll('three-kingdoms-','sgk-swallow-').replaceAll("'yunlong-return-scroll'","'sgk-swallow-yunlong-return-scroll'");
+  if(name==='雲龍山遭遇.js')text=text.replace(/if\(!window\.SceneTest\?\.holdNavigation\('戰場直版\.html[^\n]+(?=},2000\);)/, "try{if(!FiveVFiveGame.read().battle)FiveVFiveGame.beginYunlong();else if(!FiveVFiveGame.read().battle.yunlong)throw Error('請先結束目前戰鬥');location.href='index.html?campaign=1';}catch(e){waiting=false;note(e.message);} ").replace('字卡經驗書（120經驗）','武將訓練經驗（120）');
+  if(name==='雲龍山救援.js')text=text.replace('s.storyItems.letterXPBook120=(s.storyItems.letterXPBook120||0)+1;','s.chests??={};s.chests.story??={};s.chests.story.trainingXP=(s.chests.story.trainingXP||0)+120;');
+  if(name==='雲龍山遭遇.js'&&!text.includes('FiveVFiveGame.beginYunlong()'))throw Error('雲龍山攔路戰入口未轉換');
+  fs.writeFileSync(path.join(out,name),text);
+ }
+ let yunlong=fs.readFileSync(path.join(root,'雲龍山場景預覽.html'),'utf8').replace(/<script\b[^>]*src="(?:行旅等待|行旅等待介面|場景測試設定|場景重測|背景音樂)\.js"[^>]*><\/script>/g,'').replace(/<a href="(?:場景重測|行旅手冊)\.html[^\"]*">[^<]+<\/a>/g,'').replace('第四版已採用・上下滑動查看','華陀初現・上下滑動探索').replace('雲龍山縱向場景-v4.png','雲龍山縱向場景-v4.webp');
+ const yunlongDeps=['shared/grain-route.js','人物評定草案.js','武將品質草案.js','測試角色.js','武將戰鬥能力資料.js','武將戰鬥換算.js','武將裝備.js','裝備戰鬥.js','武將升星需求資料.js','軍師計策值.js','吞食養成.js','吞食驛路資料.js','game.js','村東場景資料.js','吞食銜接.js'];
+ yunlong=yunlong.replace('<script src="雲龍山探索.js">','<script>window.SWALLOW_CAMPAIGN=true;</script>'+yunlongDeps.map(n=>'<script src="'+n+'"></script>').join('')+'<script src="雲龍山探索.js">');
+ fs.writeFileSync(path.join(out,'雲龍山場景預覽.html'),yunlong);
+ fs.copyFileSync(path.join(root,'行囊袋.svg'),path.join(out,'行囊袋.svg'));
+ await sharp(path.join(root,'雲龍山縱向場景-v4.png')).webp({quality:88,effort:5}).toFile(path.join(out,'雲龍山縱向場景-v4.webp'));
  fs.copyFileSync(path.join(root,'背景音樂.js'),path.join(out,'背景音樂.js'));
  fs.mkdirSync(path.join(out,'音樂'),{recursive:true});
  for(const name of ['主頁.mp3','劇情.mp3','戰鬥.mp3'])fs.copyFileSync(path.join(root,'音樂',name),path.join(out,'音樂',name));

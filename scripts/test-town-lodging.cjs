@@ -5,6 +5,11 @@ const c={window:null,crypto:{randomUUID:()=>String(++n)},Event:class{},dispatchE
 for(const f of ['共用錢包.js','城鎮住宿.js'])vm.runInContext(fs.readFileSync(f,'utf8'),c);
 const L=c.TownLodging,profile=()=>JSON.parse(data.get(key)),seed=(coins=100)=>{data.set(key,JSON.stringify({storyFaction:'蜀',teams:{'story:蜀':{slots:['甲','乙',null,null,null,'軍師','玩家']},battle:{slots:['丙']}},rewards:{wallet:{coins,diamonds:3}},storyMorale:{value:30,settled:{battle:1}}}));data.set(cityKey,JSON.stringify({flags:{}}));};
 (async()=>{
+ seed();data.set(cityKey,JSON.stringify({flags:{steward:true}}));
+ assert.equal(L.quote('changshe').total,30);
+ assert.equal(L.quote('changshe',{}).total,20);
+ const changshe=await L.begin(30,'changshe');assert.equal(changshe.city,'changshe');assert.equal(changshe.free,false);assert.equal(profile().rewards.wallet.coins,70);assert.equal(profile().townLodging.xuzhouFreeUsed,undefined);
+ await L.complete(changshe.id);assert.equal(profile().storyMorale.value,100);assert.equal(JSON.parse(data.get(cityKey)).flags.slept,undefined);
  for(let count=0;count<=7;count++)assert.equal(L.quote('xuzhou',{teams:{'story:蜀':{slots:Array.from({length:count},(_,i)=>String(i))}}}).total,20+count*2);
  assert.equal(L.quote('xuzhou',{teams:{'story:蜀':{slots:['甲','甲',null]}}}).total,22);
  seed();assert.equal(L.quote().total,28);await assert.rejects(L.begin(20));assert.equal(profile().rewards.wallet.coins,100);

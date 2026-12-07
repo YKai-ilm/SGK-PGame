@@ -58,7 +58,7 @@ console.log('PASS chapter-specific current-only stock, city coverage, four-type 
 // Exercise the actual travel adapters, not a hand-picked list of complementary cities.
 for(const swallow of [false,true]){
  const saves=new Map(),key=(swallow?'sgk-swallow-':'three-kingdoms-')+'interface-preview-v1';let events={};
- const c={SWALLOW_CAMPAIGN:swallow,localStorage:{getItem:k=>saves.get(k)||null,setItem:(k,v)=>saves.set(k,v)},location:{replace(){}},FiveVFiveGame:{read:()=>({}),worldCurrent:()=> '徐州'},SwallowCampaign:{syncParty(){}},GrainQuest:{},YellowQuest:{},HanQuest:{progress:()=>events.hanCampaign||{}},WanQuest:{progress:()=>events.wancheng||{}},ThreeZhangQuest:{progress:()=>events.threeZhang||{}},ThreeLordsQuest:{}};c.window=c;vm.createContext(c);
+ const c={SWALLOW_CAMPAIGN:swallow,localStorage:{getItem:k=>saves.get(k)||null,setItem:(k,v)=>saves.set(k,v)},location:{replace(){}},FiveVFiveGame:{read:()=>({}),worldCurrent:()=> '徐州'},SwallowCampaign:{syncParty(){}},YunlongRescue:{stay:()=>false},GrainQuest:{},YellowQuest:{},HanQuest:{progress:()=>events.hanCampaign||{}},WanQuest:{progress:()=>events.wancheng||{}},ThreeZhangQuest:{progress:()=>events.threeZhang||{}},ThreeLordsQuest:{}};c.window=c;vm.createContext(c);
  for(const f of ['武將裝備.js','城鎮道具店.js',swallow?'variants/five-v-five/吞食徐州.js':'大地圖通行.js'])vm.runInContext(fs.readFileSync(f,'utf8'),c,{filename:f});
  const cityIds={徐州:'xuzhou',長社:'changshe',宛城:'wancheng',廣宗:'guangzong',下曲陽:'xiaquyang',陳留:'chenliu'},shop=c.TownItemShop;
  if(!swallow){for(const town of c.WorldTravel.fareNetwork().towns.filter(t=>!t.transitOnly&&t.name!=='桃源村'))assert(cityIds[town.name]&&shop.cityWeapons[cityIds[town.name]],'新增場景城市須配置商店與章節供貨測試：'+town.name);}
