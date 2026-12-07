@@ -10,6 +10,7 @@ window.SwallowGrowth=(()=>{
   if(s.battle&&!s.battle.outcome)return;
   const saved=profile().equipment?.story;s.equipment??={};s.equipment.story??={items:[],loadouts:{}};const inventory=s.equipment.story;
   for(const item of saved?.items||[])if(!inventory.items.some(i=>i.id===item.id))inventory.items.push({...item});
+  for(const item of inventory.items)if(item.effect==='qingnangRemnant'||item.name==='青囊書（殘）')item.description=FiveVFiveGame.qingnangDescription;
   if(!s.equipmentImported){inventory.loadouts=JSON.parse(JSON.stringify(saved?.loadouts||{}));s.equipmentImported=true;}
   s.reserves??={};window.SwallowRoster?.syncPlayer(s);window.SwallowRoster?.reconcile(s);
   if(s.formationCells?.length!==s.party.length)delete s.formationCells;
@@ -32,3 +33,6 @@ window.SwallowGrowth=(()=>{
  function saveArmy(cells,roles,formation,gates={}){if(window.SwallowRoster&&!SwallowRoster.canEdit())throw Error('請前往編輯所調整軍陣');const g=FiveVFiveGame,s=g.read();if(s.battle)throw Error('請先離開戰鬥再整備');if(cells.length!==15)throw Error('布陣盤須為三排五格');const f=g.formations[formation];if(!f)throw Error('陣型不存在');if(formation!=='free'&&cells.some((name,i)=>name&&!f.rows.some((r,n)=>r*5+f.columns[n]-1===i)))throw Error('請使用指定陣位，或切換自由擺設');if(formation==='bagua'&&cells.filter(Boolean).length===5&&(!cells[gates.life]||!cells[gates.death]||gates.life===gates.death))throw Error('請指定不同的生門與死門武將');const fighters=cells.filter(Boolean),all=[...fighters,roles.strategist,roles.quartermaster].filter(Boolean),owned=names(s);if(!fighters.length||fighters.length>5)throw Error('一般隊伍請配置1至5名武將');if(new Set(all).size!==all.length)throw Error('同名武將只能配置一個位置');window.SwallowRoster?.validate(cells,roles);for(const n of all)if(!owned.includes(n)||person(n)?.holdingOnly||window.SwallowRoster&&!SwallowRoster.eligible(n))throw Error('只能配置已持有的參戰武將');if(roles.strategist&&!StrategyPoints.canAppoint(roles.strategist))throw Error('軍師需智力65以上');const units=new Map([...Object.values(s.reserves||{}),...s.party].map(u=>[u.name,u]));s.reserves=Object.fromEntries([...units].filter(([name])=>!fighters.includes(name)));s.party=fighters.map(n=>units.get(n));s.support={...roles};s.formation=formation;s.formationGates={...gates};s.formationOrder=s.party.map((_,i)=>i);s.formationCells=cells.map((name,i)=>name?i:null).filter(i=>i!==null);s.spMax=support(s).total;s.sp=Math.min(s.sp,s.spMax);s.armyConfigured=true;sync(s);localStorage.setItem(g.key,JSON.stringify(s));}
  return {sync,stats,record,names,equipmentState,train,star,equip,support,strategyBreakdown,saveArmy};
 })();
+
+// Swallow-only presentation adapter; the shared defense equipment definitions stay unchanged.
+if(window.EquipmentSystem){const original=EquipmentSystem.effectText;EquipmentSystem.effectText=(item,hero)=>item&&(item.effect==='qingnangRemnant'||item.name==='青囊書（殘）')?FiveVFiveGame.qingnangDescription:original(item,hero);}

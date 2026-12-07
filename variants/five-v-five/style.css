@@ -156,3 +156,5 @@ body:has(#battle:not([hidden])) main{height:100svh;min-height:640px}
 /* Rank spacing follows the actual field height, not a changing action mode. */
 #arena{--rank-gap:clamp(40px,calc((100cqh - 316px)/4),76px)}
 @media(max-height:740px){#battle:not([hidden]) #battleLog{height:36px;min-height:36px;flex-basis:36px}}
+
+.qingnangSupport{flex:0 0 auto;white-space:nowrap;font:inherit;min-height:24px;padding:2px 5px;border-radius:5px}.qingnangSupport:enabled{color:#375d46}
