@@ -2,7 +2,7 @@
 window.HanQuestUI=(()=>{
  let api,busy=false;const q=()=>HanQuest.progress(),wait=ms=>new Promise(r=>setTimeout(r,ms));
  const names=[...Object.keys(HanQuest.sceneGate),"宛城外圍","宛城城門"],point=(name,x,y,id)=>[name,x,y,()=>npc(id)];
- function talk(key,flag){api.talk(HanCampaignLines[key],flag?'han:'+flag:null);}
+ function talk(key,flag){if(key==='enemyRetreat'&&flag==='enemySeen'){thunder();return;}api.talk(HanCampaignLines[key],flag?'han:'+flag:null);}
  const say=(name,line)=>api.talk([[name,line]]);
  function travel(name){if(!HanQuest.canEnter(name))return;api.go(name);if(['長社','廣宗','宛城'].includes(name))window.WorldTravel?.arrive(name);}
  function destinations(){const p=q(),options=[['返回徐州城',leave]];if(p.dispatched)options.push(['任務：前往長社',()=>travel('長社')]);if(p.routeKnown)options.push(['任務：前往廣宗',()=>travel(HanQuest.canEnter('廣宗')?'廣宗':'廣宗外圍')]);options.push(['留下',()=>{}]);api.menu('離開盧植軍營','請選擇去向。',options);}
@@ -35,6 +35,20 @@ window.HanQuestUI=(()=>{
   const d=document.createElement('dialog');d.id='luPrisonArt';d.setAttribute('aria-label','盧植被囚・囚車押送');d.style.cssText='padding:0;border:1px solid #7b6a4c;background:#171812;width:min(94vw,450px);max-width:94vw;max-height:94dvh;overflow:hidden';
   const img=document.createElement('img');img.src='盧植囚車插畫-v1.png';img.alt='盧植坐於木製囚車內，由軍士沿驛道押送';img.style.cssText='display:block;width:100%;height:78dvh;object-fit:contain';
   const b=document.createElement('button');b.textContent='繼續';b.style.cssText='display:block;margin:8px auto;min-height:42px;width:70%';b.onclick=()=>{try{api.state.active.artPending=false;api.state.flags.luPrisonArtSeen=true;api.save();d.close();d.remove();api.setBusy(false);talk('escort','escortHeard');}catch(e){api.notice('進度尚未保存，請重試。');}};
+  d.oncancel=e=>e.preventDefault();d.append(img,b);document.body.append(d);d.showModal();b.focus();return true;
+ }
+ function thunder(){
+  if(api.state.active?.action==='han:enemySeen'){if(!showThunderArt())document.getElementById('resume').click();return;}
+  if(api.state.flags.zhangThunderArtSeen){api.talk(HanCampaignLines.enemyRetreat,'han:enemySeen');return;}
+  api.state.active={lines:HanCampaignLines.enemyRetreat,index:0,action:'han:enemySeen',recorded:[],artPending:true};api.save();showThunderArt();
+ }
+ function showThunderArt(){
+  if(api.state.active?.action!=='han:enemySeen'||!api.state.active.artPending)return false;
+  if(document.getElementById('zhangThunderArt'))return true;
+  document.getElementById('dialogue').hidden=true;document.getElementById('resume').hidden=true;api.setBusy(true);
+  const d=document.createElement('dialog');d.id='zhangThunderArt';d.setAttribute('aria-label','張角呼喚天雷');d.style.cssText='padding:0;border:1px solid #7b6a4c;background:#171812;width:min(94vw,450px);max-width:94vw;max-height:94dvh;overflow:hidden';
+  const img=document.createElement('img');img.src='張角天雷插畫-v1.png';img.alt='張角以黑影姿態舉劍召雷，雷光穿過風雨雲層';img.style.cssText='display:block;width:100%;height:78dvh;object-fit:contain';
+  const b=document.createElement('button');b.textContent='繼續';b.style.cssText='display:block;margin:8px auto;min-height:42px;width:70%';b.onclick=()=>{try{api.state.active.artPending=false;api.state.flags.zhangThunderArtSeen=true;api.save();d.close();d.remove();api.setBusy(false);api.talk(HanCampaignLines.enemyRetreat,'han:enemySeen');}catch(e){api.notice('進度尚未保存，請重試。');}};
   d.oncancel=e=>e.preventDefault();d.append(img,b);document.body.append(d);d.showModal();b.focus();return true;
  }
  function choices(kind){api.menu(kind==='relief'?'守口接應':'長社解圍',kind==='relief'?'守住接應口，共四波。盧植於第二波前抵達。':'守住側翼，共六波。朱儁先行支援，皇甫嵩於第四波前抵達。',[['開始作戰',()=>start(kind)],['稍作準備',()=>{}]]);}
@@ -72,5 +86,5 @@ window.HanQuestUI=(()=>{
  function pending(){const p=q();return p.reliefWon&&!p.reliefShown||p.fireWon&&!p.fireShown;}
  async function arrival(){if(!pending())return;busy=true;api.setBusy(true);const kind=q().reliefWon&&!q().reliefShown?'relief':'fire';try{api.state.scene=kind==='relief'?'廣宗外圍':'長社側翼';api.state.active=null;api.save();api.render();const name=kind==='relief'?'截路黃巾':'黃巾前隊',el=document.querySelector('[data-name="'+name+'"]');await wait(400);if(el)await el.animate([{opacity:1},{opacity:0,transform:'translate(30px,-70px)'}],{duration:1200,fill:'forwards'}).finished;HanQuest.advance(kind+'Shown');api.render();say('劉備',kind==='relief'?'車隊已安全入營，但廣宗城仍在張梁手中。先回營向盧中郎將覆命。':'賊軍已退，先向皇甫將軍回報，再安置傷者。');}finally{busy=false;api.setBusy(false);}}
  function decorate(){if(api.state.scene==='長社側翼'&&q().fireShown){const smoke=document.createElement('div');smoke.setAttribute('aria-hidden','true');smoke.style.cssText='position:absolute;left:58%;top:3%;width:32%;height:12%;pointer-events:none;background:radial-gradient(ellipse at 50% 80%,#9d5b2877,transparent 48%),radial-gradient(ellipse at 50% 40%,#55544466,transparent 65%);filter:blur(5px)';document.getElementById('hotspots').append(smoke);}if(api.state.scene!=='長社營地')return;const p=q();for(const [id,gate,x,y,label,cls]of [['medicine','zhuHeard',32,80,'軍需行囊','travel-bag'],['armor','fireReported',29,61,'配發防具箱','treasure']]){if(!p[gate]||id==='medicine'&&p.loot?.[id])continue;const b=document.createElement('button');b.className='hotspot '+cls+(p.loot?.[id]?' opened':'');b.style.cssText='left:'+x+'%;top:'+y+'%';b.dataset.hanLoot=id;b.setAttribute('aria-label',label+(p.loot?.[id]?'（已領取）':''));b.onclick=()=>{try{const ok=HanQuest.collect(id);api.render();api.notice(ok?(id==='medicine'?'取得解毒散1份。':'取得硬皮甲1件，已放入裝備背包。'):'箱內已經空了。');}catch(e){api.notice('尚未領取：'+e.message);}};document.getElementById('hotspots').append(b);}}
- return {showEscortArt,install:c=>{api=c;},scene,npc,finish,pending,arrival,decorate,enter};
+ return {showThunderArt,showEscortArt,install:c=>{api=c;},scene,npc,finish,pending,arrival,decorate,enter};
 })();

@@ -38,3 +38,5 @@ StorySceneGuide.places.push({id:'桃園結義插畫',name:'桃園三結義・盟
 StorySceneGuide.places.push({id:'黃巾將領鬆綁插畫',name:'釋放張寶／張梁・鬆綁插畫',image:'黃巾將領鬆綁插畫-v1.png',group:'黃巾烽火',status:'正式採用／兩款已接入',npc:'劉備、漢軍、獲釋黃巾將領',desc:'兩段釋放劇情共用的直版鬆綁插畫。',guide:'處置選擇放走並確認後，先看鬆綁圖，按繼續再接對應放人對話；斬殺分支不顯示。原金幣、武將卡與三公條件不變。',preview:'黃巾將領鬆綁插畫-v1.png'});
 
 StorySceneGuide.places.push({id:'盧植囚車插畫',name:'盧植被囚・囚車押送插畫',image:'盧植囚車插畫-v1.png',group:'黃巾烽火',status:'正式採用／兩款已接入',npc:'盧植、押解軍士',desc:'沿用已確認的儒將囚車押送直版圖，保留供後續同類事件使用。',guide:'長社戰後在驛道探訊點盧植或押解軍士，先看囚車圖，按繼續才接盧植被囚對話；對話完成後車隊離去，回朱儁處接後續軍令。',preview:'盧植囚車插畫-v1.png'});
+
+StorySceneGuide.places.push({id:'張角天雷插畫',name:'張角呼喚天雷・黑影插畫',image:'張角天雷插畫-v1.png',group:'黃巾烽火',status:'正式採用／兩款已接入',npc:'張角、張梁',desc:'沿用已確認的黑影直版天雷圖，不露清楚五官。',guide:'盧植軍營聽取軍情後轉入廣宗敵陣，先顯示張角召雷插畫，按繼續再接召雷與退守廣宗對話，隨後返回盧植軍營。',preview:'張角天雷插畫-v1.png'});
