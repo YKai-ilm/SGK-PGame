@@ -51,6 +51,8 @@ window.TownItemShop=(()=>{
   const state=supplyState(),types=city==='xuzhou'&&!state.distributed?weaponTypes:cityWeapons[city],names=slot==='weapon'?weaponRows[tier].filter((_,i)=>types.includes(weaponTypes[i])):armorRows[tier],catalog=slot==='weapon'?E.weaponCatalog:E.armorCatalog;
   return names.map(name=>{const d=catalog.find(d=>d.name===name);if(!d)throw Error('缺少裝備資料：'+name);return {id:slot+':'+name,name,slot,price:(slot==='weapon'?[60,100,220,420]:[60,120,240,400])[tier],...(slot==='weapon'?{weaponType:d.type}:{})};});
  }
+ // Drop candidates share the actual current shop catalogue; no independent equipment list.
+ function dropStock(place,level=1){const city=cityId(place),known=!!cityWeapons[city],goods=catalogue(city),tier=known?shopTier(city):null,minimum=[1,3,8,12];return {city:known?city:null,items:goods.filter(d=>!d.slot).map(d=>({...d})),equipment:known&&level>=minimum[tier]?[...equipmentCatalogue(city,'weapon'),...equipmentCatalogue(city,'armor')]:[],mounts:known&&level>=4?goods.filter(d=>d.slot==='mount'):[]};}
  function inventory(a){a.state.equipment??={};a.state.equipment.story??={items:[],loadouts:{}};return a.state.equipment.story.items??=[];}
  const productCount=(a,d)=>d.slot?inventory(a).filter(i=>i.name===d.name&&i.slot===d.slot).length:a.items[d.id]||0;
  function productDescription(d){if(!d.slot)return description(d.id);return EquipmentSystem.typeText(d)+'；'+EquipmentSystem.effectText(d)+(d.slot==='mount'?(swallow()?'。吞食為出手速度加成，不縮短大地圖移動時間。':'。攻速加成，不縮短大地圖移動時間。'):'')+'。購買後收入背包，可選擇武將裝備。';}
@@ -87,5 +89,5 @@ window.TownItemShop=(()=>{
   menu('道具店',`${message?message+'\n':''}持有金幣：${s.coins}`,s.items.map(d=>[`${d.name}　${d.price}金幣／個　持有${d.count}`,()=>choose(d),s.coins<d.price]).concat([['離開',()=>{}]]));
   function choose(d){const current=stock(city);menu(d.name,`${productDescription(d)}\n單價 ${d.price} 金幣；持有金幣 ${current.coins}。`,[...(d.slot?[1]:[1,5,10]).map(n=>[`購買${n}個（${n*d.price}金幣）`,()=>{try{const r=buy(city,d.id,n);open(city,menu,`已購買${r.name}×${r.quantity}，花費${r.cost}金幣。`);}catch(e){open(city,menu,e.message);}},current.coins<d.price*n]),['返回道具店',()=>open(city,menu)]]);}
  }
- return {basic,catalogue,stock,buy,open,horseStock,shopTier,supplyState,cityWeapons,equipmentCatalogue,buyEquipment,openEquipment};
+ return {dropStock,basic,catalogue,stock,buy,open,horseStock,shopTier,supplyState,cityWeapons,equipmentCatalogue,buyEquipment,openEquipment};
 })();
