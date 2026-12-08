@@ -3,6 +3,8 @@
 window.SwallowSkillGuide=(()=>{
  const pct=n=>Math.round(n*100)+'%',clamp=(n,a,b)=>Math.min(b,Math.max(a,n));
  const approved={
+  '馬超:0':{cost:80,target:'主目標所在排及其後方相鄰一排',duration:'立即',text:'從主目標所在排起算兩排：第一排存活敵人各受物攻 ×150%的物理傷害，第二排存活敵人各受物攻 ×100%的物理傷害；再對存活主目標連刺，額外造成合計物攻 ×75%的物理傷害。各段分別計算物防。若主目標已在最後排，只攻擊該排，不繞回前排；不附帶壓退。'},
+  '馬超:1':{cost:40,target:'敵方單人；依敵方陣型狀態影響全體',duration:'本回合，至回合結束',text:'本回合優先於一般行動，第一個施放。若敵方具有生效中的陣型，強制衝散陣型，使敵方本回合處於無陣型；回合結束後僅在原陣型仍符合成陣條件時恢復。若敵方原本沒有生效中的陣型，則對全體存活敵人各造成物攻 ×15%的物理傷害，並令其出手速度降低15%，至本回合結束。兩種情況均壓制存活主目標，使物防與謀防降低30%，維持至本回合結束。不造成謀攻傷害。'},
   '劉備:0':{cost:40,target:'我方單人（可選自己）',duration:'立即',text:'恢復謀攻 ×120%＋輔助力 ×30%生命。只能治療存活者；全自動優先選生命比例最低的受傷友軍。'},
   '劉備:1':{cost:40,target:'我方單人（可選自己）',duration:'2 回合',text:'提供輔助力 ×150%護盾。取消生命低於60%的限制，可提前保護；同源護盾不累加。'},
   '關羽:0':{cost:80,target:'敵方單人',duration:'立即；流血 2 回合',text:'連斬三刀，依序造成物攻 ×60%、×80%、×120%的物理傷害，每刀分別計算防禦。第三刀必定暴擊，採武將當前暴擊傷害倍率；另有8%機率直接擊殺普通士兵。對將領不直接擊殺，同一8%判定成功時，第三刀的暴擊傷害再乘1.5。第三刀令存活目標流血2回合，每回合結束造成物攻 ×20%的物理傷害；同源流血不疊加，重複施放刷新持續時間。不附帶降速。'},
@@ -87,5 +89,5 @@ window.SwallowSkillGuide=(()=>{
  const entries=OFFICER_PROPOSAL.entries.filter(p=>!p.holdingOnly).map(p=>{
   const roster=TestRoster[p.name];return {name:p.name,faction:p.faction,quality:roster.quality,role:p.role,aliases:p.aliases||[],skills:roster.skills.map((s,i)=>({name:s.name,slot:i+1,source:{text:s.desc,cooldownSeconds:s.cd},...proposal(p.name,i,s)}))};
  });
- return {version:1,updated:'2026-12-08',implemented:false,entries};
+ return {version:1,updated:'2026-12-09',implemented:false,entries};
 })();
