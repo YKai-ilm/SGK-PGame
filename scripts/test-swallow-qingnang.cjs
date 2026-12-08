@@ -20,3 +20,14 @@ s=fixture();s.battle.formation='quiet';s.battle.formationActive=true;save(s);ass
 s=fixture();const before=map.get(g.key),write=c.localStorage.setItem;c.localStorage.setItem=()=>{throw Error('quota');};assert.throws(()=>g.castQingnang());assert.equal(map.get(g.key),before);c.localStorage.setItem=write;g.castQingnang();assert.equal(g.read().sp,26);
 s=fixture();s.battle.qingnang.holders=['關羽'];save(s);s=endRound();assert.equal(s.party[0].hp,130);assert(!g.qingnangStatus(s).equipped);
 console.log('PASS formation restriction, failed-write atomicity and deployed holder passive');
+
+function fieldFixture(){let s=fixture();s.battle.qingnang.holders=['關羽'];s.party[0].magicAttack=100;s.party[0].support=100;save(s);return g.read();}
+s=fieldFixture();assert.equal(g.strategyData('qingnang').category,'特殊');assert(!g.qingnangStatus(s).equipped);assert(g.qingnangStatus(s,0).canCast);assert(!g.qingnangStatus(s,1).canCast);
+g.act('strategy','qingnang');s=g.read();assert.equal(s.battle.orders[0].id,'qingnang');assert.equal(s.battle.orders[0].index,0);assert.equal(s.sp,30);assert.equal(g.available(s).sp,26);
+assert.throws(()=>g.act('strategy','qingnang'));g.act('attack',null,0);
+g.executeRound();s=g.read();s.battle.queue=[{side:'ally',index:0},{side:'ally',index:1}];s.battle.cursor=0;s.party[0].hp=750;s.party[1].hp=200;save(s);g.step();s=g.read();
+assert.equal(s.sp,26);assert.equal(s.party[0].hp,750);assert.equal(s.party[1].hp,410);assert.equal(s.battle.qingnang.hot[0].amount,45);assert.equal(s.battle.event.id,'qingnang');assert.equal(g.qingnangStatus(s,0).cooldown,2);
+s=fieldFixture();s.sp=3;save(s);assert.throws(()=>g.act('strategy','qingnang'));assert.equal(g.read().sp,3);
+s=fieldFixture();s.party.forEach(u=>u.hp=u.max);save(s);assert.throws(()=>g.act('strategy','qingnang'));assert.equal(g.read().sp,30);
+s=fieldFixture();g.act('strategy','qingnang');g.act('attack',null,0);g.executeRound();s=g.read();s.battle.queue=[{side:'ally',index:0},{side:'ally',index:1}];s.battle.cursor=0;s.party.forEach(u=>u.hp=u.max);save(s);g.step();assert.equal(g.read().sp,30);assert.equal(g.read().battle.qingnang.hot.length,0);
+console.log('PASS ordinary wearer: planned action, SP reservation, execution retarget, exact recovery, cooldown, rejection, and no charge when fully healed');
