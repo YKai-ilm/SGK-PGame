@@ -9,17 +9,44 @@
   const fit=()=>{const w=hero.clientWidth,h=hero.clientHeight,scale=Math.max(w/1536,h/1024);flag.style.left=((w-1536*scale)/2+1200*scale)+'px';flag.style.bottom=((1024-548)*scale)+'px';flag.style.transform='scale('+scale+')';};
   fit();homeFlagObserver=new ResizeObserver(fit);homeFlagObserver.observe(hero);
  }
- function draw(){homeFlagObserver?.disconnect();SwallowCampaign.syncParty();const s=g.read(),story=SwallowCampaign.story();$('coins').textContent=s.coins;$('diamonds').textContent=s.diamonds||0;$('partyCount').textContent=s.party.length+' / 5';document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
- if(page==='home')$('content').innerHTML='<div class="home-grid"><section class="hero"><span class="eyebrow">蜀國序章</span><h2>桃園起兵<br>同心護民</h2><p>從桃源村出發，結識同伴，列陣迎敵。</p><div class="flag"><span>蜀</span></div><small>三哥吞食・五將指令戰鬥</small></section><div class="home-right"><button class="primary" data-page="journey"><strong>劇情出征</strong><small>開始或繼續桃園起兵</small></button><section class="panel"><div class="row"><h3>目前隊伍</h3><button id="fieldStrategyButton">行旅計策</button><button data-page="armory">整備</button></div><p>'+s.party.map(u=>esc(u.name)).join('、')+'</p><p>'+esc(g.formations[s.formation].name)+' · '+s.party.length+'／5 名</p></section><div class="two"><button data-page="library"><strong>武將庫</strong><small>五陣營・特殊武將</small></button><button data-page="bag"><strong>背包</strong><small>整理道具與旅途所得</small></button></div></div></div>';
- if(page==='journey')$('content').innerHTML='<span class="eyebrow">劇情出征</span><h2>選擇一段征途</h2><div class="journey-grid"><button><strong>蜀</strong><small>桃園起兵 · 已開放</small></button>'+['魏','吳','群雄','東漢'].map(n=>'<button disabled><strong>'+n+'</strong><small>後續開放</small></button>').join('')+'</div><section class="panel"><h3>蜀 · 桃園起兵</h3><p>從劉備家出發，探訪桃源村、村東與村西，結識關羽、張飛，一同護衛鄉里。</p><button class="primary" id="depart">'+(story?'繼續桃園起兵':'進入桃園起兵')+'</button><p class="small">進度自動保存，再次進入接續上次旅程。</p></section>';
- if(page==='achievements'){
-  const p=SwallowCampaign.achievementProfile(),rows=ProgressRewards.rows(p).filter(x=>x.kind==='achievement');
-  $('content').innerHTML='<h2>成就</h2><p>只計本作進度。達成後可領取；已領獎勵不會重發。</p><p id="achievementNotice" role="status"></p>';
-  for(const row of rows){const panel=document.createElement('section');panel.className='panel';const title=document.createElement('h3'),description=document.createElement('p'),button=document.createElement('button');title.textContent=row.name;description.textContent=row.desc;button.type='button';button.disabled=row.claimed||row.value<row.goal;button.textContent=row.claimed?'已領取':row.value<row.goal?'未達成 '+row.value+'／'+row.goal:'領取';
-   const rewards=[row.diamonds&&'鑽石 ×'+row.diamonds,row.playerFragments&&'玩家碎片 ×'+row.playerFragments,row.chestCount&&'二級寶箱 ×'+row.chestCount,row.attributeCard&&'自由屬性分配卡 ×'+row.attributeCard,row.attributeCardLow&&'自由屬性卡（低）×'+row.attributeCardLow].filter(Boolean);const amount=document.createElement('small');amount.textContent=rewards.join('、');
-   button.onclick=()=>{try{const r=SwallowCampaign.claimAchievement(row.id);draw();$('achievementNotice').textContent=r?'已領取：'+r.name:'目前無可領獎勵。';}catch(e){$('achievementNotice').textContent=e.message;}};panel.append(title,description,amount,button);$('content').append(panel);
+ let achievementTab='list';
+ const ready=row=>!row.claimed&&row.value>=row.goal;
+ const rank=row=>row.claimed?2:ready(row)?0:1;
+ const rewardLabels=[['coins','金幣','+'],['diamonds','鑽石','+'],['playerFragments','玩家碎片','+'],['chestCount','二級寶箱','×'],['attributeCardLow','自由屬性卡（低）','×'],['attributeCard','自由屬性分配卡','×']];
+ function rewardDescription(row){
+  return [...rewardLabels.map(([key,label,sign])=>row[key]?label+' '+sign+row[key]:''),(row.letterCount||row.letters?.length)?'字卡 ×'+(row.letterCount||row.letters.length):''].filter(Boolean).join(' · ');
+ }
+ function renderAchievements(){
+  const content=$('content'),p=SwallowCampaign.achievementProfile(),rows=ProgressRewards.rows(p).filter(row=>row.kind==='achievement'),pending=rows.filter(ready);
+  const achievementKeys=new Set(rows.flatMap(row=>[row.key,row.rewardKey,row.chestRewardKey,row.key.replace(/:diamonds-v1$/,'')]).filter(Boolean));
+  const history=(p.rewards?.history||[]).filter(record=>record.mode==='story'&&achievementKeys.has(record.key));
+  const total=Object.fromEntries(rewardLabels.map(([key])=>[key,pending.reduce((sum,row)=>sum+(row[key]||0),0)]));
+  const list=achievementTab==='list';
+  content.innerHTML='<div class="rewards-heading"><div class="row"><h2>劇情成就</h2><button type="button" data-page="home">返回主城</button></div><p class="notice">只顯示三哥吞食的成就與領獎紀錄。</p><div class="subtabs reward-tabs" role="group" aria-label="成就頁面"><button type="button" data-achievement-tab="list" aria-pressed="'+list+'" class="'+(list?'active':'')+'">成就'+(pending.length?' · '+pending.length:'')+'</button><button type="button" data-achievement-tab="history" aria-pressed="'+!list+'" class="'+(!list?'active':'')+'">領取紀錄</button></div>'+(list?'<section class="panel"><b>劇情 · '+pending.length+' 項可領</b><p>'+esc(rewardDescription(total)||'目前無可領獎勵。')+'</p></section>':'')+'<p id="achievementNotice" role="status" tabindex="-1" hidden></p></div><div class="rewards-scroll" tabindex="0" role="region" aria-label="'+(list?'成就內容':'領取紀錄')+'"></div>';
+  const scroll=content.querySelector('.rewards-scroll');
+  content.querySelectorAll('[data-achievement-tab]').forEach(button=>button.onclick=()=>{achievementTab=button.dataset.achievementTab;renderAchievements();content.querySelector('[data-achievement-tab="'+achievementTab+'"]').focus();});
+  if(!list){
+   scroll.innerHTML='<h3>領取紀錄</h3>'+(history.length?history.map(record=>'<div class="panel">'+esc(record.name)+' · 劇情<br>'+esc(rewardDescription(record)||'舊版成就紀錄')+'<br><small>'+esc(record.at?new Date(record.at).toLocaleString('zh-TW'):'')+'</small></div>').join(''):'<p>尚無領取紀錄。</p>');
+   return;
+  }
+  if(!rows.length)scroll.innerHTML='<p>尚無成就。</p>';
+  for(const row of rows.sort((a,b)=>rank(a)-rank(b))){
+   const panel=document.createElement('section'),value=Math.min(row.value,row.goal);panel.className='panel';
+   panel.innerHTML='<div class="row"><h3>'+esc(row.name)+'</h3><span>'+value+'／'+row.goal+'</span></div><p>'+esc(row.desc)+'</p><progress aria-label="'+esc(row.name)+'進度" max="'+row.goal+'" value="'+value+'"></progress><p>獎勵：'+esc(rewardDescription(row))+'</p>';
+   const button=document.createElement('button');button.type='button';button.className='confirm';button.disabled=!ready(row);button.textContent=row.claimed?'已領取':ready(row)?'領取獎勵':'未達成';
+   button.onclick=()=>{
+    let message;const position=scroll.scrollTop;
+    try{const result=SwallowCampaign.claimAchievement(row.id);message=result?'已領取：'+result.name:'目前無可領獎勵。';draw();$('content').querySelector('.rewards-scroll').scrollTop=position;}
+    catch(e){message=e.message;}
+    const status=$('achievementNotice');status.hidden=false;status.textContent=message;status.focus({preventScroll:true});
+   };
+   panel.append(button);scroll.append(panel);
   }
  }
+ function draw(){$('content').classList.toggle('rewards-content',page==='achievements');homeFlagObserver?.disconnect();SwallowCampaign.syncParty();const s=g.read(),story=SwallowCampaign.story();$('coins').textContent=s.coins;$('diamonds').textContent=s.diamonds||0;$('partyCount').textContent=s.party.length+' / 5';document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
+ if(page==='home')$('content').innerHTML='<div class="home-grid"><section class="hero"><span class="eyebrow">蜀國序章</span><h2>桃園起兵<br>同心護民</h2><p>從桃源村出發，結識同伴，列陣迎敵。</p><div class="flag"><span>蜀</span></div><small>三哥吞食・五將指令戰鬥</small></section><div class="home-right"><button class="primary" data-page="journey"><strong>劇情出征</strong><small>開始或繼續桃園起兵</small></button><section class="panel"><div class="row"><h3>目前隊伍</h3><button id="fieldStrategyButton">行旅計策</button><button data-page="armory">整備</button></div><p>'+s.party.map(u=>esc(u.name)).join('、')+'</p><p>'+esc(g.formations[s.formation].name)+' · '+s.party.length+'／5 名</p></section><div class="two"><button data-page="library"><strong>武將庫</strong><small>五陣營・特殊武將</small></button><button data-page="bag"><strong>背包</strong><small>整理道具與旅途所得</small></button></div></div></div>';
+ if(page==='journey')$('content').innerHTML='<span class="eyebrow">劇情出征</span><h2>選擇一段征途</h2><div class="journey-grid"><button><strong>蜀</strong><small>桃園起兵 · 已開放</small></button>'+['魏','吳','群雄','東漢'].map(n=>'<button disabled><strong>'+n+'</strong><small>後續開放</small></button>').join('')+'</div><section class="panel"><h3>蜀 · 桃園起兵</h3><p>從劉備家出發，探訪桃源村、村東與村西，結識關羽、張飛，一同護衛鄉里。</p><button class="primary" id="depart">'+(story?'繼續桃園起兵':'進入桃園起兵')+'</button><p class="small">進度自動保存，再次進入接續上次旅程。</p></section>';
+ if(page==='achievements')renderAchievements();
  if(page==='shop')SwallowShop.render($('content'),draw);
  if(page==='library')SwallowMenus.library($('content'));
  if(page==='bag')SwallowMenus.bag($('content'));
