@@ -47,7 +47,7 @@
   else if(action==='accept')menu('城西護糧','是否前往城西接應糧車？',[['願往接應',()=>{state.flags.accepted=true;save();}],['稍作準備',()=>{}]]);
   else if(action==='apprenticeSecond'&&VillageHiddenItems.candyOwned())huatuo();
   else if(action==='huatuo')notice('華陀初現：糖葫蘆 −1，茯苓草本膏 +1。已取得雲龍山線索，請前往尋訪華陀。');
-  else if(action?.startsWith('service:'))service(action.slice(8));
+  else if(action?.startsWith('service:')){const [id,city]=action.slice(8).split(':');service(id,window.SWALLOW_CAMPAIGN?city:undefined);}
  }
  function huatuo(){talk([['劉備','我這裡有隻糖葫蘆，很甜唷，送給您吧，再勞煩轉知華藥師，吾誠心來訪，恰逢藥師外出，未能見上一面實屬可惜！'],['藥童','好的，若藥師提早回來，我會轉知！不過你們也可以去城外南郊的雲龍山看看，藥師曾說那個地方的靈芝甚有靈性，此次應會去那邊採藥才是。']],'huatuo');}
  function npc(id){if(window.ThreeLordsUI?.npc(id))return;
@@ -63,8 +63,10 @@
   if(id==='役所'){if(!state.flags.introduced)talk([['書吏',`${address()}可是前來應募的義勇？`],['劉備','在下劉備，曾與鄉里義士討賊。聞徐州招募義勇，特來相詢。'],['書吏',`近來城西糧車屢遭襲擾，百姓往來也不安穩。糜別駕正在城主府料理此事，${address()}可前去拜見。`]],'clerk');else if(state.flags.slept&&!state.flags.missing)talk([['書吏','昨夜仍未等到護衛隊長回城，今早也沒有傳來消息。'],['書吏','前次運糧的護軍恐怕出了變故，還請往城西沿路查探。'],['劉備','人命攸關，我這便前去。'],['書吏','出發前，不妨先向城西糧道管事問問糧道的路線。']],'missing');else talk([['書吏',state.flags.missing?'護軍仍未回城，還請留意城西消息。':state.flags.steward?'先去客棧歇息，明日再來。':state.flags.accepted?'糧隊管事在城西糧車旁。':'糜別駕在城主府，請前去拜見。']]);return;}
   if(id==='城主府一'){if(!state.flags.introduced){talk([['門吏','請先到役所通報，再來拜見糜別駕。']]);return;}if(state.flags.accepted){talk([['糜竺','糧車接應之事，請與城西糧隊管事商議。']]);return;}const lines=[['糜竺','如今願意挺身護民的人，實在難得。'],['劉備','備兵微將寡，卻不敢因力薄而袖手。'],['糜竺',`城西有一批糧車等候入城。若糧道再斷，城中米價恐怕還要上漲。願請${address()}前往接應。`]];if(party().includes('張飛'))lines.push(['張飛','護送糧車？交給俺們便是！']);if(party().includes('關羽'))lines.push(['關羽','賊情未明，還是先問清遇襲之處。']);talk(lines,'accept');return;}
   if(id==='steward'){if(!state.flags.accepted)talk([['糧隊管事','這裡是等候接應的城西糧車，接應事宜請先向糜別駕詢問。']]);else if(state.flags.steward)talk([['糧隊管事',state.flags.slept?'請到役所向書吏打聽護衛隊長的消息。':'今日天色已晚，請先到客棧歇息，明日再尋書吏。']]);else talk([['糧隊管事',`糜別駕已派人知會。城西糧車的接應，便請${address()}多費心了。`],['糧隊管事',`今日天色已晚，前次運送糧車的護衛隊長尚未回城，請${address()}可先至客棧歇息，明日再去書吏那尋訪。`]],'steward');return;}
+  if(shopTalk(id,'xuzhou'))return;
   const c=XuzhouNpcPlacement[id];if(c)talk([[c.npc,c.line]],'service:'+id);
  }
+ function shopTalk(id,city,speaker,line){if(!window.SWALLOW_CAMPAIGN||!['武器店','防具店','道具店'].includes(id))return false;const c=XuzhouNpcPlacement[id];talk([[speaker||c.npc,line||c.line]],'service:'+id+':'+city);return true;}
  function service(id,city='xuzhou'){const leave=['離開',()=>{}];
   if(id==='客棧'){const q=TownLodging.quote(city),free=city==='xuzhou'&&TownLodging.freeAvailable(),cost=free?0:q.total;menu('確認住宿',`編制 ${q.count} 名武將。${free?'此次劇情招待免費住宿。':`基本 ${q.base}＋每人 ${q.perMember}，共 ${cost} 金幣。`}住宿後士氣恢復至 100。是否住宿？`,[['是',()=>free?talk([['客棧掌櫃','糜別駕已有照會，貴客此次住宿不用花費。']],'sleep'):startStay(cost,city)],['否',()=>{}]]);return;}
   if(id==='酒樓'){menu('店小二','',[['花費10金幣，聽取小道消息。',()=>notice('無相關消息')],leave]);return;}
@@ -87,6 +89,6 @@
  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else if(state.active&&!$('dialogue').hidden)protect(show);});
  sessionStorage.setItem('three-kingdoms-story-return',window.DongQuestUI?.ownsScene(state.scene)?'討董會盟.html':'徐州劇情.html');
  window.WorldTravel?.recordScene(decodeURIComponent(location.pathname).split('/').pop());
- const questContext={service,state,save,render,talk,end,menu,notice,go,setBusy:value=>{busy=value;document.querySelector('main').inert=value;}};window.DongQuestUI?.install(questContext);window.ThreeLordsUI?.install(questContext);window.ThreeZhangUI?.install(questContext);window.WanQuestUI?.install(questContext);window.HanQuestUI?.install(questContext);GrainQuestUI.install(questContext);YellowQuestUI.install(questContext);
+ const questContext={service,shopTalk,state,save,render,talk,end,menu,notice,go,setBusy:value=>{busy=value;document.querySelector('main').inert=value;}};window.DongQuestUI?.install(questContext);window.ThreeLordsUI?.install(questContext);window.ThreeZhangUI?.install(questContext);window.WanQuestUI?.install(questContext);window.HanQuestUI?.install(questContext);GrainQuestUI.install(questContext);YellowQuestUI.install(questContext);
  protect(()=>{render();if(window.ThreeLordsUI?.pending()){ThreeLordsUI.arrival();return;}if(window.ThreeZhangUI?.pending()){ThreeZhangUI.arrival();return;}if(window.WanQuestUI?.pending()){WanQuestUI.arrival();return;}if(window.HanQuestUI?.pending()){HanQuestUI.arrival();return;}if(YellowQuestUI.pending()){YellowQuestUI.arrival();return;}if((GrainQuest.progress().rescueWon&&!GrainQuest.progress().rescueShown)||(GrainQuest.progress().campWon&&!GrainQuest.progress().campShown)){GrainQuestUI.arrival();return;}if(YunlongRescue.progress().returnPending)rescueArrival();else if(YunlongRescue.progress().achievementNotice)rescueAchievement();else if(state.sleepPending||TownLodging.pending())sleep();else if(state.active)show();});
 })();
