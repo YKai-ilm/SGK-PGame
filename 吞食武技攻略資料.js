@@ -22,7 +22,7 @@ window.SwallowSkillGuide=(()=>{
   '張飛:0':{cost:80,target:'敵方全體',duration:'傷害立即；震懾至下次行動',text:'各造成物攻 ×100%的物理傷害；每名存活敵人獨立判定30%機率受到震懾，失去下一次行動。'},
   '張飛:1':{cost:40,target:'自身',duration:'2 回合',text:'主動施放，受到的物理、謀略傷害降低35%，持續2回合。不必先受擊。'}
  };
- function proposal(name,index,s){
+ function legacyProposal(name,index,s){
   const exact=approved[name+':'+index];if(exact)return {...exact,status:'已確認方向',mode:'主動',notes:[]};
   const type=s.effect||s.id,r=s.ratio||1.2,d={cost:40,target:'敵方單人',duration:'立即',mode:'主動',status:'待審閱提案',text:'',notes:[]};
   const damage=(kind,ratio)=>`${kind} ×${pct(ratio)}的${kind==='物攻'?'物理':'謀略'}傷害`;
@@ -96,8 +96,90 @@ window.SwallowSkillGuide=(()=>{
   d.notes.push('回合制改寫為審閱提案；保留原特色，但尚未經實戰平衡驗證。');
   return d;
  }
+ // Guide-only budgets. Never imported by the battle engine.
+ const qualityScale={青:.65,綠:.72,藍:.80,橘:.88,紅:.96,紫:1};
+ const round=n=>Math.round(n*100)/100;
+ const statCache={},peerPools={};
+ for(const p of OFFICER_PROPOSAL.entries.filter(p=>!p.holdingOnly)){
+  const roster=TestRoster[p.name],stats=HeroCombat.calculate(p,roster.quality);statCache[p.name]=stats;
+  for(const s of roster.skills)(peerPools[roster.quality+'/'+(s.effect||s.id)]??=[]).push(stats);
+ }
+ const median=values=>{const sorted=[...values].sort((a,b)=>a-b);return sorted[Math.floor(sorted.length/2)];};
+ function balancedProposal(name,index,source){
+  const type=source.effect||source.id,quality=TestRoster[name].quality,q=qualityScale[quality];
+  const s={...source},d={cost:40,target:'敵方單人',duration:'立即',mode:'主動',status:'已平衡審查',text:'',notes:[]};
+  const stats=statCache[name],peers=peerPools[quality+'/'+type];
+  // Preserve six-stat advantages within a modest band; a weak primary stat must not halve a same-tier skill.
+  const correction=key=>clamp(stats[key],median(peers.map(p=>p[key]))*.9,median(peers.map(p=>p[key]))*1.1)/stats[key];
+  const b={version:1,quality,type,scope:'single',hits:1,attack:[],heal:0,regen:0,shield:0,mitigation:0,control:0,utility:0,extraCount:0};
+  const extras=['executeBonus','slowDuration','damageBuffDuration','armorBreakDuration','paralyzeDuration','controlledBonus','shieldedBonus','selfLowBonus','pushDistance','shieldDispel','lifesteal','weakenPower','emergencyBonus','regenRatio','grantHaste','grantDamage','grantShield','grantBlocks','cleanseSupport'].filter(k=>s[k]);
+  // Extra riders consume part of the direct-effect budget, rather than being free upgrades.
+  const core=1-Math.min(.24,extras.length*.06),flavor=clamp(1+((s.ratio||1.2)-1.2)*.06,.95,1.05);
+  const ratio=(n,useFlavor=true)=>round(n*q*core*(useFlavor?flavor:1));
+  const hit=(kind,n)=>{const value=round(ratio(n)*correction(kind==='物攻'?'physical':'magic'));b.attack.push({kind,ratio:value});return kind+' ×'+pct(value)+'的'+(kind==='物攻'?'物理':'謀略')+'傷害';};
+  const duration=()=>{d.duration='2 回合';};
+  const row=()=>{d.target='選定敵人所在一排';b.scope='row';};
+  const allies=()=>{d.target='我方全體存活者';b.scope='all';};
+  const heal=n=>{const base=ratio(n),reference=median(peers.map(p=>p.magic*base+p.support*.3)),actual=stats.magic*base+stats.support*.3;b.heal=round((clamp(actual,reference*.9,reference*1.1)-stats.support*.3)/stats.magic);return '謀攻 ×'+pct(b.heal)+'＋輔助力 ×30%生命';};
+  const debuff=(power,turns=2)=>{b.control=round(power*q);d.duration=turns+' 回合';return pct(b.control);};
+  switch(type){
+   case 'strike':case 'magicStrike':d.cost=60;d.text='造成'+hit(type==='strike'?'物攻':'謀攻',2.8)+'。';break;
+   case 'cleave':case 'magicBlast':d.cost=70;row();d.text='同排存活敵人各受到'+hit(type==='cleave'?'物攻':'謀攻',1.65)+'。';break;
+   case 'hybridStrike':d.cost=60;d.text='先造成'+hit('物攻',1.75)+'，目標存活時再造成'+hit('謀攻',1.4)+'；分別計算物防與謀防。';break;
+   case 'multiStrike':d.cost=80;b.hits=s.hits;d.text='對同一敵人連擊'+s.hits+'次，每次造成'+hit('物攻',3.6/s.hits)+'；每段分別計算防禦，目標死亡即停止。';break;
+   case 'inheritedTriple':case 'familyTriple':d.cost=70;b.control=.2;d.text='對同一敵人連斬三刀，依序造成'+[.7,.9,1.3].map(n=>hit('物攻',n)).join('、')+'；第三刀有20%機率震懾，使存活目標失去下一次行動。不繼承青龍斬的必定暴擊與必殺，目標死亡即停止。';d.duration='傷害立即；震懾至下次行動';if(s.finalArmorDuration){d.text+='第三刀結算前使目標物防降低10%，持續1回合。';b.utility+=.1;}if(s.finalSlowDuration){d.text+='第三刀使存活目標出手速度降低15%，持續1回合。';b.utility+=.15;}break;
+   case 'familyCavalry':d.cost=80;row();b.hits=s.hits;b.control=.2;d.text='騎兵連衝'+s.hits+'次，每次對同排存活敵人造成'+hit('物攻',1.7/s.hits)+'；末次命中使目標下一回合延後至一般行動者之後行動，仍可執行原指令。';d.duration='傷害立即；壓退 1 回合';if(s.finalSlowDuration)d.text+='末次亦使目標出手速度降低15%，持續1回合。';break;
+   case 'lingStrike':d.cost=60;d.text='對同一敵人連擊2次，每次造成'+hit('物攻',1.35)+'；自身或同排友軍自上次本人行動後曾受直接傷害時，本招傷害提高15%。目標死亡即停止。';b.hits=2;b.utility=.15;break;
+   case 'chainBolt':d.cost=70;d.target='敵方最多 '+s.hits+' 人';b.scope='chain';b.hits=s.hits;b.falloff=.8;d.text='先指定一名敵人造成'+hit('謀攻',1.65)+'，再按生命比例由低至高接力，最多'+s.hits+'人、不重複；每跳保留前一跳80%倍率，分別計算謀防。';break;
+   case 'physicalSlow':case 'weaken':case 'slow':case 'weakenArea':{const area=['slow','weakenArea'].includes(type);d.cost=area?70:40;if(area)row();const power=debuff(type.startsWith('weaken')?.2:.3);d.text=(area?'同排敵人各':'對目標')+'造成'+hit(type==='physicalSlow'?'物攻':'謀攻',area?1.05:1.3)+'，'+(type.startsWith('weaken')?'物攻與謀攻':'出手速度')+'降低'+power+'，持續2回合。';break;}
+   case 'break':case 'areaBreak':{const area=type==='areaBreak'||!s.effect;d.cost=area?70:50;if(area)row();const power=debuff(area?.2:.25);d.text='先使'+(area?'同排敵人':'目標')+'謀防降低'+power+'，持續2回合，再各造成'+hit('謀攻',area?1.15:1.75)+'。本招傷害受破防影響。';break;}
+   case 'stunBlast':case 'magicStunBlast':d.cost=80;row();b.control=round(.35*q);d.text='同排存活敵人各受到'+hit(type==='stunBlast'?'物攻':'謀攻',1.3)+'，各自獨立判定'+pct(b.control)+'機率震懾，失去下一次行動。';d.duration='傷害立即；震懾至下次行動';break;
+   case 'rootStrike':case 'physicalRoot':case 'rootArea':{const area=type==='rootArea';d.cost=area?70:40;if(area)row();b.control=round(.7*q);d.text=(area?'同排敵人各':'目標')+'受到'+hit(type==='physicalRoot'?'物攻':'謀攻',area?1.1:1.45)+'；各有'+pct(b.control)+'機率牽制，下一回合延後至一般行動者之後行動，仍可執行原指令。';d.duration='傷害立即；牽制 1 回合';break;}
+   case 'confuse':d.cost=60;b.control=round(.6*q);d.text='造成'+hit('謀攻',1.15)+'，存活目標有'+pct(b.control)+'機率倒戈：下一次行動改為普通攻擊另一名隨機存活敵人，之後恢復；敵方僅剩一人時改為失去該次行動。';d.duration='傷害立即；倒戈一次行動';break;
+   case 'heal':case 'healSelf':case 'healArea':case 'chainHeal':case 'regenSupport':case 'regenArea':case 'cleanseHeal':case 'cleanseArea':{
+    const area=['healArea','regenArea','cleanseArea'].includes(type),chain=type==='chainHeal',clean=type.startsWith('cleanse'),regen=type.startsWith('regen');
+    d.cost=area?70:chain?60:40;d.target=area?'我方全體存活者':chain?'我方最多 '+s.hits+' 人':type==='healSelf'?'自身':'我方單人（可選自己）';b.scope=area?'all':chain?'chain':'single';if(chain)b.hits=s.hits;
+    d.text='恢復'+heal((area?((s.regenRatio||regen)? .8:1.05):chain?.95:1.4)*(clean?.8:regen?.65:1))+'。';
+    if(clean){d.text+='同時解除震懾、牽制、壓退、減速與倒戈，不恢復已失去的行動。';b.utility+=.25;}
+    if(chain)d.text+='先選一名友軍，其餘按生命比例由低至高接力，不重複。';
+    if(regen||s.regenRatio){b.regen=ratio(area?.22:.3,false);d.text+='另有續療2回合：每回合末恢復謀攻 ×'+pct(b.regen)+'＋輔助力 ×10%生命；同類取強者，不增加跳數。';d.duration='立即治療＋續療 2 回合';}
+    break;}
+   case 'shield':case 'areaShield':case 'selfWard':case 'lingGuard':d.cost=type==='areaShield'?70:40;d.target=type==='areaShield'?'我方全體存活者':type==='selfWard'?'自身':'我方單人（可選自己）';b.scope=type==='areaShield'?'all':'single';b.shield=round(ratio(type==='areaShield'?1.05:1.8)*correction('support'));duration();d.text='提供輔助力 ×'+pct(b.shield)+'護盾，持續2回合或吸收完畢為止。無生命門檻；同類護盾取高、不累加。';break;
+   case 'guard':case 'allyGuard':case 'guardArea':d.cost=type==='guardArea'?50:40;d.target=type==='guardArea'?'我方全體存活者':type==='guard'?'自身':'我方單人（可選自己）';b.scope=type==='guardArea'?'all':'single';b.mitigation=ratio(type==='guardArea'?.22:.35,false);duration();d.text='主動施放，無生命門檻；受益者受到物理與謀略傷害降低'+pct(b.mitigation)+'，持續2回合，同類取強者、不相加。';break;
+   case 'hasteSupport':case 'hasteArea':d.cost=type==='hasteArea'?60:40;if(type==='hasteArea')allies();else d.target='我方單人（可選自己）';duration();b.utility=round(.18*q);d.text='受益者出手速度提高'+pct(b.utility)+'，物攻與謀攻各提高'+pct(round(.06*q))+'，持續2回合。不增加行動次數；同類取強者，不相加。';break;
+   case 'cleanseSelf':d.cost=30;d.target='自身';b.utility=.25;d.text='解除自身牽制、壓退、減速、倒戈、削攻與破防；震懾中不能自行施放。';break;
+   case 'counterStance':d.cost=50;d.target='自身';duration();b.hits=2;b.conditional=true;d.text='進入反擊架勢2回合，受到敵方直接傷害後若仍存活，對攻擊者反擊'+hit('物攻',1.25)+'；每回合最多一次，共最多兩次。反擊不觸發反擊、不額外獲怒，沒有附加減傷；未受攻擊便不觸發。';break;
+   case 'blockSelf':d.cost=40;d.target='自身';b.mitigation=round(.75*q);d.duration='2 回合或格擋用盡';d.text='取得2次物理格擋，每次物理傷害降低'+pct(b.mitigation)+'；持續2回合或用盡，不需先受擊，重複施放不累加次數。';break;
+   default:throw Error('尚未平衡武技：'+name+' '+type);
+  }
+  const extra=[];
+  if(s.executeBonus){const n=round(.2*q);extra.push('目標生命低於'+pct(s.threshold)+'時，本招傷害提高'+pct(n)+'，不是一擊必殺。');b.utility+=n;}
+  for(const [key,condition] of [['controlledBonus','目標已受控制'],['shieldedBonus','自身仍有護盾'],['selfLowBonus','自身生命低於'+pct(s.selfLowThreshold||.5)]])if(s[key]){extra.push(condition+'時，本招傷害提高'+pct(round(.15*q))+'。');b.utility+=.15*q;}
+  if(s.slowDuration)extra.push('命中使存活目標出手速度降低'+pct(round(.15*q))+'，持續1回合。');
+  if(s.damageBuffDuration)extra.push('命中後自身雙攻提高5%，持續1回合。');
+  if(s.armorBreakDuration)extra.push('傷害結算前令目標物防降低'+pct(round(.1*q))+'，持續1回合。');
+  if(s.paralyzeDuration)extra.push('存活目標另有'+pct(round(.2*q))+'機率震懾，失去下一次行動。');
+  if(s.pushDistance)extra.push('命中使存活目標下一回合延後行動，保留原指令。');
+  if(s.shieldDispel)extra.push('傷害前移除目標當前護盾'+pct(round(.25*q))+'，不直接扣生命。');
+  if(s.lifesteal)extra.push('本招實際扣除敵軍生命的2%轉為自療，不超過自身最大生命；不計護盾及溢出傷害。');
+  if(s.weakenPower)extra.push('目標雙攻降低'+pct(round(.15*q))+'，持續1回合。');
+  if(s.emergencyBonus)extra.push('受益者生命低於'+pct(s.emergencyThreshold)+'時，本次治療提高'+pct(round(.15*q))+'。');
+  if(s.grantHaste&&!['hasteSupport','hasteArea'].includes(type))extra.push('受益者速度提高'+pct(round(.12*q))+'，持續2回合。');
+  if(s.grantDamage)extra.push('受益者雙攻提高5%，持續1回合。');
+  if(s.grantShield)extra.push('自身另獲輔助力 ×'+pct(round(.4*q))+'護盾，持續2回合，取高不累加。');
+  if(s.grantBlocks&&type!=='blockSelf')extra.push('受益者另得1次物理格擋，物理傷害降低'+pct(round(.5*q))+'，持續2回合或用盡，不累加。');
+  if(s.cleanseSupport)extra.push('同時解除震懾、牽制、壓退、減速與倒戈。');
+  b.extraCount=extra.length;d.text+=extra.join('');if(extra.length)d.duration+='；附效依下文';
+  d.notes=['同品質、同範圍與相近怒氣比較；附效已折抵主效果。攻略平衡稿，尚未經戰鬥實裝驗證。'];
+  if(s.targetMode)d.notes.push('全自動偏好：'+({weak:'低生命敵人',controlled:'已受控制敵人',shielded:'護盾較多敵人'}[s.targetMode]||s.targetMode)+'。');
+  d.balance=b;return d;
+ }
+ function proposal(name,index,s){
+  if(approved[name+':'+index]||['趙雲','黃忠'].includes(name))return legacyProposal(name,index,s);
+  return balancedProposal(name,index,s);
+ }
  const entries=OFFICER_PROPOSAL.entries.filter(p=>!p.holdingOnly).map(p=>{
   const roster=TestRoster[p.name];return {name:p.name,faction:p.faction,quality:roster.quality,role:p.role,aliases:p.aliases||[],skills:roster.skills.map((s,i)=>({name:s.name,slot:i+1,source:{text:s.desc,cooldownSeconds:s.cd},...proposal(p.name,i,s)}))};
  });
- return {version:1,updated:'2026-12-09',implemented:false,entries};
+ return {version:2,updated:'2026-12-09',implemented:false,qualityScale,entries};
 })();
