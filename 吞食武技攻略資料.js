@@ -22,8 +22,8 @@ window.SwallowSkillGuide=(()=>{
    case 'magicBlast':d.cost=70;d.target='選定敵人所在一排';d.text='各造成'+damage('謀攻',clamp(r*.75,.8,1.5))+'。';break;
    case 'hybridStrike':d.cost=60;d.text='先造成'+damage('物攻',r)+'，目標存活時再造成'+damage('謀攻',s.magicRatio)+'；分別計算物防與謀防。';break;
    case 'multiStrike':d.cost=r*s.hits>2.5?80:60;d.text=`對同一敵人連擊${s.hits}次，每次造成${damage('物攻',r)}，各次分別計算防禦；目標死亡便停止，不轉移剩餘連擊。`;break;
-   case 'dragonBurst':d.cost=90;d.target='敵方單人，波及其同排其他敵人';d.text='原地連刺7次，主目標每刺物攻 ×40%，同排其他敵人每刺物攻 ×10%物理傷害；主目標不重複承受波及傷害。每刺分別計算防禦，主目標死亡便停止。';break;
-   case 'volley':d.cost=90;d.text='連射3箭，依序造成物攻 ×80%、×100%、×130%物理傷害，每箭分別計算防禦。目標死亡時，尚未射出的箭改選生命比例最低的存活敵人。';break;
+   case 'dragonBurst':d.cost=90;d.target='敵方單人，波及其相鄰十字格敵人';d.text='原地連刺7次，主目標每刺物攻 ×50%（七刺合計350%），主目標相鄰十字格敵人每刺物攻 ×15%物理傷害；主目標不重複承受波及傷害。每刺分別計算防禦，主目標死亡便停止；存活的主目標下一回合最後行動。';break;
+   case 'volley':d.cost=90;d.text='連射3箭，依序造成物攻 ×80%、×100%、×130%物理傷害，每箭分別計算防禦。第三箭額外暴擊率 +30%，暴擊成功時再加15%暴擊傷害。目標死亡時，尚未射出的箭改選生命比例最低的存活敵人。';break;
    case 'cavalry':case 'familyCavalry':d.cost=80;d.target='選定敵人所在一排';d.duration='傷害立即；壓退 1 回合';d.text=`騎兵連衝${type==='cavalry'?3:s.hits}次，每次對同排敵人造成${damage('物攻',type==='cavalry'?.55:Math.min(r,.65))}。擊退改為壓退：目標下一回合排在未受壓退者之後行動，不改動軍陣格位。`;break;
    case 'inheritedTriple':case 'familyTriple':d.cost=70;d.text=`對單一敵人連斬三刀，倍率依序為物攻 ×${s.hitRatios.map(pct).join('、×')}，各刀分別計算防禦；目標死亡便停止。第三刀有20%機率震懾，令目標失去下一次行動；取消道路擊退，不繼承青龍斬的必定暴擊與必殺。`;d.duration='傷害立即；可能震懾至下次行動';if(s.finalArmorDuration)d.text+='第三刀結算前降低目標物防10%，持續2回合。';if(s.finalSlowDuration)d.text+='第三刀令目標出手速度降低20%，持續2回合。';break;
    case 'lingStrike':d.cost=60;d.text='連擊同一敵人2次，每次物攻 ×100%物理傷害；自身或同排友軍自上次本人行動後曾受到敵方直接傷害時，每次提高至 ×130%。目標死亡便停止。';break;
