@@ -4,7 +4,7 @@ for(const f of ['人物評定草案.js','武將品質草案.js','測試角色.js
 const before=JSON.stringify(c.TestRoster);vm.runInContext(fs.readFileSync('吞食武技攻略資料.js','utf8'),c);
 assert.equal(JSON.stringify(c.TestRoster),before,'guide must not mutate shared combat skills');
 const rows=c.SwallowSkillGuide.entries,playable=c.OFFICER_PROPOSAL.entries.filter(p=>!p.holdingOnly);
-assert.equal(rows.length,playable.length);assert.equal(c.SwallowSkillGuide.implemented,false);
+assert.equal(rows.length,playable.length);assert.equal(c.SwallowSkillGuide.implemented,true);
 let confirmed=0,proposals=0,passive=0,balanced=0;
 for(const row of rows){assert.equal(row.skills.length,2);for(const [i,s]of row.skills.entries()){
  assert.equal(s.name,c.TestRoster[row.name].skills[i].name);assert.equal(s.source.text,c.TestRoster[row.name].skills[i].desc);
