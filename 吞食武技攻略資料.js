@@ -172,6 +172,16 @@ window.SwallowSkillGuide=(()=>{
   b.extraCount=extra.length;d.text+=extra.join('');if(extra.length)d.duration+='；附效依下文';
   d.notes=['同品質、同範圍與相近怒氣比較；附效已折抵主效果。攻略平衡稿，尚未經戰鬥實裝驗證。'];
   if(s.targetMode)d.notes.push('全自動偏好：'+({weak:'低生命敵人',controlled:'已受控制敵人',shielded:'護盾較多敵人'}[s.targetMode]||s.targetMode)+'。');
+  if(name==='郭嘉'&&index===0){d.text+='命中且主目標存活時，附加禁言1回合，禁止施放計策；不禁止普攻、武技與道具。';b.silence=true;}
+  if(name==='姜維'&&index===0){d.text+='連擊結束後，命中的存活主目標物防與謀防各降低5%，持續1回合；本次連擊不享有此破防加成。';b.afterDualBreak=.05;}
+  if(name==='陸遜'&&index===0){d.text+='成功造成傷害者附加燒傷3回合，自當回合末起每回合扣除其最大生命5%；不受防禦與增減傷影響，可由護盾吸收，同來源刷新而不疊加。';d.duration='傷害立即；燒傷 3 回合';b.burn={rate:.05,turns:3};}
+  if(name==='陸遜'&&index===1){d.target='我方全體存活者';d.text='其他存活友軍各獲得施放者輔助力 ×80%護盾，自身獲得輔助力 ×178%護盾，不額外疊加80%部分；持續2回合或吸收完畢為止。同類護盾取高、不累加，無生命門檻。';b.scope='all';b.shield=.8;b.selfShield=1.78;}
+  if(name==='司馬徽'&&index===1){d.text+='同時恢復部隊計策值5點，不超過計策值上限。';b.restoreSP=5;}
+  if(name==='童淵'&&index===0){d.text+='各段命中後附加不同妨害：第一段速度降低15%，第二段物攻與謀攻各降低10%，第三段物防與謀防各降低10%；各持續1回合，未命中的段不附加效果。';d.duration='傷害立即；妨害 1 回合';b.segmentDebuffs=true;}
+  if(name==='張角'&&index===0){d.target='敵方最多 5 人';d.text=d.text.replace('最多3人','最多5人');b.hits=5;}
+  if(name==='張角'&&index===1){d.text+='同時解除受益者所有持續傷害狀態，包含燒傷、炸傷、流血與中毒，清除尚未結算的傷害。';b.cleanseDots=true;}
+  if(name==='華佗'&&index===0){d.target='我方全體存活者';b.scope='all';}
+  if(name==='華佗'&&index===1){d.text+='同時解除受益者所有持續傷害狀態，包含燒傷、炸傷、流血與中毒，清除尚未結算的傷害。';b.cleanseDots=true;}
   d.balance=b;return d;
  }
  function proposal(name,index,s){
