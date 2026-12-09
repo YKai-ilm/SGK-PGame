@@ -58,11 +58,13 @@ window.FiveVFiveGame=(()=>{
    ['mind','心亂計',4,'enemy',82,25,'mind',0,false,'妨害'],
    ['bind','縛殺計',8,'enemy',87,29,'bind',0,false,'妨害'],
    ['trap','陷阱計',8,'enemy',88,33,'trap',0,false,'妨害'],
-   ['revive','招魂計',16,'ally',90,36,'revive',0,false,'恢復'],
+   ['revive','招魂計',10,'ally',90,36,'revive',0,false,'恢復'],
+   ['rebirth','重生計',15,'ally',0,50,'revive',0,false,'恢復'],
    ['rebel','離反計',11,'enemy',92,39,'confuse',0,true,'妨害']
   );
   const specialText={fullHeal:'單體存活武將恢復全滿',fireguard:'火攻減傷50%，含本回合共2回合',waterguard:'水攻減傷50%，含本回合共2回合',haste:'下回合行動速度×1.5；不重排本回合',ambush:'物理攻擊合計×1.7，經物防減免',confuse:'基本65%成功率，下次普攻同隊；至下回合末失效；成功額外扣生命＝施放者輔助力×30%（不計雙防，可致死）',assassinate:'基本35%成功率擊倒一般兵；敵將與首領無效',immune:'免疫本回合剩餘物理傷害',spellimmune:'免疫本回合剩餘敵方計策',escape:'撤出可撤退戰鬥；劇情禁止撤退時不可用',expose:'物防降低30%，含本回合共2回合',reflect:'反彈一次火、水、石傷害；至下回合末失效',mind:'消減敵軍4點計策值（有值時才可選）',bind:'50%～85%機率，本回合及下回合無法行動',trap:'造成目標生命上限15%傷害，上限為施放者謀攻×3',revive:'復活一名死亡武將，恢復25%生命；本回合不補行動'};
   for(const [id,name,cost,side,intelligence,level,effect,power,all,category]of rows){const detail=specialText[effect]||(effect==='damage'?'謀攻×'+power:effect==='heal'?'謀攻×'+power+'＋輔助力×30%':effect==='guard'?'物理減傷30%，含本回合共2回合':effect==='ward'?'計策減傷30%，含本回合共2回合':effect==='boost'?'普攻傷害+50%，含本回合共2回合':effect==='doubt'?'50%～85%機率使下次行動失敗；至下回合末失效':'解除我方妨害與敵方增益');strategies[id]={name,cost,side,intelligence,level,effect,power,all,category,description:category+'・'+(all?'全體':'單體')+'・'+detail+(category==='水攻'?'；水域增傷25%':category==='落石'?'；山地增傷25%':'')};}
+  strategies.rebirth.description='華佗擔任軍師且達50級時可用：復活一名武將至75%生命，下一回合免疫所有傷害；本回合不補行動。';
   for(const id of ['bloodroad','retreat']){strategies[id].immediate=true;strategies[id].description=id==='bloodroad'?'特殊・我方上陣武將各扣最大生命10%後撤出可撤退戰鬥，扣至零或以下則死亡；劇情禁止撤退時不可用':'特殊・無損傷撤出可撤退戰鬥；劇情禁止撤退時不可用';}
   strategies.dispel.all=true;strategies.dispel.description='雙方全體・解除我方妨害與敵方增益';
   Object.assign(strategies,{
@@ -127,7 +129,7 @@ window.FiveVFiveGame=(()=>{
    else if(d.effect==='city'){const damage=Math.ceil(u.max*.05);if(martial())martial().hurt(s,u,damage,{direct:true});else u.hp=Math.max(0,u.hp-damage);setTacticStatus(s,u,'cityRiot',b.round);amount='守軍叛變，生命減少'+damage+'，雙防降低15%至本回合末';}
    else if(d.effect==='breakformation'){b.enemyFormation='line';b.enemyFormationActive=false;b.enemyFormationDisabled=true;b.enemyFormationBonus={};amount='敵軍陣型解除，改為無陣型';}
    else if(d.effect==='heal'||d.effect==='fullHeal'){amount=d.effect==='fullHeal'?u.max-u.hp:Math.min(u.max-u.hp,recoveryAmount(actor,d));u.hp+=amount;}
-   else if(d.effect==='revive'){u.hp=Math.max(1,Math.ceil(u.max*.25));amount='復活，恢復'+u.hp+'生命';}
+   else if(d.effect==='revive'){u.hp=Math.max(1,Math.ceil(u.max*(id==='rebirth'?.75:.25)));if(id==='rebirth')martial()?.protectNext(s,u);amount='復活，恢復'+u.hp+'生命'+(id==='rebirth'?'，下一回合免傷':'');}
    else if(d.effect==='dispel'){const key=tacticKey(s,u);for(const type of harmfulStatuses)if(b.statuses?.[type])delete b.statuses[type][key];amount='解除妨害';}
    else if(['doubt','bind','confuse','assassinate'].includes(d.effect)){if(d.effect==='assassinate'){if(martial())martial().hurt(s,u,u.hp+(martial().state(s,u).shield?.amount||0),{direct:true});else u.hp=0;}else setTacticStatus(s,u,d.effect,b.round+1);amount='成功';if(d.effect==='confuse'){const loss=Math.max(0,Math.round((actor.support??0)*.3));if(martial())martial().hurt(s,u,loss,{direct:true});else u.hp=Math.max(0,u.hp-loss);amount+='，額外損失'+loss+'生命';}}
    else if(d.effect==='ambush'){amount=physicalDamage(s,actor,u,1.7);if(martial())martial().hurt(s,u,martial().reduction(s,u,amount,'physical'),{direct:true});else u.hp=Math.max(0,u.hp-amount);}
@@ -222,7 +224,7 @@ window.FiveVFiveGame=(()=>{
  function castQingnang(){return change(s=>{if(!s.battle||s.battle.mode!=='manual'||!['planning','review'].includes(s.battle.phase))throw Error('請在下達指令時使用軍師支援');applyQingnang(s);});}
  function qingnangRound(s){const b=s.battle,q=b.qingnang;if(!q)return;const heal=(u,amount,label)=>{if(!u||u.hp<=0)return;const n=Math.min(u.max-u.hp,amount);u.hp+=n;if(n)log(s,label+'：'+u.name+'恢復'+n+'生命。');};const active=[...s.party,...['strategist','quartermaster'].filter(role=>supportAvailable(s,role)).map(role=>s.reserves?.[s.support?.[role]]).filter(Boolean)];for(const u of active)if(q.holders.includes(u.name))heal(u,Math.max(1,Math.floor(u.max*.03)),'青囊書自療');for(const h of q.hot){const u=s.party.find(u=>u.name===h.name);if(!u||u.hp<=0){h.left=0;continue;}if(b.round>=h.nextRound){heal(u,h.amount,'復體術續療');h.left--;h.nextRound++;}}q.hot=q.hot.filter(h=>h.left>0);}
  function prepare(s){setupBattleArmy(s);setupQingnang(s);martial()?.roundStart(s);const b=s.battle;if(martial()){checkEnd(s);if(b.outcome)return;}b.phase='planning';b.orders={};b.planners=s.party.map((u,i)=>i).filter(i=>s.party[i].hp>0);b.planAt=0;b.turn=b.planners[0]??-1;b.fallen=[];b.queue=[];b.cursor=0;delete b.remaining;delete b.savedOrders;}
- function strategyAllowed(s,id){if(!strategies[id]||strategies[id].planned)return false;if(!campaign)return true;if(!supportAvailable(s,'strategist'))return false;const name=s.support?.strategist,u=s.reserves?.[name]||s.party.find(x=>x.name===name);return !!u&&u.hp>0&&StrategyPoints.canAppoint(name)&&(HERO_COMBAT_DATA[name]?.abilities.int||0)>=strategies[id].intelligence&&(u.level||1)>=(strategies[id].level||1);}
+ function strategyAllowed(s,id){if(!strategies[id]||strategies[id].planned)return false;if(!campaign)return true;if(!supportAvailable(s,'strategist'))return false;const name=s.support?.strategist,u=s.reserves?.[name]||s.party.find(x=>x.name===name);if(id==='rebirth')return name==='華佗'&&!!u&&u.hp>0&&(u.level||1)>=50;return !!u&&u.hp>0&&StrategyPoints.canAppoint(name)&&(HERO_COMBAT_DATA[name]?.abilities.int||0)>=strategies[id].intelligence&&(u.level||1)>=(strategies[id].level||1);}
  function resupply(s){if(!campaign||!supportAvailable(s,'quartermaster'))return;const name=s.support?.quartermaster,u=s.reserves?.[name]||s.party.find(x=>x.name===name);if(!u||u.hp<=0)return;s.supplySteps=(s.supplySteps||0)+1;if(s.supplySteps<3)return;s.supplySteps=0;const hurt=s.party.filter(u=>u.hp>0&&u.hp<u.max),missingSP=s.sp<s.spMax;if((!hurt.length&&!missingSP)||s.coins<2)return;s.coins-=2;for(const u of hurt)u.hp=Math.min(u.max,u.hp+Math.max(1,Math.floor(u.max*.02)));if(missingSP)s.sp=Math.min(s.spMax,s.sp+1);s.supplyNotice={name,cost:2,at:Date.now(),text:name+'採購補給：花費2金幣，存活隊員恢復2%生命、計策值恢復1點。'};}
 
  function worldNetwork(){return window.SwallowWorldNetwork||{towns:[{name:'桃源村'}],roads:[]};}
