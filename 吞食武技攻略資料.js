@@ -193,3 +193,201 @@ window.SwallowSkillGuide=(()=>{
  });
  return {version:2,updated:'2026-12-09',implemented:false,qualityScale,entries};
 })();
+
+// 吞食自創武將專用：行旅手冊與回合戰鬥共用。
+window.SwallowPlayerSkillGuide={
+ "武": [
+  {
+   "name": "破陣一擊",
+   "type": "cleave",
+   "side": "enemy",
+   "cost": 60,
+   "target": "選定敵人所在一排",
+   "text": "同排每名存活敵人各受物攻×150%的物理傷害。成功扣除生命的目標物防降低20%，自當回合起持續2回合。",
+   "mode": "主動",
+   "quality": "紫",
+   "original": {},
+   "balance": {
+    "scope": "row",
+    "hits": 1,
+    "attack": [
+     {
+      "kind": "物攻",
+      "ratio": 1.5
+     }
+    ],
+    "playerDebuff": {
+     "id": "physicalBreak",
+     "power": 0.2,
+     "turns": 2
+    }
+   }
+  },
+  {
+   "name": "越戰越勇",
+   "type": "focus",
+   "side": "ally",
+   "cost": 0,
+   "target": "自身",
+   "text": "連續對同一目標普攻，每次後續普攻增傷10%，最高50%；第3層起自身物防、謀防各提高10%（2回合，連續普攻刷新）。換目標、改用其他指令或陣亡時重置增傷層數。",
+   "mode": "被動",
+   "quality": "紫",
+   "original": {},
+   "balance": null
+  }
+ ],
+ "謀": [
+  {
+   "name": "運籌奇策",
+   "type": "playerMagicBreak",
+   "side": "enemy",
+   "cost": 65,
+   "target": "選定敵人所在一排",
+   "text": "同排每名存活敵人各受謀攻×135%的謀略傷害。成功扣除生命的目標謀防降低30%，自當回合起持續2回合。",
+   "mode": "主動",
+   "quality": "紫",
+   "original": {},
+   "balance": {
+    "scope": "row",
+    "hits": 1,
+    "attack": [
+     {
+      "kind": "謀攻",
+      "ratio": 1.35
+     }
+    ],
+    "control": 0.3
+   }
+  },
+  {
+   "name": "洞察先機",
+   "type": "playerSlow",
+   "side": "enemy",
+   "cost": 45,
+   "target": "選定敵人所在一排",
+   "text": "同排存活敵人物攻、謀攻各降20%（當回合起2回合），出手速度降30%（下回合起2回合）。不造成傷害。",
+   "mode": "主動",
+   "quality": "紫",
+   "original": {},
+   "balance": {
+    "scope": "row",
+    "hits": 1,
+    "attack": [],
+    "control": 0.3,
+    "playerAttackDown": 0.2
+   }
+  }
+ ],
+ "統": [
+  {
+   "name": "固陣軍令",
+   "type": "shield",
+   "side": "ally",
+   "cost": 45,
+   "target": "我方單人（可選自己）",
+   "text": "給一名存活友軍輔助力×160%的護盾，並令其物理、謀略受傷降低15%。從當回合起持續2回合，不限血量，同類效果取較強。",
+   "mode": "主動",
+   "quality": "紫",
+   "original": {},
+   "balance": {
+    "scope": "single",
+    "hits": 1,
+    "attack": [],
+    "shield": 1.6,
+    "mitigation": 0.15
+   }
+  },
+  {
+   "name": "整軍有方",
+   "type": "block",
+   "side": "ally",
+   "cost": 0,
+   "target": "自身",
+   "text": "每完成3次普攻可累積1次格擋，最多3次。成功格擋減少75%物理傷害，並使自己下回合出手速度提高15%。不擋謀略傷害。",
+   "mode": "被動",
+   "quality": "紫",
+   "original": {},
+   "balance": null
+  }
+ ],
+ "魅": [
+  {
+   "name": "鼓舞人心",
+   "type": "heal",
+   "side": "ally",
+   "cost": 45,
+   "target": "我方單人（可選自己）",
+   "text": "治療一名受傷的存活友軍，恢復謀攻×110%＋輔助力×45%的生命，並令其物理、謀略受傷降低15%（當回合起2回合）。全自動優先救血量比例最低者。",
+   "mode": "主動",
+   "quality": "紫",
+   "original": {},
+   "balance": {
+    "scope": "single",
+    "hits": 1,
+    "attack": [],
+    "heal": 1.1,
+    "playerHealSupport": 0.45,
+    "mitigation": 0.15
+   }
+  },
+  {
+   "name": "眾望所歸",
+   "type": "cleansePlayer",
+   "side": "ally",
+   "cost": 35,
+   "target": "我方單人（可選自己）",
+   "text": "解除一名存活友軍的震懾、牽制、壓退、減速或倒戈等行動妨害；該友軍下一回合出手速度提高20%。只能對有上述妨害者施放，不解持續傷害、不復活。",
+   "mode": "主動",
+   "quality": "紫",
+   "original": {},
+   "balance": {
+    "scope": "single",
+    "hits": 1,
+    "attack": [],
+    "playerHaste": 0.2
+   }
+  }
+ ],
+ "全能": [
+  {
+   "name": "文武進擊",
+   "type": "multiStrike",
+   "side": "enemy",
+   "cost": 65,
+   "target": "敵方單人",
+   "text": "連刺同一名敵人3次，每次物攻×85%，各段分別計算防禦；敵人倒下即停止。第三擊若扣除生命且對方仍存活，物防、謀防各降15%，自當回合起持續2回合。",
+   "mode": "主動",
+   "quality": "紫",
+   "original": {},
+   "balance": {
+    "scope": "single",
+    "hits": 3,
+    "attack": [
+     {
+      "kind": "物攻",
+      "ratio": 0.85
+     }
+    ],
+    "playerFinalBreak": 0.15
+   }
+  },
+  {
+   "name": "攻守兼備",
+   "type": "guard",
+   "side": "ally",
+   "cost": 45,
+   "target": "自身",
+   "text": "自身物理、謀略受傷降低40%，物攻、謀攻各提高15%，當回合起持續2回合；不必先受擊，同類效果取較強。",
+   "mode": "主動",
+   "quality": "紫",
+   "original": {},
+   "balance": {
+    "scope": "single",
+    "hits": 1,
+    "attack": [],
+    "mitigation": 0.4,
+    "playerAttackUp": 0.15
+   }
+  }
+ ]
+};

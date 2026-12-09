@@ -17,14 +17,14 @@ window.SwallowMartial=(()=>{
   if(st.shield?.until>=s.battle.round){const absorbed=Math.min(n,st.shield.amount);st.shield.amount-=absorbed;n-=absorbed;}
   const loss=Math.min(u.hp,n);u.hp-=loss;if(options.direct)s.battle.martial.direct[key(s,u)].loss+=loss;if(u.hp<=0){u.rage=0;ensure(s);}return loss;
  }
- function reduction(s,u,n,kind){const st=state(s,u);n*=1-(effect(s,u,'guard')?.power||0);if(kind==='physical'&&st.blocks>0){st.blocks--;n*=1-(st.blockPower||.75);}return Math.max(0,n);}
+ function reduction(s,u,n,kind){const st=state(s,u);n*=1-(effect(s,u,'guard')?.power||0);if(kind==='physical'&&st.blocks>0){st.blocks--;n*=1-(st.blockPower||.75);if(u.playerCard&&skill(s,u,1)?.type==='block')put(s,u,'haste',.15,1,true);}return Math.max(0,n);}
  function heal(u,n){if(u.hp<=0)return 0;const amount=Math.min(u.max-u.hp,Math.max(0,Math.round(n)));u.hp+=amount;return amount;}
  function dot(s,u,id,amount,turns){state(s,u).dots[id]={amount:Math.max(0,Math.round(amount)),until:s.battle.round+turns-1};}
  const harmful=['stun','late','last','slow','confuse','attackDown','defenseDown','physicalBreak','magicBreak','silence'];
  function cleanse(s,u,full=false,dots=false){const st=state(s,u),ids=full?harmful:['stun','late','last','slow','confuse'];for(const id of ids)delete st.effects[id];for(const id of full?['doubt','bind','confuse','expose','cityRiot']:['doubt','bind','confuse'])if(s.battle.statuses?.[id])delete s.battle.statuses[id][key(s,u)];if(dots){st.dots={};if(s.battle.poisonDamage)delete s.battle.poisonDamage[key(s,u)];}}
  function harmfulCount(s,u,dots=false){const st=state(s,u);return harmful.filter(id=>effect(s,u,id)).length+(dots?Object.keys(st.dots).length+(s.battle.poisonDamage?.[key(s,u)]?1:0):0)+['doubt','bind','confuse','expose','cityRiot'].filter(id=>g().tacticStatus(s,u,id)).length;}
  const supportTypes=new Set(['heal','shield','guard','cleanse','healSelf','healArea','chainHeal','regenSupport','regenArea','cleanseHeal','cleanseArea','areaShield','selfWard','lingGuard','allyGuard','guardArea','hasteArea','hasteSupport','cleanseSelf','counterStance','blockSelf','block','focus']);
- function list(s,u){if(!u||u.playerCard||u.troop)return [];return (window.SwallowMartialCatalog?.[u.name]||[]).map((d,id)=>({...d,id,side:supportTypes.has(d.type)?'ally':'enemy'}));}
+ function list(s,u){if(!u||u.troop)return [];if(u.playerCard){const p=window.PlayerOfficer?.get();return p?.name===u.name?(window.SwallowPlayerMartialCatalog?.[p.style]||[]).map((d,id)=>({...d,id})):[];}return (window.SwallowMartialCatalog?.[u.name]||[]).map((d,id)=>({...d,id,side:supportTypes.has(d.type)?'ally':'enemy'}));}
  function skill(s,u,id){return list(s,u).find(d=>d.id===Number(id));}
  function cell(s,u){const side=s.party.includes(u)?'ally':'enemy',b=s.battle,i=team(s,side).indexOf(u),f=g().formations[side==='ally'?b.formation:b.enemyFormation]||g().formations.line;if(side==='ally'&&b.formationCells?.[i]!=null)return b.formationCells[i];const slot=side==='ally'?(b.formationOrder||s.party.map((_,j)=>j)).indexOf(i):i;return (f.rows[slot]??1)*5+(f.columns?.[slot]??i+1)-1;}
  function targets(s,u,d,index){let pool=d.side==='ally'?own(s,u):opponents(s,u),target=pool[index],scope=d.balance?.scope;if(d.target==='自身')return u.hp>0?[u]:[];if(!target||target.hp<=0)return [];
@@ -35,6 +35,7 @@ window.SwallowMartial=(()=>{
  }
  function useful(s,u,d,index){const ts=targets(s,u,d,index);if(!ts.length||d.mode==='被動')return false;const b=d.balance,t=d.type;
   if(d.side==='enemy')return true;
+  if(t==='cleansePlayer')return ts.some(v=>['stun','late','last','slow','confuse'].some(id=>effect(s,v,id))||['doubt','bind','confuse'].some(id=>g().tacticStatus(s,v,id)));
   if((b?.heal||t==='heal')&&!ts.some(v=>v.hp<v.max)&&!t.startsWith('cleanse'))return false;
   if(t==='cleanse'||t==='cleanseSelf')return ts.some(v=>harmfulCount(s,v,true)>0);
   if(t.startsWith('cleanse'))return ts.some(v=>v.hp<v.max||harmfulCount(s,v,!!b?.cleanseDots)>0);
@@ -45,8 +46,8 @@ window.SwallowMartial=(()=>{
  function validate(s,u,id,index){if(!can(s,u,id,index))throw Error('怒氣不足、武技未開放或沒有有效目標');}
  function beginAction(s){ensure(s);s.battle.martial.direct={};s.battle.martial.clock=(s.battle.martial.clock||0)+1;}
  function endAction(s,actor,kind,changed=true){const m=s.battle.martial;for(const [k,v]of Object.entries(m.direct||{})){const [side,i]=k.split(':'),u=team(s,side)[Number(i)];if(u)gain(u,Math.min(20,8+30*v.loss/Math.max(1,v.max)));}m.direct={};if(kind!=='martial'&&changed)gain(actor,15);if(kind!=='attack'){state(s,actor).focus=0;delete state(s,actor).focusTarget;}state(s,actor).lastAct=m.clock;delete state(s,actor).effects.silence;}
- function attackFactor(s,u,target){const st=state(s,u);if(skill(s,u,1)?.type!=='focus')return 1;const k=key(s,target);if(st.focusTarget!==k){st.focus=0;st.focusTarget=k;}return 1+st.focus*.08;}
- function afterAttack(s,u){const st=state(s,u),passive=skill(s,u,1)?.type;if(passive==='focus')st.focus=Math.min(5,st.focus+1);if(passive==='block'){st.attacks++;if(st.attacks%3===0){st.blocks=Math.min(3,st.blocks+1);st.blockPower=.75;}}}
+ function attackFactor(s,u,target){const st=state(s,u);if(skill(s,u,1)?.type!=='focus')return 1;const k=key(s,target);if(st.focusTarget!==k){st.focus=0;st.focusTarget=k;}return 1+st.focus*(u.playerCard?.10:.08);}
+ function afterAttack(s,u){const st=state(s,u),passive=skill(s,u,1)?.type;if(passive==='focus'){st.focus=Math.min(5,st.focus+1);if(u.playerCard&&st.focus>=3)put(s,u,'defenseUp',.10,2);}if(passive==='block'){st.attacks++;if(st.attacks%3===0){st.blocks=Math.min(3,st.blocks+1);st.blockPower=.75;}}}
  function damage(s,u,target,ratio,kind='physical',options={}){if(target.hp<=0)return 0;const magic=kind==='magic';if(g().tacticStatus(s,target,magic?'spellimmune':'immune'))return 0;
   const fm=g().formationModifiers(s,u),tm=g().formationModifiers(s,target),def=stat(s,target,magic?'mdef':'def')*(1+(s.party.includes(target)?window.SwallowRoster?.strategistRate(s)||0:0))*(g().tacticStatus(s,target,'cityRiot')?.85:1)*(!magic&&g().tacticStatus(s,target,'expose')?.7:1);
   let amount=stat(s,u,magic?'magicAttack':'attack')*ratio*150/(150+def)*(magic?fm.spell*tm.magic:fm.attack*tm.physical)*(g().tacticStatus(s,target,magic?'ward':'guard')?.7:1)*(!magic&&g().tacticStatus(s,u,'boost')?1.5:1);
@@ -73,6 +74,7 @@ window.SwallowMartial=(()=>{
     if(v.hp<=0||u.hp<=0)break;
     if(d.original.finalArmorDuration&&j===2)put(s,v,'physicalBreak',.1,1);
     const amount=damage(s,u,v,h.ratio*bonus(s,u,v,d)*(t==='chainBolt'?Math.pow(b.falloff,ts.indexOf(v)):1),h.kind==='謀攻'?'magic':'physical');dealt+=amount;
+    if(b.playerFinalBreak&&n===multi-1&&amount>0&&v.hp>0)put(s,v,'defenseDown',b.playerFinalBreak,2);
     if(amount>0&&b.segmentDebuffs){put(s,v,n===0?'slow':n===1?'attackDown':'defenseDown',n===0?.15:.1,1,n===0);}
    }
    loss+=dealt;if(v===primary)primaryLoss+=dealt;
@@ -87,7 +89,12 @@ window.SwallowMartial=(()=>{
     if(b.burn)dot(s,v,u.name+':burn',v.max*b.burn.rate,b.burn.turns);
     riders(s,u,v,d,dealt);
    }
-   if(b.heal){let n=stat(s,u,'magicAttack')*b.heal+(u.support||0)*.3;if(d.original.emergencyBonus&&v.hp/v.max<d.original.emergencyThreshold)n*=1+Math.round(.15*q*100)/100;heal(v,n);}
+   if(t==='playerMagicBreak'&&dealt>0&&v.hp>0)put(s,v,'magicBreak',b.control,2);
+   if(t==='playerSlow'){put(s,v,'slow',b.control,2,true);if(b.playerAttackDown)put(s,v,'attackDown',b.playerAttackDown,2);}
+   if(b.playerDebuff&&dealt>0&&v.hp>0)put(s,v,b.playerDebuff.id,b.playerDebuff.power,b.playerDebuff.turns);
+   if(b.playerHaste)put(s,v,'haste',b.playerHaste,1,true);
+   if(b.playerAttackUp)put(s,v,'attackUp',b.playerAttackUp,2);
+   if(b.heal){let n=stat(s,u,'magicAttack')*b.heal+(u.support||0)*(b.playerHealSupport??.3);if(d.original.emergencyBonus&&v.hp/v.max<d.original.emergencyThreshold)n*=1+Math.round(.15*q*100)/100;heal(v,n);}
    if(b.regen)put(s,v,'regen',stat(s,u,'magicAttack')*b.regen+(u.support||0)*.1,2);
    if(b.shield)shield(s,v,(u.support||0)*(v===u&&b.selfShield?b.selfShield:b.shield),2);
    if(b.mitigation){if(t==='blockSelf'){state(s,v).blocks=Math.max(state(s,v).blocks,2);state(s,v).blockPower=b.mitigation;put(s,v,'blocks',1,2);}else put(s,v,'guard',b.mitigation,2);}
