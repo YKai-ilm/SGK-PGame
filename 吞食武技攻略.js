@@ -2,6 +2,8 @@
 (()=>{
  const $=id=>document.getElementById(id),search=$('search'),faction=$('faction'),status=$('status'),mode=$('mode'),quality=$('quality'),list=$('list');
  const element=(tag,text,cls)=>{const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e;};
+ function renderPlayerStyles(){const host=$('playerStyleSkills');if(!host)return;for(const [style,skills]of Object.entries(window.SwallowPlayerSkillGuide||{})){const d=document.createElement('article'),h=document.createElement('h3');h.textContent=style+'型';d.append(h);for(const skill of skills){const p=document.createElement('p'),n=document.createElement('strong');n.textContent=skill.name+'（'+(skill.cost?'怒氣 '+skill.cost:'被動')+'）';p.append(n,document.createTextNode('：'+skill.text));d.append(p);}host.append(d);}}
+ renderPlayerStyles();
  function render(){
   list.replaceChildren();const q=search.value.trim();let count=0,skills=0;
   for(const p of SwallowSkillGuide.entries){
@@ -19,7 +21,7 @@
    }
    list.append(card);
   }
-  $('count').textContent='顯示 '+count+' / '+SwallowSkillGuide.entries.length+' 名武將，'+skills+' 招。全部均為攻略定義，尚未接入戰鬥。';
+  $('count').textContent='顯示 '+count+' / '+SwallowSkillGuide.entries.length+' 名武將，'+skills+' 招。不含上方單列的自創武將十招。';
  }
  for(const e of [search,faction,status,mode,quality])e.addEventListener(e===search?'input':'change',render);render();
 })();
