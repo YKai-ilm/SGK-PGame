@@ -51,7 +51,7 @@ window.SwallowMartialMaterial=(()=>{
   if(q<=0||q>=1)return;const {row,motion}=arcaneProfile(theme,style),phase=q<.35?q/.35*2:2+(q-.35)/.65*4,frame=Math.min(5,Math.floor(phase)),im=cells.get('3:'+(row*6+frame));if(!im)return;
   const k=clamp((q-.35)/.65),size=Math.max(58,Math.min(82,(t.width||44)*1.6)),fade=Math.min(1,q*10,(1-q)*7);
   c.save();c.translate(t.x,t.y+3);c.globalAlpha*=fade;
-  const paint=(x,y,sx=1,sy=1,rotation=0,alpha=1)=>{c.save();c.translate(x,y);c.rotate(rotation);c.scale(sx,sy);c.globalAlpha*=alpha;const fraction=phase-Math.floor(phase),mix=frame<5?clamp((fraction-.45)/.55):0,next=cells.get('3:'+(row*6+Math.min(5,frame+1)));c.globalAlpha*=1-mix;c.drawImage(im,-size/2,-size/2,size,size);if(mix&&next){c.globalAlpha=c.globalAlpha/(1-mix)*mix;c.drawImage(next,-size/2,-size/2,size,size);}c.restore();};
+  const paint=(x,y,sx=1,sy=1,rotation=0,alpha=1)=>{c.save();c.translate(x,y);c.rotate(rotation);c.scale(sx,sy);c.globalAlpha*=alpha;const fraction=phase-Math.floor(phase),mix=frame<5?fraction:0,next=cells.get('3:'+(row*6+Math.min(5,frame+1)));c.globalAlpha*=1-mix;c.drawImage(im,-size/2,-size/2,size,size);if(mix&&next){c.globalAlpha=c.globalAlpha/(1-mix)*mix;c.drawImage(next,-size/2,-size/2,size,size);}c.restore();};
   if(motion==='chess'){for(const sign of [-1,1])paint(sign*(12-k*8),0,.65,.85,sign*.35,.8);}
   else if(motion==='map'||motion==='ambush'){for(const sign of [-1,1])paint(sign*(16-k*10),8,.8,.65,-sign*.75,.8);}
   else if(motion==='mirror'||motion==='peel'){paint(-k*8,-k*6,.85,1,-k*.2);paint(k*8,-k*4,.7,.85,k*.2,.35);}

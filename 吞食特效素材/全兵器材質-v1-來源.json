@@ -1,0 +1,8 @@
+{
+  "tool": "built-in image_gen",
+  "date": "2026-12-11",
+  "source": "exec-beaeeee7-6515-4cc1-aa69-41b3bb2a1833.png",
+  "reference": "刀槍弓材質-v1.png",
+  "prompt": "New matching transparent 4x2 weapon sprite sheet. Top: straight jian sword, short ring-pommel dao, Zhang Fei snake spear, Lu Bu paired crescent halberd. Bottom: faceted iron hammer, broad single-bladed axe, layered ivory feather fan, ordinary spear. Realistic painterly antique steel, bronze, wood grain and wrapped leather, muted olive silver brown, no neon, cartoon outlines, text, grid or hands. Complete upright weapons in equal cells; straight shafts, center-line grips. Preserve original references.",
+  "use": "吞食敵我武器材質；沿用原武器長度、柄底握持定位及動作，整把等比縮放避免刀刃與杖頭變形。"
+}
