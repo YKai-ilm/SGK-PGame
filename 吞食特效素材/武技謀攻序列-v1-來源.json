@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-11",
+  "file": "武技謀攻序列-v1.png",
+  "source": "built-in image_gen",
+  "columns": 6,
+  "rows": 4,
+  "descriptions": [
+    "墨文落印",
+    "氣壓震擊",
+    "護幕破裂",
+    "暗術侵蝕"
+  ],
+  "prompt": "Create a production game VFX sprite sheet on transparent RGBA background, EXACTLY SIX equal columns and FOUR equal rows, 24 square cells. Each row is a continuous six-frame animation left to right: emergence, buildup, impact, expansion, breakup, fade. No text labels, grid lines, backgrounds, UI, people or weapons. Muted photorealistic Three Kingdoms historical-fantasy materials, volumetric wisps, irregular smoke fibers, restrained ivory highlights, detailed realistic particles, consistent with realistic flame/water spell sprites rather than cartoon icons or flat geometric drawings. Keep all content inside its cell with 15 percent transparent padding and same center baseline. Row1: charcoal ink and aged parchment dust condense from above into a dark calligraphic stroke seal, impact at frame3, wisps and tiny ink flecks scatter sideways, fade. NOT readable letters or text. Row2: muted bronze-grey compressed air and grit falls vertically, impacts into compact low dust shock burst at frame3, dust billows sideways then dissipates, no fire, no bright orange stars. Row3: translucent pale jade magical membrane splits down the middle, impact at frame3, several irregular cracked translucent shards peel outward with thin grey vapor, break into small dim fragments and fade. No circular neon ring, no shield object. Row4: smoky indigo-black tendrils draw inward from left and right into a small dark vortex at frame3, compressed wisp dissolves upward with cool desaturated blue flecks. No portal circle, no skull, no lightning. Strong temporal consistency inside each row, four clearly distinct animations, realistic material depth, very subtle lighting, completely transparent empty space between all cells."
+}

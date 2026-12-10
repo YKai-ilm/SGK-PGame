@@ -1,6 +1,6 @@
 'use strict';
 (()=>{
- const $=id=>document.getElementById(id),catalog=SwallowMartialCatalog,frame=$('preview');let template='',generation=0;
+ const $=id=>document.getElementById(id),catalog=SwallowMartialCatalog,frame=$('preview');let template='',generation=0,materialCache=null;
  const option=(v,t)=>Object.assign(document.createElement('option'),{value:v,textContent:t});
  function sizePreview(){const [w,h]=$('phoneSize').value.split('x').map(Number),shell=$('previewShell'),scale=Math.min(1,shell.parentElement.clientWidth/w);frame.style.width=w+'px';frame.style.height=h+'px';frame.style.transform='scale('+scale+')';shell.style.width=w*scale+'px';shell.style.height=h*scale+'px';}
  const current=()=>catalog[$('officer').value]?.[Number($('skill').value)];
@@ -33,7 +33,7 @@
   const css='';
   html=html.replace('<head>','<head><base href="'+base+'">'+css+'<script>('+seed.toString()+')('+JSON.stringify(config)+');<\/script>');
   html=html.replace('<script src="ui.js">','<script>('+setup.toString()+')();<\/script><script src="ui.js">');
-  frame.onload=()=>{if(token!==generation)return;try{const w=frame.contentWindow,g=w.FiveVFiveGame;if(!g)throw Error('戰鬥程式未載入');$('play').disabled=d.mode==='被動';$('status').textContent=d.mode==='被動'?'被動技能沒有獨立施放特效。':'已就緒，可施放或重播。';if(play){if(innerWidth<=760)frame.scrollIntoView({block:'center',behavior:'instant'});g.act('martial',config.id,config.target);const button=w.document.getElementById('executeRound');button.disabled=false;button.click();$('status').textContent='播放「'+d.name+'」；可重播或切換武技。';}}catch(e){$('status').textContent='無法播放：'+e.message;}};
+  frame.onload=async()=>{if(token!==generation)return;try{const w=frame.contentWindow,g=w.FiveVFiveGame;if(!g)throw Error('戰鬥程式未載入');await w.SwallowWeaponMaterial.prepare();await w.SwallowMartialMaterial.prepare(materialCache);const raster=w.SwallowMartialVfx.raster({visual:d,presentation:{name:d.name}});if(raster)await w.SwallowStrategyEffect.prepare(raster);if(token!==generation)return;materialCache=w.SwallowMartialMaterial.snapshot();$('play').disabled=d.mode==='被動';$('status').textContent=d.mode==='被動'?'被動技能沒有獨立施放特效。':'已就緒，可施放或重播。';if(play){if(innerWidth<=760)frame.scrollIntoView({block:'center',behavior:'instant'});g.act('martial',config.id,config.target);const button=w.document.getElementById('executeRound');button.disabled=false;button.click();$('status').textContent='播放「'+d.name+'」；可重播或切換武技。';}}catch(e){$('status').textContent='無法播放：'+e.message;}};
   frame.srcdoc=html;
  }
  function selectSkill(){const d=current();$('description').textContent=d.name+' · '+(d.mode==='被動'?'被動':'怒氣 '+d.cost)+'\n'+d.text+(d.identity?'\n演出特色：'+d.identity.description:'')+($('officer').value==='諸葛亮'&&Number($('skill').value)===1?'\n展示預設五種妨害各一名；實戰仍各自判定70%成功率與隨機效果。':'');$('target').replaceChildren();const ally=/我方|自身|友軍/.test(d.target);(ally?[$('officer').value,'關羽','張飛','趙雲','黃忠']:['張角','張梁','張寶','黃巾賊','黃巾賊']).forEach((n,i)=>$('target').append(option(i,n+'（'+(i+1)+'）')));$('target').disabled=d.target==='自身';load();}

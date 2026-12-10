@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-11",
+  "file": "武技謀攻序列-v2.png",
+  "source": "built-in image_gen edit",
+  "original": "武技謀攻序列-v1.png",
+  "columns": 6,
+  "rows": 4,
+  "prompt": "Edit the provided 6-column 4-row VFX sprite sheet. REMOVE ALL WHITE AND GREY BACKGROUND MATTE. The current image has rectangular white cloudy backplates which are wrong. Deliver clean true transparent alpha, zero opacity everywhere outside actual effects. Preserve exact 6x4 grid and effect positions/frame sequence. Isolate only dark charcoal ink, brown dust grains, pale jade individual shards, indigo smoke tendrils, with crisp feathered alpha around their actual contours. No white glow or white fog around them. Empty areas between effects must have exactly zero alpha, not translucent white. Row1 ink impression; row2 dark sand impact; row3 jade fracture; row4 indigo inward smoke. Preserve realistic texture, not flat vector. No new background, no opaque rectangles, no checkerboard drawing."
+}

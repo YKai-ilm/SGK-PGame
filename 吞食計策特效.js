@@ -7,6 +7,8 @@ window.SwallowStrategyEffect=(()=>{
  index.set('練火計',{atlas:flame,row:0,frames:8,wholeAtlas:true});
  looks.練火計='擬真短焰：燃起、微擺、熄滅';
  for(const atlas of window.SwallowVfxAtlases||[])for(const spell of atlas.spells){index.set(spell.name,{...spell,atlas,frames:6});looks[spell.name]=spell.description;}
+ // 重生沿用招魂的復甦材質，另疊恢復光點。
+ if(index.has('招魂計')){index.set('重生計',{...index.get('招魂計')});looks.重生計='復甦清光與恢復光點';}
  const mode=d=>d.visualMode&&d.visualMode!=='auto'?d.visualMode:ultimates.has(d.name)?'ultimate':'normal';
  const duration=d=>mode(d)==='ultimate'?1200:800;
  const healing=d=>d.vfxKind==='heal'||!d.vfxKind&&['heal','fullHeal','qingnang'].includes(d.effect);
@@ -16,7 +18,7 @@ window.SwallowStrategyEffect=(()=>{
   const key=spec.atlas.id;let entry=cache.get(key);
   if(entry?.failed){cache.delete(key);entry=null;}
   if(!entry){const image=new Image();entry={image,loaded:false};image.src=new URL(spec.atlas.file,base).href;
-   entry.promise=image.decode().then(()=>{entry.loaded=true;return true;}).catch(()=>{entry.failed=true;return false;});cache.set(key,entry);
+   entry.promise=image.decode().then(async()=>{const cols=spec.atlas.columns,rows=spec.atlas.rows,cw=image.naturalWidth/cols,ch=image.naturalHeight/rows;entry.frames=[];for(let i=0;i<cols*rows;i++){const frame=document.createElement('canvas');frame.width=frame.height=256;frame.getContext('2d').drawImage(image,i%cols*cw,Math.floor(i/cols)*ch,cw,ch,0,0,256,256);entry.frames.push(frame);if(i%4===3)await new Promise(resolve=>setTimeout(resolve,0));}entry.image=null;entry.loaded=true;return true;}).catch(()=>{entry.failed=true;return false;});cache.set(key,entry);
   }else{cache.delete(key);cache.set(key,entry);}
   const loaded=await entry.promise;
   // 僅保留最近三組已解碼圖片；全體施法共用圖片，不重複解碼。
@@ -25,13 +27,13 @@ window.SwallowStrategyEffect=(()=>{
  }
  function draw(c,p,to,d,s,central){
   const spec=index.get(d.name),entry=spec&&cache.get(spec.atlas.id);if(!entry?.loaded||p<=0||p>=1)return;
-  const image=entry.image,cw=image.naturalWidth/spec.atlas.columns,ch=image.naturalHeight/spec.atlas.rows;
+  const cw=256,ch=256;
   const isFlame=d.name==='練火計',size=(central?157.5:isFlame?68:84)*s;
   const phase=clamp(p)*spec.frames,frame=Math.min(spec.frames-1,Math.floor(phase));
   // 短接換幀，不把整幀互溶拉成慢動作；淡出只留最後少量時間。
   const mix=frame<spec.frames-1?clamp(((phase-frame)-.82)/.18):0;
   const left=to.x-size/2,top=to.y+(central?size*.35:isFlame?27*s:25*s)-size*(isFlame?.89:.8);
-  const part=(i,alpha)=>{if(alpha<=0)return;const col=i%spec.atlas.columns,row=spec.wholeAtlas?Math.floor(i/spec.atlas.columns):spec.row;c.save();c.globalAlpha*=alpha;const inset=spec.wholeAtlas||row===0?0:.07;c.drawImage(image,col*cw,row*ch+ch*inset,cw,ch*(1-inset),left,top+size*inset,size,size*(1-inset));c.restore();};
+  const part=(i,alpha)=>{if(alpha<=0)return;const col=i%spec.atlas.columns,row=spec.wholeAtlas?Math.floor(i/spec.atlas.columns):spec.row;c.save();c.globalAlpha*=alpha;const inset=spec.wholeAtlas||row===0?0:.07;c.drawImage(entry.frames[row*spec.atlas.columns+col],0,ch*inset,cw,ch*(1-inset),left,top+size*inset,size,size*(1-inset));c.restore();};
   c.save();c.globalAlpha*=Math.min(1,p*12,(1-p)*9);part(frame,1-mix);if(frame<spec.frames-1)part(frame+1,mix);c.restore();
  }
  function healingMarks(c,p,to,s,seed){
@@ -67,6 +69,7 @@ window.SwallowStrategyEffect=(()=>{
   if(d.vfxKind==='shield'){for(const target of targets)shieldRing(c,p,target,s);return;}
   if(mode(d)==='ultimate')draw(c,p,scene.center,d,s,true);
   else for(const target of targets)draw(c,p,target,d,s,false);
+  if(d.name==='重生計')for(const [i,target]of targets.entries()){healingMarks(c,p,target,s,i+4);}
  }
  const ready=prepare({name:'練火計'});
  return {mode,duration,prepare,ready,render,looks,hasRaster:name=>index.has(name)};

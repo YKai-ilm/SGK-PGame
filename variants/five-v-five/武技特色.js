@@ -2,6 +2,9 @@
 // Visual identity only. All damage, targeting and status rules remain in 武技.js.
 window.SwallowMartialIdentity=(()=>{
  const descriptions={
+  'gate-halberd':'先以長戟刺擊，再換弓射箭，箭矢命中後接續破陣衝擊。',
+  'peerless-halberd':'先以長戟刺擊，再將戟旋轉擲出，飛戟命中後接續迴旋戟光；不增加傷害段數。',
+  'imperial-banner':'明亮金邊、朱紅旗緣與暖金龍紋軍旗揚起，帶動全隊行軍風勢，呈現號令三軍的統率氣勢。',
   'manual-thrust':'保留三次物理連刺；第三刺展出兵書墨文，表現隨後的雙防削弱，不增加謀攻傷害。','sword-book':'飛劍斬入後展開書冊，墨文接續落下，分出武擊與文擊兩段。',
   'inherited-blade':'青綠刀光承接關家刀法，前兩刀連勢、第三刀短蓄重斬。',
   'swift-shot':'側移換位後快速接射，箭後留下短促風痕。','resolute-shot':'穩定拉弓，三箭從左右與正面收束，箭勢厚重。','raid-shot':'疾行側移射出截擊箭，命中後風痕拖住目標。',
@@ -17,14 +20,14 @@ window.SwallowMartialIdentity=(()=>{
  };
  const exact={
   '呂蒙:白衣渡江':'skiff','呂蒙:士別三日':'book','張郃:巧變破勢':'map','張郃:應變解圍':'map','孟達:奇正擊':'chess','蔡和:奇正擊':'skiff','蔡仲:奇正擊':'skiff',
-  '馬岱:截路騎襲':'rider-raid','曹純:破陣斬':'rider-raid','陳宮:八陣圖':'map','曹仁:八門拒守':'gate','曹仁:突圍救軍':'shield','典韋:惡來雙戟':'twin-halberd','典韋:死守營門':'gate','呂布:轅門破陣':'heavy-halberd','呂布:無雙奮戟':'heavy-halberd',
+  '馬岱:截路騎襲':'rider-raid','曹純:破陣斬':'rider-raid','陳宮:八陣圖':'map','曹仁:八門拒守':'gate','曹仁:突圍救軍':'shield','典韋:惡來雙戟':'twin-halberd','典韋:死守營門':'gate','呂布:轅門破陣':'gate-halberd','呂布:無雙奮戟':'peerless-halberd',
   '孫堅:江東猛虎':'tiger','孫堅:討逆奮勇':'tiger','許褚:虎癡重擊':'tiger','許褚:裸衣奮戰':'breath','孫策:霸王突刺':'spear','孫策:震軍雄威':'drum',
   '甘寧:百騎劫營':'rider-raid','甘寧:錦帆追擊':'sail','張遼:威震逍遙':'drum','張遼:遼來破陣':'blade','徐晃:長驅破圍':'axe','徐晃:持斧穩陣':'weapon-guard',
   '龐德:抬榇奮戰':'coffin','龐德:白馬拒敵':'barricade','司馬懿:鷹視破局':'eagle','司馬懿:隱忍待變':'cloak','龐統:困鳳陣':'phoenix','馬謖:設伏':'map','馬謖:惑軍':'phantom',
   '郭嘉:奇佐料敵':'chess','郭嘉:遺策追擊':'scroll','荀攸:聲東擊西':'phantom','荀攸:奇策破陣':'map','法正:奇謀破防':'shatter','法正:制敵':'chess','賈詡:亂武離間':'phantom','賈詡:毒士弱敵':'poison',
   '司馬徽:水鏡洞察':'mirror','司馬徽:授策護才':'book','華佗:青囊濟世':'medicine','華佗:祛疾回春':'medicine','童淵:百鳥朝鳳':'bird','童淵:盤蛇守勢':'serpent',
   '張角:太平符水':'talisman-water','張寶:地公迷陣':'map','張寶:黃巾妖術':'drain','張梁:聚眾護軍':'banner','馬元義:暗符擾陣':'drain','馬元義:傳令護軍':'seal',
-  '曹操:號令三軍':'banner','曹操:整軍再戰':'drum','孫權:坐鎮江東':'wall','孫權:勸學勵軍':'book','袁紹:四世號令':'banner','袁紹:河北援軍':'shield-line','袁術:聚糧成勢':'grain','袁術:僭號督戰':'seal',
+  '曹操:號令三軍':'imperial-banner','曹操:整軍再戰':'drum','孫權:坐鎮江東':'wall','孫權:勸學勵軍':'book','袁紹:四世號令':'banner','袁紹:河北援軍':'shield-line','袁術:聚糧成勢':'grain','袁術:僭號督戰':'seal',
   '皇甫嵩:持陣待曉':'barricade','朱儁:整軍接應':'shield-line','荀彧:王佐安軍':'book','荀彧:秉忠扶危':'oath','魯肅:同盟接濟':'grain','魯肅:合力護軍':'oath','糜竺:傾資援軍':'coins','糜竺:周轉軍需':'grain',
   '周泰:不屈護主':'oath','周泰:傷痕奮起':'breath','黃蓋:苦肉堅忍':'cloak','于禁:治軍有方':'banner','于禁:肅陣迎敵':'barricade','高順:陷陣破盾':'shatter','高順:整肅營陣':'shield-line',
   '太史慈:信義援護':'oath','嚴顏:老將架弓':'weapon-guard','公孫瓚:義從援護':'banner','張魯:五斗施糧':'grain','張魯:漢中護眾':'shield-line','陸遜:持重待機':'cloak','陸抗:西陵籌策':'map','陸抗:協守江防':'wall',
