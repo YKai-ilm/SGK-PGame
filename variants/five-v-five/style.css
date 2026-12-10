@@ -130,7 +130,7 @@ body:has(#battle:not([hidden])) main>footer{display:none}
 #enemies{top:calc(50% - 64px - 50.025px - 2 * var(--rank-gap))}
 .charging #enemies .unit{margin-top:calc(2 * var(--rank-gap))}
 /* Fixed pixel grip adjustment: mirrored toward each card, independent of weapon size. */
-#arena{--weapon-inset:8px;--weapon-drop:10px}
+#arena{--weapon-inset:8px;--weapon-drop:5px}
 #allies .unit .heldWeapon{left:calc(100% + 7px - var(--weapon-inset));top:calc(-2px + var(--weapon-drop))!important}
 #allies .unit .heldWeapon[data-dual="true"][data-hand="left"]{left:calc(-7px + var(--weapon-inset))}
 #enemies .unit .heldWeapon{left:calc(-7px + var(--weapon-inset));top:calc(100% + 2px - var(--weapon-drop))}
