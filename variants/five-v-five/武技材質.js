@@ -4,6 +4,9 @@ window.SwallowMartialMaterial=(()=>{
  const base=new URL('.',document.currentScript.src),files=['武技文策材質-v1.png','武技軍陣材質-v1.png','武技幻影材質-v1.png','武技謀攻序列-v2.png','曹操金邊軍旗材質-v1.png','防護序列-v1.png'];
  const cells=new Map();let pending;
  const mapping={'imperial-banner':[4,0],book:[0,0],scroll:[0,1],mirror:[0,2],map:[0,3],chess:[0,4],seal:[0,5],medicine:[0,6],poison:[0,7],'talisman-water':[0,8],grain:[0,9],coins:[0,10],oath:[0,11],banner:[1,0],drum:[1,1],gate:[1,2],wall:[1,3],barricade:[1,4],shield:[1,5],'shield-line':[1,6],cloak:[1,7],sail:[1,8],skiff:[1,9],coffin:[1,10],mountain:[1,11],tiger:[2,0],eagle:[2,1],phoenix:[2,2],bird:[2,3],serpent:[2,4],'white-horse':[2,5],rider:[2,6],ambush:[2,7],phantom:[2,8],slash:[2,9],thrust:[2,10],arrow:[2,11]};
+ // All prop families are sized against the actual card, not the atlas cell.
+ const objectRatios={'imperial-banner':.95,book:.8,scroll:.88,mirror:.8,map:.85,chess:.72,seal:.8,medicine:.72,poison:.72,'talisman-water':.78,grain:.68,coins:.68,oath:.8,banner:.9,drum:.85,gate:.9,wall:.9,barricade:.9,shield:.8,'shield-line':.9,cloak:.85,sail:.9,skiff:.9,coffin:.8,mountain:.95,tiger:.95,eagle:.95,phoenix:.95,bird:.85,serpent:.9,'white-horse':.85,rider:.85,ambush:.9,phantom:.9,slash:1,thrust:.95,arrow:.85};
+ const objectSize=(key,width=44)=>Math.min(64,Math.max(12,width*(objectRatios[key]??.85)));
  const clamp=x=>Math.max(0,Math.min(1,x));
  // 跨預覽頁只傳像素資料：舊 iframe 銷毀後，Canvas 背板會清空，不能直接沿用。
  async function prepare(reuse){if(Object.prototype.toString.call(reuse)==='[object Map]'&&reuse.size===91){for(const [key,value]of reuse){const cv=document.createElement('canvas');cv.width=value.width;cv.height=value.height;const c=cv.getContext('2d',{willReadFrequently:true}),pixels=c.createImageData(value.width,value.height);pixels.data.set(value.pixels);c.putImageData(pixels,0,0);cells.set(key,cv);if(cells.size%4===0)await new Promise(resolve=>setTimeout(resolve,0));}return true;}if(cells.size===91)return true;if(pending)return pending;pending=Promise.all(files.map(async(file,sheet)=>{const im=new Image();im.src=new URL('吞食特效素材/'+file,base).href;await im.decode();const columns=sheet===4?1:sheet===3||sheet===5?6:4,rows=sheet===4?1:sheet===5?5:sheet===3?4:3,cw=im.width/columns,ch=im.height/rows;for(let i=0;i<columns*rows;i++){const cv=document.createElement('canvas');cv.width=cv.height=160;const c=cv.getContext('2d',{willReadFrequently:true});c.drawImage(im,(i%columns)*cw,Math.floor(i/columns)*ch,cw,ch,0,0,160,160);const pixels=c.getImageData(0,0,160,160);for(let y=0;y<160;y++)for(let x=0;x<160;x++){const j=(y*160+x)*4+3,edge=Math.min(x,y,159-x,159-y),fade=clamp(edge/(sheet>=2?25:12));pixels.data[j]*=fade*fade*(3-2*fade);}c.putImageData(pixels,0,0);cells.set(sheet+':'+i,cv);if(i%4===3)await new Promise(resolve=>setTimeout(resolve,0));}})).then(()=>true).catch(e=>{pending=null;console.warn('武技材質載入未完成',e);return false;});return pending;}
@@ -16,12 +19,9 @@ window.SwallowMartialMaterial=(()=>{
  const h=(t.height||50)/2,w=t.width||44,appear=clamp(q*5),fade=Math.min(appear,clamp((1-q)*4)),spectral=mapping[key][0]===2;
  c.save();c.translate(t.x,t.y);c.globalAlpha*=fade;
  const top=['book','scroll','mirror','map','chess','seal','medicine','poison','talisman-water','grain','coins','imperial-banner','banner','drum','cloak','oath','shield','shield-line','gate','wall','barricade'].includes(key);
- let size=spectral?Math.max(42,Math.min(72,w*1.35)):Math.max(36,Math.min(64,w*1.15));
- if(key==='imperial-banner'||key==='drum')size*=.9;
- if(key==='poison'||key==='medicine')size*=.75;
- if(key==='grain'||key==='coins')size*=.85;
+ let size=objectSize(key,w);
  let y=top?-h-size*.25:0,x=0,angle=0;
- if(['gate','wall','barricade','shield-line'].includes(key)){size*=1.13;y+=(1-appear)*18;}
+ if(['gate','wall','barricade','shield-line'].includes(key))y+=(1-appear)*18;
  if(key==='seal')y-=Math.max(0,1-q/.35)*24;
  if(['sail','skiff'].includes(key)){x=(q-.5)*28;angle=Math.sin(q*9)*.035;}
  if(['imperial-banner','banner','cloak','talisman-water'].includes(key))angle=Math.sin(q*9)*.06;
@@ -90,5 +90,5 @@ window.SwallowMartialMaterial=(()=>{
   if(light>0){const frame=Math.min(5,3+Math.floor(light*3)),im=cells.get('3:'+(12+frame));if(im){c.save();c.translate(0,h-light*(2*h+8));c.scale(1.05,.5);c.globalAlpha*=Math.sin(light*Math.PI)*.8;c.drawImage(im,-size/2,-size/2,size,size);c.restore();}}
   c.restore();
  }
- return {prepare,snapshot:()=>new Map([...cells].map(([key,cv])=>[key,{width:cv.width,height:cv.height,pixels:cv.getContext('2d').getImageData(0,0,cv.width,cv.height).data}])),render,sprite,arcane,arcaneProfile,physical,cleanse,protection,keys:Object.keys(mapping),get ready(){return cells.size===91;}};
+ return {prepare,objectSize,objectRatios,snapshot:()=>new Map([...cells].map(([key,cv])=>[key,{width:cv.width,height:cv.height,pixels:cv.getContext('2d').getImageData(0,0,cv.width,cv.height).data}])),render,sprite,arcane,arcaneProfile,physical,cleanse,protection,keys:Object.keys(mapping),get ready(){return cells.size===91;}};
 })();
