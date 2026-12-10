@@ -65,6 +65,13 @@ window.SwallowMartialMaterial=(()=>{
   else paint(0,0,1,1,motion==='rift'?-.2:0);
   c.restore();
  }
+ function stagger(c,q,t){
+  if(q<=0||q>=1)return;const width=t.width||38,height=t.height||50;
+  c.save();c.translate(t.x,t.y-height/2-2);c.scale(width/76,.3);
+  arcane(c,q,{x:Math.sin(q*19)*(1-q)*2,y:0,width:44},'phantom');
+  if(q<.55){c.globalAlpha*=.4;arcane(c,q/.55,{x:0,y:5,width:44},'pressure');}
+  c.restore();
+ }
  function physical(c,q,t,kind='slash',angle=0,weight=1,critical=false){
   if(q<0||q>=1)return;c.save();c.translate(t.x,t.y);c.globalAlpha*=Math.pow(1-q,.65);c.scale(weight,weight);
   // Dust stays at the impact point while steel vapour follows the actual blade/shaft.
@@ -90,5 +97,5 @@ window.SwallowMartialMaterial=(()=>{
   if(light>0){const frame=Math.min(5,3+Math.floor(light*3)),im=cells.get('3:'+(12+frame));if(im){c.save();c.translate(0,h-light*(2*h+8));c.scale(1.05,.5);c.globalAlpha*=Math.sin(light*Math.PI)*.8;c.drawImage(im,-size/2,-size/2,size,size);c.restore();}}
   c.restore();
  }
- return {prepare,objectSize,objectRatios,snapshot:()=>new Map([...cells].map(([key,cv])=>[key,{width:cv.width,height:cv.height,pixels:cv.getContext('2d').getImageData(0,0,cv.width,cv.height).data}])),render,sprite,arcane,arcaneProfile,physical,cleanse,protection,keys:Object.keys(mapping),get ready(){return cells.size===91;}};
+ return {prepare,objectSize,objectRatios,snapshot:()=>new Map([...cells].map(([key,cv])=>[key,{width:cv.width,height:cv.height,pixels:cv.getContext('2d').getImageData(0,0,cv.width,cv.height).data}])),render,sprite,arcane,arcaneProfile,physical,cleanse,protection,stagger,keys:Object.keys(mapping),get ready(){return cells.size===91;}};
 })();
