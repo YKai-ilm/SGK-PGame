@@ -1,7 +1,7 @@
 {
   "date": "2026-12-12",
   "tool": "image_gen built-in",
-  "status": "八區已接入兩款遊戲；尋父子、採乳交付與陳太爺親筆勸降書已實裝",
+  "status": "十四區已接入兩款遊戲；尋父子、採乳交付與陳太爺親筆勸降書已實裝",
   "style": "高角度斜俯視立體縮景，柔和寫實岩石與木材，暖火光、克制青綠水色；無人物、文字、UI或現代鐵軌。道路連到洞口前方，不從洞頂穿過。",
   "references": [
     "洞窟場景候選/洞窟-v1-生成原圖.png",
@@ -12,6 +12,11 @@
       "file": "宛城礦洞/舊礦道-v1.png",
       "reason": "下方道路錯接洞頂，不採用，保留追溯",
       "source": "exec-0379bdda-202a-4a49-8e07-2d24e59a651c.png"
+    },
+    {
+      "file": "宛城礦洞/地下石窟-v1.png",
+      "reason": "使用者要求移除無意義木板橋，改採v2",
+      "source": "C:/Users/user/.codex/generated_images/01a1953c-9d2a-7db2-aecd-7a0b2dcdabd0/exec-ed913645-7608-458a-b139-30984370db59.png"
     }
   ],
   "scenes": [
@@ -88,6 +93,60 @@
       "source": "C:/Users/user/.codex/generated_images/01a1953c-9d2a-7db2-aecd-7a0b2dcdabd0/exec-8ab75dac-11c9-4371-abff-6f7db460940c.png",
       "promptSummary": "724×2172直版；參考舊礦道v2畫風，暖火光封閉礦工休息室，木桌、長凳、矮凳、陶壺與木製礦車，留通行地面；僅底部單一出入口，不畫其他隧道，無人物文字。",
       "reference": "宛城礦洞/舊礦道-v2.png"
+    },
+    {
+      "name": "舊礦區",
+      "file": "宛城礦洞/舊礦區-v1.png",
+      "width": 724,
+      "height": 2172,
+      "source": "C:/Users/user/.codex/generated_images/01a1953c-9d2a-7db2-aecd-7a0b2dcdabd0/exec-fe31a39a-3de2-494d-860f-c786d9b2a364.png",
+      "prompt": "New 724 x 2172 portrait 1:3 game background OLD MINING AREA, ancient Chinese mine. Reference style only: high oblique overhead dimensional miniature painted realistic stone, aged timber, ochre warm torchlight. Wide excavated cavern with terraced mineral seams, old wooden ore cart and baskets beside clear walkable dirt. Exactly THREE exits: bottom-center continuous same-level ground path leaving frame (return); one timber-supported tunnel near top center x55 y16%; one tunnel in left wall x16 y46%. Clearly connected grounded paths. No road above tunnel lintel, no other openings. No people/text/UI/modern rails. Distinct spacious working mine rather than furnished rest room. Full bleed tall scrollable scene.",
+      "sha256": "4a443558d3918e2138600adb530cfd0fb6ae4e3ca8e0a742d6a5f25b310f44db"
+    },
+    {
+      "name": "北側礦洞",
+      "file": "宛城礦洞/北側礦洞-v1.png",
+      "width": 724,
+      "height": 2172,
+      "source": "C:/Users/user/.codex/generated_images/01a1953c-9d2a-7db2-aecd-7a0b2dcdabd0/exec-98412514-2ccd-4188-8724-c8b9872b0586.png",
+      "prompt": "New game background 724x2172 portrait 1:3 NORTH MINE CAVERN ancient Chinese, reference STYLE ONLY high oblique overhead miniature realistic painted stone, warm torchlights, old timber. Narrow tall natural mine chamber with exactly THREE exits: bottom center same-level dirt path out frame; upper-left natural tunnel x22 y22% leading toward quartz cavern (a few pale quartz shards by entrance); right wall low natural arch x83 y46% leading toward wet grotto with faint teal reflected light. Distinct rugged mineral veins, broken wooden brace along wall, baskets and shallow puddles, winding clear dry walkway linking all three. No other tunnels, no road on any cave roof. No characters, letters, UI, modern rails, neon. Match tactile dimensional historical game reference, not flat/cartoon. Full bleed.",
+      "sha256": "f12d92ce649c4cb17dce3cef5cb2d545a37fee81daaea45125ad5c4fb7d31ffd"
+    },
+    {
+      "name": "西側礦洞",
+      "file": "宛城礦洞/西側礦洞-v1.png",
+      "width": 724,
+      "height": 2172,
+      "source": "C:/Users/user/.codex/generated_images/01a1953c-9d2a-7db2-aecd-7a0b2dcdabd0/exec-370ef123-f89b-4152-9c72-7eb0f0c20136.png",
+      "prompt": "New 724x2172 portrait 1:3 WEST MINE side chamber game background. Reference only painted stone lighting style; DO NOT COPY TABLES/FURNITURE or layout. Ancient Chinese mineral extraction dead-end cave, high oblique overhead miniature painted dimensional realism. One single bottom-center continuous ground path as only entrance/exit, other sides closed rough stone walls. Upper part old pick marks and exposed layered iron ore face, timber bracing against CLOSED rock face, ore rubble and primitive wooden barrow off to one side; central winding walkable dry dirt, small baskets and picks, sparse warm braziers. No other tunnels or doorways. No humans/text/UI/modern rails, no path across roof. Distinct rugged mining atmosphere, no dining furniture, no crystals, full bleed.",
+      "sha256": "3d8611bab1f4f1aa5760d8e4efa9875c8146f4c8e00886f817bf6e6c5a897b1a"
+    },
+    {
+      "name": "水晶洞",
+      "file": "宛城礦洞/水晶洞-v1.png",
+      "width": 724,
+      "height": 2172,
+      "source": "C:/Users/user/.codex/generated_images/01a1953c-9d2a-7db2-aecd-7a0b2dcdabd0/exec-ec579c70-cb3c-43b7-9a44-3150947cbe85.png",
+      "prompt": "New 724x2172 portrait 1:3 CRYSTAL CAVE game background ancient cave, reference style only no furniture. High oblique overhead dimensional painted miniature same tactile limestone and warm restrained light. Beautiful enclosed chamber filled in upper half with tall natural translucent quartz crystal columns, pale ivory and faint lavender icy blue refracted light, clearly faceted crystalline pillars NOT stalactites, no neon fantasy. Wide clear dry winding stone/dirt walkway leads between crystalline clusters to closed rear wall. ONLY ONE entrance/exit at bottom center continuous same-level path leaving frame, all other edges closed stone; NO other tunnels/doors. Sparse small warm stone oil lamps contrast crystals. No people,text,UI,tables,modernobjects. Full bleed tall mobile scrolling scene.",
+      "sha256": "32d18cfa7e231abf7aebd6e67e4da7aa9779972b66e3109a4bbe03491a23476a"
+    },
+    {
+      "name": "地下石窟",
+      "file": "宛城礦洞/地下石窟-v2.png",
+      "width": 724,
+      "height": 2172,
+      "source": "C:/Users/user/.codex/generated_images/01a1953c-9d2a-7db2-aecd-7a0b2dcdabd0/exec-0bc620aa-af40-4f5e-898f-0362cf2a1435.png",
+      "prompt": "New 724x2172 portrait 1:3 UNDERGROUND GROTTO ancient cave game scene. Reference style only, tactile painted dimensional limestone high oblique miniature, subdued warm torchlights reflected in teal water. EXACTLY TWO walkable exits: continuous bottom-center ground path leaving frame; upper-right natural limestone tunnel at x80 y25%. Natural subterranean watercourse snakes along LEFT side, small cascades and shallow rock pools, short wooden footbridge across one narrow stream part leads toward upper-right tunnel; readable dry banks and walkway throughout. Water emerges from solid rock crevices NOT additional tunnel openings. No other doors/passages, no road on cave roof. No crystals, no milk basin (next room has it), no furniture, people,text,UI,modernobjects. Full bleed tall scrolling portrait matching existing game. Edit: remove bridge and posts, restore natural stream and banks.",
+      "sha256": "d75ecbe03f77982f58751c33e00d6c8f3c8ed661ec6e36ca2e9a0d095093cd57"
+    },
+    {
+      "name": "地下層礦場",
+      "file": "宛城礦洞/地下層礦場-v1.png",
+      "width": 724,
+      "height": 2172,
+      "source": "C:/Users/user/.codex/generated_images/01a1953c-9d2a-7db2-aecd-7a0b2dcdabd0/exec-ea161491-01fc-43b0-9bf3-30f5d1d65dff.png",
+      "prompt": "New 724x2172 portrait 1:3 LOWER LEVEL BASALT MINE ancient Chinese game background. Reference ONLY dimensional painted miniature perspective and lighting, replace limestone with dark charcoal BASALT. Distinct hexagonal columnar basalt walls with fractured geometric black/gray stone pillars, exposed quarry face and angular basalt chunks, restrained amber braziers with soft warm light revealing textured rock. Old wooden extraction frame, small wood ore cart and baskets along wall. Clear continuous grounded winding dark gravel path from bottom center into enclosed mine chamber. Exactly ONE entrance/exit bottom center path leaving frame; all upper/side walls CLOSED, no tunnels/arches/doors, no path on roof. No lava, crystals, water, modern rails,people,text,UI, dining furniture. Rich dimensional historical game painting, not cartoon or photoreal. Full bleed.",
+      "sha256": "c9b6064cbf6686be088d14701e0c6568d37b54c2b3d22a91897c5fb7b2cea6a6"
     }
   ]
 }
