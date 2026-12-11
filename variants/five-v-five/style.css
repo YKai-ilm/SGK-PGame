@@ -194,3 +194,4 @@ body:has(#battle:not([hidden])) main{height:100svh;min-height:640px}
 
 /* Dragon Courage holds the advance until all seven thrusts finish. */
 #arena #allies .acting.dragonRush,#arena #enemies .acting.dragonRush{animation:none}
+#allies .unit .heldWeapon[data-dual="true"][data-weapon="pole"],#enemies .unit .heldWeapon[data-dual="true"][data-weapon="pole"]{height:57.6px;width:auto;max-width:none}
