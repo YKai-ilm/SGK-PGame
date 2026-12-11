@@ -1,0 +1,73 @@
+{
+  "date": "2026-12-12",
+  "tool": "image_gen built-in",
+  "status": "六區已接入兩款遊戲，劇情只到找到父子；採乳、寫信與新增獎勵尚未實裝",
+  "style": "高角度斜俯視立體縮景，柔和寫實岩石與木材，暖火光、克制青綠水色；無人物、文字、UI或現代鐵軌。道路連到洞口前方，不從洞頂穿過。",
+  "references": [
+    "洞窟場景候選/洞窟-v1-生成原圖.png",
+    "宛城外圍-v1.png"
+  ],
+  "retainedRejected": [
+    {
+      "file": "宛城礦洞/舊礦道-v1.png",
+      "reason": "下方道路錯接洞頂，不採用，保留追溯",
+      "source": "exec-0379bdda-202a-4a49-8e07-2d24e59a651c.png"
+    }
+  ],
+  "scenes": [
+    {
+      "name": "礦洞入口",
+      "file": "宛城礦洞/礦洞入口-v1.png",
+      "width": 724,
+      "height": 2172,
+      "sha256": "dbfa952a93894203cda0cbd3bcb295197a6c621d2ff5f77b3248de375dd5ae81",
+      "source": "C:/Users/user/.codex/generated_images/01a1953c-9d2a-7db2-aecd-7a0b2dcdabd0/exec-cdecd91a-0430-4dca-98c1-01f5403ca241.png",
+      "promptSummary": "入口，底部返回城外、上方木支架舊礦道、右側石拱地下溪谷，三條可達路口；日光漸入火光。"
+    },
+    {
+      "name": "舊礦道",
+      "file": "宛城礦洞/舊礦道-v2.png",
+      "width": 724,
+      "height": 2172,
+      "sha256": "5c5d9c6faef4e59adff02e849d25ff186b110b52fdaeff56029fd9867f08f495",
+      "source": "C:/Users/user/.codex/generated_images/01a1953c-9d2a-7db2-aecd-7a0b2dcdabd0/exec-223f37fb-0d35-40e3-927c-74440ea17347.png",
+      "promptSummary": "舊礦道木支架、礦具與籃筐；v2移除底部錯誤洞口，改為同層連續地面出畫面，保留上方與右側出口。"
+    },
+    {
+      "name": "地下溪谷",
+      "file": "宛城礦洞/地下溪谷-v1.png",
+      "width": 724,
+      "height": 2172,
+      "sha256": "79856529a543aa2a5538e2a5ad7efcff2e1507cabdaa7c148b26d19e443fcf9d",
+      "source": "C:/Users/user/.codex/generated_images/01a1953c-9d2a-7db2-aecd-7a0b2dcdabd0/exec-73c9956b-4a65-481c-9acf-833184887cc7.png",
+      "promptSummary": "地下溪谷，青綠水流、低瀑布、兩座短木橋及三個可達路口。"
+    },
+    {
+      "name": "廢棄採掘場",
+      "file": "宛城礦洞/廢棄採掘場-v1.png",
+      "width": 724,
+      "height": 2172,
+      "sha256": "0fadd78e85eb55ad35d098a4b8c05da7b4dbed5529d39b3bdcfc3f2bac89fa38",
+      "source": "C:/Users/user/.codex/generated_images/01a1953c-9d2a-7db2-aecd-7a0b2dcdabd0/exec-81c0420b-f0de-433d-a0e3-8f90cf8cee2a.png",
+      "promptSummary": "廢棄採掘場，中央採掘坑、連續斜坡、吊籃、舊手推車；上方休息平台留父子字卡。"
+    },
+    {
+      "name": "鐘乳洞",
+      "file": "宛城礦洞/鐘乳洞-v1.png",
+      "width": 724,
+      "height": 2172,
+      "sha256": "f0eec3ab39d286bd7ada2f8cde731fcf4532494f709a3117f68a8bd6cb5fc9ef",
+      "source": "C:/Users/user/.codex/generated_images/01a1953c-9d2a-7db2-aecd-7a0b2dcdabd0/exec-83451144-7307-428e-ba03-57a63b823ee5.png",
+      "promptSummary": "鐘乳洞，寬闊自然大廳、兩根大型鐘乳石柱與四條同層相接通道。"
+    },
+    {
+      "name": "石乳深窟",
+      "file": "宛城礦洞/石乳深窟-v1.png",
+      "width": 724,
+      "height": 2172,
+      "sha256": "bb9c24b19051efb209682047e6425abbec592df418a825bd5666c9b9dd6df820",
+      "source": "C:/Users/user/.codex/generated_images/01a1953c-9d2a-7db2-aecd-7a0b2dcdabd0/exec-14d83651-c099-41e3-836c-12dcc8b2179d.png",
+      "promptSummary": "石乳深窟，單一鐘乳石滴入淺色石盆，地面可達；左側通鐘乳洞、下方地面通溪谷。"
+    }
+  ]
+}
