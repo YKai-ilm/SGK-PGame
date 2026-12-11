@@ -1,7 +1,7 @@
 {
   "date": "2026-12-12",
   "tool": "image_gen built-in",
-  "status": "六區已接入兩款遊戲；尋父子、採乳交付與陳太爺親筆勸降書已實裝",
+  "status": "八區已接入兩款遊戲；尋父子、採乳交付與陳太爺親筆勸降書已實裝",
   "style": "高角度斜俯視立體縮景，柔和寫實岩石與木材，暖火光、克制青綠水色；無人物、文字、UI或現代鐵軌。道路連到洞口前方，不從洞頂穿過。",
   "references": [
     "洞窟場景候選/洞窟-v1-生成原圖.png",
@@ -68,6 +68,26 @@
       "sha256": "bb9c24b19051efb209682047e6425abbec592df418a825bd5666c9b9dd6df820",
       "source": "C:/Users/user/.codex/generated_images/01a1953c-9d2a-7db2-aecd-7a0b2dcdabd0/exec-14d83651-c099-41e3-836c-12dcc8b2179d.png",
       "promptSummary": "石乳深窟，單一鐘乳石滴入淺色石盆，地面可達；左側通鐘乳洞、下方地面通溪谷。"
+    },
+    {
+      "name": "內洞",
+      "file": "宛城礦洞/內洞-v1.png",
+      "width": 724,
+      "height": 2172,
+      "sha256": "c3eccfa665e70e2b20aaec4bb710e9349bf72c4450226a314c9eb09c38ea983e",
+      "source": "C:/Users/user/.codex/generated_images/01a1953c-9d2a-7db2-aecd-7a0b2dcdabd0/exec-ab494b01-e705-4c57-8513-b5fef6e4a22d.png",
+      "promptSummary": "724×2172直版；參考舊礦道v2畫風，單一封閉內洞，青綠水窟與可達乾燥岸邊，僅底部同層土路出入口，其餘封閉岩壁；無人物文字。",
+      "reference": "宛城礦洞/舊礦道-v2.png"
+    },
+    {
+      "name": "礦工休息所",
+      "file": "宛城礦洞/礦工休息所-v1.png",
+      "width": 724,
+      "height": 2172,
+      "sha256": "08ba93c3d31aa8fbdb444b89a2e2d7d7f3512f9095ecfa6244951b324c7261c6",
+      "source": "C:/Users/user/.codex/generated_images/01a1953c-9d2a-7db2-aecd-7a0b2dcdabd0/exec-8ab75dac-11c9-4371-abff-6f7db460940c.png",
+      "promptSummary": "724×2172直版；參考舊礦道v2畫風，暖火光封閉礦工休息室，木桌、長凳、矮凳、陶壺與木製礦車，留通行地面；僅底部單一出入口，不畫其他隧道，無人物文字。",
+      "reference": "宛城礦洞/舊礦道-v2.png"
     }
   ]
 }
