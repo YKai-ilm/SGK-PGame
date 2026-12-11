@@ -18,28 +18,30 @@ window.SwallowMartialIdentity=(()=>{
   banner:'軍旗揚起，旗勢帶動向上的行軍風痕。',drum:'戰鼓鼓槌敲下，鼓面震紋向外推動。',book:'書冊翻頁，字跡化作光點落到受益者。',grain:'糧袋打開，穀粒與暖色微光落下，帶出補給感。',coins:'銅錢由錢袋傾出，接續補給與援護效果。',medicine:'青囊與藥瓶展開，藥氣伴隨不規律治療十字上升。','talisman-water':'黃符浮起、符水灑落，洗去暗色病氣。',breath:'吐納氣流由腳邊向上回收，配合治療十字。',oath:'兩道護持的手臂影合攏，形成援護罩。',cleanse:'暗色纏索斷開消散，清氣向上掃過。',
   'fire-spread':'低伏連營火勢逐處蔓燒。','fire-ground':'地隙噴火向上燃起。','fire-burst':'爆燃後捲起煙塵。',lightning:'雷光折落並逐段命中。',bespoke:'沿用已確認的專屬動作、命中與附加狀態演出。',passive:'被動隨正常攻防觸發，狀態與詳情顯示其效果，不插入主動施法。'
  };
+ Object.assign(descriptions,{'soul-chase':'刺擊時小骷髏向目標飛出，命中後較大骷髏裹著短促煙氣浮現並消散；維持原本一次傷害。','rider-intercept':'俯視騎兵分路衝向目標，在命中點收攏攔截，接續減速標記；不增加傷害段數。','rider-guard':'白馬騎兵在身前列陣止步，再展開拒敵防護。','rider-muster':'騎兵由散列收成整齊隊形，軍旗揚起後帶出加速。','pursuit-thrust':'前刺命中後，收束的槍影向前延伸，表現追擊；殘影不另算傷害。','repel-thrust':'槍桿橫架封住前路，再以短刺及向外塵浪表現拒敵。','pursuit-blade':'斜向追斬留下逐漸收窄的刀痕，與先登重劈區分。','medicine-cleanse':'先以藥氣清除纏繞暗霧，再浮出治療十字；不重複恢復生命。','bow-guard':'本人的弓橫架護身，受擊火花沿弓背散開，再亮起防護氣膜。','axe-guard':'本人的斧橫持護身，斧面承擊後展開防護氣膜。','thunder-spear':'槍尖命中時帶出短促雷紋與碎芒，仍按原本物理傷害結算。'});
  const exact={
-  '呂蒙:白衣渡江':'skiff','呂蒙:士別三日':'book','張郃:巧變破勢':'map','張郃:應變解圍':'map','孟達:奇正擊':'chess','蔡和:奇正擊':'skiff','蔡仲:奇正擊':'skiff',
+  '呂蒙:白衣渡江':'skiff','呂蒙:士別三日':'book','張郃:巧變破勢':'map','張郃:應變解圍':'cleanse','孟達:奇正擊':'chess','蔡和:奇正擊':'skiff','蔡仲:奇正擊':'skiff',
   '馬岱:截路騎襲':'rider-raid','曹純:破陣斬':'rider-raid','陳宮:四宮八陣':'map','曹仁:八門拒守':'gate','曹仁:突圍救軍':'shield','典韋:惡來雙戟':'twin-halberd','典韋:死守營門':'gate','呂布:轅門破陣':'gate-halberd','呂布:無雙奮戟':'peerless-halberd',
-  '孫堅:江東猛虎':'tiger','孫堅:討逆奮勇':'tiger','許褚:虎癡重擊':'tiger','許褚:裸衣奮戰':'breath','孫策:霸王突刺':'spear','孫策:震軍雄威':'drum',
-  '甘寧:百騎劫營':'rider-raid','甘寧:錦帆追擊':'sail','張遼:威震逍遙':'drum','張遼:遼來破陣':'blade','徐晃:長驅破圍':'axe','徐晃:持斧穩陣':'weapon-guard',
-  '龐德:抬榇奮戰':'coffin','龐德:白馬拒敵':'barricade','司馬懿:鷹視破局':'eagle','司馬懿:隱忍待變':'cloak','龐統:困鳳陣':'phoenix','馬謖:設伏':'map','馬謖:惑軍':'phantom',
+  '孫堅:江東猛虎':'tiger','孫堅:討逆奮勇':'banner','許褚:虎癡重擊':'tiger','許褚:裸衣奮戰':'breath','孫策:霸王突刺':'spear','孫策:震軍雄威':'drum',
+  '甘寧:百騎劫營':'rider-raid','甘寧:錦帆追擊':'sail','張遼:威震逍遙':'drum','張遼:遼來破陣':'blade','徐晃:長驅破圍':'axe','徐晃:持斧穩陣':'axe-guard',
+  '龐德:抬榇奮戰':'coffin','龐德:白馬拒敵':'rider-guard','司馬懿:鷹視破局':'eagle','司馬懿:隱忍待變':'cloak','龐統:困鳳陣':'phoenix','馬謖:設伏':'map','馬謖:惑軍':'phantom',
   '郭嘉:奇佐料敵':'chess','郭嘉:遺策追擊':'scroll','荀攸:聲東擊西':'phantom','荀攸:奇策破陣':'map','法正:奇謀破防':'shatter','法正:制敵':'chess','賈詡:亂武離間':'phantom','賈詡:毒士弱敵':'poison',
-  '司馬徽:水鏡洞察':'mirror','司馬徽:授策護才':'book','華佗:青囊濟世':'medicine','華佗:祛疾回春':'medicine','童淵:百鳥朝鳳':'bird','童淵:盤蛇守勢':'serpent',
+  '司馬徽:水鏡洞察':'mirror','司馬徽:授策護才':'book','華佗:青囊濟世':'medicine','華佗:祛疾回春':'medicine-cleanse','童淵:百鳥朝鳳':'bird','童淵:盤蛇守勢':'serpent',
   '張角:太平符水':'talisman-water','張寶:地公迷陣':'map','張寶:黃巾妖術':'drain','張梁:聚眾護軍':'banner','馬元義:暗符擾陣':'drain','馬元義:傳令護軍':'seal',
   '曹操:號令三軍':'imperial-banner','曹操:整軍再戰':'drum','孫權:坐鎮江東':'wall','孫權:勸學勵軍':'book','袁紹:四世號令':'banner','袁紹:河北援軍':'shield-line','袁術:聚糧成勢':'grain','袁術:僭號督戰':'seal',
   '皇甫嵩:持陣待曉':'barricade','朱儁:整軍接應':'shield-line','荀彧:王佐安軍':'book','荀彧:秉忠扶危':'oath','魯肅:同盟接濟':'grain','魯肅:合力護軍':'oath','糜竺:傾資援軍':'coins','糜竺:周轉軍需':'grain',
   '周泰:不屈護主':'oath','周泰:傷痕奮起':'breath','黃蓋:苦肉堅忍':'cloak','于禁:治軍有方':'banner','于禁:肅陣迎敵':'barricade','高順:陷陣破盾':'shatter','高順:整肅營陣':'shield-line',
-  '太史慈:信義援護':'oath','嚴顏:架弓格檔':'weapon-guard','公孫瓚:義從援護':'banner','張魯:五斗施糧':'grain','張魯:漢中護眾':'shield-line','陸遜:持重待機':'cloak','陸抗:西陵籌策':'map','陸抗:協守江防':'wall',
+  '太史慈:信義援護':'oath','嚴顏:架弓格檔':'bow-guard','公孫瓚:義從援護':'banner','張魯:五斗施糧':'grain','張魯:漢中護眾':'shield-line','陸遜:持重待機':'cloak','陸抗:西陵籌策':'map','陸抗:協守江防':'wall',
   '盧植:嚴整軍紀':'seal','盧植:經略制敵':'map','鄧艾:陰平奇襲':'mountain','鄧艾:屯田整軍':'grain','呂凱:地勢設伏':'mountain','呂凱:安境':'grain','郝昭:陳倉拒守':'wall','郝昭:扼道截擊':'barricade','霍峻:扼隘':'wall',
-  '關興:追鋒三刀':'inherited-blade','關索:迅影三刀':'inherited-blade','張苞:破陣槍':'spear','張苞:震敵':'drum','吳蘭:振槍':'weapon-guard','雷銅:雷槍':'spear',
-  '董卓:暴戾重斬':'hammer','董卓:強徵自固':'grain','田豐:直諫匡軍':'book','沮授:軍議破計':'scroll','費禕:調和':'oath','費禕:止爭':'seal','馬良:白眉援策':'book','馬良:白眉解厄':'book','龐德公:清談解惑':'book'
+  '關興:追鋒三刀':'inherited-blade','關索:迅影三刀':'inherited-blade','張苞:破陣槍':'spear','張苞:震敵':'drum','吳蘭:振槍':'weapon-guard','雷銅:雷槍':'thunder-spear',
+  '董卓:暴戾重斬':'hammer','董卓:強徵自固':'grain','田豐:直諫匡軍':'book','沮授:軍議破計':'scroll','費禕:調和':'oath','費禕:止爭':'seal','馬良:白眉援策':'book','馬良:白眉解厄':'cleanse','龐德公:清談解惑':'book'
  };
+ Object.assign(exact,{'文醜:河北追魂':'soul-chase','文醜:驍騎攔截':'rider-intercept','夏侯霸:整騎':'rider-muster','樂進:奮勇追擊':'pursuit-blade','王伉:閉境':'gate','糜芳:糧壘自守':'barricade'});
  const preserve=new Set(['劉備:仁德','劉備:護民','關羽:青龍斬','關羽:威震','張飛:震喝','張飛:鐵壁','趙雲:龍膽','黃忠:穿楊','馬超:突擊連刺','馬超:壓陣','諸葛亮:隕石','諸葛亮:八陣圖']);
  function resolve(p){const key=p.hero+':'+p.name,n=p.name||'',t=p.type||'',w=p.weaponLabel||'',role=p.role||'';let theme=exact[key]||({'破陣一擊':'blade','運籌奇策':'chess','洞察先機':'map','固陣軍令':'banner','鼓舞人心':'drum','眾望所歸':'oath','文武進擊':'manual-thrust','攻守兼備':'weapon-guard'})[n];
   if(p.mode==='被動')theme='passive';else if(preserve.has(key))theme='bespoke';
   else if(!theme){
-   if(/文武/.test(n))theme='sword-book';else if(/承志斬/.test(n))theme='inherited-blade';else if(/疾行神射/.test(n))theme='swift-shot';else if(/篤烈連矢/.test(n))theme='resolute-shot';else if(/千里奔襲/.test(n))theme='raid-shot';else if(/白馬連射/.test(n))theme='white-horse';else if(/老將強弓/.test(n))theme='strong-bow';else if(/阻行箭/.test(n))theme='pin-arrow';else if(p.weaponKind==='arrow'&&p.attack)theme='precision-arrow';
+   if(n==='追擊'&&/槍|矛/.test(w))theme='pursuit-thrust';else if(n==='拒敵'&&/槍|矛/.test(w))theme='repel-thrust';else if(n==='整備'&&t==='shield')theme='shield';else if(/騎/.test(n)&&p.attack)theme='rider-raid';else if(/文武/.test(n))theme='sword-book';else if(/承志斬/.test(n))theme='inherited-blade';else if(/疾行神射/.test(n))theme='swift-shot';else if(/篤烈連矢/.test(n))theme='resolute-shot';else if(/千里奔襲/.test(n))theme='raid-shot';else if(/白馬連射/.test(n))theme='white-horse';else if(/老將強弓/.test(n))theme='strong-bow';else if(/阻行箭/.test(n))theme='pin-arrow';else if(p.weaponKind==='arrow'&&p.attack)theme='precision-arrow';
    else if(/赤焰|連環焰/.test(n))theme='fire-spread';else if(/火燒/.test(n))theme='fire-ground';else if(/火|焰/.test(n))theme='fire-burst';else if(t==='chainBolt')theme='lightning';
    else if(/糧|接濟|整備/.test(n))theme='grain';else if(/護身|自保|自守|自持/.test(n))theme='cloak';else if(/營門|八門/.test(n))theme='gate';else if(/固守|守土|扼|據壘|閉境/.test(n))theme='wall';else if(/堅守|固援|固守|結陣/.test(n))theme='barricade';else if(/反擊/.test(n)||t==='counterStance')theme='weapon-guard';
    else if(/整軍|軍紀|督陣|督護|號令|宣令|傳令/.test(n))theme=/號令|督陣/.test(n)?'banner':'seal';else if(/迅行|整騎|振|奮威/.test(n))theme='drum';else if(/解|祛|清談/.test(n)||/^cleanse/.test(t))theme=/智|策|文|輔/.test(role)?'book':'cleanse';else if(/healSelf/.test(t)||/回息|奮戰|奮起/.test(n))theme='breath';
