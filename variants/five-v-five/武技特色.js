@@ -30,7 +30,7 @@ window.SwallowMartialIdentity=(()=>{
   '曹操:號令三軍':'imperial-banner','曹操:整軍再戰':'drum','孫權:坐鎮江東':'wall','孫權:勸學勵軍':'book','袁紹:四世號令':'banner','袁紹:河北援軍':'shield-line','袁術:聚糧成勢':'grain','袁術:僭號督戰':'seal',
   '皇甫嵩:持陣待曉':'barricade','朱儁:整軍接應':'shield-line','荀彧:王佐安軍':'book','荀彧:秉忠扶危':'oath','魯肅:同盟接濟':'grain','魯肅:合力護軍':'oath','糜竺:傾資援軍':'coins','糜竺:周轉軍需':'grain',
   '周泰:不屈護主':'oath','周泰:傷痕奮起':'breath','黃蓋:苦肉堅忍':'cloak','于禁:治軍有方':'banner','于禁:肅陣迎敵':'barricade','高順:陷陣破盾':'shatter','高順:整肅營陣':'shield-line',
-  '太史慈:信義援護':'oath','嚴顏:老將架弓':'weapon-guard','公孫瓚:義從援護':'banner','張魯:五斗施糧':'grain','張魯:漢中護眾':'shield-line','陸遜:持重待機':'cloak','陸抗:西陵籌策':'map','陸抗:協守江防':'wall',
+  '太史慈:信義援護':'oath','嚴顏:架弓格檔':'weapon-guard','公孫瓚:義從援護':'banner','張魯:五斗施糧':'grain','張魯:漢中護眾':'shield-line','陸遜:持重待機':'cloak','陸抗:西陵籌策':'map','陸抗:協守江防':'wall',
   '盧植:嚴整軍紀':'seal','盧植:經略制敵':'map','鄧艾:陰平奇襲':'mountain','鄧艾:屯田整軍':'grain','呂凱:地勢設伏':'mountain','呂凱:安境':'grain','郝昭:陳倉拒守':'wall','郝昭:扼道截擊':'barricade','霍峻:扼隘':'wall',
   '關興:追鋒三刀':'inherited-blade','關索:迅影三刀':'inherited-blade','張苞:破陣槍':'spear','張苞:震敵':'drum','吳蘭:振槍':'weapon-guard','雷銅:雷槍':'spear',
   '董卓:暴戾重斬':'hammer','董卓:強徵自固':'grain','田豐:直諫匡軍':'book','沮授:軍議破計':'scroll','費禕:調和':'oath','費禕:止爭':'seal','馬良:白眉援策':'book','馬良:白眉解厄':'book','龐德公:清談解惑':'book'
