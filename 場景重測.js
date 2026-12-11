@@ -22,6 +22,7 @@
  function current(){const r=read();return r&&routes[r.id];}
  function storeObject(key){return JSON.parse(localStorage.getItem(key)||'{}');}
  function saveObject(key,value){localStorage.setItem(key,JSON.stringify(value));}
+function seedWan(p,stage){p.storyEvents={grainRoute:{armyFormed:true,captainGift:true,completed:true},yellowOpening:{completed:true},hanCampaign:Object.fromEntries(HanSceneStages.map(f=>[f,true])),wancheng:{ordered:true,mineBriefed:true}};const w=p.storyEvents.wancheng,k=stage.slice(4),chain=['ordered','mineFound','mineRequested','mineCollected','letter'];for(const f of chain.slice(0,chain.indexOf(k)+1))w[f]=true;if(['surrendered','settled','completed'].includes(k))Object.assign(w,Object.fromEntries(chain.map(f=>[f,true])));if(k==='hanWonLetter')Object.assign(w,Object.fromEntries(chain.map(f=>[f,true])));if(w.letter)Object.assign(w,{milkDelivered:true,letterAuthor:'陳太爺'});if(['hanWon','hanWonLetter'].includes(k))Object.assign(w,{briefed:true,hanWon:true,hanShown:true,hanRoute:'story'});if(['surrendered','settled','completed'].includes(k))Object.assign(w,{briefed:true,hanWon:true,hanShown:true,surrendered:true,won:true,shown:true,wonRoute:'letter',wonStage:'surrender'});if(k==='directWon')Object.assign(w,{briefed:true,hanWon:true,hanShown:true,won:true,shown:true,wonRoute:'story',wonStage:'zhang'});if(['settled','completed'].includes(k))w.settled=true;if(k==='completed')w.completed=true;p.storyItems={stoneMilk:w.mineCollected&&!w.letter?1:0,surrenderLetter:w.letter&&!w.surrendered?1:0};}
  function start(id){
   if(!routes[id])throw Error('未知的測試場景');
   // 先建立完整測試初始資料，再替換。正式資料只讀，不備份覆寫或扣回獎勵。
@@ -34,7 +35,7 @@
   local[cityKey]=JSON.stringify({scene:route.engine==='xuzhou'?route.scene:'內城',flags:{},history:[],active:null});
   if(id.startsWith('yellow-')){const flags=['launched','briefed','scouted','outpostBriefed','outpostWon','outpostShown','hqKnown'];const last=id==='yellow-camp'?0:id==='yellow-outpost'?2:6;profile.storyEvents={grainRoute:{completed:true,armyFormed:true,captainGift:true},yellowOpening:Object.fromEntries(flags.slice(0,last+1).map(f=>[f,true]))};}
   if(id.startsWith('han-')){const row=HanTestScenes.find(r=>'han-'+r[0]===id);profile.storyEvents={grainRoute:{armyFormed:true,captainGift:true,completed:true},yellowOpening:{completed:true},hanCampaign:Object.fromEntries(HanSceneStages.slice(0,HanSceneStages.indexOf(row[2])+1).map(f=>[f,true]))};}
-  if(id.startsWith('wan-')){const p=profile,stage='wan-ordered';p.storyEvents={grainRoute:{armyFormed:true,captainGift:true,completed:true},yellowOpening:{completed:true},hanCampaign:Object.fromEntries(HanSceneStages.map(f=>[f,true])),wancheng:{ordered:true}};const flags=WanSceneStages.slice(0,WanSceneStages.indexOf(stage.slice(4))+1);Object.assign(p.storyEvents.wancheng,Object.fromEntries(flags.map(f=>[f,true])));if(stage==='wan-hanWon')p.storyEvents.wancheng={ordered:true,briefed:true,hanWon:true,hanRoute:'direct'};else if(stage==='wan-directWon')p.storyEvents.wancheng={ordered:true,briefed:true,hanWon:true,hanShown:true,won:true,wonRoute:'direct',wonStage:'zhang'};else if(p.storyEvents.wancheng.won)p.storyEvents.wancheng.wonRoute='letter';p.storyItems={surrenderLetter:p.storyEvents.wancheng.letter?1:0};}
+  if(id.startsWith('wan-'))seedWan(profile,'wan-ordered');
   local[mainKey]=JSON.stringify(profile);
   put(recordKey,JSON.stringify({id,local,session:{},...(id==='town-wancheng'||id.startsWith('town-wancheng-')?{stage:'wanTownOpen'}:{})}));
   window.top.location.href=route.url;
@@ -79,13 +80,13 @@ sceneConditions['yellow-outpost']={stages:['yellow-scouted','yellow-outpostBrief
 sceneConditions['yellow-hq']={stages:['yellow-hqKnown','yellow-hqBriefed','yellow-hqWon','yellow-hqShown','yellow-completed']};
 sceneConditions['xz-城主府'].stages.push('yellow-launched','yellow-reported','yellow-completed');
 stages.xuzhou.push(['yellow-looted','全段完成／探索物品已領']);for(const id of ['yellow-camp','yellow-outpost','yellow-hq'])sceneConditions[id].stages.push('yellow-looted');
-const wanOptions=WanSceneStages.map((f,i)=>['wan-'+f,['已委任查訪','已問老者','已問兩位城民','已取得勸降書','已安排傳書','城門交涉完成','傳書路線戰勝待演出','韓忠已撤退','百姓已安置','朱儁覆命完成'][i]]);wanOptions.push(['wan-hanWon','韓忠敗退・張寶接戰'],['wan-directWon','張寶戰勝待演出']);stages.xuzhou.push(...wanOptions);for(const id of ['wan-outside','wan-gate'])sceneConditions[id]={stages:wanOptions.map(x=>x[0])};
+const wanLabels={ordered:'朱儁委任・尋找父子',mineFound:'已找到父子・待接受尋藥請託',mineRequested:'已請託・尚未採取石乳',mineCollected:'持有萬年石乳・待交付',letter:'持有陳太爺親筆勸降書',hanWon:'首戰勝利・無書待攻城',surrendered:'韓忠已投降・勸降書已消耗',settled:'百姓已安置',completed:'朱儁覆命完成'};const wanOptions=WanSceneStages.map(f=>['wan-'+f,wanLabels[f]]);wanOptions.push(['wan-hanWonLetter','首戰勝利・持親筆勸降書待招降'],['wan-directWon','第二戰攻城勝利']);stages.xuzhou.push(...wanOptions);for(const id of Object.keys(routes).filter(id=>id.startsWith('wan-')))sceneConditions[id]={stages:wanOptions.map(x=>x[0])};
 function conditions(){return sceneConditions[read().id]||{stages:['initial']};}
  const hanLabels=['已啟程','已拜會盧植','已問接應道路','接應戰前對話完','接應勝利待演出','車隊入營','已奉書赴長社','已向皇甫嵩遞書','朱儁軍令已聽','長社戰前對話完','長社勝利待演出','賊軍已退','長社回報完成','已送別盧植','朱儁下令南下','南陽軍情已聽'];
  stages.xuzhou.push(...HanSceneStages.map((f,i)=>['han-'+f,hanLabels[i]]));
  for(const [id,name,first]of HanTestScenes){const end={lu:'dispatched',relief:'reliefShown',camp:'completed',fire:'fireReported',road:'escortHeard',south:'completed'}[id];sceneConditions['han-'+id]={stages:HanSceneStages.slice(HanSceneStages.indexOf(first),HanSceneStages.indexOf(end)+1).map(f=>'han-'+f)};}
  sceneConditions['xz-城主府'].stages.push('han-departed','han-completed');sceneConditions['han-south'].stages.push(...wanOptions.map(x=>x[0]));
- const wanTownStages=[['wanTownOccupied','黃巾佔領中・禁止進城'],['wanTownHanOnly','韓忠敗退・張寶未敗・禁止進城'],['wanTownOpen','賊軍撤退・已開城・尚未安民'],['wanTownReported','安民與覆命完成・已開城']];
+ const wanTownStages=[['wanTownOccupied','黃巾佔領中・禁止進城'],['wanTownHanOnly','首戰勝利・尚未攻城或招降・禁止進城'],['wanTownOpen','賊軍撤退・已開城・尚未安民'],['wanTownReported','安民與覆命完成・已開城']];
  stages.xuzhou.push(...wanTownStages);
  for(const id of Object.keys(routes).filter(id=>id==='town-wancheng'||id.startsWith('town-wancheng-')))sceneConditions[id]={stages:wanTownStages.map(x=>x[0])};
  function availableItems(){return items.filter(([id])=>conditions().items?.includes(id));}
@@ -109,7 +110,7 @@ function conditions(){return sceneConditions[read().id]||{stages:['initial']};}
   }
   if(route.engine==='xuzhou'){
    delete p.townLodging;
-   if(stage.startsWith('wan-')){p.storyEvents={grainRoute:{armyFormed:true,captainGift:true,completed:true},yellowOpening:{completed:true},hanCampaign:Object.fromEntries(HanSceneStages.map(f=>[f,true])),wancheng:{ordered:true}};const flags=WanSceneStages.slice(0,WanSceneStages.indexOf(stage.slice(4))+1);Object.assign(p.storyEvents.wancheng,Object.fromEntries(flags.map(f=>[f,true])));if(stage==='wan-hanWon')p.storyEvents.wancheng={ordered:true,briefed:true,hanWon:true,hanRoute:'direct'};else if(stage==='wan-directWon')p.storyEvents.wancheng={ordered:true,briefed:true,hanWon:true,hanShown:true,won:true,wonRoute:'direct',wonStage:'zhang'};else if(p.storyEvents.wancheng.won)p.storyEvents.wancheng.wonRoute='letter';p.storyItems={surrenderLetter:p.storyEvents.wancheng.letter?1:0};}
+   if(stage.startsWith('wan-'))seedWan(p,stage);
    if(stage.startsWith('han-')){p.storyEvents={grainRoute:{armyFormed:true,captainGift:true,completed:true},yellowOpening:{completed:true},hanCampaign:Object.fromEntries(HanSceneStages.slice(0,HanSceneStages.indexOf(stage.slice(4))+1).map(f=>[f,true]))};delete p.storyItems?.antidotePowder;if(p.equipment?.story?.items)p.equipment.story.items=p.equipment.story.items.filter(i=>i.id!=='han-campaign-armor');}
    if(stage==='yellow-looted'){p.storyEvents.grainRoute={completed:true,armyFormed:true,captainGift:true};p.storyEvents.yellowOpening={...Object.fromEntries(yellowStages.map(f=>[f,true])),hqPillGranted:true,loot:{campBag:true,outpostChest:true,hqChest:true}};}
    if(stage.startsWith('yellow-')&&stage!=='yellow-looted'){p.storyEvents.grainRoute={completed:true,armyFormed:true,captainGift:true};p.storyEvents.yellowOpening=Object.fromEntries(yellowStages.slice(0,yellowStages.indexOf(stage.slice(7))+1).map(f=>[f,true]));c.flags.volunteerArmyFormed=true;}

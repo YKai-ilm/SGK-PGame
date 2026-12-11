@@ -16,7 +16,7 @@ window.HanSceneStages=["departed","luHeard","routeKnown","reliefBriefed","relief
 window.HanTestScenes=[["lu","盧植軍營","departed","黃巾前線營地-v1.png","盧植、傳令兵","拜會盧植後向傳令兵問路；廣宗接應勝利後回盧植處領受軍情書。"],["relief","廣宗外圍","routeKnown","漢軍驛道-v1.png","接應軍士、車隊","四波接應戰，盧植第二波前到達；勝利回營覆命。"],["camp","長社營地","dispatched","黃巾前線營地-v1.png","皇甫嵩、朱儁、軍需吏","先向皇甫嵩遞書，再問朱儁開側翼；軍需行囊給解毒散，戰後回報可領硬皮甲。"],["fire","長社側翼","zhuHeard","漢軍長社側翼-v1.png","朱儁、皇甫嵩","六波守側翼，朱儁部署階段可用，皇甫嵩第四波前到達。勝利後找皇甫嵩回報。"],["road","驛道探訊","fireReported","漢軍驛道-v1.png","盧植、押解軍士","長社戰後才開；完整對話後車隊離去，再回朱儁處。無戰鬥。"],["south","南陽軍前","southOrdered","黃巾前線營地-v1.png","朱儁、斥候、軍需吏","聽完宛城軍情完成漢軍會師。再與朱儁交談可接宛城委任；查訪老者與民夫後回來請書，戰後安置百姓再覆命。"]];
 for(const [id,name]of HanTestScenes){SceneTestScenes["han-"+id]={name,scene:name,group:"黃巾烽火",engine:"xuzhou",url:"漢軍會師.html"};SceneTestGuideIDs[name]="han-"+id;}
 
-window.WanSceneStages=["ordered","elder","worker","letter","sent","divided","won","shown","settled","completed"];
+window.WanSceneStages=["ordered","mineFound","mineRequested","mineCollected","letter","hanWon","surrendered","settled","completed"];
 for(const [id,name]of [["wan-outside","宛城外圍"],["wan-gate","宛城城門"]]){SceneTestScenes[id]={name,scene:name,group:"黃巾烽火",engine:"xuzhou",url:"漢軍會師.html"};SceneTestGuideIDs[name]=id;}
 
 for(const [id,name,gate] of [['han-changshe','長社','dispatched'],['han-guangzong','廣宗','reliefShown']]){SceneTestScenes[id]={name,scene:name,group:'黃巾烽火',engine:'xuzhou',url:'漢軍會師.html'};SceneTestGuideIDs[name]=id;HanTestScenes.push([id.slice(4),name,gate,name==='長社'?'長社縣城-v1.png':'廣宗縣城-v2.png','軍營入口、驛站','先到城鎮地點，再進軍營。']);}
@@ -30,3 +30,5 @@ for(const [town,prefix]of [['長社','changshe'],['廣宗','guangzong'],['宛城
   SceneTestScenes[id]={name,scene:name,group:town,engine:'xuzhou',url:'漢軍會師.html'};SceneTestGuideIDs[name]=id;
  }
 }
+
+for(const name of ["礦洞入口","舊礦道","內洞","地下溪谷","廢棄採掘場","廢棄礦場","廢水坑","礦工休息所","鐘乳洞","不知名炎洞","水火融洞","不知名寒洞","舊礦區","北側礦洞","西側礦洞","水晶洞","地下石窟","石乳深窟","地下層礦場"]){const id="wan-mine-"+name;SceneTestScenes[id]={name,scene:name,group:"宛城礦洞",engine:"xuzhou",url:"漢軍會師.html"};SceneTestGuideIDs["宛城礦洞・"+name]=id;}
