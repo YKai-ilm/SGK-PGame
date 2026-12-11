@@ -189,7 +189,7 @@ window.SwallowSkillGuide=(()=>{
   return balancedProposal(name,index,s);
  }
  const entries=OFFICER_PROPOSAL.entries.filter(p=>!p.holdingOnly).map(p=>{
-  const roster=TestRoster[p.name];return {name:p.name,faction:p.faction,quality:roster.quality,role:p.role,aliases:p.aliases||[],skills:roster.skills.map((s,i)=>({name:s.name,slot:i+1,source:{text:s.desc,cooldownSeconds:s.cd},...proposal(p.name,i,s)}))};
+  const roster=TestRoster[p.name];return {name:p.name,faction:p.faction,quality:roster.quality,role:p.role,aliases:p.aliases||[],skills:roster.skills.map((s,i)=>({name:p.name==='陳宮'&&s.name==='八陣圖'?'四宮八陣':s.name,slot:i+1,source:{text:s.desc,cooldownSeconds:s.cd},...proposal(p.name,i,s)}))};
  });
  return {version:2,updated:'2026-12-10',implemented:true,qualityScale,entries};
 })();

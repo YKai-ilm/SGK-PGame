@@ -7,7 +7,7 @@ const rows=c.SwallowSkillGuide.entries,playable=c.OFFICER_PROPOSAL.entries.filte
 assert.equal(rows.length,playable.length);assert.equal(c.SwallowSkillGuide.implemented,true);
 let confirmed=0,proposals=0,passive=0,balanced=0;
 for(const row of rows){assert.equal(row.skills.length,2);for(const [i,s]of row.skills.entries()){
- assert.equal(s.name,c.TestRoster[row.name].skills[i].name);assert.equal(s.source.text,c.TestRoster[row.name].skills[i].desc);
+ assert.equal(s.name,row.name==='陳宮'&&c.TestRoster[row.name].skills[i].name==='八陣圖'?'四宮八陣':c.TestRoster[row.name].skills[i].name);assert.equal(s.source.text,c.TestRoster[row.name].skills[i].desc);
  assert(s.text.length>0&&s.target&&s.duration);assert(!/undefined|NaN|秒|冷卻|待討論/.test(s.text+s.duration),row.name+' '+s.name);
  assert(Number.isInteger(s.cost)&&s.cost>=0&&s.cost<=100);assert.equal(s.mode==='被動',s.cost===0);
  if(s.mode==='被動')passive++;

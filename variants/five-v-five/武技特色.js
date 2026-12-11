@@ -20,7 +20,7 @@ window.SwallowMartialIdentity=(()=>{
  };
  const exact={
   '呂蒙:白衣渡江':'skiff','呂蒙:士別三日':'book','張郃:巧變破勢':'map','張郃:應變解圍':'map','孟達:奇正擊':'chess','蔡和:奇正擊':'skiff','蔡仲:奇正擊':'skiff',
-  '馬岱:截路騎襲':'rider-raid','曹純:破陣斬':'rider-raid','陳宮:八陣圖':'map','曹仁:八門拒守':'gate','曹仁:突圍救軍':'shield','典韋:惡來雙戟':'twin-halberd','典韋:死守營門':'gate','呂布:轅門破陣':'gate-halberd','呂布:無雙奮戟':'peerless-halberd',
+  '馬岱:截路騎襲':'rider-raid','曹純:破陣斬':'rider-raid','陳宮:四宮八陣':'map','曹仁:八門拒守':'gate','曹仁:突圍救軍':'shield','典韋:惡來雙戟':'twin-halberd','典韋:死守營門':'gate','呂布:轅門破陣':'gate-halberd','呂布:無雙奮戟':'peerless-halberd',
   '孫堅:江東猛虎':'tiger','孫堅:討逆奮勇':'tiger','許褚:虎癡重擊':'tiger','許褚:裸衣奮戰':'breath','孫策:霸王突刺':'spear','孫策:震軍雄威':'drum',
   '甘寧:百騎劫營':'rider-raid','甘寧:錦帆追擊':'sail','張遼:威震逍遙':'drum','張遼:遼來破陣':'blade','徐晃:長驅破圍':'axe','徐晃:持斧穩陣':'weapon-guard',
   '龐德:抬榇奮戰':'coffin','龐德:白馬拒敵':'barricade','司馬懿:鷹視破局':'eagle','司馬懿:隱忍待變':'cloak','龐統:困鳳陣':'phoenix','馬謖:設伏':'map','馬謖:惑軍':'phantom',
