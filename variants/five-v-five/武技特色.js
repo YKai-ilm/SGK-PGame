@@ -39,6 +39,9 @@ window.SwallowMartialIdentity=(()=>{
  Object.assign(exact,{'文醜:河北追魂':'soul-chase','文醜:驍騎攔截':'rider-intercept','夏侯霸:整騎':'rider-muster','樂進:奮勇追擊':'pursuit-blade','王伉:閉境':'gate','糜芳:糧壘自守':'barricade'});
  const preserve=new Set(['劉備:仁德','劉備:護民','關羽:青龍斬','關羽:威震','張飛:震喝','張飛:鐵壁','趙雲:龍膽','黃忠:穿楊','馬超:突擊連刺','馬超:壓陣','諸葛亮:隕石','諸葛亮:八陣圖']);
  function resolve(p){const key=p.hero+':'+p.name,n=p.name||'',t=p.type||'',w=p.weaponLabel||'',role=p.role||'';let theme=exact[key]||({'破陣一擊':'blade','運籌奇策':'chess','洞察先機':'map','固陣軍令':'banner','鼓舞人心':'drum','眾望所歸':'oath','文武進擊':'manual-thrust','攻守兼備':'weapon-guard'})[n];
+  if(key==='田豐:遠謀制敵')theme='chess';
+  if(key==='劉巴:定計')theme='seal';
+  if(key==='鄧茂:突陣連刺')theme='pursuit-thrust';
   if(p.mode==='被動')theme='passive';else if(preserve.has(key))theme='bespoke';
   else if(!theme){
    if(n==='追擊'&&/槍|矛/.test(w))theme='pursuit-thrust';else if(n==='拒敵'&&/槍|矛/.test(w))theme='repel-thrust';else if(n==='整備'&&t==='shield')theme='shield';else if(/騎/.test(n)&&p.attack)theme='rider-raid';else if(/文武/.test(n))theme='sword-book';else if(/承志斬/.test(n))theme='inherited-blade';else if(/疾行神射/.test(n))theme='swift-shot';else if(/篤烈連矢/.test(n))theme='resolute-shot';else if(/千里奔襲/.test(n))theme='raid-shot';else if(/白馬連射/.test(n))theme='white-horse';else if(/老將強弓/.test(n))theme='strong-bow';else if(/阻行箭/.test(n))theme='pin-arrow';else if(p.weaponKind==='arrow'&&p.attack)theme='precision-arrow';
@@ -46,7 +49,7 @@ window.SwallowMartialIdentity=(()=>{
    else if(/糧|接濟|整備/.test(n))theme='grain';else if(/護身|自保|自守|自持/.test(n))theme='cloak';else if(/營門|八門/.test(n))theme='gate';else if(/固守|守土|扼|據壘|閉境/.test(n))theme='wall';else if(/堅守|固援|固守|結陣/.test(n))theme='barricade';else if(/反擊/.test(n)||t==='counterStance')theme='weapon-guard';
    else if(/整軍|軍紀|督陣|督護|號令|宣令|傳令/.test(n))theme=/號令|督陣/.test(n)?'banner':'seal';else if(/迅行|整騎|振|奮威/.test(n))theme='drum';else if(/解|祛|清談/.test(n)||/^cleanse/.test(t))theme=/智|策|文|輔/.test(role)?'book':'cleanse';else if(/healSelf/.test(t)||/回息|奮戰|奮起/.test(n))theme='breath';
    else if(/heal|regen/i.test(t))theme=/治|醫/.test(role)?'medicine':/策|文|輔/.test(role)?'book':'grain';else if(/shield|guard|Ward/i.test(t))theme=/近戰/.test(role)?'weapon-guard':p.scope==='all'?'shield-line':'shield';else if(/haste/.test(t))theme='banner';
-   else if(/confuse/.test(t))theme='phantom';else if(/root/.test(t))theme='bind';else if(/slow/.test(t)&&!p.attack)theme='wind';else if(/Break|^break$/.test(t))theme=/破陣|破防/.test(n)?'shatter':'rift';else if(/weaken/.test(t))theme='chess';else if(/magic/.test(t))theme=/判|審|辨|爭|預/.test(role)?'chess':/文|輔|議|諫/.test(role)?'book':/調|令|務/.test(role)?'seal':/守|禦|土/.test(role)?'map':'scroll';else if(t==='hybridStrike')theme='sword-book';
+   else if(/confuse/.test(t))theme='phantom';else if(/root/.test(t))theme='bind';else if(t==='slow')theme='wind';else if(/Break|^break$/.test(t))theme=/破陣|破防/.test(n)?'shatter':'rift';else if(/weaken/.test(t))theme='chess';else if(/magic/.test(t))theme=/判|審|辨|爭|預/.test(role)?'chess':/文|輔|議|諫/.test(role)?'book':/調|令|務/.test(role)?'seal':/守|禦|土/.test(role)?'map':'scroll';else if(t==='hybridStrike')theme='sword-book';
    else theme=/斧/.test(w)?'axe':/錘/.test(w)?'hammer':/戟/.test(w)?'heavy-halberd':/槍|矛/.test(w)?'spear':/刀/.test(w)?'blade':'sword';
   }
   const motion=key==='甘寧:百騎劫營'?'forward':/急襲|快攻|追擊|突襲/.test(role)?'swift':/重擊|重斬|重斧|重衛|強擊/.test(role)?'heavy':/守|防|禦|扼/.test(role)?'brace':/奇襲|設伏|伏擊|機變|應變/.test(role)?'flank':/統|號|軍紀/.test(role)?'command':'steady';
