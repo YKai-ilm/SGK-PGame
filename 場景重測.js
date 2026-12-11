@@ -35,9 +35,9 @@ function seedWan(p,stage){p.storyEvents={grainRoute:{armyFormed:true,captainGift
   local[cityKey]=JSON.stringify({scene:route.engine==='xuzhou'?route.scene:'內城',flags:{},history:[],active:null});
   if(id.startsWith('yellow-')){const flags=['launched','briefed','scouted','outpostBriefed','outpostWon','outpostShown','hqKnown'];const last=id==='yellow-camp'?0:id==='yellow-outpost'?2:6;profile.storyEvents={grainRoute:{completed:true,armyFormed:true,captainGift:true},yellowOpening:Object.fromEntries(flags.slice(0,last+1).map(f=>[f,true]))};}
   if(id.startsWith('han-')){const row=HanTestScenes.find(r=>'han-'+r[0]===id);profile.storyEvents={grainRoute:{armyFormed:true,captainGift:true,completed:true},yellowOpening:{completed:true},hanCampaign:Object.fromEntries(HanSceneStages.slice(0,HanSceneStages.indexOf(row[2])+1).map(f=>[f,true]))};}
-  if(id.startsWith('wan-'))seedWan(profile,'wan-ordered');
+  if(id.startsWith('wan-'))seedWan(profile,route.stage||'wan-ordered');
   local[mainKey]=JSON.stringify(profile);
-  put(recordKey,JSON.stringify({id,local,session:{},...(id==='town-wancheng'||id.startsWith('town-wancheng-')?{stage:'wanTownOpen'}:{})}));
+  put(recordKey,JSON.stringify({id,local,session:{},...(route.stage?{stage:route.stage}:{}),...(id==='town-wancheng'||id.startsWith('town-wancheng-')?{stage:'wanTownOpen'}:{})}));
   window.top.location.href=route.url;
  }
  function exit(){const r=read();if(r){r.exiting=true;put(recordKey,JSON.stringify(r));}window.top.location.href='場景重測.html';}
