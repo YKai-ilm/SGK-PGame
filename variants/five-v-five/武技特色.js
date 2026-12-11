@@ -47,9 +47,9 @@ window.SwallowMartialIdentity=(()=>{
    else if(/confuse/.test(t))theme='phantom';else if(/root/.test(t))theme='bind';else if(/slow/.test(t)&&!p.attack)theme='wind';else if(/Break|^break$/.test(t))theme=/破陣|破防/.test(n)?'shatter':'rift';else if(/weaken/.test(t))theme='chess';else if(/magic/.test(t))theme=/判|審|辨|爭|預/.test(role)?'chess':/文|輔|議|諫/.test(role)?'book':/調|令|務/.test(role)?'seal':/守|禦|土/.test(role)?'map':'scroll';else if(t==='hybridStrike')theme='sword-book';
    else theme=/斧/.test(w)?'axe':/錘/.test(w)?'hammer':/戟/.test(w)?'heavy-halberd':/槍|矛/.test(w)?'spear':/刀/.test(w)?'blade':'sword';
   }
-  const motion=/急襲|快攻|追擊|突襲/.test(role)?'swift':/重擊|重斬|重斧|重衛|強擊/.test(role)?'heavy':/守|防|禦|扼/.test(role)?'brace':/奇襲|設伏|伏擊|機變|應變/.test(role)?'flank':/統|號|軍紀/.test(role)?'command':'steady';
+  const motion=key==='甘寧:百騎劫營'?'forward':/急襲|快攻|追擊|突襲/.test(role)?'swift':/重擊|重斬|重斧|重衛|強擊/.test(role)?'heavy':/守|防|禦|扼/.test(role)?'brace':/奇襲|設伏|伏擊|機變|應變/.test(role)?'flank':/統|號|軍紀/.test(role)?'command':'steady';
   const secondary=p.hero==='龐統'&&/焰/.test(n)?'phoenix':['blade','sword','spear','breath','shield'].includes(theme)?(/山|隘|關|城|寨/.test(role)?'wall':/水|渡/.test(role)?'skiff':/西涼|精銳|騎/.test(role)?'banner':/護|援|從/.test(role)?'oath':/統|領|軍/.test(role)?'banner':null):null;
-  const motions={swift:'步勢較快，短促換位後出手。',heavy:'先沉肩提兵器，再以較厚重的落勢命中。',brace:'穩住站位後迎擊，回收動作較短。',flank:'先側移誘敵，再轉向切入。',command:'先以號令起勢，再帶出效果。',steady:'以穩定的出招與收勢呈現。'};
+  const motions={forward:'直接正向前進施放，完成後退回原位。',swift:'步勢較快，短促換位後出手。',heavy:'先沉肩提兵器，再以較厚重的落勢命中。',brace:'穩住站位後迎擊，回收動作較短。',flank:'先側移誘敵，再轉向切入。',command:'先以號令起勢，再帶出效果。',steady:'以穩定的出招與收勢呈現。'};
   return {theme,motion,secondary,description:descriptions[theme]+(theme==='bespoke'||theme==='passive'?'':motions[motion])+(secondary?' '+descriptions[secondary]:''),weaponKind:p.weaponKind||'hit',weaponLabel:w,reviewKey:key};
  }
  return {resolve,descriptions,exact};
