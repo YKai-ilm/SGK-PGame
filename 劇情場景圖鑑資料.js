@@ -60,3 +60,9 @@ StorySceneGuide.places.find(p=>p.id==='宛城礦洞・地下溪谷').guide+=' �
 StorySceneGuide.places.find(p=>p.id==='宛城礦洞・廢棄採掘場').guide+=' 中段平台的礦石堆可隱藏點擊，心聲結束取得精鐵礦5個，限採一次。精鐵礦為可累加、不可直接使用的任務道具。父子接受尋藥請託後、取得石乳前，再訪改為各自簡短對話。';
 
 StorySceneGuide.places.find(p=>p.id==='宛城礦洞・廢棄礦場').guide+=' 隱藏物品：中段絞盤左側、倒竹簍前散落地面的金色礦石，可取得劇情道具「疑似金石礦？」1個，限領一次。';
+
+StorySceneGuide.places.find(p=>p.id==='宛城礦洞・廢棄礦場').guide+=' 上方平台獨立的採礦竹簍，隱藏點擊可取得飾品平安符1個，限領一次。';
+
+StorySceneGuide.places.find(p=>p.id==='宛城礦洞・礦工休息所').guide+=' 左側較低的木桌上酒壺可隱藏點擊，取得赤心丹2個，限領一次。';
+
+StorySceneGuide.places.find(p=>p.id==='宛城礦洞・礦工休息所').guide+=' 上方木桌上的另一個酒壺可隱藏點擊，取得解毒散2個，與赤心丹酒壺分別限領一次。';
