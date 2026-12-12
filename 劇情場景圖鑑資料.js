@@ -54,3 +54,7 @@ StorySceneGuide.places.find(p=>p.id==='宛城礦洞・內洞').guide+=' 水池�
 StorySceneGuide.places.push({id:'內洞水神',name:'內洞水神・事件圖像',image:'宛城礦洞/內洞水神-v1.png',group:'宛城',status:'已接入第三階段',desc:'透明事件圖，右手煙筒、頭頂丹藥、左手劍，足下湖水。',guide:'只於內洞許願池第三階段顯示，底圖保留。',preview:'宛城討伐攻略.html'});
 
 StorySceneGuide.places.find(p=>p.id==='宛城礦洞・地下溪谷').guide+=' 隱藏物品：石階平台兩個竹簍中的左側大竹簍，可取得赤心丹2個，限領一次。';
+
+StorySceneGuide.places.find(p=>p.id==='宛城礦洞・地下溪谷').guide+=' 溪邊老鼠：完成吱叫與心聲對話後，取得黑色礦石1顆（劇情道具，說明「？」），觸發「黃金鼠身份」支線；礦石限領一次，後續追查尚未開放。';
+
+StorySceneGuide.places.find(p=>p.id==='宛城礦洞・廢棄採掘場').guide+=' 中段平台的礦石堆可隱藏點擊，心聲結束取得精鐵礦5個，限採一次。精鐵礦為可累加、不可直接使用的任務道具。父子接受尋藥請託後、取得石乳前，再訪改為各自簡短對話。';
