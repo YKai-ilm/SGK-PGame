@@ -45,3 +45,5 @@ for(const [name,file] of [["礦洞入口","礦洞入口-v1"],["舊礦道","舊�
 
 StorySceneGuide.updated="2026-12-12";
 for(const p of StorySceneGuide.places){if(p.id==="南陽軍前")p.guide="漢軍會師完成後找朱儁接受宛城委任，得知陳太爺曾救韓忠；前往礦洞尋父子、替其妻尋萬年石乳，由陳太爺親筆寫勸降書。戰後安民再向朱儁覆命。";if(p.id==="宛城外圍")p.guide="接受朱儁委任後開放城外礦洞；避難老者與民夫提供軍情，不再負責取得勸降書。入礦洞尋陳太爺父子，採乳交付後得書。遺落行囊40金幣限一次。";if(p.id.startsWith("宛城礦洞・")){const name=p.id.slice(5),d=window.WanMineScenes?.[name];if(d){p.npc=d.people?.map(x=>x[0]).join("、")||(d.milk?"萬年石乳":"無固定人物");p.desc="目前路口："+d.exits.map(x=>x[0]).join("、")+"。";p.preview="宛城礦洞預覽.html?scene="+encodeURIComponent(name);}}}
+
+StorySceneGuide.places.find(p=>p.id==='宛城礦洞・礦洞入口').guide+=' 隱藏物品：車上有蓋木桶為金幣80與羽扇1把；靠左礦壁三桶群的右側無蓋木桶為復活丹1個，各限一次。';
