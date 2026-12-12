@@ -8,13 +8,14 @@ window.TownItemShop=(()=>{
  // 城鎮追加商品置於此處；共通商品不必逐城複製。
  const townExtras={};
  const swallowPrices={revivalPill:60,antidotePowder:10,protectionSmoke:30};
- const catalogue=city=>[...basic.map(d=>({...d,price:swallow()?swallowPrices[d.id]:d.price})),...(townExtras[city]||[]),...horseStock(city)];
+ const catalogue=city=>[...basic.map(d=>({...d,price:swallow()?swallowPrices[d.id]:d.price})),...(swallow()?strategyStock():[]),...(townExtras[city]||[]),...horseStock(city)];
  const swallow=()=>!!window.SWALLOW_CAMPAIGN;
  const cityNames={徐州:'xuzhou',長社:'changshe',宛城:'wancheng',廣宗:'guangzong',下曲陽:'xiaquyang',陳留:'chenliu'};
  const cityId=city=>cityNames[city]||city;
  const profile=()=>JSON.parse(localStorage.getItem((swallow()?'sgk-swallow-':'three-kingdoms-')+'interface-preview-v1')||'{}');
  const story=()=>profile().storyEvents||{};
  const faction=()=>profile().storyFaction||profile().faction||'蜀';
+ function strategyStock(){const chapter=supplyState().chapter;return [{id:'spiritPill',name:'回神丹',price:40},{id:'fieldTent',name:'野外帳篷',price:350},...(chapter>=3?[{id:'focusPill',name:'凝神丹',price:150}]:[]),...(chapter>=4?[{id:'greaterSpiritPill',name:'還神丹',price:400}]:[])];}
  function horseStock(city){if(faction()!=='蜀')return [];city=cityId(city);const e=story(),h=e.hanCampaign||{},z=e.threeZhang||{},formed=e.grainRoute?.armyFormed||e.yellowOpening?.completed;let name=null;
   if(city==='xuzhou'&&formed||city==='changshe'&&(h.dispatched||h.departed||h.completed))name='驛馬';
   if(city==='wancheng'&&e.wancheng?.completed||city==='guangzong'&&z.reported||['xiaquyang','chenliu'].includes(city)&&z.chapterCompleted)name='良馬';
@@ -57,6 +58,8 @@ window.TownItemShop=(()=>{
  const productCount=(a,d)=>d.slot?inventory(a).filter(i=>i.name===d.name&&i.slot===d.slot).length:a.items[d.id]||0;
  function productDescription(d){if(!d.slot)return description(d.id);return EquipmentSystem.typeText(d)+'；'+EquipmentSystem.effectText(d)+(d.slot==='mount'?(swallow()?'。吞食為出手速度加成，不縮短大地圖移動時間。':'。攻速加成，不縮短大地圖移動時間。'):'')+'。購買後收入背包，可選擇武將裝備。';}
  function description(id){
+  if(swallow()&&['spiritPill','focusPill','greaterSpiritPill'].includes(id))return '恢復隊伍'+({spiritPill:8,focusPill:20,greaterSpiritPill:50}[id])+'點計策值；戰鬥中占用一次行動，最多恢復至上限。';
+  if(swallow()&&id==='fieldTent')return '非戰鬥時補滿上陣與軍師、糧官中存活武將的生命及隊伍計策值；不復活。';
   if(id==='protectionSmoke')return swallow()?'戰鬥中使用，100%撤退、不扣生命；劇情或背水陣禁止撤退時不可用。':'戰鬥中使當時場上的存活友軍免受傷害3秒；不保護城門。';
   if(id==='antidotePowder')return swallow()?'解除單名存活武將的毒傷。':'解除場上存活友軍的中毒。';
   return swallow()?'復活一名死亡武將，恢復50%生命。':'隨機復活本場一名已陣亡我方武將，以50%生命回到招募區；需有空格，劇情援軍不列入。';

@@ -5,7 +5,7 @@ for(const swallow of [false,true]){
  saves.set(key,JSON.stringify(initial));
  const c={SWALLOW_CAMPAIGN:swallow,localStorage:{getItem:k=>saves.get(k)||null,setItem:(k,v)=>{if(fail)throw Error('quota');saves.set(k,v);}},FiveVFiveGame:{key,read:()=>JSON.parse(saves.get(key))}};c.window=c;vm.createContext(c);
  for(const f of ['共用錢包.js','城鎮道具店.js'])vm.runInContext(fs.readFileSync(f,'utf8'),c);
- for(const city of ['xuzhou','changshe','guangzong','wancheng','xiaquyang','chenliu','future-town'])assert.equal(c.TownItemShop.catalogue(city).length,3);
+ for(const city of ['xuzhou','changshe','guangzong','wancheng','xiaquyang','chenliu','future-town'])assert.equal(c.TownItemShop.catalogue(city).length,swallow?5:3);
  c.TownItemShop.buy('xuzhou','antidotePowder',5);assert.equal(c.TownItemShop.stock('changshe').coins,swallow?950:900);assert.equal(c.TownItemShop.stock('changshe').items[1].count,7);
  c.TownItemShop.buy('xiaquyang','revivalPill',1);c.TownItemShop.buy('wancheng','protectionSmoke',1);assert.equal(c.TownItemShop.stock('xuzhou').coins,swallow?860:740);
  const before=saves.get(key);for(const n of [0,-1,1.5,100,Infinity])assert.throws(()=>c.TownItemShop.buy('xuzhou','antidotePowder',n));assert.throws(()=>c.TownItemShop.buy('xuzhou','missing',1));assert.throws(()=>c.TownItemShop.buy('xuzhou','revivalPill',99));assert.equal(saves.get(key),before);
@@ -72,3 +72,6 @@ for(const swallow of [false,true]){
  }
 }
 console.log('PASS actual travel adapters across campaign snapshots including mine search: reachable-store coverage, siege exclusions, city registration and monotonic stock');
+
+for(const swallow of [false,true]){let chapter=1;const state={coins:5000,items:{},progress:{}},saves=new Map();const key='shop-items';const c={SWALLOW_CAMPAIGN:swallow,localStorage:{getItem:k=>k===key?JSON.stringify(state):JSON.stringify({storyFaction:'蜀',storyEvents:{shopSupply:{蜀:{chapter}}}}),setItem:(k,v)=>{Object.assign(state,JSON.parse(v));}},FiveVFiveGame:{key,read:()=>JSON.parse(JSON.stringify(state))}};c.window=c;vm.createContext(c);vm.runInContext(fs.readFileSync('城鎮道具店.js','utf8'),c);const shop=c.TownItemShop;for(chapter of [1,3,4]){const ids=shop.catalogue('xuzhou').map(x=>x.id);assert.equal(ids.includes('spiritPill'),swallow);assert.equal(ids.includes('fieldTent'),swallow);assert.equal(ids.includes('focusPill'),swallow&&chapter>=3);assert.equal(ids.includes('greaterSpiritPill'),swallow&&chapter>=4);assert(!ids.includes('clearSpring'));assert(!ids.includes('spiritSpring'));}if(swallow){const before=state.coins;for(const id of ['spiritPill','focusPill','greaterSpiritPill','fieldTent']){shop.buy('xuzhou',id,1);assert.equal(state.items[id],1);}assert.equal(state.coins,before-940);}else assert.throws(()=>shop.buy('xuzhou','spiritPill',1));}
+console.log('PASS swallow-only SP supplies, chapter stock, purchase prices and spring exclusion');

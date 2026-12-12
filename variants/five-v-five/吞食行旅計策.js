@@ -42,6 +42,7 @@ window.SwallowField=(()=>{
  }
  function itemTargets(id,message=''){
   const s=g.read(),d=g.items[id],busy=!!(s.battle||s.journey||s.active);
+  if(d.team){menu(d.name+' · '+(s.items[id]||0)+'個',(message?message+'\n':'')+d.description+'\n目前計策值：'+s.sp+'/'+s.spMax,[['對隊伍使用',()=>{g.useItem(id);itemTargets(id,'已使用'+d.name+'。');},busy||!(s.items[id]>0)||!g.canUseItem(s,id,null,false)]],openItems);return;}
   menu(d.name+' · '+(s.items[id]||0)+'個',message||'選擇使用道具的武將。',s.party.map((u,i)=>[
    u.name+'｜生命 '+u.hp+'/'+u.max,
    ()=>{const current=g.read();if(current.battle||current.journey||current.active)throw Error('請先結束戰鬥或移動');g.useItem(id,i);itemTargets(id,'已對'+u.name+'使用'+d.name+'。');},
@@ -54,7 +55,7 @@ window.SwallowField=(()=>{
    d.name+' · '+s.items[id]+'個｜'+(d.description||(d.revive?'復活一名武將，恢復50%生命':d.cure?'解除一名武將的毒傷':'恢復'+d.heal+'生命')),
    ()=>itemTargets(id),busy||d.battleOnly
   ]);
-  menu('行囊道具',busy?'戰鬥或移動中暫不能使用行囊道具。':choices.length?'選擇道具，再選擇使用的武將。':'行囊內暫無道具，可到道具店購買。',choices);
+  menu('行囊道具',busy?'戰鬥或移動中暫不能使用行囊道具。':choices.length?'選擇道具；回策與帳篷直接作用於隊伍，其餘道具再選擇武將。':'行囊內暫無道具，可到道具店購買。',choices);
  }
  function mountActions(parent){
   if(!parent||document.getElementById('fieldStrategyButton'))return;
