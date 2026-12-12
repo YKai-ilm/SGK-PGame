@@ -34,3 +34,7 @@ for(const [town,prefix]of [['長社','changshe'],['廣宗','guangzong'],['宛城
 for(const name of ["礦洞入口","舊礦道","內洞","地下溪谷","廢棄採掘場","廢棄礦場","廢水坑","礦工休息所","鐘乳洞","不知名炎洞","水火融洞","不知名寒洞","舊礦區","北側礦洞","西側礦洞","水晶洞","地下石窟","石乳深窟","地下層礦場"]){const id="wan-mine-"+name;SceneTestScenes[id]={name,scene:name,group:"宛城礦洞",engine:"xuzhou",url:"漢軍會師.html"};SceneTestGuideIDs["宛城礦洞・"+name]=id;}
 
 SceneTestScenes['wan-surrender']={name:'交勸降書・韓忠開門投降',scene:'宛城城門',group:'黃巾烽火',engine:'xuzhou',url:'漢軍會師.html',stage:'wan-hanWonLetter'};
+
+SceneTestScenes['wan-water-god']={name:'內洞許願池・水神全分支',scene:'內洞',group:'宛城礦洞',engine:'xuzhou',url:'漢軍會師.html',stage:'water-first'};
+SceneTestScenes['wan-mine-內洞'].stage='water-first';
+SceneTestGuideIDs['內洞水神']='wan-water-god';
