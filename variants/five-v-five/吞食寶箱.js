@@ -1,6 +1,6 @@
 'use strict';
 window.SwallowChests=(()=>{
- const description='每箱兩次獨立抽選：完整武將卡50%、同名武將碎片50%。兩種獎勵都依下列品質機率抽取。重複完整卡轉為同名碎片1片；同箱重複也適用。不含單字卡。';
+ const description='每箱兩次獨立抽選：完整武將卡50%、同名武將碎片50%。兩種獎勵都依下列品質機率抽取。重複完整卡轉為同名碎片10片；同箱重複也適用。不含單字卡。';
  function pool(tier){const t=ChestSystem.tiers[tier];if(!t)throw Error('寶箱不存在');const entries=OFFICER_PROPOSAL.entries.filter(p=>!p.playerCard),groups=ChestSystem.colors.map(q=>entries.filter(p=>OFFICER_QUALITY.evaluate(p).quality===q));const weights=t.rates.map((n,i)=>groups[i].length?n:0),total=weights.reduce((a,b)=>a+b,0);return {groups,rates:weights.map(n=>total?n/total*100:0)};}
  function random(){const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]/4294967296;}
  function open(tier,source,revision,rng=random){
@@ -16,8 +16,8 @@ window.SwallowChests=(()=>{
   for(let i=0;i<ChestSystem.draws;i++){
    const complete=sample()<.5;let roll=sample()*100,index=p.rates.findLastIndex(n=>n>0);for(let j=0;j<p.rates.length;j++){roll-=p.rates[j];if(roll<0){index=j;break;}}
    const group=p.groups[index],hero=group[Math.floor(sample()*group.length)],duplicate=complete&&owned.has(hero.name),kind=complete&&!duplicate?'hero':'fragment';
-   const item={kind,name:hero.name,quality:ChestSystem.colors[index],count:1,...(duplicate?{converted:true}:{})};items.push(item);
-   if(kind==='hero'){bag.heroes.push(hero.name);owned.add(hero.name);}else bag.fragments[hero.name]=(bag.fragments[hero.name]||0)+1;
+   const item={kind,name:hero.name,quality:ChestSystem.colors[index],count:duplicate?10:1,...(duplicate?{converted:true}:{})};items.push(item);
+   if(kind==='hero'){bag.heroes.push(hero.name);owned.add(hero.name);}else bag.fragments[hero.name]=(bag.fragments[hero.name]||0)+item.count;
   }
   if(source==='stock')bag.boxes[tier]--;else s[t.currency]-=t.price;
   const receipt={tier,source,items,cost:source==='buy'?t.price:0,currency:source==='buy'?t.currency:null,at:new Date().toISOString()};bag.history.unshift(receipt);bag.revision=(bag.revision||0)+1;

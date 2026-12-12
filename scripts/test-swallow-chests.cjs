@@ -5,7 +5,7 @@ const g=c.FiveVFiveGame,shop=c.SwallowChests,key=g.key,save=s=>map.set(key,JSON.
 let s=g.read();s.coins=500;s.diamonds=20;save(s);
 const seq=list=>()=>list.shift();
 // 同箱兩次完整卡抽到同一人，第二張即轉同名碎片。
-let r=shop.open(1,'buy',0,()=>0);assert.equal(r.items[0].kind,'hero');assert.equal(r.items[1].kind,'fragment');assert.equal(r.items[1].converted,true);assert.equal(g.read().coins,400);assert(shop.owned().has(r.items[0].name));
+let r=shop.open(1,'buy',0,()=>0);assert.equal(r.items[0].kind,'hero');assert.equal(r.items[1].kind,'fragment');assert.equal(r.items[1].converted,true);assert.equal(r.items[1].count,10);assert.equal(g.read().shop.fragments[r.items[1].name],10);assert.equal(g.read().coins,400);assert(shop.owned().has(r.items[0].name));
 const acquired=r.items[0].name,before=map.get(key);assert.throws(()=>shop.open(1,'buy',0));assert.equal(map.get(key),before);
 assert.throws(()=>shop.open(4,'buy',1));assert.throws(()=>shop.open(2,'buy',1));assert.throws(()=>shop.open(2,'stock',1));assert.throws(()=>shop.open(1,'buy',1,()=>NaN));assert.equal(map.get(key),before);
 r=shop.open(3,'buy',1,seq([.9,.5,.5,.1,.9,.9]));assert.equal(g.read().diamonds,10);assert(r.items.every(x=>['hero','fragment'].includes(x.kind)));
