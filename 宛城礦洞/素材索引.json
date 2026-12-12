@@ -193,5 +193,14 @@
       "prompt": "New 724x2172 portrait 1:3 ancient mine WASTE-WATER PIT cavern game background. Reference STYLE only, high oblique overhead dimensional realistic painted rock, warm sparse amber torches. Damp abandoned mine basin with MANY irregular shallow stagnant water puddles of varied sizes across shelves and floor, muted muddy teal/brown mineral water, wet glistening stones, moss and silt edges, occasional trickling seepage, clear winding raised dry rock bank remains walkable. EXACTLY TWO actual cave mouths: lower-left x18 y82% timber supported cave to abandoned mine; upper-right x82 y22% natural pale limestone cave toward stalactite chamber. Closed rock at bottom edge no third path exit; paths at cave floor never on roofs. Broken bucket and few old timbers off path only, no machinery/furniture, no wooden bridges, no people/text/UI/modern pipes, no neon toxic green. Full bleed same old Chinese game tactile painted style.",
       "sha256": "0dacb41870e11d8c2ffab61dc14836a3018840ded5bb465376ca73fac14d09d9"
     }
+  ],
+  "overlays": [
+    {
+      "name": "內洞水神",
+      "file": "宛城礦洞/內洞水神-v1.png",
+      "source": "宛城礦洞/內洞水神-v1-來源.json",
+      "status": "已接入許願池第三階段",
+      "preview": "宛城討伐攻略.html"
+    }
   ]
 }
