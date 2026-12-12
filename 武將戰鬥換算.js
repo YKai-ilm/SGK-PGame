@@ -1,9 +1,11 @@
 'use strict';
 window.HeroCombat=(()=>{
  const tiers=['青','綠','藍','橘','紅','紫'];
- function calculate(p,quality,stars=1){
+ function calculate(p,quality,stars=1,strengthBonus=0){
   const rank=tiers.indexOf(quality);
   if(rank<0||!Number.isInteger(stars)||stars<1||stars>10||!['str','int','lead','body','agi','charm'].every(k=>Number.isFinite(p[k])&&p[k]>=0&&p[k]<=100))throw Error('武將戰鬥換算資料無效');
+  if(!Number.isSafeInteger(strengthBonus)||strengthBonus<0)throw Error("永久武力加成無效");
+  if(strengthBonus)p={...p,str:p.str+strengthBonus};
   const score={physical:p.str,magic:p.int,hp:p.body,def:p.lead*.7+p.str*.3,mdef:p.int*.7+p.lead*.3,support:p.charm,rate:p.agi};
   const base={physical:p.str*2,magic:p.int*2,hp:400+p.body*8,def:p.lead*.42+p.str*.18,mdef:p.lead*.2+p.int*.4,support:p.charm*1.5,rate:.5+p.agi*.005};
   const gain=rank*.14+(stars-1)*.01,out={};

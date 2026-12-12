@@ -49,3 +49,6 @@ for(const p of StorySceneGuide.places){if(p.id==="南陽軍前")p.guide="漢軍�
 StorySceneGuide.places.find(p=>p.id==='宛城礦洞・礦洞入口').guide+=' 隱藏物品：車上有蓋木桶為金幣80與羽扇1把；靠左礦壁三桶群的右側無蓋木桶為復活丹1個，各限一次。';
 
 StorySceneGuide.places.find(p=>p.id==='宛城礦洞・舊礦道').guide+=' 隱藏物品：上段路邊兩桶中的右側有蓋木桶為解毒散1個，限領一次。上方封閉礦口前平台寶箱含銀項鍊、護身煙與鐵矛各1個，限領一次並保留開啟外觀。';
+
+StorySceneGuide.places.find(p=>p.id==='宛城礦洞・內洞').guide+=' 水池？為三階段許願事件：5金幣住宿恢復、10金幣三次洞窟免戰、護身煙誠實考驗。前兩次拒絕會中止並記錄待夢輪迴挽救；誠實接受得護身煙5個及永久武力＋1的力量屬性丹。';
+StorySceneGuide.places.push({id:'內洞水神',name:'內洞水神・事件圖像',image:'宛城礦洞/內洞水神-v1.png',group:'宛城',status:'已接入第三階段',desc:'透明事件圖，右手煙筒、頭頂丹藥、左手劍，足下湖水。',guide:'只於內洞許願池第三階段顯示，底圖保留。',preview:'宛城討伐攻略.html'});

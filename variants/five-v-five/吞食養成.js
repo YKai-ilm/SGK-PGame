@@ -5,7 +5,7 @@ window.SwallowGrowth=(()=>{
  function person(name){return OFFICER_PROPOSAL.entries.find(p=>p.name===name);}
  function record(s,name){s.officers??={};return s.officers[name]??={level:1,stars:1,xp:0};}
  function equipmentState(s){return {equipment:s.equipment||{},unlocks:{story:{heroes:names(s)}}};}
- function stats(s,name){const p=person(name);if(!p||p.holdingOnly)return null;const r=record(s,name),q=OFFICER_QUALITY.evaluate(p).quality,base=p.playerCard&&window.SwallowRoster?.player()?PlayerOfficer.combatStats(SwallowRoster.player()):HeroCombat.permanent(HeroCombat.calculate(p,q,r.stars),r.level);return EquipmentBattle.previewBase(equipmentState(s),'story',name,base);}
+ function stats(s,name){const p=person(name);if(!p||p.holdingOnly)return null;const r=record(s,name),q=OFFICER_QUALITY.evaluate(p).quality,base=p.playerCard&&window.SwallowRoster?.player()?PlayerOfficer.combatStats(SwallowRoster.player()):HeroCombat.permanent(HeroCombat.calculate(p,q,r.stars),r.level);return EquipmentBattle.previewBase(equipmentState(s),'story',name,window.AttributePills?AttributePills.adjusted(name,base,s):base);}
  function sync(s){
   if(s.battle&&!s.battle.outcome)return;
   const saved=profile().equipment?.story;s.equipment??={};s.equipment.story??={items:[],loadouts:{}};const inventory=s.equipment.story;

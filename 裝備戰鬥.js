@@ -45,7 +45,7 @@ window.EquipmentBattle=(()=>{
  function preview(s,mode,name){
   const d=window.TestRoster?.[name];if(!d||!d.skills?.length)return null;
   const u={type:name,hero:true,hp:d.hp,max:d.hp,atk:d.atk,physicalRatio:d.physicalRatio,magicRatio:d.magicRatio,supportRatio:d.supportRatio,def:d.def,mdef:d.mdef,interval:d.interval};
-  apply(u,collect(s,mode));
+  window.AttributePills?.applyUnit(u,s,mode);apply(u,collect(s,mode));
   return {hp:u.max,physical:HeroCombat.power(u),magic:HeroCombat.power(u,true),def:u.def,mdef:u.mdef,support:HeroCombat.support(u)/1.2,rate:1/u.interval};
  }
  function previewBase(s,mode,name,base){const u={type:name,hero:true,hp:base.hp,max:base.hp,atk:base.physical,physicalRatio:1,magicRatio:base.magic/base.physical,supportRatio:base.support/base.physical,def:base.def,mdef:base.mdef,interval:1/base.rate};apply(u,collect(s,mode));return {hp:u.max,physical:HeroCombat.power(u),magic:HeroCombat.power(u,true),def:u.def,mdef:u.mdef,support:HeroCombat.support(u)/1.2,rate:1/u.interval,effects:u};}
