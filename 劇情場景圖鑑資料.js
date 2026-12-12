@@ -58,3 +58,5 @@ StorySceneGuide.places.find(p=>p.id==='宛城礦洞・地下溪谷').guide+=' �
 StorySceneGuide.places.find(p=>p.id==='宛城礦洞・地下溪谷').guide+=' 溪邊老鼠：完成吱叫與心聲對話後，取得黑色礦石1顆（劇情道具，說明「？」），觸發「黃金鼠身份」支線；礦石限領一次，後續追查尚未開放。';
 
 StorySceneGuide.places.find(p=>p.id==='宛城礦洞・廢棄採掘場').guide+=' 中段平台的礦石堆可隱藏點擊，心聲結束取得精鐵礦5個，限採一次。精鐵礦為可累加、不可直接使用的任務道具。父子接受尋藥請託後、取得石乳前，再訪改為各自簡短對話。';
+
+StorySceneGuide.places.find(p=>p.id==='宛城礦洞・廢棄礦場').guide+=' 隱藏物品：中段絞盤左側、倒竹簍前散落地面的金色礦石，可取得劇情道具「疑似金石礦？」1個，限領一次。';
