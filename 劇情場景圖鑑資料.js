@@ -48,4 +48,4 @@ for(const p of StorySceneGuide.places){if(p.id==="南陽軍前")p.guide="漢軍�
 
 StorySceneGuide.places.find(p=>p.id==='宛城礦洞・礦洞入口').guide+=' 隱藏物品：車上有蓋木桶為金幣80與羽扇1把；靠左礦壁三桶群的右側無蓋木桶為復活丹1個，各限一次。';
 
-StorySceneGuide.places.find(p=>p.id==='宛城礦洞・舊礦道').guide+=' 隱藏物品：上段路邊兩桶中的右側有蓋木桶為解毒散1個，限領一次。';
+StorySceneGuide.places.find(p=>p.id==='宛城礦洞・舊礦道').guide+=' 隱藏物品：上段路邊兩桶中的右側有蓋木桶為解毒散1個，限領一次。上方封閉礦口前平台寶箱含銀項鍊、護身煙與鐵矛各1個，限領一次並保留開啟外觀。';
