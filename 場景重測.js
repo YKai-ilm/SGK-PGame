@@ -6,7 +6,9 @@
  const get=nativeSession.getItem.bind(nativeSession),put=nativeSession.setItem.bind(nativeSession),remove=nativeSession.removeItem.bind(nativeSession);
  const read=()=>JSON.parse(get(recordKey)||'null');
  // 等舊頁的 pagehide / unload 結束後，才在返回頁解除隔離。
- if(read()?.exiting&&decodeURIComponent(location.pathname).endsWith('/場景重測.html'))remove(recordKey);
+ const catalogPage=decodeURIComponent(location.pathname).endsWith('/場景重測.html');
+ // Returning to the catalog ends only the isolated test session, including old/back-button sessions.
+ if(catalogPage&&read())remove(recordKey);
  const entries=store=>Object.fromEntries(Array.from({length:store.length},(_,i)=>store.key(i)).filter(k=>k!==recordKey).map(k=>[k,store.getItem(k)]));
  function storage(native,kind){
   const data=()=>read()?.[kind];
@@ -159,11 +161,11 @@ function conditions(){return sceneConditions[read().id]||{stages:['initial']};}
  }
  window.SceneTest={start,exit,active:()=>!!read(),routes,current,holdNavigation};
  // 先攔截舊頁的連結；測試用切換僅經控制列進行。
- document.addEventListener('click',e=>{if(!read()||e.target.closest('#sceneTestBar'))return;const a=e.target.closest('a[href]');if(a){e.preventDefault();e.stopImmediatePropagation();holdNavigation(a.textContent.trim()||a.getAttribute('href'));}},true);
+ document.addEventListener('click',e=>{if(catalogPage||!read()||e.target.closest('#sceneTestBar'))return;const a=e.target.closest('a[href]');if(a){e.preventDefault();e.stopImmediatePropagation();holdNavigation(a.textContent.trim()||a.getAttribute('href'));}},true);
  document.addEventListener('DOMContentLoaded',()=>{
   const r=read();
   if(!r&&['共用室內場景預覽.html','徐州城內城預覽.html'].some(p=>decodeURIComponent(location.pathname).endsWith('/'+p))){const link=document.createElement('a');link.href='場景重測.html';link.textContent='場景劇情測試／電子攻略';link.style.cssText='display:inline-block;margin:8px;padding:6px 12px;background:#724b3a;color:#fff8e8;border-radius:6px';(document.querySelector('header')||document.body).append(link);}
-  if(!r||window.GameAudioShell||decodeURIComponent(location.pathname).endsWith('/index.html'))return;
+  if(catalogPage||!r||window.GameAudioShell||decodeURIComponent(location.pathname).endsWith('/index.html'))return;
   const style=document.createElement('style');style.textContent='.scene-guide-test>header a,.scene-guide-test>.story>header a{display:none}#sceneTestBar{flex-shrink:0;position:relative;z-index:100;background:#f4ecd7;color:#294236;border-bottom:2px solid #897456;padding:8px;font:14px sans-serif;max-height:40dvh;overflow:auto}#sceneTestBar .test-row{display:flex;gap:6px;align-items:center;flex-wrap:wrap}#sceneTestBar button,#sceneTestBar select{font:inherit;max-width:100%;padding:6px;border:1px solid #a69a7b;border-radius:5px;background:#fffaf0;color:#294236}#sceneTestBar [hidden]{display:none!important}#sceneTestBar details{margin-top:6px}#sceneTestBar summary{cursor:pointer}#sceneTestBar label{display:inline-flex;gap:4px;align-items:center;margin:6px}#sceneTestNotice{margin:5px 0 0;font-size:12px;line-height:1.5}';document.head.append(style);
   const bar=document.createElement('aside');bar.id='sceneTestBar';
   bar.innerHTML='<div class="test-row"><strong>場景劇情測試</strong><select id="sceneTestSelect" aria-label="選擇測試場景"></select><button id="sceneTestReset">恢復初始值</button><button id="sceneTestExit">返回圖鑑</button></div><details><summary>劇情觸發道具／事件條件</summary><div id="sceneTestItems"></div><label>事件階段 <select id="sceneTestStage"></select></label><label><input type="checkbox" id="sceneTestParty">關羽、張飛同行</label><label><input type="checkbox" id="sceneTestOath">已桃園結義</label><label><input type="checkbox" id="sceneTestDream">已觸發夢輪迴</label><button id="sceneTestApply">套用條件</button><p>套用後結束當前對話，點人物卡測試分支；不會修改正式遊戲。</p></details><p id="sceneTestNotice" role="status">點人物／事件卡展開劇情；出口只提示去向，不離開此圖。所有獎勵僅供測試。</p>';

@@ -1,7 +1,7 @@
 'use strict';
 window.QuyangUI=(()=>{
  let api,busy=false;const q=()=>ThreeZhangQuest.progress(),say=(n,t)=>api.talk([[n,t]]),talk=(lines,flag)=>api.talk(lines,'quyang:'+flag),go=n=>api.go(n);
- const facilities=[['役所',50,25],['縣衙',34,21],['驛站',25,44],['客棧',80,39],['道具鋪',66,49],['武器鋪',75,58],['防具鋪',25,56],['編輯所',25,33]];
+ const facilities=[['役所',66,15],['縣衙',34,21],['驛站',25,44],['客棧',80,39],['道具鋪',66,49],['武器鋪',75,58],['防具鋪',25,56],['編輯所',25,33]];
  function order(){if(!q().reported)return false;if(!q().quyangOrdered){talk([['斥候','廣宗雖已收復，下曲陽卻仍被張寶佔據！城外已有鄉民逃來，求官軍接應。'],['皇甫嵩','先安置逃來的人，再問清城門守備。不可只知追敵，不顧沿途百姓。'],['劉備','備先往下曲陽查訪，再回報軍情。']],'quyangOrdered');return true;}if(q().quyangRecovered&&!q().completed){talk([['劉備','下曲陽守軍已敗，城門與糧倉皆已接管。逃出城的鄉民也已安排返家。'],['皇甫嵩','廣宗、下曲陽皆定，諸部當整頓軍紀，不得擾民。'],['軍吏','廣宗舊部的軍報稱，張角已在此前病故；城中名冊仍在核對。'],['皇甫嵩','將戰報送回徐州，讓陶使君安心。沿途仍要照看傷者，不可懈怠。']],'completed');return true;}say('皇甫嵩',q().chapterCompleted?'兩城已定，戰報也已送達徐州。諸位可自由整備，沿途切記勿擾百姓。':q().completed?'兩城交接已畢，請回徐州向陶使君報平安。':q().quyangWon?'先到下曲陽城外處置張寶，接管城門後再來覆命。':'先在下曲陽城外安置鄉民，向引路鄉民問清守備，再作進軍。');return true;}
  function chapterReport(){if(!q().completed)return false;if(!q().chapterCompleted)talk([['劉備','廣宗與下曲陽皆已收復，百姓正陸續返城。軍中已接管糧械與傷者，備奉命回報。'],['陶謙','諸位奔走各地，終於替百姓爭得喘息之機。且讓義勇休整，切勿因戰功忘了安民。'],['劉備','備當謹記。願各地道路復通，鄉民不必再離家避亂。'],['陶謙','此番征途告一段落。先回城歇息，往後若有軍情，再與諸位商議。']],'chapterCompleted');else say('陶謙','兩城收復的戰報已收下。諸位辛勞，先整備休養，也多照看城中百姓。');return true;}
  function refugees(){if(q().quyangRecovered){say('鄉民','城門終於開了，我們也能回家看看。多謝將軍！');return;}if(q().quyangRefugees){say('逃難居民','老人與孩子已安置在路邊，還請問問引路的鄉親，莫讓城中人再受驚擾。');return;}talk([['逃難居民','城裡被張寶的人佔著，糧食搬去守城，夜裡還有人被拉去修柵欄……'],['劉備','先帶老幼到路旁歇息。軍士，分些飲水，莫讓人擠在進軍道路上。'],['逃難居民','多謝將軍。那位引路鄉親剛從城門附近出來，知道哪裡守得最緊。']],'quyangRefugees');}
