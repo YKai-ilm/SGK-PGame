@@ -13,7 +13,8 @@ async function selection(){
  selected=new Set([...packDefs.filter(p=>p.default).map(p=>p.id),...ids.filter(id=>packDefs.some(p=>p.id===id))]);return selected;
 }
 function selectPack(id){selectionJob=selectionJob.catch(()=>{}).then(async()=>{await selection();if(packDefs.some(p=>p.id===id)){selected.add(id);await (await caches.open(META)).put(META_KEY,new Response(JSON.stringify([...selected])));}});return selectionJob;}
-async function notify(){for(const c of await self.clients.matchAll({type:'window',includeUncontrolled:true}))c.postMessage({type:'OFFLINE_STATUS',...state});}
+async function scopedClients(){return (await self.clients.matchAll({type:'window',includeUncontrolled:true})).filter(c=>{try{return new URL('./',c.url).href===ROOT.href;}catch{return false;}});}
+async function notify(){for(const c of await scopedClients())c.postMessage({type:'OFFLINE_STATUS',...state});}
 async function digest(b){return [...new Uint8Array(await crypto.subtle.digest('SHA-256',b))].map(x=>x.toString(16).padStart(2,'0')).join('');}
 // 不以「曾經下載完成」標記代替內容驗證；當機後快取仍須逐檔檢查。
 async function valid(response,a){if(!response?.ok)return false;try{const body=await response.clone().arrayBuffer();return body.byteLength===a.bytes&&await digest(body)===a.hash;}catch{return false;}}
@@ -72,6 +73,6 @@ self.addEventListener('message',event=>{
  if(event.data?.type==='OFFLINE_SYNC')event.waitUntil(sync().catch(()=>{}));
  if(event.data?.type==='OFFLINE_QUERY')event.waitUntil(state.phase==='ready'||job?notify():sync().catch(()=>{}));
  if(event.data?.type==='OFFLINE_PACK')event.waitUntil(selectPack(event.data.id).then(()=>sync()).catch(async e=>{state.phase='error';state.reason=e.name==='QuotaExceededError'?'storage':state.reason||'network';await notify();}));
- if(event.data?.type==='CHECK_UPDATE'&&!pending){event.waitUntil((async()=>{const clients=await self.clients.matchAll({type:'window',includeUncontrolled:true});if(!clients.length)return;const nonce=crypto.randomUUID();pending={nonce,clients,ids:new Set(clients.map(c=>c.id)),yes:new Set()};for(const c of clients)c.postMessage({type:'CAN_UPDATE',nonce});setTimeout(()=>{if(pending?.nonce===nonce)abort();},4000);})());}
+ if(event.data?.type==='CHECK_UPDATE'&&!pending){event.waitUntil((async()=>{const clients=await scopedClients();if(!clients.length)return;const nonce=crypto.randomUUID();pending={nonce,clients,ids:new Set(clients.map(c=>c.id)),yes:new Set()};for(const c of clients)c.postMessage({type:'CAN_UPDATE',nonce});setTimeout(()=>{if(pending?.nonce===nonce)abort();},4000);})());}
  if(event.data?.type==='UPDATE_READY'&&pending?.nonce===event.data.nonce&&event.source?.id){if(!event.data.ready){abort();return;}pending.yes.add(event.source.id);if([...pending.ids].every(id=>pending.yes.has(id))){pending=null;event.waitUntil(self.skipWaiting());}}
 });

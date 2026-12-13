@@ -13,10 +13,10 @@
  frame.addEventListener('load',()=>{try{const u=route(frame.contentWindow.location.href);if(!u)return;const page=decodeURIComponent(u.pathname.slice(base.pathname.length))+u.search+u.hash;history.replaceState(null,'','#page='+encodeURIComponent(page));document.title=frame.contentDocument.title||'三國走圖塔防';}catch{}});
  window.addEventListener('hashchange',()=>{const u=requested();try{if(frame.contentWindow.location.href===u.href)return;}catch{}frame.src=u.href;});
  // 外層也屬於 Service Worker 的視窗客戶端，由遊戲頁判斷安全更新時機。
- window.GameCanUpdate=()=>{try{return frame.contentWindow.GameCanUpdate?.()===true;}catch{return false;}};
+ window.GameCanUpdate=()=>{try{const child=frame.contentWindow;if(new URL('./',child.location.href).href===new URL('guide/',base).href)return !child.document.querySelector('dialog[open]');return child.GameUpdate?child.GameUpdate.safe()===true:child.GameCanUpdate?.()===true;}catch{return false;}};
  if('serviceWorker' in navigator){
   let controlled=!!navigator.serviceWorker.controller,reloading=false;
-  navigator.serviceWorker.addEventListener('message',e=>{if(e.data?.type==='CAN_UPDATE')e.source?.postMessage({type:'UPDATE_READY',nonce:e.data.nonce,ready:window.GameCanUpdate()});});
+  navigator.serviceWorker.addEventListener('message',e=>{if(e.source?.scriptURL===new URL('sw.js',base).href&&e.data?.type==='CAN_UPDATE')e.source.postMessage({type:'UPDATE_READY',nonce:e.data.nonce,ready:window.GameCanUpdate()});});
   navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!controlled){controlled=true;return;}if(!reloading){reloading=true;location.reload();}});
  }
 })();

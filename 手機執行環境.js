@@ -9,7 +9,9 @@ try{FullSave.recover();}catch(e){document.documentElement.textContent='存檔恢
  Storage.prototype.removeItem=function(k){check(this,k);return remove.call(this,k);};
  window.addEventListener('storage',e=>{if(e.key!==FullSave.epochKey)return;stale=true;const d=document.createElement('dialog');d.innerHTML='<h2>進度已在另一頁恢復</h2><p>本頁已停止保存，請重新開啟，避免覆蓋剛匯入的進度。</p><button>重新開啟</button>';d.querySelector('button').onclick=()=>location.reload();document.body.append(d);d.showModal();});
  const guidePage=['行旅手冊.html','劇情場景圖鑑.html','場景重測.html'].includes(decodeURIComponent(location.pathname.split('/').pop()));
- window.GameUpdate={guidePage,safe:()=>!stale&&(guidePage?!window.SceneTest?.active()&&!document.querySelector('dialog[open]'):window.GameCanUpdate?.()===true),pendingText:()=>guidePage?'新版資料已備妥，關閉彈窗後自動更新；若有其他遊戲分頁，待其回主城後套用':'新版資料已備妥，回主城後更新'};
+ const preview=()=>guidePage||window.SceneTest?.active()===true;
+ const previewIdle=()=>!document.querySelector('dialog[open],#dialogue:not([hidden]),#fade.busy');
+ window.GameUpdate={guidePage,safe:()=>!stale&&(preview()?previewIdle():window.GameCanUpdate?.()===true),pendingText:()=>preview()?'新版資料已備妥，結束對話後自動更新；其他遊戲分頁須先回主城':'新版資料已備妥，回主城後更新'};
  window.addEventListener('load',async()=>{
   if(!('serviceWorker' in navigator)||!['https:','http:'].includes(location.protocol)||!window.APP_VERSION)return;
   let controlled=!!navigator.serviceWorker.controller;
@@ -24,6 +26,7 @@ try{FullSave.recover();}catch(e){document.documentElement.textContent='存檔恢
    const block=e=>{if(lock){e.preventDefault();e.stopImmediatePropagation();}};
    document.addEventListener('click',block,true);document.addEventListener('keydown',block,true);
    navigator.serviceWorker.addEventListener('message',e=>{
+    if(e.source?.scriptURL!==new URL('sw.js',reg.scope).href)return;
     if(e.data?.type==='OFFLINE_STATUS'){
      if(gate&&e.source===reg.active&&e.data.version===APP_VERSION){if(e.data.completedPacks?.includes(required)&&e.data.completedPacks?.includes('core')){gate.remove();gate=null;}else gate.querySelector('p').textContent=e.data.phase==='error'?'本章尚未下載完成，請連線後重試。':'正在下載章節資料，請稍候…';}
      if(e.source===reg.active&&(reg.installing||reg.waiting))return;window.GameOffline?.receive(e.data);return;}
