@@ -170,6 +170,13 @@ function conditions(){return sceneConditions[read().id]||{stages:['initial']};}
   document.body.classList.add('scene-guide-test');document.body.prepend(bar);
   if(r.id==='town-wancheng'||r.id.startsWith('town-wancheng-'))notice('宛城預設為戰後開城。展開事件條件可切換佔領中、韓忠敗退或已覆命；未開城時會停在城門，套用開城狀態後回到所選城內設施。正式存檔不受影響。');
   if(['wan-water-god','wan-mine-內洞'].includes(r.id)){bar.querySelector('details').open=true;notice('水神模擬：初始金幣100、護身煙1個。選擇事件階段後按套用條件，再點池面？；拒絕中止、三選一、接受及反悔皆沿用正式對話。可恢復初始值重玩，不影響正式存檔。');const summary=document.createElement('p');summary.id='waterTestState';summary.style.cssText='margin:4px 0;font-size:12px';bar.append(summary);const update=()=>{const p=storeObject(mainKey),q=p.caveWaterGod||{};summary.textContent='測試金幣 '+(p.rewards?.wallet?.coins||0)+' · 護身煙 '+(p.storyItems?.protectionSmoke||0)+' · 赤心丹 '+(p.storyItems?.redHeartPill||0)+' · 力量屬性丹 '+(p.storyItems?.strengthPill||0)+(q.awaitingDreamRebirth?' · 第'+q.declinedStage+'次拒絕，等待夢輪迴':q.stage===3?' · 事件完成':q.reconsidered?' · 已反悔，護身煙禁選':'');};document.addEventListener('click',()=>queueMicrotask(update));update();}
+  // This grants only the isolated preview companion; real saves are never read or changed.
+  if(window.SceneTreasure){
+   const mouse=document.createElement('button');mouse.id='sceneTestMouse';mouse.textContent='噬金鼠尋寶（模擬）';
+   mouse.onclick=()=>{const p=storeObject(mainKey);p.storyCompanions??={};p.storyCompanions.goldEatingMouse={name:'噬金鼠',following:true};saveObject(mainKey,p);window.SceneTreasure.search();};
+   bar.querySelector('.test-row').append(mouse);
+   const help=document.createElement('p');help.style.cssText='margin:5px 0;font-size:12px;line-height:1.5';help.textContent='尋寶模擬：先查看清單，返回場景自行點擊拾取，再次尋寶便會移除已取得物品。不標位置；「恢復初始值」可重玩，切換場景會建立該場景的新測試資料。';bar.append(help);
+  }
   if(r.id==='xz-客棧')notice('住宿重測：初始／套用條件設為測試金幣 100、士氣 50。可重測付費與劇情免費住宿；不影響正式存檔。');
   const select=document.getElementById('sceneTestSelect');for(const [id,route] of Object.entries(routes)){const o=new Option(route.group+'・'+route.name,id);select.add(o);}select.value=r.id;select.onchange=()=>start(select.value);
   document.getElementById('sceneTestReset').onclick=()=>{if(confirm('恢復此場景初始狀態？測試道具與事件進度將清除，正式遊戲不受影響。'))start(r.id);};

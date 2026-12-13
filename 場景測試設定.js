@@ -38,3 +38,5 @@ SceneTestScenes['wan-surrender']={name:'交勸降書・韓忠開門投降',scene
 SceneTestScenes['wan-water-god']={name:'內洞許願池・水神全分支',scene:'內洞',group:'宛城礦洞',engine:'xuzhou',url:'漢軍會師.html',stage:'water-first'};
 SceneTestScenes['wan-mine-內洞'].stage='water-first';
 SceneTestGuideIDs['內洞水神']='wan-water-god';
+
+SceneTestScenes['wan-mouse-treasure']={name:'噬金鼠尋寶・拾取前後清單',scene:'礦洞入口',group:'宛城礦洞',engine:'xuzhou',url:'漢軍會師.html',stage:'wan-ordered'};
