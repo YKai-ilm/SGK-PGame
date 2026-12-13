@@ -86,3 +86,7 @@ StorySceneGuide.places.find(p=>p.id==='宛城礦洞・北側礦洞').guide+=' �
 StorySceneGuide.places.find(p=>p.id==='宛城礦洞・北側礦洞').guide+=' 礦工對話結束後解鎖黑色礦石第一層「最深處」線索，名稱與用途仍未知。上方木桌水壺隱藏點擊可取得清水一壺（劇情道具），限領一次。';
 
 StorySceneGuide.places.find(p=>p.id==='宛城礦洞・西側礦洞').guide+=' 上方支架左側、火盆右後方紅色礦壁可隱藏點擊，取得紅色礦石5個。兩款皆適用，限領一次，目前為不能直接使用的劇情材料。';
+
+StorySceneGuide.places.find(p=>p.id==='宛城礦洞・水晶洞').guide+=' 上方水晶群間空地放有寶箱，開啟取得青銅刀1把。走防與吞食皆適用，限領一次並保留開箱外觀，重進或讀檔不重複發放。';
+
+StorySceneGuide.places.find(p=>p.id==='宛城礦洞・地下石窟').guide+=' 吞食隱藏物品：下段左側清澈水池可點擊取得清泉1個（恢復計策值上限30%），限領一次，重進或讀檔不重複。';
