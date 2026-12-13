@@ -2,11 +2,11 @@
 // 每個頁面在讀取遊戲進度前載入；測試資料只存在此分頁的 sessionStorage。
 (()=>{
  const nativeLocal=window.localStorage,nativeSession=window.sessionStorage;
- const recordKey='scene-test-session-v1';
+ const recordKey='scene-test-session-v1'+(window.GUIDE_EDITION?':'+window.GUIDE_EDITION:'');
  const get=nativeSession.getItem.bind(nativeSession),put=nativeSession.setItem.bind(nativeSession),remove=nativeSession.removeItem.bind(nativeSession);
  const read=()=>JSON.parse(get(recordKey)||'null');
  // 等舊頁的 pagehide / unload 結束後，才在返回頁解除隔離。
- const catalogPage=decodeURIComponent(location.pathname).endsWith('/場景重測.html');
+ const catalogPage=decodeURIComponent(location.pathname).endsWith('/場景重測.html')||!!window.GUIDE_EDITION&&['行旅手冊.html','劇情場景圖鑑.html'].some(n=>decodeURIComponent(location.pathname).endsWith('/'+n));
  // Returning to the catalog ends only the isolated test session, including old/back-button sessions.
  if(catalogPage&&read())remove(recordKey);
  const entries=store=>Object.fromEntries(Array.from({length:store.length},(_,i)=>store.key(i)).filter(k=>k!==recordKey).map(k=>[k,store.getItem(k)]));
@@ -40,8 +40,9 @@ function seedWan(p,stage){p.storyEvents={grainRoute:{armyFormed:true,captainGift
   if(id.startsWith('han-')){const row=HanTestScenes.find(r=>'han-'+r[0]===id);profile.storyEvents={grainRoute:{armyFormed:true,captainGift:true,completed:true},yellowOpening:{completed:true},hanCampaign:Object.fromEntries(HanSceneStages.slice(0,HanSceneStages.indexOf(row[2])+1).map(f=>[f,true]))};}
   if(id.startsWith('wan-'))seedWan(profile,route.stage||'wan-ordered');if(route.stage?.startsWith('water-'))seedWater(profile,route.stage);
   local[mainKey]=JSON.stringify(profile);
+  if(window.GuideSimulation)GuideSimulation.seed(profile,local,route);
   put(recordKey,JSON.stringify({id,local,session:{},...(route.stage?{stage:route.stage}:{}),...(id==='town-wancheng'||id.startsWith('town-wancheng-')?{stage:'wanTownOpen'}:{})}));
-  window.top.location.href=route.url;
+  window.top.location.href=window.GUIDE_EDITION?new URL(route.url,location.href).href:route.url;
  }
  function exit(){const r=read();if(r){r.exiting=true;put(recordKey,JSON.stringify(r));}window.top.location.href='場景重測.html';}
  function notice(text){const el=document.getElementById('sceneTestNotice');if(el)el.textContent=text;}
@@ -161,7 +162,7 @@ function conditions(){return sceneConditions[read().id]||{stages:['initial']};}
  }
  window.SceneTest={start,exit,active:()=>!!read(),routes,current,holdNavigation};
  // 先攔截舊頁的連結；測試用切換僅經控制列進行。
- document.addEventListener('click',e=>{if(catalogPage||!read()||e.target.closest('#sceneTestBar'))return;const a=e.target.closest('a[href]');if(a){e.preventDefault();e.stopImmediatePropagation();holdNavigation(a.textContent.trim()||a.getAttribute('href'));}},true);
+ document.addEventListener('click',e=>{if(catalogPage||!read()||e.target.closest('#sceneTestBar,#guideProductNav'))return;const a=e.target.closest('a[href]');if(a){e.preventDefault();e.stopImmediatePropagation();holdNavigation(a.textContent.trim()||a.getAttribute('href'));}},true);
  document.addEventListener('DOMContentLoaded',()=>{
   const r=read();
   if(!r&&['共用室內場景預覽.html','徐州城內城預覽.html'].some(p=>decodeURIComponent(location.pathname).endsWith('/'+p))){const link=document.createElement('a');link.href='場景重測.html';link.textContent='場景劇情測試／電子攻略';link.style.cssText='display:inline-block;margin:8px;padding:6px 12px;background:#724b3a;color:#fff8e8;border-radius:6px';(document.querySelector('header')||document.body).append(link);}

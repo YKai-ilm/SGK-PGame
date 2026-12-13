@@ -20,6 +20,7 @@ const rows=[
  [25,[[1,'雲南'],[10,'交趾'],[16,'南海']]]
 ];
 const positions={};for(const [y,items]of rows)for(const [x,n]of items)positions[n]={x:60+x*70,y:30+y*60};
+positions['下曲陽']={x:1180,y:210};
 // User-arranged southwestern region: schematic layout only.
 const regional=[["綿虒",180,1140,"w"],["葭萌",300,900,"e"],["涪城",300,980,"e"],["樊城",900,980,"e"],["成都",300,1140,"sw"],["雒城",300,1060,"e"],["白帝城",540,1220,"s"],["襄陽",900,1060,"e"],["長坂坡",900,1140,"e"],["江陽",300,1220,"w"],["江州",420,1220,"s"],["夷陵",660,1220,"s"],["麥城",780,1220,"s"],["江陵",900,1220,"e"],["朱提",300,1300,"w"],["武陵",900,1340,"e"],["建寧",300,1380,"w"],["零陵",900,1460,"s"],["雲南",300,1460,"w"],["交趾",600,1460,"s"]];
 const regionalDirections=Object.fromEntries(regional.map(([n,x,y,dir])=>{positions[n]={x,y};return[n,dir];}));
