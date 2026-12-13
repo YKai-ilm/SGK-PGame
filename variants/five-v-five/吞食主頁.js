@@ -30,6 +30,7 @@
    return;
   }
   if(!rows.length)scroll.innerHTML='<p>尚無成就。</p>';
+  if(p.storyEvents?.huatuoMedicine?.started)scroll.insertAdjacentHTML('beforeend','<section class="panel" data-quest="huatuoMedicine"><h3>華陀製藥</h3><p>支線任務・進行中</p><p>在水火融洞採得奇異花草，先妥善保留，日後尋華陀辨識。已收集 '+(p.storyEvents.huatuoMedicine.herbs?.length||0)+'/3 種。</p></section>');
   if(p.storyEvents?.goldenRatIdentity?.started)scroll.insertAdjacentHTML('beforeend','<section class="panel" data-quest="goldenRatIdentity"><h3>黃金鼠身份</h3><p>支線任務・進行中</p><p>地下溪谷出現一隻金色、胖嘟嘟的老鼠，在牠身邊發現了黑色礦石。牠究竟是誰家的寵物鼠？</p></section>');
   for(const row of rows.sort((a,b)=>rank(a)-rank(b))){
    const panel=document.createElement('section'),value=Math.min(row.value,row.goal);panel.className='panel';

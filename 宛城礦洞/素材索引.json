@@ -202,5 +202,31 @@
       "status": "已接入許願池第三階段",
       "preview": "宛城討伐攻略.html"
     }
+  ],
+  "herbProps": [
+    {
+      "name": "赤焰蘭",
+      "file": "宛城礦洞/赤焰蘭-v1.png",
+      "source": "C:/Users/user/.codex/generated_images/01a1953c-9d2a-7db2-aecd-7a0b2dcdabd0/exec-d48b432a-3367-40dd-b42a-cf9f7f13ffb6.png",
+      "tool": "image_gen built-in",
+      "status": "水火融洞可採集劇情道具",
+      "prompt": "Create a single game prop sprite: a dense natural clump of fantasy medicinal herb named 赤焰蘭, several low crimson-orange orchid flowers among thick dark green lance-shaped leaves, one organic cluster growing from tiny roots, NO pot, no terrain tile, no text. High angle isometric 3/4 looking down ~55 degrees. Detailed painterly semi-realistic ancient Chinese RPG diorama style, earthy textured foliage, warm firelight from left and gentle cool turquoise reflection right, crisp recognizable silhouette at small mobile size, not flat vector, not cartoon, no huge glow. Entire plant isolated with generous transparent margins, true transparent background. This will overlay an existing rocky platform inside a lava-and-water cave; do not draw a cave or rock pedestal."
+    },
+    {
+      "name": "寒露草",
+      "file": "宛城礦洞/寒露草-v1.png",
+      "source": "C:/Users/user/.codex/generated_images/01a1953c-9d2a-7db2-aecd-7a0b2dcdabd0/exec-6a4a908c-fbe9-4823-af06-ea0ed135974d.png",
+      "tool": "image_gen built-in",
+      "status": "水火融洞可採集劇情道具",
+      "prompt": "Single isolated game prop sprite for an ancient Chinese RPG, a LOW dense rounded clump of fantasy medicinal herb named 寒露草: many silver-blue slender leaves, icy pale tiny white-blue star flowers with dew, organic compact bush. View from high above at ~55 degree downward isometric angle so tops and leaves clearly seen, not a side-view botanical plate. Textured painterly semi-realistic diorama style matching a detailed cave map. Warm orange firelight softly on left edges, turquoise water reflection right. No pot, no pedestal, no background, no lettering. True alpha transparent backdrop, all edges contained with transparent padding. Rich natural detail but legible at 50px mobile size, not flat vector/cartoon. One cluster only."
+    },
+    {
+      "name": "凝元芝",
+      "file": "宛城礦洞/凝元芝-v1.png",
+      "source": "C:/Users/user/.codex/generated_images/01a1953c-9d2a-7db2-aecd-7a0b2dcdabd0/exec-f28b1073-7304-47da-a039-4d9d9e576a17.png",
+      "tool": "image_gen built-in",
+      "status": "水火融洞可採集劇情道具",
+      "prompt": "Create a single isolated transparent game prop sprite, NO BACKGROUND OR HALO: a compact dense colony of 6-9 fantasy medicinal lingzhi mushrooms named 凝元芝. Layered golden-brown amber kidney-shaped mushroom caps with ivory growth rings, a few tiny green leaves at roots. View from high downward ~55 degree isometric top-down angle, see cap tops prominently. Painterly semi-realistic miniature diorama rendering for ancient Chinese RPG cave map. Natural earthy materials, warm light from left and mild turquoise edge reflection right, detailed but readable at 50 pixels. One organic low clump only, no container, no rocky pedestal, no text, no frame. Entire object within canvas with transparent margins, true alpha cutout, NO glowing cloud or background color."
+    }
   ]
 }
