@@ -80,3 +80,7 @@ StorySceneGuide.places.find(p=>p.id==='宛城礦洞・水火融洞').guide+=' �
 StorySceneGuide.places.find(p=>p.id==='宛城礦洞・不知名寒洞').guide+=' 中段右側冰壁旁、水池上方的平台放有行囊；取得赤心丹1顆與短弓1把。兩款遊戲皆適用，限領一次，領取後消失，重進與讀檔不重複。';
 
 StorySceneGuide.places.find(p=>p.id==='宛城礦洞・舊礦區').guide+=' 下段木桌左側方形礦石箱可隱藏點擊，取得赤金礦2個。劇情道具，暫時用途未明且不能直接使用；兩款皆適用，限領一次。';
+
+StorySceneGuide.places.find(p=>p.id==='宛城礦洞・北側礦洞').guide+=' 中段下方木桌旁小椅子上有年輕礦工，點擊可聽到線索：之前在最深處的礦洞裡，有一種黑不溜丟的礦石，不似一般的礦！';
+
+StorySceneGuide.places.find(p=>p.id==='宛城礦洞・北側礦洞').guide+=' 礦工對話結束後解鎖黑色礦石第一層「最深處」線索，名稱與用途仍未知。上方木桌水壺隱藏點擊可取得清水一壺（劇情道具），限領一次。';
