@@ -72,3 +72,5 @@ StorySceneGuide.places.find(p=>p.id==='宛城礦洞・廢水坑').guide+=' 吞�
 StorySceneGuide.places.find(p=>p.id==='宛城礦洞・廢水坑').guide+=' 上段岩壁前平台放有行囊，取得布衣與布護腕各1件；兩款遊戲皆可取得，限領一次，領取後行囊消失。';
 
 StorySceneGuide.places.find(p=>p.id==='宛城礦洞・鐘乳洞').guide+=' 吞食隱藏物品：中下段右側鐘乳石旁小水池可取得清泉1個，限領一次；與廢水坑獨立記錄，讀檔不可重領。';
+
+StorySceneGuide.places.find(p=>p.id==='宛城礦洞・不知名炎洞').guide+=' 中段火光旁有張曼成字卡；兩段對話後淡出轉入戰鬥，敵軍為張曼成、鄧茂、程遠志及山賊2人。沿用金幣、經驗、碎片與符合條件的結交機率，勝利另得良馬1匹。煙遁不能跳過，敗退可重試，勝利後字卡消失且不重複領獎。';
