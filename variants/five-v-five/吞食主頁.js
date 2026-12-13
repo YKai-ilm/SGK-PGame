@@ -31,7 +31,7 @@
   }
   if(!rows.length)scroll.innerHTML='<p>尚無成就。</p>';
   if(p.storyEvents?.huatuoMedicine?.started)scroll.insertAdjacentHTML('beforeend','<section class="panel" data-quest="huatuoMedicine"><h3>華陀製藥</h3><p>支線任務・進行中</p><p>在水火融洞採得奇異花草，先妥善保留，日後尋華陀辨識。已收集 '+(p.storyEvents.huatuoMedicine.herbs?.length||0)+'/3 種。</p></section>');
-  if(p.storyEvents?.goldenRatIdentity?.started)scroll.insertAdjacentHTML('beforeend','<section class="panel" data-quest="goldenRatIdentity"><h3>黃金鼠身份</h3><p>支線任務・進行中</p><p>地下溪谷出現一隻金色、胖嘟嘟的老鼠，在牠身邊發現了黑色礦石。牠究竟是誰家的寵物鼠？</p>'+(p.storyEvents?.wancheng?.blackOreSourceConfirmed?'<p>礦石線索：地下層礦場發現相似的黑色礦石，與年輕礦工所說的最深處相符；身份與用途仍待查明。</p>':'')+'</section>');
+  if(p.storyEvents?.goldenRatIdentity?.started)scroll.insertAdjacentHTML('beforeend','<section class="panel" data-quest="goldenRatIdentity"><h3>黃金鼠身份</h3><p>'+(p.storyEvents?.wancheng?.goldenRatFollowing?'支線任務・已完成，噬金鼠跟隨中':'支線任務・進行中')+'</p><p>'+(p.storyEvents?.wancheng?.goldenRatFollowing?'噬金鼠被隊伍攜帶的玄武岩與赤金礦吸引，已跟隨隊伍。':p.storyEvents?.wancheng?.basaltIdentified?'陳太爺認出黑礦為玄武岩，並提到噬金鼠喜食礦石。帶著玄武岩與赤金礦回地下溪谷找老鼠。':p.storyEvents?.wancheng?.blackOreElderHint?'年輕礦工也不認得這種礦石；完成石乳交付後，再問熟悉礦區的陳太爺。':p.storyEvents?.wancheng?.loot?.deepBlackOre?'已從地下層礦場再取得一顆黑色礦石，硬度非常高。回去問問年輕礦工。':'地下溪谷出現一隻金色、胖嘟嘟的老鼠，在牠身邊發現了黑色礦石。牠究竟是誰家的寵物鼠？')+'</p>'+'</section>');
   for(const row of rows.sort((a,b)=>rank(a)-rank(b))){
    const panel=document.createElement('section'),value=Math.min(row.value,row.goal);panel.className='panel';
    panel.innerHTML='<div class="row"><h3>'+esc(row.name)+'</h3><span>'+value+'／'+row.goal+'</span></div><p>'+esc(row.desc)+'</p><progress aria-label="'+esc(row.name)+'進度" max="'+row.goal+'" value="'+value+'"></progress><p>獎勵：'+esc(rewardDescription(row))+'</p>';
