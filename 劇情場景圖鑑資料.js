@@ -66,3 +66,9 @@ StorySceneGuide.places.find(p=>p.id==='宛城礦洞・廢棄礦場').guide+=' �
 StorySceneGuide.places.find(p=>p.id==='宛城礦洞・礦工休息所').guide+=' 左側較低的木桌上酒壺可隱藏點擊，取得赤心丹2個，限領一次。';
 
 StorySceneGuide.places.find(p=>p.id==='宛城礦洞・礦工休息所').guide+=' 上方木桌上的另一個酒壺可隱藏點擊，取得解毒散2個，與赤心丹酒壺分別限領一次。';
+
+StorySceneGuide.places.find(p=>p.id==='宛城礦洞・廢水坑').guide+=' 吞食隱藏物品：中段右側岩壁垂直水流可取得清泉1個，恢復計策值上限30%；限領一次，重進或讀檔不可再領。';
+
+StorySceneGuide.places.find(p=>p.id==='宛城礦洞・廢水坑').guide+=' 上段岩壁前平台放有行囊，取得布衣與布護腕各1件；兩款遊戲皆可取得，限領一次，領取後行囊消失。';
+
+StorySceneGuide.places.find(p=>p.id==='宛城礦洞・鐘乳洞').guide+=' 吞食隱藏物品：中下段右側鐘乳石旁小水池可取得清泉1個，限領一次；與廢水坑獨立記錄，讀檔不可重領。';
