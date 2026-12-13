@@ -175,6 +175,9 @@ function conditions(){return sceneConditions[read().id]||{stages:['initial']};}
    const mouse=document.createElement('button');mouse.id='sceneTestMouse';mouse.textContent='噬金鼠尋寶（模擬）';
    mouse.onclick=()=>{const p=storeObject(mainKey);p.storyCompanions??={};p.storyCompanions.goldEatingMouse={name:'噬金鼠',following:true};saveObject(mainKey,p);window.SceneTreasure.search();};
    bar.querySelector('.test-row').append(mouse);
+   const reward={不知名炎洞:['flameReward','flameCaveVictory'],水火融洞:['serpentReward','serpentCaveVictory'],石乳深窟:['zhaoReward','zhaoCaveVictory']}[current()?.scene];
+   if(reward&&window.EncounterRules){const win=document.createElement('button');win.id='sceneTestTreasureVictory';win.textContent='模擬本場戰鬥勝利';win.disabled=!!storeObject(mainKey)[reward[1]];win.onclick=()=>{const p=storeObject(mainKey);if(window.EncounterRules[reward[0]](p,'guide-treasure-'+r.id)){saveObject(mainKey,p);location.reload();}};bar.querySelector('.test-row').append(win);}
+
    const help=document.createElement('p');help.style.cssText='margin:5px 0;font-size:12px;line-height:1.5';help.textContent='尋寶模擬：先查看清單，返回場景自行點擊拾取，再次尋寶便會移除已取得物品。不標位置；「恢復初始值」可重玩，切換場景會建立該場景的新測試資料。';bar.append(help);
   }
   if(r.id==='xz-客棧')notice('住宿重測：初始／套用條件設為測試金幣 100、士氣 50。可重測付費與劇情免費住宿；不影響正式存檔。');

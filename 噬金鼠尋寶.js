@@ -16,7 +16,8 @@ window.SceneTreasure=(()=>{
   const rows=[],w=p.storyEvents?.wancheng||{};
   const add=(items,condition='')=>{for(const [name,count]of items)rows.push({name:name==='blackOre'?(p.storyEvents?.wancheng?.basaltIdentified?'玄武岩':'黑色礦石'):name,count,condition});};
   if(w.ordered&&w.mineBriefed){
-   for(const [place,id,items,condition]of mineTreasures)if(place===scene&&!w.loot?.[id]&&(swallow||!['wasteSpring','stalactiteSpring','undergroundSpring'].includes(id)))add(items,condition);
+   for(const [place,id,items,condition]of mineTreasures)if(place===scene&&!w.loot?.[id]&&!(id==='goldenRat'&&w.goldenRatFollowing)&&(swallow||!['wasteSpring','stalactiteSpring','undergroundSpring'].includes(id)))add(items,condition);
+   if(scene==='廢棄採掘場'&&!w.letter&&!w.milkDelivered&&!w.won&&!(p.storyItems?.surrenderLetter>0))add([['勸降書',1]],'需完成事件');
    if(scene==='不知名炎洞'&&!s.flameCaveVictory)add([['良馬',1]],'需戰鬥勝利');
    if(scene==='水火融洞'&&!s.serpentCaveVictory)add([['炎蛇皮',1],['炎蛇膽',1]],'需戰鬥勝利');
    if(scene==='石乳深窟'){
@@ -37,7 +38,7 @@ window.SceneTreasure=(()=>{
   }
   const h=p.storyEvents?.hanCampaign||{};
   if(scene==='長社營地'){if(h.zhuHeard&&!h.loot?.medicine)add([['解毒散',1]]);if(h.fireReported&&!h.loot?.armor)add([['硬皮甲',1]]);}
-  if(window.YunlongExploration){const c=p.rewards?.claims||{};for(const [id,items]of [['yunlongYellowFlowersCloth',[['布衣',1]]],['yunlongCliffChest',[['護身煙',1]]],['yunlongTreeBag',[['金幣',20]]]])if(!c[id])add(items);}
+  if(scene==='雲龍山'&&window.YunlongExploration){const c=p.rewards?.claims||{};for(const [id,items]of [['yunlongYellowFlowersCloth',[['布衣',1]]],['yunlongCliffChest',[['護身煙',1]]],['yunlongTreeBag',[['金幣',20]]]])if(!c[id])add(items);}
   return rows;
  }
 
