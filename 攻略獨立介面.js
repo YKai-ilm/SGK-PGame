@@ -4,7 +4,7 @@
  window.GuideProduct={edition,config,base};
  const isPlan=s=>/規劃|待實裝|未接入|候選|備用|提案|待定|建議圖/.test(s||'');
  window.GuideSceneStatus=s=>{
-  if(['陳留','討董會盟'].includes(s.group))return edition==='swallow'?'規劃中／尚未接入':'已實裝';
+  if(['陳留','討董會盟'].includes(s.group))return '已實裝';
   if(s.group==='保留備用')return '保留素材／未實裝';
   if(s.group==='共用室內')return '共用素材預覽／非獨立場景';
   if(isPlan(s.status))return '素材或規劃／未實裝';
