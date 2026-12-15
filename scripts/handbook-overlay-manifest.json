@@ -1,0 +1,282 @@
+[
+  {
+    "path": "game.js",
+    "sha256": "30c2abb67e21c090c5006eaf27f489e3a28c4f892cb6600ecb8ffbc9b8b05d50",
+    "bytes": 97596
+  },
+  {
+    "path": "product-manifest.json",
+    "sha256": "ac8f4941e6e12362a87f413f30f33591fd01a6356e5eef40e754a788d5b90287",
+    "bytes": 9635
+  },
+  {
+    "path": "shu-scenes/baidi.webp",
+    "sha256": "000b3805d6fc81078955bbbb5d31258696a28e4cc91344093085c6a60784045f",
+    "bytes": 168588
+  },
+  {
+    "path": "shu-scenes/changban.webp",
+    "sha256": "372297869e9cedf56682444674a2f157806768a423275526afa27bc9034515d3",
+    "bytes": 335736
+  },
+  {
+    "path": "shu-scenes/chengdu.webp",
+    "sha256": "f80c644e43a329541b1b87b44afdff8023304f4cd84eaed2b2de5a23ad8ffd8d",
+    "bytes": 340074
+  },
+  {
+    "path": "shu-scenes/guandu-gucheng.webp",
+    "sha256": "73cba0613950f4118ff27dc76ffb18319bfaea5103f8978bc2dce62fa953347c",
+    "bytes": 337348
+  },
+  {
+    "path": "shu-scenes/hanzhong.webp",
+    "sha256": "741d1794679331704c52f206d838b916d0e0edb64fb775f7213a25ac62cac2e1",
+    "bytes": 344762
+  },
+  {
+    "path": "shu-scenes/hulao-pass.webp",
+    "sha256": "9e108469beb05ecebb63363b7fc7800a715fde9c871aa33afe91c00b8d723d86",
+    "bytes": 320578
+  },
+  {
+    "path": "shu-scenes/jiameng-pass.webp",
+    "sha256": "69e97d0e53c1e573c9cbf5044718986be35f1f7c0cece8d27be4b553e3b0fad9",
+    "bytes": 322128
+  },
+  {
+    "path": "shu-scenes/jingzhou-camp.webp",
+    "sha256": "55205004d1bc481bd970fe914627f204e2a10192e9216f56675538d814ae8a5b",
+    "bytes": 329540
+  },
+  {
+    "path": "shu-scenes/maicheng.webp",
+    "sha256": "630ad093b1a98800448154c48741045ddcaec97ec3ec1a85c697d75ab6a464fe",
+    "bytes": 249844
+  },
+  {
+    "path": "shu-scenes/nanzhong.webp",
+    "sha256": "385b6c3bcde349a90825ad37008b2dad02fb0594315810e77a5ce74866e5d585",
+    "bytes": 394958
+  },
+  {
+    "path": "shu-scenes/northfront.webp",
+    "sha256": "9266146b344ca20eb42bafdfbed0bdf441407b28d90050993883957b3c4ae056",
+    "bytes": 300348
+  },
+  {
+    "path": "shu-scenes/qishan.webp",
+    "sha256": "ab473cc6c5c40b4a9b08abe210cfcfa341e6e9cd2773557847f87498c65fd7d9",
+    "bytes": 278582
+  },
+  {
+    "path": "shu-scenes/red-cliffs.webp",
+    "sha256": "934a8b75c4a9e845dd0a355f9d071927407d31ba4ed856a2f57ed3f307cd6c5b",
+    "bytes": 304358
+  },
+  {
+    "path": "shu-scenes/sishui-pass.webp",
+    "sha256": "ce24a6516a3857000ae415e12e3bee26516f59faa07ad32080f47c27b796a842",
+    "bytes": 355158
+  },
+  {
+    "path": "shu-scenes/southern-jingzhou.webp",
+    "sha256": "1d1eed09db398492fd3e09a34cf48483ac550e1762b4593303490f67f0f0136d",
+    "bytes": 379234
+  },
+  {
+    "path": "shu-scenes/wuzhang.webp",
+    "sha256": "836bc20542982dd0ccf51ced05a6e68464375bd568f6a4a834f8ec94f09dfa90",
+    "bytes": 211884
+  },
+  {
+    "path": "shu-scenes/xiapi.webp",
+    "sha256": "2c9cb29ea599c6a5168d19afbcc421e0540d88ee6cd975373d6a82d18f006ff8",
+    "bytes": 294126
+  },
+  {
+    "path": "shu-scenes/xudu.webp",
+    "sha256": "5bd03bf1fd0ef99b9835d17491e7e9615d8b0f805b0d3269cdfe44da7989b714",
+    "bytes": 280410
+  },
+  {
+    "path": "shu-scenes/xuzhou-refuge.webp",
+    "sha256": "fdb24a3176e7fa2eccf6f1c25b93cf4d6a4757008bcc0ac931f9a2b7d3b21375",
+    "bytes": 294896
+  },
+  {
+    "path": "shu-scenes/yiling.webp",
+    "sha256": "6f5c1b6139e24fc144fdf53f677c7d5cba0a3b7754b8fa28f96f2e8417ea74fb",
+    "bytes": 331458
+  },
+  {
+    "path": "version.json",
+    "sha256": "adfbf07c6d5eb54cec31aaecac983b3cdf966c02c658c4159f3963f781cc4fa2",
+    "bytes": 1453
+  },
+  {
+    "path": "劇情場景圖鑑.html",
+    "sha256": "1ea1456bd0e4510b96475916b819b9cf5b7d1cb4c6a641624103c36dbc23c3a0",
+    "bytes": 11207
+  },
+  {
+    "path": "劇情進度與規劃.html",
+    "sha256": "c2b6f3e7b1691ddb254a1d5a6c52aebaa7fa3e641b21e7e742bd011e5a2cf01f",
+    "bytes": 16123
+  },
+  {
+    "path": "吞食劇情編制.js",
+    "sha256": "1759bfb4b835e5f160e1e0c3e7b103576b04c59bc7f35273a0a28b774a5472a3",
+    "bytes": 3907
+  },
+  {
+    "path": "吞食蜀線資料.js",
+    "sha256": "1e395c737f03f9cd54fa950b94ee0ecc3cc221ef15bbdb648f949440a5ebe602",
+    "bytes": 49855
+  },
+  {
+    "path": "吞食蜀線進度.js",
+    "sha256": "dab5b499b363491b446c3cfb0220eb5a507a54ad081c36a8c6f90b31086117c3",
+    "bytes": 4617
+  },
+  {
+    "path": "吞食銜接.js",
+    "sha256": "9cd447fc3240f08f0dcae21edb874209c17d5169ab82da7ecdd23e2950b73e7e",
+    "bytes": 9989
+  },
+  {
+    "path": "場景測試設定.js",
+    "sha256": "66180c1390a57e4df6b7ce292b44b184010809460a173b966913846450e09220",
+    "bytes": 7148
+  },
+  {
+    "path": "場景重測.html",
+    "sha256": "4559ab14fa7303b1ba7068cd793c79d3b7c67cbd080993961225579fdabb3569",
+    "bytes": 3709
+  },
+  {
+    "path": "場景重測.js",
+    "sha256": "05b661af5e9cbabb14b92db3f76eb61bbd37607da12c85a68ea3b98351ba21e3",
+    "bytes": 31396
+  },
+  {
+    "path": "接應先鋒攻略.html",
+    "sha256": "3419c0718945b10f4308eacd303a724aa459bb540c7f8ab09c0e5c810e8c87a8",
+    "bytes": 3407
+  },
+  {
+    "path": "攻略模擬配接.js",
+    "sha256": "ffd1acb8e607dc1477a58fa56e6da27578684b640e67a293c741ace5e9672991",
+    "bytes": 3917
+  },
+  {
+    "path": "蜀國主線攻略.html",
+    "sha256": "5d4c992936fb2e6e102fd55a726e82e4b6768c63f7ad301ade6eaaec96466123",
+    "bytes": 11006
+  },
+  {
+    "path": "蜀國續篇.html",
+    "sha256": "659ad843dd3e74a5f2d1e16a8ad2b81a44e2c641d7d6e2228407fde470c0b3fa",
+    "bytes": 5985
+  },
+  {
+    "path": "蜀國續篇.js",
+    "sha256": "bb2384ea1bac01eda98a9c93043f6a897b27e49ad9a6970e4b73cd0fc5d10f70",
+    "bytes": 4322
+  },
+  {
+    "path": "蜀線武將入列與編隊.html",
+    "sha256": "2a31a641a73a2c1b9617c940ed96bd4dc2d8080e3aa8829c1d422ecac8b924e4",
+    "bytes": 3757
+  },
+  {
+    "path": "蜀線第10章攻略.html",
+    "sha256": "7ee8228d08a5621ab1b70ab063493626742df6b49fa8a8ca68875481a2e06f14",
+    "bytes": 6515
+  },
+  {
+    "path": "蜀線第11章攻略.html",
+    "sha256": "b1698f26fd4a2e89e8d0dc9d27f14ada300d779a73cd67f70bfad28bd540f8f4",
+    "bytes": 6436
+  },
+  {
+    "path": "蜀線第12章攻略.html",
+    "sha256": "1bc017692ff9eb6045a5ce684320d2c56b9d1b333cf27f6edc3b54f3baf61124",
+    "bytes": 6578
+  },
+  {
+    "path": "蜀線第13章攻略.html",
+    "sha256": "bf96c6cec2a6fbbb038172ed4bbd80d4808096ca916cd2cfb311ff10b8136a3a",
+    "bytes": 9150
+  },
+  {
+    "path": "蜀線第14章攻略.html",
+    "sha256": "01d8f068ac3a2e24d1b5b2c8ffc94d90e6f36698bc65ab3aa7f50ffe11d4a403",
+    "bytes": 8072
+  },
+  {
+    "path": "蜀線第15章攻略.html",
+    "sha256": "c2a35ea8f9e8049f6291811065e147daadb2b642faaabc8bd55e9a3d550a372f",
+    "bytes": 6951
+  },
+  {
+    "path": "蜀線第16章攻略.html",
+    "sha256": "a9512ed3af48f4bacb7991a0f3311b0a7d7e826de86242397f158489331bc66e",
+    "bytes": 6852
+  },
+  {
+    "path": "蜀線第17章攻略.html",
+    "sha256": "0f10a4cf11c7a72932c5a4429ef56de25c8484d52d1c0203f8be206f02947340",
+    "bytes": 7324
+  },
+  {
+    "path": "蜀線第18章攻略.html",
+    "sha256": "f4c0fd071ae4fea098e519d59b18f2681c34d12da5b61aed7d8b8fddbfdcc726",
+    "bytes": 8959
+  },
+  {
+    "path": "蜀線第19章攻略.html",
+    "sha256": "a8208e6a72db2deb28135cbf2ced9ad35f6d83f9e7d4ce38127ce5607ccd586d",
+    "bytes": 8932
+  },
+  {
+    "path": "蜀線第20章攻略.html",
+    "sha256": "a2fa4cf3e5d15d813f88c14ac1d141346d321c80960a0ecf1db9fb1af493d410",
+    "bytes": 9539
+  },
+  {
+    "path": "蜀線第4章攻略.html",
+    "sha256": "130f082cfe6e8f4c237ab29f775811141f51553486f11def35d46caa50efbe83",
+    "bytes": 5919
+  },
+  {
+    "path": "蜀線第5章攻略.html",
+    "sha256": "796c91b5933988fb0feaa07f22f52d02721a1bbf23276f0b8376d47a5fa91724",
+    "bytes": 6329
+  },
+  {
+    "path": "蜀線第6章攻略.html",
+    "sha256": "851369a4e410d4d1800285007b8c77827f19ef781b47e72cc781d068f521c9fb",
+    "bytes": 6332
+  },
+  {
+    "path": "蜀線第7章攻略.html",
+    "sha256": "91ffbad087bdb456cbd2d16fc4d999cc1fddbfa74bef470105810d74d1a5fab1",
+    "bytes": 6390
+  },
+  {
+    "path": "蜀線第8章攻略.html",
+    "sha256": "c5e99ab086f219b33b81c7c3401770557834fa0d5bf132b1fdc85583614b8140",
+    "bytes": 6538
+  },
+  {
+    "path": "蜀線第9章攻略.html",
+    "sha256": "102c948b2bc112a6a8c4f24050a717d62a6fbfda7298764fe5aade7de561a4b0",
+    "bytes": 6611
+  },
+  {
+    "path": "行旅手冊.html",
+    "sha256": "ed82d59b36d3625b8294a5dce4e0c11232605706972483ed742484a046d2a751",
+    "bytes": 28842
+  }
+]
