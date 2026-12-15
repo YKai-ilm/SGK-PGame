@@ -14,7 +14,7 @@
   document.documentElement.dataset.guideEdition=edition;
   const banner=document.createElement('nav');banner.id='guideProductNav';banner.style.cssText='padding:12px 16px;background:#294739;color:#fff;display:flex;gap:16px;flex-wrap:wrap;position:relative;z-index:101';
   const title=document.createElement('strong');title.textContent=config.name+'・行旅手冊';banner.append(title);
-  for(const [label,url]of [['手冊首頁','行旅手冊.html'],['場景圖鑑','劇情場景圖鑑.html'],['互動模擬','場景重測.html'],['返回本款遊戲','../主介面流程預覽.html']]){const a=document.createElement('a');a.textContent=label;a.href=new URL(url,base).href;a.style.color='#fff';banner.append(a);}document.body.prepend(banner);
+  for(const [label,url]of [['手冊首頁','行旅手冊.html'],['場景圖鑑','劇情場景圖鑑.html'],['互動模擬','場景重測.html']]){const a=document.createElement('a');a.textContent=label;a.href=new URL(url,base).href;a.style.color='#fff';banner.append(a);}document.body.prepend(banner);
   if(file==='行旅手冊.html'||file==='行旅手冊'){
    const select=()=>{const id=location.hash.slice(1),current=['scenes','heroes','items','growth','battle','archive'].includes(id)?id:'scenes';document.querySelectorAll('main>section[id]').forEach(s=>s.hidden=s.id!==current);document.querySelectorAll('main>nav a').forEach(a=>a.setAttribute('aria-current',a.hash==='#'+current?'page':'false'));};
    select();addEventListener('hashchange',select);

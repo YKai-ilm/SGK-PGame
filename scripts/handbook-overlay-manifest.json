@@ -111,8 +111,8 @@
   },
   {
     "path": "version.json",
-    "sha256": "73a191f2c49d1e7cad82c6d127cd056d47bac11c407cee0aa8c2e4882f71ffcc",
-    "bytes": 1509
+    "sha256": "ddb5c063d9b070ccf555a5316b01cbd3752196ec0e420504510efff976a064bc",
+    "bytes": 1508
   },
   {
     "path": "劇情場景圖鑑.html",
@@ -121,8 +121,8 @@
   },
   {
     "path": "劇情進度與規劃.html",
-    "sha256": "7dcb673557b4b9b7956ddf2d4a4ce461926f74dd6d59fc38f067d7ec94bac3d3",
-    "bytes": 17223
+    "sha256": "985da3d0a7f8f000d72247923c42d84fb4c933b0135d5ed95ed1d65b33f34c11",
+    "bytes": 17228
   },
   {
     "path": "吞食劇情編制.js",
@@ -276,12 +276,12 @@
   },
   {
     "path": "行旅手冊.html",
-    "sha256": "2c7b947071926f49cb6338d29b9bd1e62b6db12e8206a4a822e710f14b9b0c47",
-    "bytes": 32160
+    "sha256": "1440024adeeec136e068ff9b11bce67e2c99c38d3cc6fada7d69b257c36a76be",
+    "bytes": 32165
   },
   {
     "path": "攻略獨立介面.js",
-    "bytes": 4472,
-    "sha256": "caf629460f345b2bb24c2bdb4f9805ddf8ae1de3d75c4cccf001c243fb5eab3f"
+    "bytes": 4417,
+    "sha256": "f68c748d4a260a05913750e66f59aa0cae972e2b107a322cb1366112a8a8576a"
   }
 ]
