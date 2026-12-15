@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "build": "node scripts/build.cjs && node scripts/test-assets.cjs && node scripts/apply-handbook-overlay.cjs && node scripts/apply-handbook-reconciliation.cjs && node scripts/apply-handbook-story.cjs",
+    "build": "node scripts/build.cjs && node scripts/test-assets.cjs && node scripts/apply-handbook-overlay.cjs && node scripts/apply-handbook-reconciliation.cjs && node scripts/apply-handbook-story.cjs && node scripts/apply-handbook-fourth-chapter.cjs",
     "test": "node scripts/test-backup.cjs && node scripts/test-local-update.cjs && node scripts/test-offline.cjs && node scripts/test-mi-family.cjs && node scripts/test-rescue-state.cjs && node scripts/test-shortcut-state.cjs && node scripts/test-battle-settlement.cjs",
     "preview": "node scripts/serve.cjs",
     "release": "node scripts/release.cjs",
