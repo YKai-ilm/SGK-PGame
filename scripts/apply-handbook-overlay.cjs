@@ -15,6 +15,6 @@ for(const {path:rel,bytes,sha256} of manifest){
  if(b.length!==bytes||crypto.createHash('sha256').update(b).digest('hex')!==sha256)throw Error('Handbook payload does not match '+rel);
  pending.push([to,b]);
 }
-if(pending.length!==62||![...seen].includes('行旅手冊.html'))throw Error('Invalid handbook payload');
+if(pending.length!==64||![...seen].includes('行旅手冊.html'))throw Error('Invalid handbook payload');
 for(const [to,b] of pending){fs.mkdirSync(path.dirname(to),{recursive:true});fs.writeFileSync(to,b);}
 console.log('Swallow handbook only: '+pending.length+' files under dist/swallow/guide/.');

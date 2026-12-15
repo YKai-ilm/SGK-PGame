@@ -246,8 +246,8 @@
   },
   {
     "path": "蜀線第4章攻略.html",
-    "sha256": "130f082cfe6e8f4c237ab29f775811141f51553486f11def35d46caa50efbe83",
-    "bytes": 5919
+    "bytes": 8969,
+    "sha256": "06683f8cd88b57b1f8f318b691a83ad814ec59e91293948fcc8f623f3bf5eaad"
   },
   {
     "path": "蜀線第5章攻略.html",
@@ -308,5 +308,15 @@
     "path": "漢軍會師攻略.html",
     "bytes": 4192,
     "sha256": "b2289559f0d20fd5eab2964e4dae285df4f880b31b1c7101ab2991a8050939df"
+  },
+  {
+    "path": "shu-scenes/hulao-approach.webp",
+    "bytes": 644474,
+    "sha256": "2fc1e3ba3ff4e50f163d358f8e799742495ac6ff08cf2bd3fb56b9c969734dca"
+  },
+  {
+    "path": "shu-scenes/sishui-approach.webp",
+    "bytes": 660112,
+    "sha256": "aa56d0fee3cdff7ced803974539da7d2f2fafda795c694fff6b575bc0221d6ef"
   }
 ]
