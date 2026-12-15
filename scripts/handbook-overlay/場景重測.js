@@ -6,7 +6,9 @@
  const get=nativeSession.getItem.bind(nativeSession),put=nativeSession.setItem.bind(nativeSession),remove=nativeSession.removeItem.bind(nativeSession);
  const read=()=>JSON.parse(get(recordKey)||'null');
  // 等舊頁的 pagehide / unload 結束後，才在返回頁解除隔離。
- const catalogPage=decodeURIComponent(location.pathname).endsWith('/場景重測.html')||!!window.GUIDE_EDITION&&['行旅手冊.html','劇情場景圖鑑.html'].some(n=>decodeURIComponent(location.pathname).endsWith('/'+n));
+ const guidePage=decodeURIComponent(location.pathname.split('/').filter(Boolean).at(-1)||'').replace(/\.html$/i,'');
+ const sceneDocuments=new Set(Object.values(window.SceneTestScenes||{}).map(route=>route.url.replace(/\.html$/i,'')));
+ const catalogPage=['場景重測','行旅手冊','劇情場景圖鑑'].includes(guidePage) || !sceneDocuments.has(guidePage);
  // Returning to the catalog ends only the isolated test session, including old/back-button sessions.
  if(catalogPage&&read())remove(recordKey);
  const entries=store=>Object.fromEntries(Array.from({length:store.length},(_,i)=>store.key(i)).filter(k=>k!==recordKey).map(k=>[k,store.getItem(k)]));
