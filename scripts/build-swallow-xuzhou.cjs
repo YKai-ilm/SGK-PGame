@@ -21,7 +21,7 @@ module.exports=async function(out){
   if(name==='徐州劇情.js')text=text.replace('住宿後士氣恢復至 100。','住宿後恢復存活武將生命與計策值；死亡武將仍需復活丹。').replace("location.href='雲龍山場景預覽.html';","if(!SceneTest.holdNavigation('雲龍山場景預覽.html'))location.href='雲龍山場景預覽.html';");
   fs.mkdirSync(path.dirname(path.join(out,name)),{recursive:true});fs.writeFileSync(path.join(out,name),text);
  }
- const passScripts=['汜水交鋒進度.js','汜水交鋒劇情.js'];for(const name of passScripts)fs.copyFileSync(path.join(variant,name),path.join(out,name));
+ const passScripts=['汜水交鋒進度.js','汜水交鋒劇情.js','虎牢鏖戰進度.js','虎牢鏖戰劇情.js'];for(const name of passScripts)fs.copyFileSync(path.join(variant,name),path.join(out,name));
  const deps=['人物評定草案.js','武將品質草案.js','測試角色.js','武將戰鬥能力資料.js','武將戰鬥換算.js','武將裝備.js','裝備戰鬥.js','武將升星需求資料.js','軍師計策值.js','吞食養成.js','吞食驛路資料.js','game.js','吞食行旅計策.js'];
  const tag=n=>'<script src="'+n+'"></script>';
  let html=source.replace(/<script\b[^>]*src="[^"]*"[^>]*><\/script>/g,'');
@@ -34,5 +34,6 @@ module.exports=async function(out){
  const scenes=['陳留城內-v1.png','討董聯軍營地-v1.png',"宛城礦洞/赤焰蘭-v1.png","宛城礦洞/寒露草-v1.png","宛城礦洞/凝元芝-v1.png","宛城礦洞/內洞水神-v1.png",...["宛城礦洞/礦洞入口-v1.png","宛城礦洞/舊礦道-v2.png","宛城礦洞/地下溪谷-v1.png","宛城礦洞/廢棄採掘場-v1.png","宛城礦洞/鐘乳洞-v1.png","宛城礦洞/石乳深窟-v1.png","宛城礦洞/內洞-v1.png","宛城礦洞/礦工休息所-v1.png","宛城礦洞/舊礦區-v1.png","宛城礦洞/北側礦洞-v1.png","宛城礦洞/西側礦洞-v1.png","宛城礦洞/水晶洞-v1.png","宛城礦洞/地下石窟-v2.png","宛城礦洞/地下層礦場-v1.png","宛城礦洞/不知名炎洞-v1.png","宛城礦洞/水火融洞-v1.png","宛城礦洞/不知名寒洞-v1.png","宛城礦洞/廢棄礦場-v1.png","宛城礦洞/廢水坑-v1.png"],'張角天雷插畫-v1.png','盧植囚車插畫-v1.png','黃巾將領鬆綁插畫-v1.png','宛城勸降插畫-v1.png','下曲陽縣城-v1.png','廣宗縣城-v2.png','宛城外圍-v1.png','宛城城門-v1.png','宛城城內-v1.png','漢軍驛道-v1.png','漢軍長社側翼-v1.png','長社縣城-v1.png','共用室內場景/縣衙-v1.png','黃巾前線營地-v1.png','黃巾前哨-v1.png','黃巾主營-v1.png','徐州城內城-v3-王宮役所對調.png','徐州城西-v1.png','曹豹家居室-v1.png','糜家居室-v1.png','藥師家居室-v1.png',...['役所','客棧','酒樓','武器店','防具店','道具店','編輯所','訓練店','驛站','城主府大堂一-v2-側通道','茶站'].map(n=>'共用室內場景/'+n+(n.includes('-v2-')?'':'-v1')+'.png')];
  // Reuse the published, provenance-verified q88 scene without placing the private original in the checkout or release.
  fs.copyFileSync(path.join(__dirname,'handbook-overlay','shu-scenes','sishui-approach.webp'),path.join(out,'汜水關前陣-v1.webp'));
+ fs.copyFileSync(path.join(__dirname,'handbook-overlay','shu-scenes','hulao-approach.webp'),path.join(out,'虎牢關前陣-v1.webp'));
  for(const name of scenes){const target=path.join(out,name.replace('.png','.webp'));fs.mkdirSync(path.dirname(target),{recursive:true});await sharp(path.join(root,name)).webp({quality:88,effort:5}).toFile(target);}
 };

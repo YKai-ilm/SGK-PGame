@@ -22,13 +22,14 @@ for(const edition of ['defense','swallow']){
   if(edition==='swallow'&&s.includes('src="場景測試設定.js"')&&!s.includes('src="吞食蜀線資料.js"'))s=s.replace('<script src="場景測試設定.js">','<script src="吞食蜀線資料.js"></script><script src="場景測試設定.js">');
   if(!s.includes('<base href="./">'))s=s.replace(/<head([^>]*)>/i,'<head$1><base href="./">');
   s=s.replace(/window\.GUIDE_PAGES=\[[^;]*?\];/,()=> 'window.GUIDE_PAGES='+JSON.stringify(pages)+';');
-  if(edition==='swallow'&&live.window.GuideEditions.swallow.last.startsWith('4-3')){
-   s=s.replace('正式遊戲主線維持 <strong>4-2 接應先鋒','正式遊戲主線至 <strong>4-3 汜水交鋒')
-       .replace('以及 4-3 起另收錄的續篇。正式遊戲仍至 4-2 接應先鋒。','以及後續章節規劃。正式遊戲已至 4-3 汜水交鋒。')
-       .replace(/正式遊戲(?:仍至|仍到)\s*4-2 接應先鋒/g,'正式遊戲已至 4-3 汜水交鋒')
-       .replace('續篇｜4-3 汜水交鋒到五丈原','4-3 汜水交鋒已實裝｜4-4 至五丈原為後續規劃')
+  const last=live.window.GuideEditions.swallow.last;
+  if(edition==='swallow'&&/^4-[34] /.test(last)){
+   s=s.replace('正式遊戲主線維持 <strong>4-2 接應先鋒','正式遊戲主線至 <strong>'+last)
+       .replace('以及 4-3 起另收錄的續篇。正式遊戲仍至 4-2 接應先鋒。','以及後續章節規劃。正式遊戲已至 '+last+'。')
+       .replace(/正式遊戲(?:仍至|仍到)\s*4-2 接應先鋒/g,'正式遊戲已至 '+last)
+       .replace('續篇｜4-3 汜水交鋒到五丈原',(last.startsWith('4-4')?'4-3 至 4-4 已實裝｜第 5 章至五丈原為後續規劃':'4-3 汜水交鋒已實裝｜4-4 至五丈原為後續規劃'))
        .replace('正式遊戲目前在這裡收尾。從 4-3 汜水起是下方另外收錄的續篇與場景重測，','接應先鋒覆命後可向袁紹接 4-3 汜水交鋒；下方另保留續篇與場景重測，')
-       .replaceAll('正式遊戲仍到 4-2；舊事件圖','正式遊戲已到 4-3；舊事件圖')
+       .replaceAll('正式遊戲仍到 4-2；舊事件圖','正式遊戲已到 '+last.split(' ')[0]+'；舊事件圖')
        .replaceAll('正式主線仍到 4-2，這裡不寫入遊戲存檔','該章未接正式遊戲，這裡不寫入遊戲存檔')
        .replaceAll('只在攻略互動模擬，正式遊戲仍到 4-2。','本段只在攻略互動模擬，未接正式遊戲。');
   }

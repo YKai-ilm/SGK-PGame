@@ -1,6 +1,6 @@
 'use strict';
 const assert=require('node:assert/strict'),crypto=require('node:crypto'),fs=require('node:fs'),path=require('node:path'),os=require('node:os');
-let playwright;try{playwright=require('playwright');}catch{playwright=require(path.join(os.homedir(),'.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright'));}
+let playwright;try{playwright=require('playwright');}catch{const user=path.join(os.homedir(),'.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');playwright=require(fs.existsSync(user)?user:'/opt/codex/runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');}
 const PORT=process.env.PORT||'42812';process.env.PORT=PORT;
 const server=require('./serve.cjs');
 const main='sgk-swallow-interface-preview-v1',city='sgk-swallow-xuzhou-story-v1',party='sgk-swallow-party-v1',peach='sgk-swallow-taoyuan-dialogue-v1',defense='three-kingdoms-interface-preview-v1';
@@ -18,7 +18,7 @@ function verifyPack(){
  assert.equal(hash(art),'aa56d0fee3cdff7ced803974539da7d2f2fafda795c694fff6b575bc0221d6ef');
  assert.equal(hash(art),built.hash);assert.equal(art.byteLength,built.bytes);
  for(const name of ['汜水關前陣-v1.webp','汜水交鋒進度.js','汜水交鋒劇情.js','討董會盟.html','battle.html'])assert.ok(man.assets.some(a=>a.file===name),'swallow pack needs '+name);
- assert.ok(!man.assets.some(a=>a.file==='汜水關前陣-v1.png'||a.file.includes('虎牢關前陣')));
+ assert.ok(!man.assets.some(a=>a.file==='汜水關前陣-v1.png'));
  const tower=JSON.parse(fs.readFileSync(path.resolve(__dirname,'../dist/offline-manifest.json')));
  assert.ok(!tower.assets.some(a=>/汜水交鋒|汜水關前陣/.test(a.file)));
 }
@@ -112,6 +112,7 @@ async function run(browser,offline){
  if(!offline&&process.env.DONG43_SCREENSHOT)await page.screenshot({path:process.env.DONG43_SCREENSHOT,fullPage:false});
  await speak('返回聯軍營地');await speak('袁紹');await finish();await hide();
  await page.reload();assert((await read()).reported);await speak('離開');await absent('虎牢');await pick('留下');
+ await speak('袁紹');await pick('稍作休整');assert.deepEqual(await page.evaluate(()=>DongHulao.progress()),{});await speak('袁紹');assert.equal(await menu('聽取虎牢軍令').count(),1);await pick('稍作休整');
  const end=await profile();assert.deepEqual(end.storyEvents.dongRelief,relief);assert.deepEqual(end.storyEvents.existing,{keep:true});
  assert.deepEqual(end.rewards.wallet,{coins:won.coins,diamonds:3});assert.equal(end.chests.story.trainingXP,120);
  assert(!end.officerEncounterReceipts||Object.keys(end.officerEncounterReceipts).length===0);
@@ -119,6 +120,6 @@ async function run(browser,offline){
  assert.equal(await page.evaluate(k=>localStorage.getItem(k),defense),'{"sentinel":"other edition"}');
  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
  assert.deepEqual(bad,[]);
- await context.close();console.log('PASS '+(offline?'service-worker completely offline':'390×844 old-save and actual battle')+' 4-3 route, battle and return; 4-2 and other edition unchanged; no 4-4');
+ await context.close();console.log('PASS '+(offline?'service-worker completely offline':'390×844 old-save and actual battle')+' 4-3 route, battle and return; 4-2 and other edition unchanged; voluntary 4-4 after 袁紹, not automatically ordered');
 }
 (async()=>{let b;try{verifyPack();b=await playwright.chromium.launch(bin?{executablePath:bin,args:['--no-sandbox']}:{channel:'msedge'});await run(b,false);await run(b,true);}finally{await b?.close();server.close();}})().catch(e=>{console.error(e);process.exitCode=1;});

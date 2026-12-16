@@ -16,6 +16,7 @@ run('git',['add','--','scripts/apply-handbook-fourth-chapter.cjs','scripts/apply
 run('git',['add','--','scripts/test-swallow-office-equipment-browser.cjs','scripts/test-swallow-expedition.cjs','scripts/test-xiaopei-walkthrough-browser.cjs']);
 run('git',['add','--','scripts/apply-handbook-xiapi.cjs','scripts/test-xiapi-guide-browser.cjs','scripts/handbook-world-scenes/下邳素材來源.json','scripts/handbook-world-scenes/originals/下邳城內-v1.png','scripts/handbook-world-scenes/originals/白門樓-v1.png']);
 run('git',['add','--','scripts/test-swallow-sishui-pass-browser.cjs','variants/five-v-five/汜水交鋒劇情.js','variants/five-v-five/汜水交鋒進度.js','variants/five-v-five/汜水關前陣-v1-來源.json','接應先鋒劇情.js','討董會盟劇情.js','攻略版本資料.js','scripts/apply-handbook-story.cjs']);
+run('git',['add','--','scripts/test-swallow-hulao-browser.cjs','variants/five-v-five/虎牢鏖戰劇情.js','variants/five-v-five/虎牢鏖戰進度.js','variants/five-v-five/虎牢關前陣-v1-來源.json']);
 const diff=cp.spawnSync('git',['diff','--cached','--quiet']);if(diff.status===1)run('git',['commit','-m',process.argv[2]||'Update game and mobile release']);else if(diff.status!==0)process.exit(diff.status);
 run('git',['push','-u','origin','main']);
 
