@@ -3,16 +3,16 @@
   "updatedAt": "2026-12-17",
   "timezone": "Asia/Taipei",
   "repository": "https://github.com/YKai-ilm/SGK-PGame",
-  "verifiedRemoteMain": "2ced82f70fced95d58981afa645df644d913ce33",
+  "verifiedRemoteMain": "67c88694bb268e50fb1756d728cc5aa24cec05d3",
   "formalPlayableThrough": {
     "defense": "4-2",
-    "swallow": "5-3"
+    "swallow": "6-1"
   },
   "coordination": {
     "activeImplementation": [
       {
         "owner": "阿冬",
-        "scope": "6-1故城新難",
+        "scope": "6-2泗水撤民",
         "status": "隔離候選與回歸驗證；對照正式站後再更新此表"
       }
     ],
@@ -23,9 +23,9 @@
     ],
     "lastCompleted": {
       "owner": "阿冬",
-      "commit": "2ced82f70fced95d58981afa645df644d913ce33",
-      "scope": "吞食第5章完結：北平軍營交冊後可自行赴平原，往返平原城與驛道；公孫瓚交辦安置、趙雲話別、驛卒傳徐州口信。無新固定獎勵、不招募趙雲、不自動到徐州。走防仍4-2。",
-      "deployment": "https://3ac0e314.sgk-pgame.pages.dev",
+      "commit": "67c88694bb268e50fb1756d728cc5aa24cec05d3",
+      "scope": "吞食6-1故城新難：平原驛道獲口信後另行確認赴徐州，沿原內城去北門，依序完成書吏、陶謙、糜竺並領撤民名冊。可回城或返平原；既有城內服務保留。不開6-2、無交印或新固定獎勵。走防仍4-2。",
+      "deployment": "https://a091c3ce.sgk-pgame.pages.dev",
       "verifiedLive": true
     },
     "handoffReady": {
@@ -411,6 +411,21 @@
       ],
       "missing": [],
       "next": "接續6-1故城新難，原徐州內城步行至北門依序問書吏、陶謙、糜竺，領撤民名冊。"
+    },
+    {
+      "id": "adong-20261217-swallow-xuzhou-relief",
+      "owner": "阿冬",
+      "status": "已發布並核對正式站產物",
+      "commit": "67c88694bb268e50fb1756d728cc5aa24cec05d3",
+      "scope": "吞食6-1故城新難：平原驛道獲口信後另行確認赴徐州，沿原內城去北門，依序完成書吏、陶謙、糜竺並領撤民名冊。可回城或返平原；既有城內服務保留。不開6-2、無交印或新固定獎勵。走防仍4-2。",
+      "deployment": "https://a091c3ce.sgk-pgame.pages.dev",
+      "mobileVersion": "135387a0590a",
+      "verification": [
+        "正式站18份資產與手冊逐位元一致，走防的徐州劇情檔案與前版一致。",
+        "390×844觸控自舊檔實點、原城服務、已領成就保留、不重領名冊；手機版升級保留合成存檔與離線通過，未驗iPhone真機。"
+      ],
+      "missing": [],
+      "next": "接續6-2泗水撤民；先交冊和安置，勝後點齊末船，才結束此節，交印留6-3。"
     }
   ]
 }

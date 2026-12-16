@@ -13,7 +13,7 @@ function verifyPack(){
  assert.equal(hash(b),'cafbc35a742643504004c8a00f802eedf6d7df9c9d04d27e52ae211285e83600');
  assert.equal(hash(b),record.hash);assert.equal(b.length,record.bytes);
  assert(man.assets.some(x=>x.file==='故城新難劇情.js'));
- assert(!man.assets.some(x=>/^徐州北門.+\.png$|^泗水渡口-v1/.test(x.file)));
+ assert(!man.assets.some(x=>/^徐州北門.+\.png$|^泗水渡口.+\.png$/.test(x.file)));
  const tower=JSON.parse(fs.readFileSync(path.resolve(__dirname,'../dist/offline-manifest.json')));
  assert(!tower.assets.some(x=>/^故城新難劇情|^徐州北門-v1/.test(x.file)));
 }
@@ -111,7 +111,7 @@ async function run(browser,offline){
  assert.deepEqual(await progress(),{phase:'tao'});assert.equal(await point('往泗水').count(),0);
  await town();await north();await journey();await page.locator('#depart').tap();await stage('徐州北門');
  await speak('糜竺');await page.locator('#nextLine').tap();await page.reload();assert.deepEqual(await progress(),{phase:'tao'});await finish();await dismiss();
- assert.deepEqual(await progress(),{phase:'listed'});await speak('往泗水');assert.match(await page.locator('#menu[open]').textContent(),/6-2.*尚未開放/);await shoot('泗水方向未開-手機驗證.png');await dismiss();await stage('徐州北門');
+ assert.deepEqual(await progress(),{phase:'listed'});await speak('往泗水');await stage('泗水渡口');await speak('回北門');await stage('徐州北門');
  await town();await north();await page.reload();await stage('徐州北門');
  for(const npc of ['書吏','陶謙','糜竺'])assert.equal(await point(npc).count(),0);
  const p=await profile();assert.deepEqual(p.rewards,claims.rewards);assert.deepEqual(p.chests,claims.chests);assert.equal(p.playerOfficer.fragments,40);
@@ -121,6 +121,6 @@ async function run(browser,offline){
  assert.equal(await page.evaluate(k=>localStorage.getItem(k),defense),'{"sentinel":"other edition"}');
  assert.equal(await page.evaluate(()=>FiveVFiveGame.read().battle),null);assert.equal(await page.evaluate(()=>FiveVFiveGame.read().coins),43210);
  assert.equal(await page.evaluate(()=>WorldTravel.unlocked('平原')),false);assert.deepEqual(bad,[]);
- await context.close();console.log('PASS '+(offline?'completely offline service worker':'390×844 true home and old save')+' 6-1 voluntary native Xuzhou route, shops, reverse/reload, relief list once, no 6-2/reward/map unlock');
+ await context.close();console.log('PASS '+(offline?'completely offline service worker':'390×844 true home and old save')+' 6-1 voluntary native Xuzhou route, shops, reverse/reload, relief list once, no forced 6-2/reward/map unlock');
 }
 (async()=>{let b;try{verifyPack();b=await playwright.chromium.launch(bin?{executablePath:bin,args:['--no-sandbox']}:{channel:'msedge'});await run(b,false);await run(b,true);}finally{await b?.close();server.close();}})().catch(e=>{console.error(e);process.exitCode=1;});

@@ -40,10 +40,11 @@ window.XuzhouReliefUI=(()=>{
  }
  function augment(name,points){if(name===town&&ownsScene(north))points.push(['往北門',51,50,()=>api.go(north)]);}
  function scene(name){
+  const ferry=window.SishuiEvacUI?.scene(name);if(ferry)return ferry;
   if(!ownsScene(name))return null;
   const phase=index(),points=[
    ['回內城',49,93,()=>api.go(town)],
-   ['車隊',79,75,()=>say('車隊',phase===3?'撤民名冊已領，往後須交泗水船家。':'車隊正在門旁等候，先向登錄棚問訊。')]
+   ['車隊',79,75,()=>say('車隊',phase===3?(window.SishuiEvac?.progress().checked?'末船已點過，百姓與孩子都已安頓。':window.SishuiEvac?.progress().handed?'名冊已交船家，請往渡口接續。':'撤民名冊已領，可赴泗水交給船家。'):'車隊正在門旁等候，先向登錄棚問訊。')]
   ];
   if(phase===0)points.push(['書吏',17,54,()=>talk([
    ['書吏','當年你們走這條路時，車上裝的是糧。如今都是從北面逃出來的人。'],
@@ -57,10 +58,11 @@ window.XuzhouReliefUI=(()=>{
    ['糜竺','泗水那邊有船，日落前只夠載兩趟。先把名冊交給船家。'],
    ['劉備','撤民名冊我收妥了。待出發時照冊核對，別落下一戶。']
   ],'listed')]);
-  if(phase===3)points.push(['往泗水',48,36,()=>api.notice('已確認泗水渡口方向。6-2「泗水撤民」尚未開放；可先回徐州內城。')]);
+  if(phase===3)points.push(['往泗水',48,36,()=>window.SishuiEvacUI?.ownsScene('泗水渡口')?api.go('泗水渡口'):api.notice('已確認泗水渡口方向。6-2「泗水撤民」尚未開放；可先回徐州內城。')]);
   return {image:'徐州北門-v1.webp',points};
  }
  function finish(action){
+  if(window.SishuiEvacUI?.finish(action))return true;
   if(!action?.startsWith(prefix))return false;
   const next=phases.indexOf(action.slice(prefix.length)),active=api.state.active,s=read();
   const before=index(s.storyEvents?.xuzhouRelief||{});
@@ -70,8 +72,8 @@ window.XuzhouReliefUI=(()=>{
   if(before!==next){s.storyEvents.xuzhouRelief={phase:phases[next]};localStorage.setItem(key,JSON.stringify(s));}
   if(next===0){travel(town,'徐州','徐州劇情.html');return true;}
   api.end();api.render();
-  if(next===3)api.notice('撤民名冊已記下。故城新難完成，泗水渡口尚未開放。');
+  if(next===3)api.notice('撤民名冊已記下。故城新難完成。可從北門往泗水渡口。');
   return true;
  }
- return {install:c=>api=c,ownsScene,departurePoint,exitOption,augment,scene,finish,progress};
+ return {install:c=>{api=c;window.SishuiEvacUI?.install(c);},ownsScene,departurePoint,exitOption,augment,scene,finish,progress};
 })();
