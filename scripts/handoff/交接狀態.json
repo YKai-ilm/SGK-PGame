@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-17",
+  "timezone": "Asia/Taipei",
+  "repository": "https://github.com/YKai-ilm/SGK-PGame",
+  "verifiedRemoteMain": "db42eca28dc74ffed1c46a65cea791cb04719f67",
+  "formalPlayableThrough": {"defense": "4-2", "swallow": "4-2"},
+  "coordination": {
+    "activeImplementation": [],
+    "messageDelivery": "原 Work 收得到阿冬交接；原 Work 發回來源聊天時工具回報 thread not found。此共用表作為不依賴私訊的交接入口。",
+    "requestedFromAdong": ["交付離線6-2累積試走HTML", "交付泗水渡口原圖及來源", "交付大地圖效能候選差異與測試紀錄", "如有其他未提交修改，在本表登記分支、檔案及範圍"]
+  },
+  "items": [
+    {
+      "id": "published-mine-and-chapter-guides",
+      "owner": "阿冬",
+      "status": "已發布",
+      "commit": "938e27b",
+      "scope": "吞食舊存檔持勸降書可回宛城礦洞；第5至7章九篇詳解與三條手冊重測路線。後段僅攻略與模擬，非正式遊戲。",
+      "files": ["scripts/apply-handbook-world-journey.cjs", "scripts/handbook-overlay", "scripts/handbook-world-scenes", "scripts/test-mine-revisit.cjs", "scripts/test-wancheng-revisit-browser.cjs"],
+      "verification": "原 Work 已確認提交在遠端歷史；同步後重跑礦洞回訪狀態與手機瀏覽器測試通過，新舊存檔入口、返回、重載與章節道具保留。",
+      "missing": [],
+      "next": "保留此修正，不拿較舊整包覆蓋。"
+    },
+    {
+      "id": "published-loot-position",
+      "owner": "阿冬",
+      "status": "已發布",
+      "commit": "4abaeaedaadb3a37de9fcddda10b266700a28918",
+      "scope": "洞內外拾取後維持原場景與捲動位置。",
+      "files": ["徐州劇情.js", "宛城劇情.js"],
+      "verification": "阿冬回報正式站手機尺寸9處拾取、原位與不重發驗證通過；原 Work 核對此提交只改上述兩檔，已完整保留。",
+      "missing": [],
+      "next": "整合大地圖效能候選時再驗長社／宛城切換、舊書進洞及原地拾取。"
+    },
+    {
+      "id": "published-handbook-integration",
+      "owner": "原 Work",
+      "status": "已發布",
+      "commit": "db42eca28dc74ffed1c46a65cea791cb04719f67",
+      "deployment": "https://5edf1bab.sgk-pgame.pages.dev",
+      "scope": "保留兩款現行版面、阿冬12篇原副章節詳解、二十章骨架、續篇及候選路線；補主線／規劃導覽、舊書籤相容、最終頁面清單與版本；統一本機和release的手冊建置。",
+      "files": ["scripts/build-handbooks.cjs", "scripts/finalize-handbooks.cjs", "scripts/apply-handbook-overlay.cjs", "scripts/test-handbook-architecture.cjs", "scripts/test-handbook-reading-browser.cjs", "scripts/release.cjs", "package.json", "攻略分版維護說明.txt"],
+      "verification": "完整release檢查、兩款手機閱讀、互動模擬與正式存檔隔離、水神分支、尋寶、礦洞回訪通過；Cloudflare檢查success，正式站確認兩款主線入口、12篇詳解、20章規劃與舊網址一致。",
+      "missing": [],
+      "next": "維護現有套用順序，不直接覆寫有雜湊保護的handbook-overlay素材。"
+    },
+    {
+      "id": "offline-6-2-walkthrough",
+      "owner": "阿冬",
+      "status": "已驗未發布待交付",
+      "scope": "北平、白狼坡、平原驛道到6-1徐州北門、6-2泗水渡口的累積離線試走。不同於Git已存在的簡化章節候選路線。",
+      "commit": null,
+      "files": [],
+      "verification": "阿冬12/16 22:29交接回報離線已驗：北門領冊→渡口交船家→劉備安置百姓→岔路模擬迎敵→船家清點→原路回城；撤退不結算，勝後先回城可補清點、不必重打。原 Work 尚未取得附件，未獨立驗證。",
+      "attachments": [
+        {"name": "6-2累積試走HTML（回報約4.95 MB）", "branch": null, "commit": null, "path": null, "downloadUrl": null, "bytes": null, "sha256": null},
+        {"name": "泗水渡口原圖與來源", "branch": null, "commit": null, "path": null, "downloadUrl": null, "bytes": null, "sha256": null}
+      ],
+      "missing": ["可直接取得的HTML原檔", "渡口原圖", "來源資料及逐檔SHA-256", "離線驗證紀錄"],
+      "next": "阿冬交付共用分支或可讀下載位置；原 Work 收件核對後再依使用者授權整合，不重畫。"
+    },
+    {
+      "id": "world-map-performance-candidate",
+      "owner": "阿冬",
+      "status": "候選待交付",
+      "baseCommit": "938e27b",
+      "commit": null,
+      "scope": "大地圖效能候選，未發布。",
+      "files": [],
+      "verification": "阿冬回報舊測試以938e27b為底，尚無差異檔或測試輸出可核對。",
+      "missing": ["原始碼差異或候選提交", "修改檔案清單", "測試數據與重現步驟"],
+      "next": "交付後與最新main比較，保留4abaeae拾取修正；不得舊整包覆蓋。"
+    },
+    {
+      "id": "story-6-3-seal-handover",
+      "owner": "待依使用者指示安排",
+      "status": "規劃未製作",
+      "commit": null,
+      "scope": "6-3徐州交印，阿冬只核對原圖，未寫程式；現有攻略候選不代表此段已實裝。",
+      "files": ["共用室內場景/城主府大堂一-v2-側通道.png"],
+      "verification": "原 Work已確認原PNG在Git；發布時對應同名WebP。",
+      "requirements": ["徐州內城進既有城主府一，可先探路，不能用撤民插畫代替大堂", "船家清點後：陶謙託付→劉備登記未返者→見證交印→糜竺報小沛呂布求宿", "已團聚孩子不列未返者，不自動跳小沛或決定收留，回訪不重領", "驗勝未清點不能交印、未登簿不能交印、中途出府可接續、交印只一次"],
+      "missing": ["後續實作授權與接手安排"],
+      "next": "依阿凱後續指示製作；攻略沿4-2副章節版式，閱讀與重測分開。"
+    }
+  ]
+}
