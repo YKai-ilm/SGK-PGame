@@ -3,12 +3,12 @@
   "updatedAt": "2026-12-17",
   "timezone": "Asia/Taipei",
   "repository": "https://github.com/YKai-ilm/SGK-PGame",
-  "verifiedRemoteMain": "a6ad38bd234ef7f13f592482578cff7bb6b08aa6",
+  "verifiedRemoteMain": "1e35d56bb49932b3358c8650d9df9edc394d6451",
   "formalPlayableThrough": {"defense": "4-2", "swallow": "4-2"},
   "coordination": {
     "activeImplementation": [],
     "messageDelivery": "原 Work 收得到阿冬交接；原 Work 發回來源聊天時工具回報 thread not found。此共用表作為不依賴私訊的交接入口。",
-    "requestedFromAdong": ["交付離線6-2累積試走HTML", "交付泗水渡口原圖及來源", "補充大地圖Edge耗時對照的原始輸出（候選與計數紀錄已收件）", "如有其他未提交修改，在本表登記分支、檔案及範圍"]
+    "requestedFromAdong": ["如有其他未提交修改，在本表登記分支、檔案及範圍"]
   },
   "items": [
     {
@@ -48,17 +48,36 @@
     {
       "id": "offline-6-2-walkthrough",
       "owner": "阿冬",
-      "status": "已驗未發布待交付",
+      "status": "已收件／未套用未發布",
       "scope": "北平、白狼坡、平原驛道到6-1徐州北門、6-2泗水渡口的累積離線試走。不同於Git已存在的簡化章節候選路線。",
       "commit": null,
       "files": [],
-      "verification": "阿冬12/16 22:29交接回報離線已驗：北門領冊→渡口交船家→劉備安置百姓→岔路模擬迎敵→船家清點→原路回城；撤退不結算，勝後先回城可補清點、不必重打。原 Work 尚未取得附件，未獨立驗證。",
+      "verification": "2026-12-17原Work唯讀核對：兩檔大小及SHA-256完全符合交付值，PNG為1024×1536；本次未執行HTML或獨立重跑互動驗收。",
       "attachments": [
-        {"name": "6-2累積試走HTML（回報約4.95 MB）", "branch": null, "commit": null, "path": null, "downloadUrl": null, "bytes": null, "sha256": null},
-        {"name": "泗水渡口原圖與來源", "branch": null, "commit": null, "path": null, "downloadUrl": null, "bytes": null, "sha256": null}
+        {
+          "name": "泗水渡口-v1.png",
+          "bytes": 3810452,
+          "sha256": "c66db18c05238d79c1bf2b9d46d007176baefd42babc1142de5e8c819b03aa2e",
+          "branch": null,
+          "commit": null,
+          "downloadUrl": null,
+          "publicUploadAllowed": false
+        },
+        {
+          "name": "泗水撤民-吞食行旅手冊離線驗收.html",
+          "bytes": 4947294,
+          "sha256": "177e4e7408dea25bf8f12ef4bff4e918b0ad1f19d2410455bf94bf1a46b5700c",
+          "branch": null,
+          "commit": null,
+          "downloadUrl": null,
+          "publicUploadAllowed": false
+        }
       ],
-      "missing": ["可直接取得的HTML原檔", "渡口原圖", "來源資料及逐檔SHA-256", "離線驗證紀錄"],
-      "next": "阿冬交付共用分支或可讀下載位置；原 Work 收件核對後再依使用者授權整合，不重畫。"
+      "missing": [],
+      "next": "兩檔已在本機交接位置；依使用者後續指示再做獨立驗收及整合。不得因收件套版、發布、重畫或公開上傳原圖／HTML；共用表只記狀態、檔名、雜湊及收件位置，不記私人下載網址。",
+      "localReceiptPath": "C:/Users/user/sgk-handoff-20261217",
+      "source": "阿冬於2026-12-16製作1024×1536泗水渡口獨立場景PNG，參考前版徐州北門畫風，並非撤民事件插畫。HTML含離線試走WebP副本；整合時保留原PNG。",
+      "reportedVerification": "阿冬回報Chrome 390×844觸控離線實點：八圖解碼；領冊交船家才可安置；撤退回北門不結算、可重試；勝後停渡口，可先回城再補清點，不必重打；回訪不重領、未接6-3、無網路請求或存檔寫入。非正式遊戲。"
     },
     {
       "id": "world-map-performance-candidate",
@@ -75,7 +94,7 @@
       "missing": [
         "Edge四項耗時對照的原始測試輸出（現有verification.jsonl只含讀取計數）"
       ],
-      "next": "檔案已在辦公室可讀；之後如獲准整合，先對最新main檢查差異，再驗長社／宛城、走防、舊勸降書進洞與原地拾取，不覆蓋拾取修正。6-2附件獨立待收，不阻擋此套收件。",
+      "next": "檔案已在辦公室可讀；之後如獲准整合，先對最新main檢查差異，再驗長社／宛城、走防、舊勸降書進洞與原地拾取，不覆蓋拾取修正。6-2附件亦已獨立收件；兩套均未套用。",
       "comparisonBaseCommit": "938e27b",
       "localReceiptPath": "C:/Users/user/sgk-world-map-20261216",
       "attachments": [
@@ -116,7 +135,7 @@
         }
       ],
       "reportedPerformance": {
-        "source": "阿冬交接回報，未取得此組耗時測試原始輸出，未由原Work重跑",
+        "source": "阿冬確認四項毫秒數為當時瀏覽器對照手記，未找到原始輸出；未由原Work重跑。verification.jsonl僅作可重讀的存檔讀取計數證據。",
         "environment": "Edge 390×844，非iPhone真機",
         "baseCommit": "938e27b",
         "milliseconds": {
