@@ -3,7 +3,7 @@
   "updatedAt": "2026-12-17",
   "timezone": "Asia/Taipei",
   "repository": "https://github.com/YKai-ilm/SGK-PGame",
-  "verifiedRemoteMain": "979d72e",
+  "verifiedRemoteMain": "fc9511f5d8f92ce0f08c8f607bce583161ee420f",
   "formalPlayableThrough": {
     "defense": "4-2",
     "swallow": "4-2"
@@ -12,8 +12,8 @@
     "activeImplementation": [
       {
         "owner": "阿冬",
-        "scope": "吞食商店賣出、編輯所換裝、礦洞補給與丹藥、手冊7-1累積試走",
-        "status": "本地整合候選已驗；待 Cloudflare 發布後再確認正式站"
+        "scope": "吞食正式4-3汜水交鋒；延續原Work劇情與可走場景",
+        "status": "隔離候選驗證中；未發布、正式仍4-2"
       }
     ],
     "messageDelivery": "原 Work 收得到阿冬交接；原 Work 發回來源聊天時工具回報 thread not found。此共用表作為不依賴私訊的交接入口。",
@@ -22,10 +22,10 @@
       "如保留第5章北平城、北平軍營、白狼坡、平原城、平原驛道原始PNG，請交共用位置並記SHA-256；現有WebP已可用，不需重畫。"
     ],
     "lastCompleted": {
-      "owner": "原 Work",
-      "commit": "979d72e",
-      "scope": "下邳城內與白門樓補圖、兩版圖鑑預覽、吞食第7章路線配圖、第5章素材說明、兩版成就接續說明",
-      "deployment": "https://3ebc4b70.sgk-pgame.pages.dev",
+      "owner": "阿冬",
+      "commit": "fc9511f5d8f92ce0f08c8f607bce583161ee420f",
+      "scope": "吞食六城十八店賣出，編輯所原地替武將換裝，補給與藥量平衡，攻略6-3接7-1小沛試走；兩版正式主線仍到4-2。",
+      "deployment": "https://198f4476.sgk-pgame.pages.dev",
       "verifiedLive": true
     },
     "handoffReady": {
@@ -293,19 +293,23 @@
     {
       "id": "adong-20261217-swallow-followup",
       "owner": "阿冬",
-      "status": "整合候選通過；正式站與手機發布待複驗",
+      "status": "已發布並正式站驗收",
       "scope": "吞食六城十八店賣出，編輯所原地替武將換裝，補給與藥量平衡，攻略6-3接7-1小沛試走；兩版正式主線仍到4-2。",
       "verification": [
         "逐項建置與完整發布前測試通過",
         "390×844觸控：各店、換裝、礦工補給、小沛攻略往返，保留既有存檔",
         "安裝舊手機網頁版e06f069f55b6到新版60da17b3d98d，模擬存檔保留，新安裝與離線開啟通過；未用真iPhone",
-        "查舊成就與已實裝旗標：徐州點兵與討董會盟無主章領獎條目，不重發既有獎、不發攻略模擬獎"
+        "查舊成就與已實裝旗標：徐州點兵與討董會盟無主章領獎條目，不重發既有獎、不發攻略模擬獎",
+        "2026-12-17 02:46 台北：Cloudflare 成功；正式站遊戲與攻略檔案相符，390×844觸控新裝及離線開啟通過，未驗 iPhone 真機。"
       ],
       "missing": [],
       "remaining": [
         "正式汜水4-3未實裝；小沛7-1為手冊試走，未接正式存檔或獎勵",
         "尚可續查原Work設計，按主線順序補正式劇情、城鎮與支線。"
-      ]
+      ],
+      "commit": "fc9511f5d8f92ce0f08c8f607bce583161ee420f",
+      "deployment": "https://198f4476.sgk-pgame.pages.dev",
+      "mobileVersion": "60da17b3d98d"
     }
   ]
 }
