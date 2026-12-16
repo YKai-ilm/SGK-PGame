@@ -100,7 +100,7 @@ window.SishuiEvacUI=(()=>{
   if(!eligible()||api.state.scene!==ferry||active?.action!==action||active.index!==active.lines.length-1||
    (!SishuiEvac.advance(flag)&&!q()[flag]))throw Error('請先完成渡口的前一件事。');
   api.end();api.render();
-  if(flag==='checked')api.notice('末船已核對，兩個孩子已與家人團聚。泗水撤民完成；可原路返回徐州，後續軍務尚未開放。');
+  if(flag==='checked')api.notice('末船已核對，兩個孩子已與家人團聚。泗水撤民完成；可先回北門，再進徐州城主府向陶謙回報。');
   return true;
  }
  return {install:c=>api=c,ownsScene,scene,finish};

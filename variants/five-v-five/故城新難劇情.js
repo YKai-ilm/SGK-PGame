@@ -38,7 +38,7 @@ window.XuzhouReliefUI=(()=>{
    if(eligible()&&index()>=0&&api.state.scene===town)travel(road,'陳留','討董會盟.html');
   }]:null;
  }
- function augment(name,points){if(name===town&&ownsScene(north))points.push(['往北門',51,50,()=>api.go(north)]);}
+ function augment(name,points){window.XuzhouSealUI?.augment(name,points);if(name===town&&ownsScene(north))points.push(['往北門',51,50,()=>api.go(north)]);}
  function scene(name){
   const ferry=window.SishuiEvacUI?.scene(name);if(ferry)return ferry;
   if(!ownsScene(name))return null;
@@ -62,6 +62,7 @@ window.XuzhouReliefUI=(()=>{
   return {image:'徐州北門-v1.webp',points};
  }
  function finish(action){
+  if(window.XuzhouSealUI?.finish(action))return true;
   if(window.SishuiEvacUI?.finish(action))return true;
   if(!action?.startsWith(prefix))return false;
   const next=phases.indexOf(action.slice(prefix.length)),active=api.state.active,s=read();
@@ -75,5 +76,5 @@ window.XuzhouReliefUI=(()=>{
   if(next===3)api.notice('撤民名冊已記下。故城新難完成。可從北門往泗水渡口。');
   return true;
  }
- return {install:c=>{api=c;window.SishuiEvacUI?.install(c);},ownsScene,departurePoint,exitOption,augment,scene,finish,progress};
+ return {install:c=>{api=c;window.SishuiEvacUI?.install(c);window.XuzhouSealUI?.install(c);},ownsScene,departurePoint,exitOption,augment,scene,finish,progress};
 })();

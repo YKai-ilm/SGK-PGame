@@ -3,16 +3,16 @@
   "updatedAt": "2026-12-17",
   "timezone": "Asia/Taipei",
   "repository": "https://github.com/YKai-ilm/SGK-PGame",
-  "verifiedRemoteMain": "67c88694bb268e50fb1756d728cc5aa24cec05d3",
+  "verifiedRemoteMain": "2e7a0985dfc38bbd85346e14a51d3fbedc85008d",
   "formalPlayableThrough": {
     "defense": "4-2",
-    "swallow": "6-1"
+    "swallow": "6-2"
   },
   "coordination": {
     "activeImplementation": [
       {
         "owner": "阿冬",
-        "scope": "6-2泗水撤民",
+        "scope": "6-3徐州交印",
         "status": "隔離候選與回歸驗證；對照正式站後再更新此表"
       }
     ],
@@ -23,9 +23,9 @@
     ],
     "lastCompleted": {
       "owner": "阿冬",
-      "commit": "67c88694bb268e50fb1756d728cc5aa24cec05d3",
-      "scope": "吞食6-1故城新難：平原驛道獲口信後另行確認赴徐州，沿原內城去北門，依序完成書吏、陶謙、糜竺並領撤民名冊。可回城或返平原；既有城內服務保留。不開6-2、無交印或新固定獎勵。走防仍4-2。",
-      "deployment": "https://a091c3ce.sgk-pgame.pages.dev",
+      "commit": "2e7a0985dfc38bbd85346e14a51d3fbedc85008d",
+      "scope": "吞食6-2泗水撤民：北門領冊後步行赴渡口，船家收冊、安置、主動迎戰曹仁李典；撤敗回北門可再來，勝留渡口，核對末船才完成。無固定獎勵、酬謝道具、府印或武將入隊，不開6-3。走防仍4-2。",
+      "deployment": "https://d800759c.sgk-pgame.pages.dev",
       "verifiedLive": true
     },
     "handoffReady": {
@@ -426,6 +426,21 @@
       ],
       "missing": [],
       "next": "接續6-2泗水撤民；先交冊和安置，勝後點齊末船，才結束此節，交印留6-3。"
+    },
+    {
+      "id": "adong-20261217-swallow-sishui-evac",
+      "owner": "阿冬",
+      "status": "已發布並核對正式站產物",
+      "commit": "2e7a0985dfc38bbd85346e14a51d3fbedc85008d",
+      "scope": "吞食6-2泗水撤民：北門領冊後步行赴渡口，船家收冊、安置、主動迎戰曹仁李典；撤敗回北門可再來，勝留渡口，核對末船才完成。無固定獎勵、酬謝道具、府印或武將入隊，不開6-3。走防仍4-2。",
+      "deployment": "https://d800759c.sgk-pgame.pages.dev",
+      "mobileVersion": "68a2b771277a",
+      "verification": [
+        "正式站22份資產與手冊逐位元一致，徐州沿用既有北門與原獨立泗水渡口；非4-3汜水圖。",
+        "390×844觸控驗退敗重試、保持交冊安置、可回城後再點清末船；手機版升級保留合成存檔與離線通過，未驗iPhone真機。"
+      ],
+      "missing": [],
+      "next": "接續6-3徐州交印；末船清點後由玩家本人回原城主府依序走四步。"
     }
   ]
 }
