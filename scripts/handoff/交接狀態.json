@@ -3,12 +3,12 @@
   "updatedAt": "2026-12-17",
   "timezone": "Asia/Taipei",
   "repository": "https://github.com/YKai-ilm/SGK-PGame",
-  "verifiedRemoteMain": "db42eca28dc74ffed1c46a65cea791cb04719f67",
+  "verifiedRemoteMain": "a6ad38bd234ef7f13f592482578cff7bb6b08aa6",
   "formalPlayableThrough": {"defense": "4-2", "swallow": "4-2"},
   "coordination": {
     "activeImplementation": [],
     "messageDelivery": "原 Work 收得到阿冬交接；原 Work 發回來源聊天時工具回報 thread not found。此共用表作為不依賴私訊的交接入口。",
-    "requestedFromAdong": ["交付離線6-2累積試走HTML", "交付泗水渡口原圖及來源", "交付大地圖效能候選差異與測試紀錄", "如有其他未提交修改，在本表登記分支、檔案及範圍"]
+    "requestedFromAdong": ["交付離線6-2累積試走HTML", "交付泗水渡口原圖及來源", "補充大地圖Edge耗時對照的原始輸出（候選與計數紀錄已收件）", "如有其他未提交修改，在本表登記分支、檔案及範圍"]
   },
   "items": [
     {
@@ -63,14 +63,81 @@
     {
       "id": "world-map-performance-candidate",
       "owner": "阿冬",
-      "status": "候選待交付",
-      "baseCommit": "938e27b",
+      "status": "已收件／未套用未發布",
+      "baseCommit": "91c7b51",
       "commit": null,
       "scope": "大地圖效能候選，未發布。",
-      "files": [],
-      "verification": "阿冬回報舊測試以938e27b為底，尚無差異檔或測試輸出可核對。",
-      "missing": ["原始碼差異或候選提交", "修改檔案清單", "測試數據與重現步驟"],
-      "next": "交付後與最新main比較，保留4abaeae拾取修正；不得舊整包覆蓋。"
+      "files": [
+        "三國大地圖預覽.js",
+        "variants/five-v-five/吞食大地圖.js"
+      ],
+      "verification": "2026-12-17 原 Work唯讀收件：補丁及verification.jsonl的SHA-256與阿冬提供值完全一致；補丁只涉及兩支地圖檔。讀取紀錄確認宛城、長社、行軍中三組保留80個路線標籤，固定版狀態讀取計數為[1,0,0]。此紀錄是程式計數，不是耗時測試；本次未執行候選測試、未套用補丁。",
+      "missing": [
+        "Edge四項耗時對照的原始測試輸出（現有verification.jsonl只含讀取計數）"
+      ],
+      "next": "檔案已在辦公室可讀；之後如獲准整合，先對最新main檢查差異，再驗長社／宛城、走防、舊勸降書進洞與原地拾取，不覆蓋拾取修正。6-2附件獨立待收，不阻擋此套收件。",
+      "comparisonBaseCommit": "938e27b",
+      "localReceiptPath": "C:/Users/user/sgk-world-map-20261216",
+      "attachments": [
+        {
+          "name": "swallow-map-performance.patch",
+          "path": "C:/Users/user/sgk-world-map-20261216/swallow-map-performance.patch",
+          "bytes": 19783,
+          "sha256": "2b8e4978f9b55e232cf3221e27206e171ccd95b8d6d9e9712c3d108254c291c2",
+          "downloadUrl": null
+        },
+        {
+          "name": "verification.jsonl",
+          "path": "C:/Users/user/sgk-world-map-20261216/verification.jsonl",
+          "bytes": 331,
+          "sha256": "e7fe7533c126ef4cd22483d2f0c68ebf685da19e7b1a8bb8c33dc10ae17d1a79",
+          "downloadUrl": null
+        },
+        {
+          "name": "README.txt",
+          "path": "C:/Users/user/sgk-world-map-20261216/README.txt",
+          "bytes": 1305,
+          "sha256": "58291eaa26baf6bdd4ae44ab84dc4927ed7571cd3ecf967bd56c0e3738bdb07a",
+          "downloadUrl": null
+        },
+        {
+          "name": "map-browser-check.cjs",
+          "path": "C:/Users/user/sgk-world-map-20261216/map-browser-check.cjs",
+          "bytes": 5430,
+          "sha256": "9b05ff0d87758cc2405eeec0cf8b7decaf952bbe282c509f9aca3386358d19f0",
+          "downloadUrl": null
+        },
+        {
+          "name": "map-travel-check.cjs",
+          "path": "C:/Users/user/sgk-world-map-20261216/map-travel-check.cjs",
+          "bytes": 5878,
+          "sha256": "60b636ccdcd69ae577f140a59d681337b146150db4106bcc31a5bc92e3e66363",
+          "downloadUrl": null
+        }
+      ],
+      "reportedPerformance": {
+        "source": "阿冬交接回報，未取得此組耗時測試原始輸出，未由原Work重跑",
+        "environment": "Edge 390×844，非iPhone真機",
+        "baseCommit": "938e27b",
+        "milliseconds": {
+          "firstOpen": [
+            466,
+            143
+          ],
+          "reopen": [
+            294,
+            87
+          ],
+          "drag": [
+            568,
+            193
+          ],
+          "pinch": [
+            956,
+            174
+          ]
+        }
+      }
     },
     {
       "id": "story-6-3-seal-handover",
