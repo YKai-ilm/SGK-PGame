@@ -3,34 +3,23 @@
   "updatedAt": "2026-12-17",
   "timezone": "Asia/Taipei",
   "repository": "https://github.com/YKai-ilm/SGK-PGame",
-  "verifiedRemoteMain": "f317448",
+  "verifiedRemoteMain": "9287027",
   "formalPlayableThrough": {
     "defense": "4-2",
     "swallow": "4-2"
   },
   "coordination": {
-    "activeImplementation": [
-      {
-        "owner": "原 Work",
-        "scope": "6-3徐州交印攻略互動模擬與詳解；正式主線不變；修正4-1..4-4導覽、4至7章逐列副章節簡介",
-        "baseCommit": "f317448",
-        "status": "測試通過，發布中"
-      }
-    ],
+    "activeImplementation": [],
     "messageDelivery": "原 Work 收得到阿冬交接；原 Work 發回來源聊天時工具回報 thread not found。此共用表作為不依賴私訊的交接入口。",
     "requestedFromAdong": [
       "如有其他未提交修改，在本表登記分支、檔案及範圍"
     ],
     "lastCompleted": {
       "owner": "原 Work",
-      "commit": "8cbb759",
-      "scope": "阿冬大地圖效能候選正式發布；6-2攻略互動模擬、場景圖鑑及詳解入口接入",
-      "deployment": "https://a5d15e95.sgk-pgame.pages.dev",
-      "verifiedLive": true,
-      "guideVersions": {
-        "defense": "6647a4a896e8aca0",
-        "swallow": "7e9ef8880902936b"
-      }
+      "commit": "9287027",
+      "scope": "6-3交印攻略模擬；4-1至4-4導覽一致；4至7章逐列副章節簡介；總表5至7章連結",
+      "deployment": "https://1f14ff20.sgk-pgame.pages.dev",
+      "verifiedLive": true
     }
   },
   "items": [
@@ -211,8 +200,8 @@
     {
       "id": "story-6-3-seal-handover",
       "owner": "原 Work",
-      "status": "已驗待發布／僅攻略模擬",
-      "commit": null,
+      "status": "已發布攻略模擬／正式遊戲未接入",
+      "commit": "9287027",
       "scope": "6-3徐州交印，阿冬只核對原圖，未寫程式；現有攻略候選不代表此段已實裝。",
       "files": [
         "scripts/sishui-walkthrough/泗水撤民互動模擬.html",
@@ -221,7 +210,7 @@
         "scripts/test-seal-handover-browser.cjs",
         "共用室內場景/城主府大堂一-v2-側通道.png"
       ],
-      "verification": "原Work Edge390×844：可先探府、勝未清點不開託付/交印、未登簿不能交印、每階段出府可接續、舊按鈕重點不重複交印、回訪不重領、不跳小沛、重置與正式存檔隔離皆通過。原城主府一底圖沿用。",
+      "verification": "原Work Edge390×844：可先探府、勝未清點不開託付/交印、未登簿不能交印、每階段出府可接續、舊按鈕重點不重複交印、回訪不重領、不跳小沛、重置與正式存檔隔離皆通過。原城主府一底圖沿用。 正式站同一套完整瀏覽器測試通過。",
       "requirements": [
         "徐州內城進既有城主府一，可先探路，不能用撤民插畫代替大堂",
         "船家清點後：陶謙託付→劉備登記未返者→見證交印→糜竺報小沛呂布求宿",
@@ -229,7 +218,18 @@
         "驗勝未清點不能交印、未登簿不能交印、中途出府可接續、交印只一次"
       ],
       "missing": [],
-      "next": "發布並點驗6-3入口；小沛後續另依指示，正式主線維持4-2。"
+      "next": "下一段小沛求宿仍依後續指示展開，不自動選擇收留；正式主線仍4-2。",
+      "deployment": "https://1f14ff20.sgk-pgame.pages.dev"
+    },
+    {
+      "id": "handbook-navigation-20261217",
+      "owner": "原 Work",
+      "status": "已發布",
+      "commit": "9287027",
+      "scope": "吞食4-1~4-4共用完整同章導覽；第4章續篇及第5~7章逐列名稱與簡介；二十章總表5~7章補連結至副章節清單。",
+      "verification": "正式站手機尺寸逐項點擊通過；走防12個與吞食23個副章節目錄皆有詳解目標，保留規劃/正式狀態。",
+      "missing": [],
+      "next": "新增副章節時同步總表、逐列清單、詳解同章導覽、圖鑑及重測，不只補單一頁。"
     }
   ]
 }

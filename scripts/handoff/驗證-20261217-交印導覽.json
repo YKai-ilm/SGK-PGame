@@ -13,7 +13,9 @@
     "test-sishui-walkthrough-browser.cjs",
     "test-handbook-reading-browser.cjs",
     "test-guide-pages.cjs",
-    "test-handbook-architecture.cjs"
+    "test-handbook-architecture.cjs",
+    "正式站test-seal-handover-browser.cjs",
+    "兩版目錄所有副章節目標核對：走防12、吞食23"
   ],
   "formalPlayableThrough": "4-2",
   "gameBuildUnchanged": {
@@ -22,5 +24,9 @@
   },
   "originalImage": "共用室內場景/城主府大堂一-v2-側通道.png",
   "browser": "Edge390×844觸控模擬，非手機真機",
-  "publication": "pending"
+  "publication": {
+    "commit": "9287027",
+    "deployment": "https://1f14ff20.sgk-pgame.pages.dev",
+    "status": "Cloudflare success；正式站瀏覽器測試通過"
+  }
 }
