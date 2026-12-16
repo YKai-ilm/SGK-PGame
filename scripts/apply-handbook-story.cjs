@@ -55,7 +55,7 @@ for(const isSw of [false,true]){
  const rawClean=rawPlan.replace(/(<td>)<a href="討董會盟劇情提案.html">(4．討董會盟)<\/a>/,'$1<a href="#dong">$2</a>');
  let n=0;
  const planTable=rawClean.replace('<th>可變部分與關卡方向</th>','<th>可變部分與關卡方向</th><th>本款正式遊戲</th>').replace(/(<tbody>)([\s\S]*?)(<\/tbody>)/,(_,b,body,e)=>b+body.replace(/<tr>([\s\S]*?)<\/tr>/g,(_r,c)=>{
-   n++;const status=n<4?'已實裝':n===4?(isSw?'已實裝至 4-4；討董章末交接及第 5 章未接入':'已實裝至 4-2；4-3 起未接入'):'尚未接入；主線規劃';return '<tr data-design-chapter="'+n+'">'+c+'<td>'+status+'</td></tr>';
+   n++;const status=n<4?'已實裝':n===4?(isSw?'已實裝至討董章末離營；第 5 章未接入':'已實裝至 4-2；4-3 起未接入'):'尚未接入；主線規劃';return '<tr data-design-chapter="'+n+'">'+c+'<td>'+status+'</td></tr>';
  })+e);
  ensure(n===20,'Outline row count changed');
  const ancillary=rows.filter(x=>x[0]==='後續').map(x=>'<li><strong>'+h(x[1])+'</strong>：'+h(x[isSw?3:2])+'。'+h(x[4])+'</li>').join('');

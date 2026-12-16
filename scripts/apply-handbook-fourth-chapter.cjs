@@ -29,7 +29,7 @@ const entries=[
  ['由聯軍營地前往虎牢','從營地出發到虎牢關前陣，先找斥候，再接呂布對話。關前留離開字卡，可回營、往陳留整備再來。'],
  ['選擇作戰或準備','讀完關前軍情才選開戰。目標是守住通路、擊退出關部隊，不把這場勝利寫成攻下整座關城。'],
  ['戰後回關前','擊退後先回虎牢前陣確認道路；呂布撤回，不判定死亡、不直接贈永久呂布卡。失敗或撤退可重新整備。'],
- ['勘路後回營覆命','勝後回虎牢關前陣讓斥候確認回程，然後回營找袁紹。關門仍閉；聯軍分歧、討董章末交接和第5章未開放。']
+ ['勘路後回營覆命','勝後回虎牢關前陣讓斥候確認回程，然後回營找袁紹。關門仍閉。虎牢覆命不等於整章完成；可留在營地，依序找曹操、公孫瓚、軍需吏接續章末交接。']
  ],
  branches:'按實際劇情同行名單安排關羽、張飛發言；持卡或編入戰鬥隊伍不代表在場。吞食以單場五名敵人的回合制交鋒處理，不搬用走防波次。',
  rewards:'只結算通常戰鬥金幣和經驗；未新增固定覆命獎、成就、呂布／張遼卡或整章獎。手冊重測不寫正式存檔。',
@@ -47,6 +47,9 @@ s=replace(s,/(<article data-chapter="4-[12]" hidden>[\s\S]*?<nav[^>]*>)([\s\S]*?
 s=replace(s,/<p id="story-unknown"/,()=>art+'<p id="story-unknown"');write(detail,s);
 s=read(chapter);
 for(const x of entries)s=replace(s,new RegExp('(<(?:article|section)[^>]*id="stage-'+x.id+'"[^>]*>[\\s\\S]*?<h2[^>]*>[^<]+<\\/h2>)'),(_,heading)=>heading+'<p>'+a(d(x.id),'查看 '+x.id+' 完整副章節解析（已實裝）')+'</p>');
+const finaleId='dong-finale';
+const finale='<section id="'+finaleId+'"><h2>討董會盟章末・聯軍交接與離營</h2><p><strong>吞食蜀線已實裝。</strong>這不是新戰鬥，也不是第 5 章。</p><ol><li>完成虎牢勘路，再回聯軍營地向袁紹覆命。已覆命的舊檔不用重打虎牢。</li><li>在營地先聽曹操談諸軍進退，再見公孫瓚記下北地邀約。</li><li>找軍需吏對名冊與交接軍務。途中可先返回陳留休整，再回營續辦。</li><li>交接後仍須在營門選「整隊離營（返回陳留）」，看完離營對話才算討董會盟整章完成。普通「返回陳留」不算。</li></ol><p>離營後在陳留安置部眾，北地邀約保留；不自動前往北平、不解鎖第 5 章、沒有新增成就獎勵或武將入隊。</p></section>';
+s=replace(s,/<section id="stage-4-4">[\s\S]*?<\/section>/,part=>part+finale);
 write(chapter,s);
-s=read(plan);s=replace(s,/(<section id="dong">[\s\S]*?<ul class="story-cardlist">[\s\S]*?)(<\/ul>)/,(_,x,y)=>x+entries.map(e=>'<li><strong>'+a(d(e.id),e.id+' '+e.title)+'</strong><br>'+h(e.id==='4-3'?'接應覆命後領汜水軍令，到關前確認軍情、戰後清點，再回營覆命。':'從聯軍營地另領虎牢軍令，確認關道後迎戰；戰後在關前勘路，再回營覆命。討董章末交接與第5章尚未開放。')+'（吞食蜀線已實裝。）'+'</li>').join('')+y);write(plan,s);
+s=read(plan);s=replace(s,/(<section id="dong">[\s\S]*?<ul class="story-cardlist">[\s\S]*?)(<\/ul>)/,(_,x,y)=>x+entries.map(e=>'<li><strong>'+a(d(e.id),e.id+' '+e.title)+'</strong><br>'+h(e.id==='4-3'?'接應覆命後領汜水軍令，到關前確認軍情、戰後清點，再回營覆命。':'從聯軍營地另領虎牢軍令，確認關道後迎戰；戰後在關前勘路，再回營覆命。虎牢覆命後可接章末交接；第5章尚未開放。')+'（吞食蜀線已實裝。）'+'</li>').join('')+'<li>'+a(chapter+'#'+finaleId,'討董會盟章末・聯軍交接與離營')+'</li>'+y);write(plan,s);
 console.log('4-3 and 4-4 structured handbook details; only three Swallow guide pages.');
