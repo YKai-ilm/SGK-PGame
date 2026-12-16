@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>徐州救難・泗水撤民｜三哥吞食・離線手冊候選</title>
+<style>
+:root{color-scheme:light;--paper:#f6f0e1;--deep:#263f34;--green:#315e54;--rule:#b5b99e}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--deep);font:16px/1.6 system-ui,sans-serif}header{background:#284438;color:#fff9de;padding:.7rem max(.9rem,calc((100% - 53rem)/2))}main{max-width:55rem;padding:.75rem;margin:auto}h1{margin:.25rem 0;font-size:1.6rem}h2{margin:.1rem 0 .35rem;font-size:1.3rem}a{color:var(--green)}p{margin:.55rem 0}.pre{border-left:3px solid #a77f42;padding-left:.7rem}.layout{display:grid;grid-template-columns:minmax(0,460px) minmax(0,1fr);gap:1rem}.scene{min-width:0}.map{position:relative;max-width:460px;overflow:hidden;border-radius:.7rem;border:1px solid #9b9c7e;background:#e9e5d5}.map img{display:block;width:100%;height:auto}.map[hidden]{display:none}button{background:#f8f1da;color:#263f34;border:1px solid #697e67;border-radius:.35rem;font:inherit;min-height:44px;padding:.4rem .65rem;cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid #254f94;outline-offset:2px}.pin{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);font-weight:700;font-size:clamp(.72rem,3.3vw,.95rem);white-space:nowrap;padding:.24rem .46rem;box-shadow:0 2px 4px #0009;background:#fbf0cf}.pin.task,.task{background:#e5f3e7;border-color:#366b60}.base{padding:.7rem;background:#fbf8ec;border:1px solid var(--rule);border-radius:.6rem}.actions{display:flex;flex-wrap:wrap;gap:.45rem;margin:.55rem 0}.log{background:#f4eedf;border-left:3px solid #a9ad92;min-height:3rem;padding:.4rem .6rem}.next{margin-top:1rem}.stage{padding:.8rem;background:#fffbef;border:1px solid var(--rule);border-radius:.6rem;margin-top:1.15rem}th,td{text-align:left;border-bottom:1px solid var(--rule);padding:.35rem}.status{font-size:.95rem}summary{cursor:pointer}.skip{position:absolute;left:-999px}.skip:focus{position:static}#gate:empty{display:none}@media(max-width:690px){.layout{grid-template-columns:minmax(0,1fr)}main{padding:.65rem}.map{max-width:100%}}
+.pin{max-width:46%;white-space:normal;line-height:1.22;text-align:center}</style>
+</head><body><header>三哥吞食・行旅手冊｜第 5 章北地結援・第 6 章徐州救難</header>
+<main><nav aria-label="模擬返回"><a href="場景重測.html">返回互動模擬</a> · <a href="副章節劇情.html?id=6-2">6-2 副章節詳解</a> · <a href="泗水撤民互動模擬.html">從第5章完整試走</a> · <a href="泗水撤民互動模擬.html?start=6-2">從6-1前置試走泗水</a></nav>
+<h1>徐州救難・泗水撤民</h1>
+<p class="pre"><strong>攻略互動模擬，未接入正式遊戲。</strong>從北平領差、白狼坡清點、回營覆命，再走平原城、平原驛道、徐州北門與泗水渡口。跨城只提供明標的驗收換區，不新增正式道路。重置與重新開啟只影響這份離線手冊。</p>
+<p><a href="#detail">看 5-1 副章節解析</a>　<a href="#detail52">看 5-2 白狼坡解析</a>　<a href="#choices">跳到文字操作</a>　<a href="#detail53">看 5-3 平原話別解析</a>　<a href="#detail61">看 6-1 故城新難解析</a>　<a href="#detail62">看 6-2 泗水撤民解析</a></p>
+<section class="layout" aria-label="北地結援到徐州救難場景驗收">
+<div class="scene"><div class="map" id="map"><img id="art" width="1024" height="1536" alt=""></div></div>
+<div class="base"><h2 id="where" tabindex="-1"></h2><p id="info"></p><p role="status" aria-live="polite" class="log" id="log">從北平城內開始，可先逛城再出城。</p><p id="gate" class="status"></p><div id="choices" class="actions" aria-label="本地可操作選項"></div><button type="button" id="reset">重置試走</button></div>
+</section>
+<article class="stage" id="detail"><h2>5-1 白馬軍書｜副章節解析</h2><h3>場所與人物</h3><p>北平城內 → 北平城門 → 北平軍營。公孫瓚與軍吏在軍營，不在城內主官場所。白狼坡及趙雲屬下一段。</p>
+<h3>劇情順序</h3><ol><li>承接虎牢章末北地邀約；到北平先落城，日常設施不是任務入口。</li><li>經北平城門出城、再到北平軍營，兩處都可原路返回。</li><li>找公孫瓚拿邊民名冊。名冊只記已領差，不算完成。</li><li>找軍吏問到斷車所在後，營地才出現白狼坡路線。仍可回城整備。</li><li>下一節清點護送隊後，要實際回軍營交回名冊。只贏一場或只讀戰後台詞都不算覆命。</li></ol>
+<h3>分支與前置條件</h3><p id="flags">在軍營可以先觀察，也能回城。白狼坡的勝敗為候選測試，不代表已實際進入吞食回合制戰鬥。趙雲在坡上是協助者，並未加入正式隊伍。</p>
+<details><summary>保留原對白草案</summary><ul><li>公孫瓚：虎牢一散，還有三十戶邊民沒回來。先找人，再查誰在山口攔路。</li><li>劉備：留下名冊。我去找他們，回營前再逐戶核對。</li><li>軍吏：斷車陷在白狼坡，入夜前還看得見烽旗。</li></ul></details>
+<h3>獎勵與解鎖</h3><p>當地清點完成後回北平軍營交冊，一次就好。候選只標記平原驛道交接可續，不實裝跨城交通、不發獎、不招募武將。</p>
+<h3>與原有內容的對照</h3><table><tbody><tr><th scope="row">已有</th><td>北平城與軍營各有一張新圖，城門、客棧、役所、軍吏與營地出口各自可點。</td></tr><tr><th scope="row">需補</th><td>白狼坡已補獨立底圖。跨城正式交通、實際商店和戰鬥尚未接。</td></tr><tr><th scope="row">保留</th><td>原白馬軍書插畫與後續城鎮不改；共用室內離開回來源城，正式商店沿用徐州操作，不為候選加購買介面。</td></tr></tbody></table>
+</article>
+<article class="stage" id="detail52"><h2>5-2 白狼護民｜副章節解析</h2><h3>場所與人物</h3><p>北平軍營 → 白狼坡，坡上找趙雲與邊民車隊。公孫瓚留在軍營收冊。</p><h3>劇情順序</h3><ol><li>軍營領邊民名冊，向軍吏問路才走得到坡上。</li><li>坡上找趙雲確認待援隊伍，再模擬護送；撤退回同一軍營，不記勝。</li><li>成功仍在坡上，先找趙雲清點最後一車。</li><li>從坡下路口原路回北平軍營，向公孫瓚交冊。</li><li>可再回坡上，已清點成果保留，不重領或重招趙雲。</li></ol><h3>分支、獎勵與解鎖</h3><p>未清點即回營，不能交冊。覆命後可使用本頁專用的「驗收換區」。這份沒有大地圖跨城直連、正式獎勵或武將入隊。平原若只看底圖，不算抵達。</p></article><article class="stage" id="detail53">
+<h2>5-3 平原話別｜副章節解析</h2>
+<h3>場所與人物</h3><p>平原城內與平原驛道是不同場景，從城門步行往返。事件發生在驛道：公孫瓚交代安置，趙雲道別，驛卒交接徐州消息。城內可返驛道；事件結束後，兩張底圖仍可重訪。</p>
+<h3>劇情順序</h3><ol><li>先在白狼坡清點最後一車，再回北平軍營向公孫瓚交冊。只看過平原圖不算到過平原。</li><li>覆命後從軍營選「驗收換區：平原城」；先到城內，不直跳事件。</li><li>在城內選「出城往平原驛道」，到驛道找公孫瓚交接邊民安置。</li><li>和實際在路旁的趙雲道別。他留在白馬軍，不入隊。</li><li>向驛卒接到徐州北面的消息，本節才結束。不自動傳去徐州；可走回平原城，再訪道路。</li></ol>
+<h3>分支、獎勵與解鎖</h3><p>話別前返回城內不算跳過，也不清除已說過的話。接完驛卒口信只標記本節的一次性交接，不發物品、不招募、不改正式後續路線。</p>
+<details><summary>保留原對白</summary><ul><li>公孫瓚：這回你守住的是人，不是山口。平原的安置就交給你。</li><li>趙雲：我暫不能離開白馬軍。你若往南，記得先問渡口可還開著。</li><li>驛卒：徐州北面來了許多難民。有人認得當年護糧的旗，請你去城裡見陶使君。</li></ul></details>
+<h3>與原有內容的對照</h3><table><tbody><tr><th scope="row">已有</th><td>原平原城底圖、北平交冊條件與三人的話別順序。</td></tr><tr><th scope="row">補上</th><td>獨立平原驛道、可往返的城門、到場才能觸發的三段對話。</td></tr><tr><th scope="row">保留</th><td>趙雲留在白馬軍，徐州為後續消息，不設正式城際直連；原事件插畫仍是插畫，不代替場景。</td></tr></tbody></table></article><article class="stage" id="detail61">
+<h2>6-1 故城新難｜副章節解析</h2>
+<h3>場所與人物</h3><p>徐州內城通往獨立的北門。書吏在登錄棚辨認舊護糧旗，陶謙此刻到北門接應，糜竺在車隊旁管撤民名冊。本節不在城主府重播急報；回府交印仍屬 6-3。</p>
+<h3>劇情順序</h3><ol><li>在平原驛道從驛卒收到口信，才有「驗收換區：徐州內城」；不在大地圖另闢直達。</li><li>抵達徐州內城後從街口走到北門，向登錄棚的書吏問難民情況。昔日護糧只作交情回扣，不設新前置。</li><li>書吏告知陶謙已到北門接應後，向陶謙當面聽取撤民指示。進城或看到字卡不算交接。</li><li>再到車隊旁找糜竺領撤民名冊，確定下一步是泗水渡口找船家；未領冊不顯示渡路任務。</li><li>領冊後仍在北門，可原路回城再來；北門可走到泗水渡口。6-2 戰況只做離線勝退驗收，不開正式戰鬥或交印。</li></ol>
+<h3>分支與前置條件</h3><p>沒問書吏、沒見陶謙或只走到北門都不結算。中途回城保留已問到的資訊；名冊只領一次，不需補打護糧、不發舊獎。</p>
+<details><summary>保留原對白</summary><ul><li>書吏：當年你們走這條路時，車上裝的是糧。如今都是從北面逃出來的人。</li><li>陶謙：曹軍逼近。我不求你守我的官位，只求先留一門讓百姓出去。</li><li>糜竺：泗水那邊有船，日落前只夠載兩趟。先把名冊交給船家。</li></ul></details>
+<h3>獎勵與解鎖</h3><p>撤民名冊只作本頁進度，不入正式存檔；確認渡路方向並不等於過河或完成救援。沒有金幣、裝備、招募或交印。</p>
+<h3>與原有內容的對照</h3><table><tbody><tr><th scope="row">已有</th><td>原徐州內城底圖、故城新難對話、先撤民的劇情目的。</td></tr><tr><th scope="row">補上</th><td>北門場景及往返，書吏、陶謙與糜竺分開交接。</td></tr><tr><th scope="row">保留</th><td>舊插畫保留為事件圖；城西、原城主府、走防與正式存檔不變。</td></tr></tbody></table></article><article class="stage" id="detail62">
+<h2>6-2 泗水撤民｜副章節解析</h2>
+<h3>場所與人物</h3><p>從徐州北門沿泗水退路抵達渡口。左側糧車是劉備安頓百姓的地方，右側船棚找船家，左上岔路迎曹仁、李典先鋒，下方原路回北門。渡口是可往返的場景，不以原事件插畫替代。</p>
+<h3>劇情順序</h3><ol><li>在北門向糜竺領撤民名冊，才有「前往泗水渡口」。到場後先在船棚把名冊交給船家。</li><li>到糧車旁聽劉備安排百姓，先送沒有車的人，讓孩子坐上糧車。</li><li>走到岔路接應，目標是擊退曹仁、李典，讓撤民隊渡過泗水。離線版只驗收勝退流程，不進正式回合戰。</li><li>模擬勝利後仍留在渡口，找原處船家確認末船已過河、走失的兩個孩子已與家人團聚。本節到這裡才清點完成。</li><li>從下方出口回北門，再走回徐州內城。城主府交印屬 6-3，本節不替代回府流程。</li></ol>
+<h3>分支與前置條件</h3><p>撤退回北門，不算勝也不清點，已交船家的名冊不會重交。勝後若先離開，可回渡口補清點，不必重打。兩趟船是原劇情安排，沒有倒數或額外戰鬥。</p>
+<details><summary>保留原對白</summary><ul><li>劉備：渡口尚有地方，先送走沒有車的人。糧車卸下兩袋，給幾個孩子坐。</li><li>曹仁：隨我逼住路口。對方若退入城，追至城外便止。</li><li>船家：最後一船已渡過去。兩個走失的孩子也和家人會合了。</li></ul></details>
+<h3>獎勵與解鎖</h3><p>離線清點只記在這份手冊，原路可再訪，不重記、不發獎、不招募、不交印，不碰正式存檔。</p>
+<h3>與原有內容的對照</h3><table><tbody><tr><th scope="row">已有</th><td>泗水撤民原台詞、曹仁與李典的戰鬥目標、原事件插畫。</td></tr><tr><th scope="row">補上</th><td>獨立渡口圖、北門雙向出口、名冊查核、撤退重試及勝後回訪補清點。</td></tr><tr><th scope="row">保留</th><td>原插畫不改；正式戰鬥、原城主府交印、走防及存檔皆未改。</td></tr></tbody></table></article><noscript><p>開啟瀏覽器 JavaScript 才能測試字卡；不影響閱讀副章節。</p></noscript>
+</main>
+<script>
+'use strict';
+const art={town:'sishui-walkthrough/beiping.webp',camp:'sishui-walkthrough/camp.webp',slope:'sishui-walkthrough/slope.webp',pingyuan:'sishui-walkthrough/pingyuan.webp',road:'sishui-walkthrough/road.webp'};
+art.peek=art.pingyuan;
+art.xuzhou='sishui-walkthrough/xuzhou.webp';
+art.north='sishui-walkthrough/north.webp';
+art.sishui='sishui-walkthrough/sishui.webp';
+const els=Object.fromEntries(['where','info','log','gate','choices','map','art','reset'].map(k=>[k,document.getElementById(k)]));
+const scenes={
+ town:['北平城內','先在北平落腳，城內場景與軍營分開。役所和客棧均可返回本城。'],
+ gate:['北平城門','北平城與軍營之間的步行轉點。此段不代表跨城大地圖或驛站直連。'],
+ camp:['北平軍營','大帳是公孫瓚，右側為軍吏。可回城整備；白狼坡要領差、問路後才出現。'],
+ office:['北平役所','共用室內候選，只驗離開時回北平城，不是城主場所。'],
+ inn:['北平客棧','共用室內候選，只驗離開回北平城；未開店、不購買，不影響價格與商店流程。'],
+ slope:['白狼坡','下方路口回北平軍營；右側斷車旁是趙雲，左側是等候的邊民。此處可重訪。'],
+ peek:['平原城｜底圖預覽','只看底圖，不算抵達，不推進劇情，不代表開放北平直達平原。'],
+ pingyuan:['平原城內','從城門可出城到平原驛道；日常場所不當作劇情入口。'],
+ road:['平原驛道','沿城門走回城內；只有到場的人物才顯示事件字卡。'],
+ xuzhou:['徐州內城','沿用原本內城底圖。沿街到北門；本節不另造城主府，也不改原城西出口。'],
+ north:['徐州北門','左側登錄棚找書吏，門內空地及右側車隊各有交接。下方道路回徐州內城。'],
+ sishui:['泗水渡口','右手船棚找船家，左側糧車安置百姓，沿左上岔路接應。下方路口回徐州北門。']
+};
+const start=()=>({place:'town',origin:null,list:false,route:false,scouted:false,won:false,checked:false,reported:false,farewell:0,relief:0,ferry:0});
+let s=start();
+if(new URLSearchParams(location.search).get('start')==='6-2')Object.assign(s,{place:'xuzhou',reported:true,farewell:3});
+function move(id){s.place=id;return '抵達'+scenes[id][0]+'。';}
+function allowed(){
+ const b=(key,label,fn,x,y,task=false)=>({key,label,fn,x,y,task});
+ switch(s.place){
+ case 'town':return [
+ b('town-gate','北平城門',()=>move('gate'),84,16),
+ b('office','役所',()=>{s.origin='town';return move('office');},74,52),
+ b('inn','客棧',()=>{s.origin='town';return move('inn');},27,66)];
+ case 'gate':return [b('gate-town','回北平城內',()=>move('town')),b('gate-camp','前往北平軍營',()=>move('camp'))];
+ case 'office':case 'inn':return [b('room-return','離開，回北平城',()=>{const place=s.origin;s.origin=null;return move(place);})];
+ case 'camp':return [
+ b('camp-gate','回北平城門',()=>move('gate'),50,89),
+ s.checked&&!s.reported?b('report','公孫瓚：交回邊民名冊',()=>{s.reported=true;return '邊民名冊已交回。可以從軍營選「驗收換區：平原城」，這不是正式交通。';},31,45,true):
+ !s.list?b('letter','公孫瓚：領邊民名冊',()=>{s.list=true;return '已領邊民名冊。還要向軍吏問白狼坡路線，可以先回城。';},31,45,true):null,
+ s.list&&!s.route?b('ask','軍吏：問路',()=>{s.route=true;return '軍吏指出斷車在白狼坡，營外路線開啟。';},79,50,true):null,
+ s.route?b('slope','前往白狼坡',()=>move('slope'),83,22,true):null,
+ b('peek','看平原城圖（不推進）',()=>move('peek')),
+ s.reported?b('transfer','驗收換區：平原城',()=>{move('pingyuan');return '已在離線候選換到平原城。此按鈕不代表正式北平直達。';},0,0,true):null].filter(Boolean);
+ case 'peek':return [b('peek-back','返回北平軍營（預覽結束）',()=>move('camp'))];
+ case 'pingyuan':return [
+ b('town-road','出城往平原驛道',()=>move('road'),50,88),
+ b('town-info','城內告示',()=>s.farewell===3?'驛卒的徐州口信已收到。':'出城沿驛路到歇腳處；城內可隨時返回。',22,50),
+ b('transfer-back','驗收換區：返回北平軍營',()=>{move('camp');return '已在離線候選返回北平軍營；平原交接維持原進度。';})];
+ case 'road':return [
+ b('road-town','回平原城內',()=>move('pingyuan'),23,69),
+ b('road-info','驛路歇腳處',()=>s.farewell===3?'白馬軍已離開歇腳處，驛道仍可往返。':'路旁可歇腳，沿城門方向可走回平原城。',76,54),
+ s.reported&&s.farewell===0?b('gong','公孫瓚',()=>{s.farewell=1;return '公孫瓚：這回你守住的是人，不是山口。平原的安置就交給你。';},37,52,true):null,
+ s.reported&&s.farewell===1?b('zhao','趙雲：話別',()=>{s.farewell=2;return '趙雲：我暫不能離開白馬軍。你若往南，記得先問渡口可還開著。';},28,40,true):null,
+ s.reported&&s.farewell===2?b('courier','驛卒：徐州口信',()=>{s.farewell=3;return '驛卒：徐州北面來了許多難民。有人認得當年護糧的旗，請你去城裡見陶使君。';},72,40,true):null,
+ s.farewell===3?b('xu-transfer','驗收換區：徐州內城',()=>{move('xuzhou');return '在離線候選換到徐州內城。沿街往北門找書吏，不代表正式新增驛路。';},0,0,true):null].filter(Boolean);
+ case 'xuzhou':return [
+ b('xu-north','往徐州北門',()=>move('north'),51,50),
+ b('xu-return','驗收換區：返回平原驛道',()=>{move('road');return '回到已完成話別的平原驛道，徐州的交接進度保留。';})];
+ case 'north':return [
+ b('north-inner','回徐州內城',()=>move('xuzhou'),49,93),
+ b('north-refuge','等候的車隊',()=>s.relief===3?(s.ferry===5?'渡口最後一船已清點，請回徐州內城。':s.ferry?'名冊已交船家，尚待渡口完成清點。':'名冊已領，下一步在泗水交給船家。'):'車隊正候在門旁，先去登錄棚詢問。',79,75),
+ s.relief===0?b('north-scribe','書吏：問來訊',()=>{s.relief=1;return '書吏：當年你們走這條路時，車上裝的是糧。如今都是從北面逃出來的人。陶使君已到北門門內接應。';},17,54,true):null,
+ s.relief===1?b('north-tao','陶謙：交代撤民',()=>{s.relief=2;return '陶謙：曹軍逼近。我不求你守我的官位，只求先留一門讓百姓出去。請到車隊旁找糜竺。';},77,51,true):null,
+ s.relief===2?b('north-mi','糜竺：領撤民名冊',()=>{s.relief=3;return '糜竺：泗水那邊有船，日落前只夠載兩趟。先把名冊交給船家。';},75,65,true):null,
+ s.relief===3?b('sishui-sign','前往泗水渡口',()=>move('sishui'),48,36):null].filter(Boolean);
+ case 'sishui':return [
+ b('ferry-north','回徐州北門',()=>move('north'),50,89),
+ s.ferry===0?b('ferry-roster','船家：交撤民名冊',()=>{s.ferry=1;return '船家收下名冊，照冊核對等候的百姓。再去糧車旁找劉備。';},80,51,true):null,
+ s.ferry===1?b('ferry-liu','劉備：安置百姓',()=>{s.ferry=2;return '劉備：渡口尚有地方，先送走沒有車的人。糧車卸下兩袋，給幾個孩子坐。';},23,58,true):null,
+ s.ferry===2?b('ferry-vanguard','岔路：曹軍先鋒',()=>{s.ferry=3;return '曹仁：隨我逼住路口。對方若退入城，追至城外便止。目標：擊退曹仁與李典，讓撤民隊渡過泗水。';},24,30,true):null,
+ s.ferry===3?b('ferry-retreat','模擬撤退，不結算',()=>{s.ferry=2;move('north');return '已撤回徐州北門，未擊退先鋒、未結算撤民。船家仍持有名冊，可回泗水重試。';}):null,
+ s.ferry===3?b('ferry-win','模擬擊退先鋒',()=>{s.ferry=4;return '曹軍先鋒已退，隊伍仍在渡口。請到船棚找船家清點，尚未結算。';},24,30,true):null,
+ s.ferry===4?b('ferry-count','船家：清點末船',()=>{s.ferry=5;return '船家：最後一船已渡過去。兩個走失的孩子也和家人會合了。請原路回北門，再走回徐州內城。';},80,51,true):null,
+ s.ferry===5?b('ferry-done','船家：已清點',()=> '船家已核對最後一船與家人，不必再清點；可原路回城。',80,51):null].filter(Boolean);
+ case 'slope':return [
+ b('slope-camp','回北平軍營',()=>move('camp'),50,89),
+ b('locals','等候的邊民',()=>s.checked?'最後一車已點完，等軍營確認。':'車軸折了，大家先守在路旁。右手斷車可找趙雲。',23,45),
+ !s.scouted?b('scout','趙雲：確認待援隊伍',()=>{s.scouted=true;return '已和趙雲確認護送，不代表趙雲加入。';},79,47,true):null,
+ s.scouted&&!s.won?b('retreat','模擬撤退，不結算',()=>{s.scouted=false;move('camp');return '已退回軍營，未記勝利；可再進白狼坡整備重來。';}):null,
+ s.scouted&&!s.won?b('win','模擬護送成功',()=>{s.won=true;return '先在白狼坡清點，不會自動回營或開下一段。';},66,27,true):null,
+ s.won&&!s.checked?b('count','趙雲：清點最後一車',()=>{s.checked=true;return '清點完成。請自行回北平軍營，找公孫瓚交名冊。';},79,47,true):null,
+ s.checked?b('checked','趙雲：已清點',()=>s.reported?'北平軍營已收冊，此處只是回訪。':'這一車點過了，還要回營覆命。',79,47):null].filter(Boolean);
+ }
+}
+function control(o,pin=false){
+ const b=document.createElement('button');b.type='button';b.textContent=o.label;b.dataset.action=o.key;
+ if(o.task)b.classList.add('task');
+ if(pin){b.classList.add('pin');b.style.setProperty('--x',o.x+'%');b.style.setProperty('--y',o.y+'%');}
+ b.addEventListener('click',()=>{const prev=s.place, action=allowed().find(k=>k.key===o.key);if(!action)return;els.log.textContent=action.fn();render();if(s.place!==prev)els.where.focus({preventScroll:pin});else (els.choices.querySelector('button[data-action="'+o.key+'"]')??els.where).focus({preventScroll:true});});
+ return b;
+}
+function render(){
+ const [name,info]=scenes[s.place];els.where.textContent=name;els.info.textContent=info;
+ document.body.dataset.scene=s.place;document.body.dataset.reported=String(s.reported);document.body.dataset.farewell=String(s.farewell);document.body.dataset.relief=String(s.relief);document.body.dataset.ferry=String(s.ferry);
+ els.map.querySelectorAll('button').forEach(b=>b.remove());els.map.hidden=!art[s.place];
+ if(art[s.place]){if(els.art.getAttribute('src')!==art[s.place])els.art.src=art[s.place];els.art.alt=name+'新繪背景';}
+ else {els.art.removeAttribute('src');els.art.alt='';}
+ els.choices.replaceChildren();
+ for(const a of allowed()){els.choices.append(control(a));if(art[s.place]&&a.x)els.map.append(control(a,true));}
+ els.gate.textContent=(s.place==='north'||s.place==='xuzhou'||s.place==='sishui')?(s.ferry===5?'進度：6-2 撤民已清點；城主府交印留待 6-3。':s.ferry===4?'進度：已擊退先鋒；尚未找船家清點。':s.ferry>=2?'進度：百姓已安置；須先擊退岔路先鋒。':s.ferry===1?'進度：船家已收冊；到糧車旁找劉備。':s.relief===3?'進度：撤民名冊已領，可由北門走往泗水。':s.relief===2?'進度：已聽陶謙交代，向糜竺領冊。':s.relief===1?'進度：已聽書吏說明，去見陶謙。':'進度：尚未接北門急報。'):s.farewell===3?'進度：平原話別完成，徐州口信已接（不自動換區）。':s.reported?'進度：軍營已覆命，名冊已交回。':s.checked?'進度：護送已清點，還沒回營交冊。':s.won?'進度：護送已模擬成功，但還沒清點。':s.route?'進度：白狼坡可走。':s.list?'進度：已領名冊，還沒問到路線。':'';
+}
+if(s.place==='xuzhou')els.log.textContent='從6-1前置開始：先往北門問訊、領冊，再進泗水渡口。';
+els.reset.addEventListener('click',()=>{s=start();if(new URLSearchParams(location.search).get('start')==='6-2')Object.assign(s,{place:'xuzhou',reported:true,farewell:3});els.log.textContent='已重置本頁試走。';render();els.where.focus();});render();
+</script>
+</body></html>

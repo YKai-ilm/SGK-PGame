@@ -1,0 +1,59 @@
+{
+  "received": "2026-12-17",
+  "source": "阿冬12/16離線試走交付，參考徐州北門畫風；獨立渡口場景，非撤民事件插畫。",
+  "sourceHTML": {
+    "filename": "泗水撤民-吞食行旅手冊離線驗收.html",
+    "sha256": "177e4e7408dea25bf8f12ef4bff4e918b0ad1f19d2410455bf94bf1a46b5700c"
+  },
+  "originalPNG": {
+    "filename": "泗水渡口-v1.png",
+    "width": 1024,
+    "height": 1536,
+    "sha256": "c66db18c05238d79c1bf2b9d46d007176baefd42babc1142de5e8c819b03aa2e",
+    "preservedLocal": ".handoff-originals/泗水渡口-v1.png",
+    "public": false
+  },
+  "images": [
+    {
+      "file": "beiping.webp",
+      "bytes": 499126,
+      "sha256": "42a67b3d05777af1d667cd9500bfc98974748aa687188f29e1de9c73a6581228"
+    },
+    {
+      "file": "camp.webp",
+      "bytes": 459228,
+      "sha256": "e42eb91d02c12ef34360630f7f6a9580a19c0ab3811a3b726ffe6f7da5828077"
+    },
+    {
+      "file": "slope.webp",
+      "bytes": 433592,
+      "sha256": "e50909e40456037be79f2d1f435cc06883b84db8eb7c04f567bf2d5f551d0aa6"
+    },
+    {
+      "file": "pingyuan.webp",
+      "bytes": 501004,
+      "sha256": "64a62b59b83ad9901a6f69531d5c44f6d0020e60e93d060b517a5db42b1dc6f1"
+    },
+    {
+      "file": "road.webp",
+      "bytes": 444010,
+      "sha256": "8e380a91a7150da8732e906099798dc6fe61c62227a58625a1dd1d67f6f11387"
+    },
+    {
+      "file": "xuzhou.webp",
+      "bytes": 450712,
+      "sha256": "94325d376d74ef7f2a1f3ca93a0caa615fba1f65ac2e0449c03163db5903b341"
+    },
+    {
+      "file": "north.webp",
+      "bytes": 403894,
+      "sha256": "cafbc35a742643504004c8a00f802eedf6d7df9c9d04d27e52ae211285e83600"
+    },
+    {
+      "file": "sishui.webp",
+      "bytes": 500502,
+      "sha256": "0b0ac7549c5edc999611ac7cd5e187c3c3e78f5f74824fe4982a586dcec9a84f"
+    }
+  ],
+  "status": "攻略互動模擬；正式遊戲未接入；原始交付檔保留，公開僅整合頁及WebP副本"
+}

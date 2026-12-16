@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-17",
+  "base": "744c7b6",
+  "browser": "Edge headless, 390x844, touch emulation; not physical iPhone",
+  "map": {
+    "baseline": {
+      "open": 407,
+      "warm": 308,
+      "drag": {
+        "ms": 513,
+        "reads": 68297
+      },
+      "pinch": {
+        "ms": 839,
+        "reads": 136594
+      }
+    },
+    "candidate": {
+      "open": 131,
+      "warm": 76,
+      "drag": {
+        "ms": 185,
+        "reads": 0
+      },
+      "pinch": {
+        "ms": 165,
+        "reads": 0
+      }
+    },
+    "pins": 80
+  },
+  "passed": [
+    "test-map-handoff-browser.cjs",
+    "test-map-defense-handoff-browser.cjs",
+    "test-wancheng-revisit-browser.cjs",
+    "test-mine-hidden-loot-browser.cjs",
+    "test-loot-position-handoff-browser.cjs",
+    "test-sishui-walkthrough-browser.cjs",
+    "test-guide-pages.cjs",
+    "test-handbook-architecture.cjs",
+    "test-five-v-five-travel.cjs",
+    "npm run build"
+  ],
+  "testFixtureCorrections": [
+    "舊地圖交付測試未提供煙遁，礦洞按現行規則必遇敵；補caveWard測試入洞，未改遊戲規則",
+    "走防舊測試未含城池解鎖/錢包/遊戲外層條件，改採符合現行規則的獨立測試"
+  ],
+  "formalPlayableThrough": "4-2",
+  "publication": "pending"
+}

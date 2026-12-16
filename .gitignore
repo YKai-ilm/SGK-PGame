@@ -15,3 +15,6 @@ test-results/
 
 # Independent, unpublished five-v-five build output
 .preview-five-v-five/
+
+# Original handoff art is retained locally; publish only approved guide derivatives.
+.handoff-originals/

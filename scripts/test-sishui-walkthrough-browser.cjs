@@ -1,0 +1,18 @@
+'use strict';
+const fs=require('fs'),assert=require('assert/strict'),path=require('path');
+const {chromium}=require(process.env.USERPROFILE+'/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
+process.env.PORT='4197';const server=require('./serve.cjs');
+(async()=>{let b;try{b=await chromium.launch({channel:'msedge',headless:true});const c=await b.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,serviceWorkers:'block'});const p=await c.newPage(),errors=[];p.on('pageerror',e=>errors.push(e.message));const base='http://localhost:4197/swallow/guide/';
+await p.goto(base+'場景重測.html');await p.evaluate(()=>localStorage.setItem('sishui-save-sentinel','unchanged'));const before=await p.evaluate(()=>JSON.stringify(Object.fromEntries(Object.entries(localStorage))));await p.evaluate(()=>SceneTest.start('shu-6-2'));await p.waitForURL('**/*start=6-2');
+const click=async key=>{await p.locator('#choices [data-action="'+key+'"]').click();};const ferry=async v=>assert.equal(await p.locator('body').getAttribute('data-ferry'),String(v));
+assert.equal(await p.locator('body').getAttribute('data-scene'),'xuzhou');await click('xu-north');assert.equal(await p.locator('#choices [data-action="sishui-sign"]').count(),0);
+for(const key of ['north-scribe','north-tao','north-mi','sishui-sign'])await click(key);
+assert.equal(await p.locator('#choices [data-action="ferry-liu"]').count(),0);
+for(const key of ['ferry-roster','ferry-liu','ferry-vanguard','ferry-retreat'])await click(key);await ferry(2);assert.equal(await p.locator('body').getAttribute('data-scene'),'north');
+for(const key of ['sishui-sign','ferry-vanguard','ferry-win'])await click(key);await ferry(4);assert.equal(await p.locator('body').getAttribute('data-scene'),'sishui');
+for(const key of ['ferry-north','north-inner','xu-north','sishui-sign','ferry-count'])await click(key);await ferry(5);await click('ferry-done');await ferry(5);assert.equal(await p.locator('#choices [data-action="ferry-count"]').count(),0);
+assert.equal(await p.evaluate(()=>JSON.stringify(Object.fromEntries(Object.entries(localStorage)))),before);
+const decoded=await p.evaluate(async()=>{const names=['beiping','camp','slope','pingyuan','road','xuzhou','north','sishui'];return Promise.all(names.map(async n=>{const im=new Image();im.src='sishui-walkthrough/'+n+'.webp';await im.decode();return {name:n,width:im.naturalWidth,height:im.naturalHeight};}));});assert.equal(decoded.length,8);assert(decoded.every(x=>x.width>0));assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);await p.screenshot({path:'scripts/.sishui-mobile.png',fullPage:true});
+await p.goto(base+'泗水撤民互動模擬.html');for(const key of ['town-gate','gate-camp','letter','ask','slope','scout','win','count','slope-camp','report','transfer','town-road','gong','zhao','courier','xu-transfer'])await click(key);assert.equal(await p.locator('body').getAttribute('data-scene'),'xuzhou');
+await p.goto(base+'副章節劇情.html?id=6-2');await p.locator('#sishui-walkthrough a').first().waitFor();assert.deepEqual(errors,[]);console.log(JSON.stringify({result:'PASS',checks:['route entry','prerequisites','retreat retry','win return and delayed count','no repeat','8 images decode','390px no overflow','full chapter5 transition','detail entry','formal saves unchanged'],decoded}));
+}finally{await b?.close();server.close();}})().catch(e=>{console.error(e);process.exitCode=1;});
