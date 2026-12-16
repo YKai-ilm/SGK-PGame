@@ -11,17 +11,17 @@ const replace=(s,p,f)=>{if(!p.test(s))throw Error('Missing section: '+p);return 
 const old={};old.window=old;vm.runInNewContext(read('吞食蜀線資料.js'),old,{timeout:1000});
 const entries=[
 {
- id:'4-3', title:'汜水交鋒', loc:'聯軍營地 → 汜水關前陣／渡口 → 聯軍營地', cast:'軍需吏、袁紹、劉備、華雄；李肅列在候選作戰名單。關羽只在實際劇情同行時插話。',
+ id:'4-3', title:'汜水交鋒', loc:'聯軍營地 → 汜水關前陣／渡口 → 聯軍營地', cast:'軍需吏、袁紹、劉備、華雄；李肅與汜水守軍出戰。關羽只在實際劇情同行時插話。',
  steps:[
- ['在營地接令','4-2 已與孫堅交接，回聯軍營地向軍需吏覆命後，才開汜水一段。只打贏接應戰不算領到新軍令。'],
+ ['在營地接令','4-2 已與孫堅交接，回聯軍營地向軍需吏覆命後，才開汜水一段。在聯軍營地向袁紹領令；只打贏接應戰還不能領令。'],
  ['到汜水關前問情況','從營地出發，落到汜水關前陣，找軍吏問渡路，再接華雄交鋒對話。玩家可先選稍作準備，從關前出口回營。'],
- ['開始作戰','完成關前問訊再選作戰。吞食採回合制；此段只記載候選戰鬥目標，敵將強度與結算尚未定案。'],
- ['勝後先回渡口','擊退守軍後回汜水前陣，向軍吏確認最後一隊已過橋；華雄在目前草案中退回關內，不把戰鬥勝利當作劇情死亡。'],
- ['回營覆命才開虎牢','從關前回聯軍營地，向袁紹回報渡路已通。收到虎牢軍報才解鎖下一段；只看完戰後對白不算覆命。']
+ ['開始作戰','完成關前問訊再選作戰。吞食採回合制；華雄、李肅和守軍共五人；可先回陳留整備，退敗後可重試。'],
+ ['勝後先回渡口','擊退守軍後回汜水前陣，向軍吏確認最後一隊已過橋；華雄退回關內，不把戰鬥勝利當作劇情死亡。'],
+ ['清點後回營覆命','從關前回聯軍營地，向袁紹回報渡路已通；只看到交鋒勝利不算完成。虎牢軍令尚未開放。']
  ],
- branches:'關羽未實際同行時由軍吏接話；收藏有字卡或把他放入編隊，不足以代表劇情在場。華雄的溫酒演出、生死與是否收錄永久字卡，原提案尚未定。',
- rewards:'原提案建議完整覆命後領一次玩家碎片；吞食實際數量與結算未定。現階段既不發正式獎勵，也不開放虎牢正式關卡。',
- facts:[['已有','手冊有汜水前陣底圖與字卡，以及另存的交鋒事件圖、對白及隔離重測。'],['需補','關前領情、戰後回前陣清點、回營見袁紹與虎牢軍報，正式版需有各自的地點和推進條件。'],['保留','不改 4-2 的孫堅交接；關前底圖與章內插畫分開。']]
+ branches:'關羽未實際同行時由軍吏接話；收藏有字卡或把他放入編隊，不足以代表劇情在場。此段華雄撤回關內，不判死亡，也不送武將卡。',
+ rewards:'正式戰鬥按一般規則結算；未新增固定覆命獎、成就或永久武將卡。手冊重測不寫正式存檔。',
+ facts:[['已有','手冊有汜水前陣底圖與字卡，以及另存的交鋒事件圖、對白及隔離重測。'],['已實裝','關前問訊、實際交鋒、戰後清點、回營覆命；這些條件各自記錄。'],['保留','不改 4-2 的孫堅交接；關前底圖與章內插畫分開。']]
 },{
  id:'4-4',title:'虎牢關前',loc:'聯軍營地 → 虎牢關前陣 → 聯軍營地；回營後可從陳留方向整備',cast:'袁紹、斥候、劉備、呂布、公孫瓚；張遼列在候選作戰名單。三英演出只按實際同行者安排。',
  steps:[
@@ -40,13 +40,13 @@ const sibling=a(d('4-1'),'4-1 檄文再起')+a(d('4-2'),'4-2 接應先鋒')+link
 const art=entries.map(x=>{
  const s=old.SWALLOW_SHU_CHAPTERS.find(c=>c.chapter===4)?.stages.find(y=>y.id===x.id);
  if(!s)throw Error('Missing narrative draft '+x.id);
- return '<article data-chapter="'+x.id+'" hidden><p>'+a(plan+'#dong','‹ 主章節與副章節目錄')+'　'+a(chapter+'#stage-'+x.id,'查看原事件圖與重測')+'</p><h1>'+x.id+'．'+h(x.title)+'｜討董會盟</h1><nav aria-label="本章副章節" class="story-path">'+sibling+'</nav><p class="story-provenance"><strong>續篇規劃・正式遊戲未開放。</strong>以下是參照原 Work 的流程設計，與現有手冊重測可操作的範圍不同。</p><h2>場所與人物</h2><p>'+h(x.loc)+'</p><p>'+h(x.cast)+'</p><h2>劇情順序</h2><ol>'+x.steps.map(([k,v])=>'<li><h3>'+h(k)+'</h3><p>'+h(v)+'</p></li>').join('')+'</ol><h2>分支與前置條件</h2><p>'+h(x.branches)+'</p><h2>對話草案</h2><p>保留目前手冊的章內對話草案；下列不是正式台詞。</p><details><summary>展開對白與戰後交接（劇透）</summary><ul>'+[...s.intro,...Object.values(s.partyDialogue||{}).flat(),...s.outro].map(([name,line])=>'<li>'+h(name+'：'+line)+'</li>').join('')+'</ul></details><h2>獎勵與解鎖</h2><p>'+h(x.rewards)+'</p><h2>與原有內容的對照</h2><div class="scroll"><table><tbody>'+x.facts.map(([k,v])=>'<tr><th scope="row">'+h(k)+'</th><td>'+h(v)+'</td></tr>').join('')+'</tbody></table></div><p>'+a(chapter+'#route-'+x.id,'查看關前場景候選')+'　'+a(chapter+'#stage-'+x.id,'查看事件圖與獨立重測')+'</p></article>';
+ return '<article data-chapter="'+x.id+'" hidden><p>'+a(plan+'#dong','‹ 主章節與副章節目錄')+'　'+a(chapter+'#stage-'+x.id,'查看原事件圖與重測')+'</p><h1>'+x.id+'．'+h(x.title)+'｜討董會盟</h1><nav aria-label="本章副章節" class="story-path">'+sibling+'</nav><p class="story-provenance">'+(x.id==='4-3'?'<strong>吞食蜀線已實裝。</strong>以下是正式玩法，另保留手冊重測。':'<strong>續篇規劃・正式遊戲未開放。</strong>以下是參照原 Work 的流程設計。')+'</p><h2>場所與人物</h2><p>'+h(x.loc)+'</p><p>'+h(x.cast)+'</p><h2>劇情順序</h2><ol>'+x.steps.map(([k,v])=>'<li><h3>'+h(k)+'</h3><p>'+h(v)+'</p></li>').join('')+'</ol><h2>分支與前置條件</h2><p>'+h(x.branches)+'</p><h2>對話草案</h2><p>保留目前手冊的章內對話草案；下列不是正式台詞。</p><details><summary>展開對白與戰後交接（劇透）</summary><ul>'+[...s.intro,...Object.values(s.partyDialogue||{}).flat(),...s.outro].map(([name,line])=>'<li>'+h(name+'：'+line)+'</li>').join('')+'</ul></details><h2>獎勵與解鎖</h2><p>'+h(x.rewards)+'</p><h2>與原有內容的對照</h2><div class="scroll"><table><tbody>'+x.facts.map(([k,v])=>'<tr><th scope="row">'+h(k)+'</th><td>'+h(v)+'</td></tr>').join('')+'</tbody></table></div><p>'+a(chapter+'#route-'+x.id,'查看關前場景候選')+'　'+a(chapter+'#stage-'+x.id,'查看事件圖與獨立重測')+'</p></article>';
 }).join('');
 let s=read(detail);
 s=replace(s,/(<article data-chapter="4-[12]" hidden>[\s\S]*?<nav[^>]*>)([\s\S]*?)(<\/nav>)/g,(_,x,y,z)=>x+sibling+z);
 s=replace(s,/<p id="story-unknown"/,()=>art+'<p id="story-unknown"');write(detail,s);
 s=read(chapter);
-for(const x of entries)s=replace(s,new RegExp('(<(?:article|section)[^>]*id="stage-'+x.id+'"[^>]*>[\\s\\S]*?<h2[^>]*>[^<]+<\\/h2>)'),(_,heading)=>heading+'<p>'+a(d(x.id),'查看 '+x.id+' 完整副章節解析（續篇規劃）')+'</p>');
+for(const x of entries)s=replace(s,new RegExp('(<(?:article|section)[^>]*id="stage-'+x.id+'"[^>]*>[\\s\\S]*?<h2[^>]*>[^<]+<\\/h2>)'),(_,heading)=>heading+'<p>'+a(d(x.id),'查看 '+x.id+' 完整副章節解析（'+(x.id==='4-3'?'已實裝':'續篇規劃')+'）')+'</p>');
 write(chapter,s);
-s=read(plan);s=replace(s,/(<section id="dong">[\s\S]*?<ul class="story-cardlist">[\s\S]*?)(<\/ul>)/,(_,x,y)=>x+entries.map(e=>'<li><strong>'+a(d(e.id),e.id+' '+e.title)+'</strong><br>'+h(e.id==='4-3'?'接應覆命後領汜水軍令，到關前確認軍情、戰後清點，再回營接虎牢軍報。':'從聯軍營地往虎牢關前，確認軍情後迎戰；戰後回營覆命，接續北地邀約。')+'（續篇規劃，正式遊戲未開放。）</li>').join('')+y);write(plan,s);
+s=read(plan);s=replace(s,/(<section id="dong">[\s\S]*?<ul class="story-cardlist">[\s\S]*?)(<\/ul>)/,(_,x,y)=>x+entries.map(e=>'<li><strong>'+a(d(e.id),e.id+' '+e.title)+'</strong><br>'+h(e.id==='4-3'?'接應覆命後領汜水軍令，到關前確認軍情、戰後清點，再回營覆命。':'從聯軍營地往虎牢關前，確認軍情後迎戰；戰後回營覆命，接續北地邀約。')+(e.id==='4-3'?'（吞食蜀線已實裝。）':'（續篇規劃，正式遊戲未開放。）')+'</li>').join('')+y);write(plan,s);
 console.log('4-3 and 4-4 structured handbook details; only three Swallow guide pages.');
