@@ -3,16 +3,16 @@
   "updatedAt": "2026-12-17",
   "timezone": "Asia/Taipei",
   "repository": "https://github.com/YKai-ilm/SGK-PGame",
-  "verifiedRemoteMain": "4782bdb754dc4d54c173bfaf97b58232ab489d98",
+  "verifiedRemoteMain": "2ced82f70fced95d58981afa645df644d913ce33",
   "formalPlayableThrough": {
     "defense": "4-2",
-    "swallow": "5-2"
+    "swallow": "5-3"
   },
   "coordination": {
     "activeImplementation": [
       {
         "owner": "阿冬",
-        "scope": "5-3平原話別",
+        "scope": "6-1故城新難",
         "status": "隔離候選與回歸驗證；對照正式站後再更新此表"
       }
     ],
@@ -23,9 +23,9 @@
     ],
     "lastCompleted": {
       "owner": "阿冬",
-      "commit": "4782bdb754dc4d54c173bfaf97b58232ab489d98",
-      "scope": "吞食正式5-2白狼護民：北平軍營至白狼坡，趙雲核對待援車隊後手動開戰，撤敗回營重試；勝留坡點末車，再回營交冊，不發固定獎勵、不招募趙雲、不開5-3。走防仍4-2。",
-      "deployment": "https://58ba6440.sgk-pgame.pages.dev",
+      "commit": "2ced82f70fced95d58981afa645df644d913ce33",
+      "scope": "吞食第5章完結：北平軍營交冊後可自行赴平原，往返平原城與驛道；公孫瓚交辦安置、趙雲話別、驛卒傳徐州口信。無新固定獎勵、不招募趙雲、不自動到徐州。走防仍4-2。",
+      "deployment": "https://3ac0e314.sgk-pgame.pages.dev",
       "verifiedLive": true
     },
     "handoffReady": {
@@ -395,6 +395,22 @@
       ],
       "missing": [],
       "next": "接續5-3：軍營交冊後自主北平至平原城，城門進獨立驛道，安置、趙雲話別、驛卒留徐州消息。"
+    },
+    {
+      "id": "adong-20261217-swallow-pingyuan",
+      "owner": "阿冬",
+      "status": "已發布並正式站驗收",
+      "commit": "2ced82f70fced95d58981afa645df644d913ce33",
+      "scope": "吞食第5章完結：北平軍營交冊後可自行赴平原，往返平原城與驛道；公孫瓚交辦安置、趙雲話別、驛卒傳徐州口信。無新固定獎勵、不招募趙雲、不自動到徐州。走防仍4-2。",
+      "deployment": "https://3ac0e314.sgk-pgame.pages.dev",
+      "mobileVersion": "858a2540a044",
+      "verification": [
+        "正式站20份資產與手冊核對；390×844舊檔實際從北平走到平原城、驛道、接徐州口信，來回可用；6-1未開。",
+        "已領討董成就保留，手機版升級留檔、新裝與離線通過；未驗iPhone真機。",
+        "沿用原平原城與驛道公開圖；不變更走防或共享地圖。"
+      ],
+      "missing": [],
+      "next": "接續6-1故城新難，原徐州內城步行至北門依序問書吏、陶謙、糜竺，領撤民名冊。"
     }
   ]
 }

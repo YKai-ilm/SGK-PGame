@@ -21,6 +21,7 @@ run('git',['add','--','scripts/test-swallow-dong-finale-browser.cjs','variants/f
 run('git',['add','--','scripts/test-swallow-white-horse-browser.cjs','variants/five-v-five/白馬軍書劇情.js']);
 run('git',['add','--','scripts/test-swallow-white-wolf-browser.cjs','variants/five-v-five/白狼護民劇情.js']);
 run('git',['add','--','scripts/test-swallow-pingyuan-browser.cjs','variants/five-v-five/平原話別劇情.js']);
+run('git',['add','--','scripts/test-swallow-xuzhou-relief-browser.cjs','variants/five-v-five/故城新難劇情.js']);
 const diff=cp.spawnSync('git',['diff','--cached','--quiet']);if(diff.status===1)run('git',['commit','-m',process.argv[2]||'Update game and mobile release']);else if(diff.status!==0)process.exit(diff.status);
 run('git',['push','-u','origin','main']);
 

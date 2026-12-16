@@ -18,7 +18,7 @@ function verifyPack(){
   assert.equal(hash(b),record.hash);assert.equal(b.length,record.bytes);
  }
  assert(manifest.assets.some(x=>x.file==='平原話別劇情.js'));
- assert(!manifest.assets.some(x=>/^平原.+\.png$|^徐州北門-v1/.test(x.file)));
+ assert(!manifest.assets.some(x=>/^平原.+\.png$|^徐州北門.+\.png$/.test(x.file)));
  const tower=JSON.parse(fs.readFileSync(path.resolve(__dirname,'../dist/offline-manifest.json')));
  assert(!tower.assets.some(x=>/^平原話別劇情|^平原城內-v1|^平原驛道-v1/.test(x.file)));
 }
@@ -111,7 +111,7 @@ async function run(browser,offline){
  assert.deepEqual(await progress(),{phase:'parted'});assert.equal(await point('趙雲').count(),0);
  await inTown();await road();await speak('驛卒');await page.locator('#nextLine').tap();await page.reload();
  assert.deepEqual(await progress(),{phase:'parted'});await finish();await stage('平原驛道');
- assert.equal(await ready(),true);assert.match(await page.locator('#menu[open]').textContent(),/徐州口信已記下.*後續軍務尚未開放/);
+ assert.equal(await ready(),true);assert.match(await page.locator('#menu[open]').textContent(),/徐州口信已記下.*赴徐州/);
  await shot('徐州口信-手機驗證.png');await dismiss();
  for(const npc of ['公孫瓚','趙雲','驛卒'])assert.equal(await point(npc).count(),0);
  await inTown();await road();await page.reload();await stage('平原驛道');assert.deepEqual(await progress(),{phase:'heard'});

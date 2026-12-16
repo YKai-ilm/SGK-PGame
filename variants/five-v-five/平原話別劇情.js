@@ -44,7 +44,8 @@ window.PingyuanUI=(()=>{
   ]};
   const points=[
    ['回城內',23,69,move(town)],
-   ['歇腳處',76,54,()=>say('驛道',phase===3?'白馬軍已離開歇腳處。驛道仍可往返。':'沿來時的路可走回平原城。')]
+   ['歇腳處',76,54,()=>say('驛道',phase===3?'白馬軍已離開歇腳處。驛道仍可往返。':'沿來時的路可走回平原城。')],
+   ...[window.XuzhouReliefUI?.departurePoint()].filter(Boolean)
   ];
   if(phase===0)points.push(['公孫瓚',37,52,()=>talk([
    ['公孫瓚','這回你守住的是人，不是山口。平原的安置就交給你。'],
@@ -72,7 +73,7 @@ window.PingyuanUI=(()=>{
   }
   if(phase==='arrived'){api.go(town);return true;}
   api.end();api.render();
-  if(phase==='heard')api.notice('平原話別已完成，徐州口信已記下。可原路回平原城；後續軍務尚未開放。');
+  if(phase==='heard')api.notice('平原話別已完成，徐州口信已記下。可回平原城；要回徐州時，請在驛道另選「赴徐州」。');
   return true;
  }
  return {install:c=>api=c,eligible,progress,ownsScene,campPoint,scene,finish,completed:()=>eligible()&&index()===3};

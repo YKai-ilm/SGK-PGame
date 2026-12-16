@@ -1,0 +1,77 @@
+'use strict';
+window.XuzhouReliefUI=(()=>{
+ let api;
+ const key='sgk-swallow-interface-preview-v1',prefix='xuzhou-relief:',north='徐州北門',road='平原驛道',town='內城';
+ const phases=['arrived','clerk','tao','listed'];
+ const read=()=>JSON.parse(localStorage.getItem(key)||'{}');
+ const progress=()=>read().storyEvents?.xuzhouRelief||{};
+ const index=(p=progress())=>phases.indexOf(p.phase);
+ const eligible=()=>window.SWALLOW_CAMPAIGN===true&&!window.SceneTest?.active()&&window.PingyuanUI?.completed()===true;
+ const ownsScene=name=>name===north&&eligible()&&index()>=0;
+ const say=(who,line)=>api.talk([[who,line]]);
+ const talk=(lines,phase)=>api.talk(lines,prefix+phase);
+ function canTravel(){
+  const g=FiveVFiveGame.read(),p=read();
+  return !g.battle&&!g.journey&&!g.active&&!g.mineArrival&&!g.townLodging?.pending&&!api.state.sleepPending&&
+    !p.storyEvents?.yunlongRescue?.returnPending&&!window.YunlongRescue?.progress()?.returnPending;
+ }
+ // Only these two story transfers cross pages. Use the real existing town anchors, not new world roads.
+ function travel(scene,anchor,page){
+  if(!canTravel()){api.notice('請先完成目前行程或住宿，再啟程。');return;}
+  WorldTravel.arrive(anchor);
+  api.state.scene=scene;api.state.active=null;api.save();location.href=page;
+ }
+ function offerTravel(){
+  if(!eligible()||api.state.scene!==road)return;
+  if(!canTravel()){api.notice('請先完成目前行程或住宿，再啟程。');return;}
+  api.menu('故城新難','循徐州口信回到徐州內城。此為劇情行旅，不開大地圖捷徑。',[
+   ['確認赴徐州',()=>{
+    if(!eligible()||api.state.scene!==road||!canTravel())return;
+    if(index()>=0){travel(town,'徐州','徐州劇情.html');return;}
+    talk([['劉備','徐州來的口信不能再擱。眾人先返城，問明北面逃來的百姓需要甚麼。'],['旁白','一行先回徐州內城，尚未往北門問訊。']],'arrived');
+   }],['稍後再去',()=>{}]
+  ]);
+ }
+ const departurePoint=()=>eligible()?['赴徐州',64,21,offerTravel]:null;
+ function exitOption(){
+  return eligible()&&index()>=0&&api.state.scene===town?['循來路回平原驛道',()=>{
+   if(eligible()&&index()>=0&&api.state.scene===town)travel(road,'陳留','討董會盟.html');
+  }]:null;
+ }
+ function augment(name,points){if(name===town&&ownsScene(north))points.push(['往北門',51,50,()=>api.go(north)]);}
+ function scene(name){
+  if(!ownsScene(name))return null;
+  const phase=index(),points=[
+   ['回內城',49,93,()=>api.go(town)],
+   ['車隊',79,75,()=>say('車隊',phase===3?'撤民名冊已領，往後須交泗水船家。':'車隊正在門旁等候，先向登錄棚問訊。')]
+  ];
+  if(phase===0)points.push(['書吏',17,54,()=>talk([
+   ['書吏','當年你們走這條路時，車上裝的是糧。如今都是從北面逃出來的人。'],
+   ['書吏','陶使君已到北門門內接應。這邊我先登錄，請你當面向他問明安排。']
+  ],'clerk')]);
+  if(phase===1)points.push(['陶謙',77,51,()=>talk([
+   ['陶謙','曹軍逼近。我不求你守我的官位，只求先留一門讓百姓出去。'],
+   ['陶謙','請到車隊旁找糜竺領名冊；先顧百姓，不必往府裡再等軍報。']
+  ],'tao')]);
+  if(phase===2)points.push(['糜竺',75,65,()=>talk([
+   ['糜竺','泗水那邊有船，日落前只夠載兩趟。先把名冊交給船家。'],
+   ['劉備','撤民名冊我收妥了。待出發時照冊核對，別落下一戶。']
+  ],'listed')]);
+  if(phase===3)points.push(['往泗水',48,36,()=>api.notice('已確認泗水渡口方向。6-2「泗水撤民」尚未開放；可先回徐州內城。')]);
+  return {image:'徐州北門-v1.webp',points};
+ }
+ function finish(action){
+  if(!action?.startsWith(prefix))return false;
+  const next=phases.indexOf(action.slice(prefix.length)),active=api.state.active,s=read();
+  const before=index(s.storyEvents?.xuzhouRelief||{});
+  if(!eligible()||next<0||api.state.scene!==(next===0?road:north)||(before!==next-1&&before!==next)||
+   active?.action!==action||active.index!==active.lines.length-1)throw Error('請先完成當前北門交代。');
+  if(next===0&&!canTravel()){api.notice('請先完成目前行程或住宿，再啟程。');return true;}
+  if(before!==next){s.storyEvents.xuzhouRelief={phase:phases[next]};localStorage.setItem(key,JSON.stringify(s));}
+  if(next===0){travel(town,'徐州','徐州劇情.html');return true;}
+  api.end();api.render();
+  if(next===3)api.notice('撤民名冊已記下。故城新難完成，泗水渡口尚未開放。');
+  return true;
+ }
+ return {install:c=>api=c,ownsScene,departurePoint,exitOption,augment,scene,finish,progress};
+})();
