@@ -3,17 +3,17 @@
   "updatedAt": "2026-12-17",
   "timezone": "Asia/Taipei",
   "repository": "https://github.com/YKai-ilm/SGK-PGame",
-  "verifiedRemoteMain": "8e4ec281e7ef1393cf6b04c6d8b87394b86b220e",
+  "verifiedRemoteMain": "db953a2c9b1a58b9be5cd020e9db64c6bb361b94",
   "formalPlayableThrough": {
     "defense": "4-2",
-    "swallow": "4-4"
+    "swallow": "5-1"
   },
   "coordination": {
     "activeImplementation": [
       {
         "owner": "阿冬",
-        "scope": "5-1白馬軍書與討董成就分段手領",
-        "status": "候選整合與手機驗收中；已驗正式版本至討董章末，5-2未開"
+        "scope": "5-2白狼護民",
+        "status": "隔離候選與回歸驗證；對照正式站後再更新此表"
       }
     ],
     "messageDelivery": "原 Work 收得到阿冬交接；原 Work 發回來源聊天時工具回報 thread not found。此共用表作為不依賴私訊的交接入口。",
@@ -23,9 +23,9 @@
     ],
     "lastCompleted": {
       "owner": "阿冬",
-      "commit": "8e4ec281e7ef1393cf6b04c6d8b87394b86b220e",
-      "scope": "吞食討董會盟章末：虎牢已覆命後，依序議事、邀約、交接，玩家從營門選整隊離營才完成；第5章未自動開放，走防不變。",
-      "deployment": "https://0921230c.sgk-pgame.pages.dev",
+      "commit": "db953a2c9b1a58b9be5cd020e9db64c6bb361b94",
+      "scope": "吞食正式5-1白馬軍書：陳留自主北行，在北平軍營領冊問路。新增討董成就手領：4-3、4-4各10碎片，章末整隊離營後20碎片與二階寶箱1。5-2未開；走防仍4-2。",
+      "deployment": "https://73988798.sgk-pgame.pages.dev",
       "verifiedLive": true
     },
     "handoffReady": {
@@ -362,6 +362,23 @@
       ],
       "missing": [],
       "next": "以既有北平場景接5-1；依核對過的結算與歷史鎖補上討董成就手領。"
+    },
+    {
+      "id": "adong-20261217-swallow-white-horse",
+      "owner": "阿冬",
+      "status": "已發布並正式站驗收",
+      "commit": "db953a2c9b1a58b9be5cd020e9db64c6bb361b94",
+      "scope": "吞食正式5-1白馬軍書：陳留自主北行，在北平軍營領冊問路。新增討董成就手領：4-3、4-4各10碎片，章末整隊離營後20碎片與二階寶箱1。5-2未開；走防仍4-2。",
+      "deployment": "https://73988798.sgk-pgame.pages.dev",
+      "mobileVersion": "ded6a345e529",
+      "verification": [
+        "Cloudflare部署成功，對應發布前完整建置、兩版手冊、4-1至章末路線回歸。",
+        "390×844合成舊存檔、同源舊PWA升級留檔、安裝與離線通過；未驗iPhone真機。",
+        "成就手領、未達條件拒領與舊資料防重領通過，不因攻略或走防進度發放。",
+        "正式站實體資產逐位元一致，390×844舊檔實走、新裝及離線成功。"
+      ],
+      "missing": [],
+      "next": "5-2沿用白狼坡原圖，實戰、末車清點、回營交冊。5-3平原話別待另行接續。"
     }
   ]
 }

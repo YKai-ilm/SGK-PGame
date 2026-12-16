@@ -10,7 +10,7 @@ window.WhiteHorseUI=(()=>{
  const index=(p=progress())=>phases.indexOf(p.phase);
  const eligible=()=>window.SWALLOW_CAMPAIGN===true&&!window.SceneTest?.active()&&window.DongFinaleUI?.northernInvitationReady()===true;
  const ownsScene=name=>eligible()&&index()>=0&&[town,gate,camp,office,inn].includes(name);
- const shouldResume=()=>ownsScene(JSON.parse(localStorage.getItem(cityKey)||'{}').scene);
+ const shouldResume=()=>{const name=JSON.parse(localStorage.getItem(cityKey)||'{}').scene;return ownsScene(name)||!!window.WhiteWolfUI?.ownsScene(name);};
  const point=(name,x,y,act)=>[name,x,y,act],move=n=>()=>api.go(n);
  const say=(who,line)=>api.talk([[who,line]]);
  const talk=(lines,phase)=>api.talk(lines,prefix+phase);
@@ -31,6 +31,7 @@ window.WhiteHorseUI=(()=>{
   return eligible()?[index()>=0?'任務：返回北平城內':'任務：應北地邀約',invite]:null;
  }
  function roster(){
+  if(window.WhiteWolfUI?.campRoster())return;
   if(index()>=1){say('公孫瓚',index()===2?'邊民名冊在你手中，白狼坡的位置也已問明。先安頓自家人馬，還不必交回名冊。':'名冊已交你。請向軍吏問清斷車的去處。');return;}
   api.menu('白馬軍書','公孫瓚帶來邊民消息。',[['領邊民名冊',()=>talk([
    ['公孫瓚','虎牢一散，還有三十戶邊民沒回來。先找人，再查誰在山口攔路。'],
@@ -52,7 +53,7 @@ window.WhiteHorseUI=(()=>{
   if(name===gate)return {image:cityImage,points:[point('回城內',50,89,move(town)),point('赴軍營',84,16,move(camp))]};
   if(name===camp)return {image:'北平軍營-v1.webp',points:[
    point('回城門',50,89,move(gate)),point('公孫瓚',31,45,roster),point('軍吏',79,50,quartermaster),
-   ...(index()===2?[point('白狼坡',83,22,()=>api.notice('已知斷車在白狼坡。5-2「白狼護民」尚未開放；可沿原路回北平城內整備。'))]:[])
+   ...(index()===2?[point('白狼坡',83,22,()=>window.WhiteWolfUI?.ownsScene('白狼坡')?api.go('白狼坡'):api.notice('已知斷車在白狼坡。5-2「白狼護民」尚未開放；可沿原路回北平城內整備。'))]:[])
   ]};
   const id=name===inn?'客棧':'役所',base=SharedInteriorScenes.find(x=>x.id===id);
   if(!base)return {image:cityImage,points:[point('回城內',50,89,move(town))]};

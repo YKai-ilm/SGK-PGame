@@ -16,7 +16,7 @@ function verifyPack(){
   assert.equal(record.hash,hash(fs.readFileSync(path.join(__dirname,'sishui-walkthrough/assets',guide))));
  }
  assert(manifest.assets.some(x=>x.file==='白馬軍書劇情.js'));
- assert(!manifest.assets.some(x=>/^北平.+\.png$|^北平城門-v1|^平原城內-v1|^白狼坡-v1/.test(x.file)));
+ assert(!manifest.assets.some(x=>/^北平.+\.png$|^北平城門-v1|^平原城內-v1/.test(x.file)));
  const tower=JSON.parse(fs.readFileSync(path.resolve(__dirname,'../dist/offline-manifest.json')));
  assert.ok(!tower.assets.some(x=>/^白馬軍書劇情|^北平城內-v1|^北平軍營-v1/.test(x.file)),'Swallow only');
 }
@@ -99,7 +99,7 @@ async function run(browser,offline){
  await pick('關閉');assert.deepEqual(await progress(),{phase:'routed'});assert.equal(await ready(),true);
  assert(await page.locator('#hotspots button').evaluateAll(buttons=>buttons.every(b=>{const r=document.createRange();r.selectNodeContents(b.firstElementChild);const text=r.getBoundingClientRect(),box=b.getBoundingClientRect();return text.left>=box.left-1&&text.right<=box.right+1;})),'camp names fit touch-width signs');
  if(!offline&&process.env.DONG_51_SCREENSHOT)await page.screenshot({path:process.env.DONG_51_SCREENSHOT,fullPage:false});
- await speak('白狼坡');assert.match(await page.locator('#menu[open]').textContent(),/5-2.*尚未開放/);await pick('關閉');await stage('北平軍營');
+ await speak('白狼坡');await stage('白狼坡');await speak('回軍營');await stage('北平軍營');
  assert.equal(await point('趙雲').count(),0);assert.equal(await point('平原').count(),0);
  for(const n of ['公孫瓚','軍吏']){await speak(n);await finish();}
  await cityBack();await speak('客棧');await stage('北平客棧');await go('index.html');await page.locator('[data-page="journey"]').first().tap();
