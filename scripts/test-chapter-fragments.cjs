@@ -37,3 +37,74 @@ const old=fresh();old.storyEvents.peachOath=true;old.rewards.history.push({key:'
 {const state=fresh();state.storyEvents.hanCampaign={fireWon:true,southOrdered:true};assert.equal(R.claim(state,'chapter-han-campaign'),null);state.storyEvents.hanCampaign.completed=true;assert.equal(R.claim(state,'chapter-han-campaign').playerFragments,10);assert.equal(R.claim(state,'chapter-han-campaign'),null);assert.equal(R.claim(state,'chapter-3'),null);console.log('PASS Han final-report fragment boundary and no early main-chapter reward');}
 
 {const s=fresh();s.storyEvents.wancheng={won:true,shown:true,settled:true};assert.equal(R.claim(s,'chapter-3-2'),null);s.storyEvents.wancheng.completed=true;const r=R.claim(s,'chapter-3-2');assert.equal(r.playerFragments,10);assert.equal(r.chestCount||0,0);assert.equal(R.claim(s,'chapter-3-2'),null);assert.equal(R.claim(s,'chapter-3'),null);console.log('PASS Wancheng complete-report reward, 10 fragments once, no main-chapter chest');}
+
+// 討董後段只在正式吞食蜀線（含無陣營欄的舊檔）依各自覆命/離營手領。
+{
+ const ids=['chapter-4-3','chapter-4-4','chapter-4'];
+ const gold=(s)=>s.rewards.wallet.coins,diamonds=(s)=>s.rewards.wallet.diamonds;
+ const boxes=(s)=>s.chests?.shared?.boxes?.[2]||0;
+ const amounts=(r)=>[r.playerFragments,r.chestCount,r.coins,r.diamonds];
+ const byId=(s,id)=>R.rows(s).find(row=>row.id===id);
+ const noNewRows=(s)=>ids.forEach(id=>{assert.equal(byId(s,id),undefined);assert.equal(R.claim(s,id),null);});
+ const create=()=>{const s=fresh();s.rewards.wallet.coins=111;s.rewards.wallet.diamonds=9;return s;};
+ const advance=(s)=>Object.assign(s.storyEvents,{
+  dongCoalition:{completed:true},dongRelief:{completed:true},
+  dongSishui:{wonRun:'sishui',checked:true,reported:true},
+  dongHulao:{wonRun:'hulao',checked:true,reported:true},dongFinale:{phase:'departed'}
+ });
+ const done=(faction)=>{const s=create();if(faction)s.storyFaction=faction;advance(s);return s;};
+ c.SWALLOW_CAMPAIGN=true;
+ const p=create(),e=p.storyEvents;e.dongCoalition={completed:true};e.dongRelief={completed:true};
+ e.threeZhang={chapterCompleted:true};
+ assert.deepEqual(amounts(byId(p,'chapter-4-1')),[10,0,0,0]);
+ assert.deepEqual(amounts(byId(p,'chapter-4-2')),[10,0,0,0]);
+ assert.deepEqual(amounts(byId(p,'chapter-3')),[20,1,0,0]);
+ assert.equal(R.claim(p,'chapter-4-1').key,'chapter:4-1:player-fragments-v1');
+ assert.equal(R.claim(p,'chapter-4-2').key,'chapter:4-2:player-fragments-v1');
+ assert.equal(R.claim(p,'chapter-3').chestRewardKey,'chapter:3:tier2-chest-v1');
+ const start=p.playerOfficer.fragments,initialBoxes=boxes(p),recordCount=p.rewards.history.length;
+ const locked=(keys=ids)=>keys.forEach(id=>{assert.equal(byId(p,id).value,0);assert.equal(R.claim(p,id),null);});
+ locked();
+ e.dongSishui={last:{outcome:'defeat'}};locked();e.dongSishui.last.outcome='retreat';locked();
+ e.dongSishui={wonRun:'sishui'};locked();e.dongSishui.checked=true;locked();
+ e.dongSishui.reported=true;locked(ids.slice(1));assert.equal(byId(p,ids[0]).value,1);
+ e.dongHulao={last:{outcome:'retreat'}};locked(ids.slice(1));e.dongHulao.last.outcome='defeat';locked(ids.slice(1));
+ e.dongHulao={wonRun:'hulao'};locked(ids.slice(1));e.dongHulao.checked=true;locked(ids.slice(1));
+ e.dongHulao.reported=true;assert.equal(byId(p,ids[1]).value,1);locked([ids[2]]);
+ for(const phase of ['debated','invited','handedOver']){e.dongFinale={phase};p.scene='陳留';locked([ids[2]]);}
+ e.dongFinale.phase='departed';assert.equal(byId(p,ids[2]).value,1);
+ assert.equal(p.playerOfficer.fragments,start);assert.equal(boxes(p),initialBoxes);assert.equal(p.rewards.history.length,recordCount);
+ const preserved=JSON.stringify(e);
+ assert.deepEqual(ids.map(x=>amounts(R.claim(p,x))),[[10,0,0,0],[10,0,0,0],[20,1,0,0]]);
+ assert.equal(p.playerOfficer.fragments,start+40);assert.equal(boxes(p),initialBoxes+1);
+ assert.equal(gold(p),111);assert.equal(diamonds(p),9);assert.equal(JSON.stringify(p.storyEvents),preserved);
+ assert.equal(p.rewards.history.length,recordCount+3);
+ ids.forEach(id=>assert.equal(R.claim(p,id),null));
+ const restored=JSON.parse(JSON.stringify(p));restored.rewards.claims={};
+ ids.forEach(id=>assert.equal(R.claim(restored,id),null));
+ assert.equal(restored.playerOfficer.fragments,start+40);assert.equal(boxes(restored),initialBoxes+1);
+ assert.equal(R.claim(restored,'chapter-4-1'),null);assert.equal(R.claim(restored,'chapter-4-2'),null);
+ assert.equal(R.claim(restored,'chapter-3'),null);
+ const genuineOld=done('蜀');genuineOld.playerOfficer.fragments=20;
+ genuineOld.rewards.history.push({key:'chapter:4:player-fragments-v1',playerFragments:20});
+ assert.deepEqual(amounts(R.claim(genuineOld,ids[2])),[0,1,0,0]);
+ assert.equal(genuineOld.playerOfficer.fragments,20);assert.equal(boxes(genuineOld),1);
+ assert.equal(R.claim(genuineOld,ids[2]),null);
+ const chestOnly=done('蜀');
+ chestOnly.rewards.claims['chapter:4:tier2-chest-v1']={chestCount:1};
+ assert.deepEqual(amounts(R.claim(chestOnly,ids[2])),[20,0,0,0]);
+ assert.equal(boxes(chestOnly),0);assert.equal(R.claim(chestOnly,ids[2]),null);
+ for(const flag of ['dongCoalition','dongRelief','dongSishui','dongHulao']){
+  const forged=done('蜀');delete forged.storyEvents[flag];assert.equal(R.claim(forged,ids[2]),null,flag);
+ }
+ for(const f of ['魏','吳','群雄','東漢'])noNewRows(done(f));
+ const otherMode=done('蜀');otherMode.mode='battle';noNewRows(otherMode);
+ const noPlayer=done();delete noPlayer.playerOfficer;noNewRows(noPlayer);
+ c.SceneTest={active:()=>true};noNewRows(done('蜀'));
+ c.SceneTest={active:()=>false};c.GUIDE_EDITION='swallow';noNewRows(done('蜀'));
+ delete c.GUIDE_EDITION;delete c.SceneTest;c.SWALLOW_CAMPAIGN=false;noNewRows(done('蜀'));
+ assert.deepEqual(amounts(byId(done('蜀'),'chapter-4-1')),[10,0,0,0]);
+ assert.deepEqual(amounts(byId(done('蜀'),'chapter-3')),[20,1,0,0]);
+ delete c.SWALLOW_CAMPAIGN;
+ console.log('PASS Swallow Dong claim: 4-1/4-2 and 3 comparison, 4-3/4-4 report and finale departure boundaries, manual 10/10/20+1, history/reload and partial legacy chest, non-Swallow/guide/scene-test/isolation gates');
+}

@@ -3,7 +3,7 @@
   "updatedAt": "2026-12-17",
   "timezone": "Asia/Taipei",
   "repository": "https://github.com/YKai-ilm/SGK-PGame",
-  "verifiedRemoteMain": "12be85c9e5a217c7ca504c398d8afe11e4be2681",
+  "verifiedRemoteMain": "8e4ec281e7ef1393cf6b04c6d8b87394b86b220e",
   "formalPlayableThrough": {
     "defense": "4-2",
     "swallow": "4-4"
@@ -12,8 +12,8 @@
     "activeImplementation": [
       {
         "owner": "阿冬",
-        "scope": "討董會盟章末：聯軍分歧、交接與義勇離營",
-        "status": "隔離候選已做好，待合併及正式驗收；公開至4-4、章末及第5章未開"
+        "scope": "5-1白馬軍書與討董成就分段手領",
+        "status": "候選整合與手機驗收中；已驗正式版本至討董章末，5-2未開"
       }
     ],
     "messageDelivery": "原 Work 收得到阿冬交接；原 Work 發回來源聊天時工具回報 thread not found。此共用表作為不依賴私訊的交接入口。",
@@ -23,9 +23,9 @@
     ],
     "lastCompleted": {
       "owner": "阿冬",
-      "commit": "12be85c9e5a217c7ca504c398d8afe11e4be2681",
-      "scope": "吞食蜀線正式4-4虎牢鏖戰，汜水覆命後新領令；沿用原本的閉門關前實景，問斥候、交手、退敗重試、勝後勘路回營覆命。呂布退回關內，不死、不發卡，不結算討董整章或開第5章。走防仍4-2。",
-      "deployment": "https://92f4d888.sgk-pgame.pages.dev",
+      "commit": "8e4ec281e7ef1393cf6b04c6d8b87394b86b220e",
+      "scope": "吞食討董會盟章末：虎牢已覆命後，依序議事、邀約、交接，玩家從營門選整隊離營才完成；第5章未自動開放，走防不變。",
+      "deployment": "https://0921230c.sgk-pgame.pages.dev",
       "verifiedLive": true
     },
     "handoffReady": {
@@ -346,6 +346,22 @@
       ],
       "missing": [],
       "next": "接續原案：虎牢覆命後另做聯軍分歧、軍務交接、親自整隊離營，最後才結算討董章末。北地邀約不代表第5章已接或趙雲加入。"
+    },
+    {
+      "id": "adong-20261217-swallow-dong-finale",
+      "owner": "阿冬",
+      "status": "已發布並正式站驗收",
+      "commit": "8e4ec281e7ef1393cf6b04c6d8b87394b86b220e",
+      "scope": "吞食討董會盟章末：虎牢已覆命後，依序議事、邀約、交接，玩家從營門選整隊離營才完成；第5章未自動開放，走防不變。",
+      "deployment": "https://0921230c.sgk-pgame.pages.dev",
+      "mobileVersion": "a98533d99f77",
+      "verification": [
+        "正式站資產與攻略相符。",
+        "390×844 觸控以合成舊檔從虎牢覆命走完章末；同源更新保留存檔、公網新裝與離線驗收通過；未驗 iPhone 真機。",
+        "途經係玩家主動離營，不靠普通返回陳留；這一版無新獎勵、無自動北行。"
+      ],
+      "missing": [],
+      "next": "以既有北平場景接5-1；依核對過的結算與歷史鎖補上討董成就手領。"
     }
   ]
 }
