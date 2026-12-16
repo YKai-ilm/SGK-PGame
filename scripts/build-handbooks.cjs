@@ -1,0 +1,3 @@
+'use strict';
+// Keep the handoff overlays in order for both local builds and releases.
+for (const name of ['apply-handbook-overlay','apply-handbook-reconciliation','apply-handbook-story','apply-handbook-fourth-chapter','apply-handbook-world-journey','finalize-handbooks']) require('./'+name+'.cjs');
