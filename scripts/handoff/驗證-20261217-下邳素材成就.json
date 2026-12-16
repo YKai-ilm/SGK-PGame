@@ -1,7 +1,7 @@
 {
   "date": "2026-12-17",
   "baseline": "e6df0c0",
-  "status": "本機驗證通過，待發布",
+  "status": "已發布，正式站驗證通過",
   "formalPlayableThrough": {
     "defense": "4-2",
     "swallow": "4-2"
@@ -37,12 +37,25 @@
     "第7章水門前置、撤退、清點、城內與白門樓往返及存檔不變通過",
     "新原PNG SHA-256與1024×1536核對；WebP品質88、原尺寸；未加入正式離線下載",
     "成就10/20片、主章寶箱補領、歷史防重複、吞食手機領獎與兩款存檔隔離測試通過",
-    "4-1~4-4導覽、6-3交印路線回歸通過"
+    "4-1~4-4導覽、6-3交印路線回歸通過",
+    "npm run release完整檢查、Cloudflare建置成功；正式站390×844新場景全路線、兩版圖鑑與成就入口、4~7章導覽、6-3交印皆通過"
   ],
   "limitations": [
     "第7章現有的是規劃路線與獨立重測，不是完整正式遊戲",
     "水門外圍沿用xiapi.webp；有橋與陸路城門，沒有水閘，不當成水門專用圖",
     "第5章五圖均有WebP，部分原始PNG仍未從阿冬取得，勿重畫",
     "正式主線及成就仍到4-2，後續實裝須另外接戰鬥、存檔及完成資格"
-  ]
+  ],
+  "releaseCommit": "979d72e",
+  "deployment": "https://3ebc4b70.sgk-pgame.pages.dev",
+  "liveVerification": {
+    "site": "https://sgk-pgame.pages.dev",
+    "viewport": "390×844／Edge行動尺寸，非實體手機",
+    "tests": [
+      "scripts/test-xiapi-guide-browser.cjs",
+      "scripts/test-seal-handover-browser.cjs"
+    ],
+    "result": "全部通過，無頁面錯誤、無404；模擬未變更正式存檔"
+  },
+  "handoffReady": true
 }
