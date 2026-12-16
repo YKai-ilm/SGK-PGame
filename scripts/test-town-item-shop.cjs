@@ -75,3 +75,55 @@ console.log('PASS actual travel adapters across campaign snapshots including min
 
 for(const swallow of [false,true]){let chapter=1;const state={coins:5000,items:{},progress:{}},saves=new Map();const key='shop-items';const c={SWALLOW_CAMPAIGN:swallow,localStorage:{getItem:k=>k===key?JSON.stringify(state):JSON.stringify({storyFaction:'蜀',storyEvents:{shopSupply:{蜀:{chapter}}}}),setItem:(k,v)=>{Object.assign(state,JSON.parse(v));}},FiveVFiveGame:{key,read:()=>JSON.parse(JSON.stringify(state))}};c.window=c;vm.createContext(c);vm.runInContext(fs.readFileSync('城鎮道具店.js','utf8'),c);const shop=c.TownItemShop;for(chapter of [1,3,4]){const ids=shop.catalogue('xuzhou').map(x=>x.id);assert.equal(ids.includes('spiritPill'),swallow);assert.equal(ids.includes('fieldTent'),swallow);assert.equal(ids.includes('focusPill'),swallow&&chapter>=3);assert.equal(ids.includes('greaterSpiritPill'),swallow&&chapter>=4);assert(!ids.includes('clearSpring'));assert(!ids.includes('spiritSpring'));}if(swallow){const before=state.coins;for(const id of ['spiritPill','focusPill','greaterSpiritPill','fieldTent']){shop.buy('xuzhou',id,1);assert.equal(state.items[id],1);}assert.equal(state.coins,before-940);}else assert.throws(()=>shop.buy('xuzhou','spiritPill',1));}
 console.log('PASS swallow-only SP supplies, chapter stock, purchase prices and spring exclusion');
+
+{
+ const key='swallow-sell-test',profileKey='sgk-swallow-interface-preview-v1';
+ const profile={storyEvents:{grainRoute:{armyFormed:true}},equipment:{story:{items:[{id:'regional-drop-import',slot:'weapon',name:'短劍'}]}}};
+ const items=[{id:'town-shop-free',slot:'weapon',name:'短劍'},{id:'town-shop-equipped',slot:'weapon',name:'短劍'},
+  {id:'regional-drop-import',slot:'weapon',name:'短劍'},{id:'town-shop-armor',slot:'armor',name:'厚布衣'},
+  {id:'regional-drop-mount',slot:'mount',name:'良馬'},{id:'quest-armor',slot:'armor',name:'厚布衣'},
+  {id:'quest-book',slot:'accessory',name:'青囊書（殘）',effect:'qingnangRemnant'}];
+ const initial={coins:100,items:{antidotePowder:7,redHeartPill:3,letterOfSurrender:1},equipment:{story:{items,loadouts:{劉備:{weapon:'town-shop-equipped'}}}},progress:{keep:true}};
+ const saves=new Map([[key,JSON.stringify(initial)],[profileKey,JSON.stringify(profile)],['three-kingdoms-interface-preview-v1','{"sentinel":1}']]);let fail=false;
+ const c={SWALLOW_CAMPAIGN:true,localStorage:{getItem:k=>saves.get(k)||null,setItem:(k,v)=>{if(fail)throw Error('quota');saves.set(k,v);}},FiveVFiveGame:{key,read:()=>JSON.parse(saves.get(key))}};c.window=c;vm.createContext(c);
+ for(const f of ['共用錢包.js','武將裝備.js','城鎮道具店.js'])vm.runInContext(fs.readFileSync(f,'utf8'),c);
+ const shop=c.TownItemShop,saved=()=>JSON.parse(saves.get(key)),q=(slot,id)=>shop.resaleStock(slot).items.find(x=>x.id===id);
+ assert.equal(q(null,'letterOfSurrender'),undefined);
+ assert.equal(q('armor','armor:厚布衣').count,1);
+ assert.deepEqual(Array.from(q('weapon','weapon:短劍').instanceIds),['town-shop-free']);
+ const potion=q(null,'antidotePowder');assert.equal(potion.price,5);
+ const before=saves.get(key);for(const n of [0,-1,1.5,8,100,Infinity])assert.throws(()=>shop.sell(null,'antidotePowder',n,potion));
+ assert.throws(()=>shop.sell(null,'letterOfSurrender',1,potion));assert.throws(()=>shop.sell(null,'antidotePowder',1));
+ fail=true;assert.throws(()=>shop.sell(null,'antidotePowder',1,potion),/quota/);fail=false;
+ assert.equal(saves.get(key),before);
+ const receipt=shop.sell(null,'antidotePowder',5,potion);assert.equal(receipt.earnings,25);assert.equal(saved().coins,125);assert.equal(saved().items.antidotePowder,2);
+ assert.throws(()=>shop.sell(null,'antidotePowder',1,potion),/背包內容已變動/);
+ shop.sell('weapon','weapon:短劍',1,q('weapon','weapon:短劍'));assert.equal(saved().coins,175);
+ assert.deepEqual(saved().equipment.story.items.map(i=>i.id),items.slice(1).map(i=>i.id));assert.equal(saved().equipment.story.loadouts.劉備.weapon,'town-shop-equipped');
+ shop.sell('armor','armor:厚布衣',1,q('armor','armor:厚布衣'));shop.sell(null,'mount:良馬',1,q(null,'mount:良馬'));assert.equal(saved().coins,385);assert(saved().progress.keep);assert.equal(saved().items.letterOfSurrender,1);
+ assert.equal(saves.get(profileKey),JSON.stringify(profile));assert.equal(saves.get('three-kingdoms-interface-preview-v1'),'{"sentinel":1}');
+ c.SWALLOW_CAMPAIGN=false;assert.throws(()=>shop.resaleStock(null));assert.throws(()=>shop.sell(null,'antidotePowder',1,potion));
+ console.log('PASS 吞食商店出售：護住劇情道具、裝備與已穿戴品；跨店收購、扣庫存與回款單寫、拒絕舊確認或存檔失敗；走防資料不變');
+}
+
+{
+ const key='swallow-resale-price-test',profileKey='sgk-swallow-interface-preview-v1';
+ const saves=new Map([[key,JSON.stringify({coins:100000,items:{},equipment:{story:{items:[],loadouts:{}}}})]]);
+ const c={SWALLOW_CAMPAIGN:true,localStorage:{getItem:k=>saves.get(k)||null,setItem:(k,v)=>saves.set(k,v)},FiveVFiveGame:{key,read:()=>JSON.parse(saves.get(key))}};c.window=c;vm.createContext(c);
+ for(const f of ['共用錢包.js','武將裝備.js','城鎮道具店.js'])vm.runInContext(fs.readFileSync(f,'utf8'),c);
+ const mins=new Map(),state=c.FiveVFiveGame.read(),shop=c.TownItemShop;
+ for(const [chapter,formed] of [[1,false],[1,true],[3,true],[4,true],[7,true]]){
+  saves.set(profileKey,JSON.stringify({storyFaction:'蜀',storyEvents:{grainRoute:{armyFormed:formed},hanCampaign:formed?{dispatched:true}:null,wancheng:formed?{completed:true}:null,threeZhang:formed?{reported:true,chapterCompleted:true}:null,shopSupply:{蜀:{chapter}}}}));
+  for(const city of ['xuzhou','changshe','wancheng','guangzong','xiaquyang','chenliu']){
+   for(const d of [...shop.catalogue(city),...shop.equipmentCatalogue(city,'weapon'),...shop.equipmentCatalogue(city,'armor')]){
+    mins.set(d.id,Math.min(mins.get(d.id)||Infinity,d.price));
+    if(d.slot){if(!state.equipment.story.items.some(i=>i.name===d.name&&i.slot===d.slot))state.equipment.story.items.push({id:'town-shop-'+d.id,slot:d.slot,name:d.name,...(d.weaponType?{weaponType:d.weaponType}:{})});}
+    else state.items[d.id]=1;
+   }
+  }
+ }
+ saves.set(key,JSON.stringify(state));
+ for(const entry of [null,'weapon','armor'].flatMap(slot=>shop.resaleStock(slot).items)){assert.equal(entry.price,Math.floor(mins.get(entry.id)/2),entry.id);mins.delete(entry.id);}
+ assert.equal(mins.size,0,JSON.stringify([...mins]));
+ console.log('PASS 吞食六城全部價階：所有常規上架品的回收價為最低正常買價的一半（向下取整）');
+}
