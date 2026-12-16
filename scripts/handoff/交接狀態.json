@@ -3,16 +3,16 @@
   "updatedAt": "2026-12-17",
   "timezone": "Asia/Taipei",
   "repository": "https://github.com/YKai-ilm/SGK-PGame",
-  "verifiedRemoteMain": "2e7a0985dfc38bbd85346e14a51d3fbedc85008d",
+  "verifiedRemoteMain": "6087ed7d7af39f6829a1f98b9e448651c277707f",
   "formalPlayableThrough": {
     "defense": "4-2",
-    "swallow": "6-2"
+    "swallow": "6-3"
   },
   "coordination": {
     "activeImplementation": [
       {
         "owner": "阿冬",
-        "scope": "6-3徐州交印",
+        "scope": "7-1小沛求宿",
         "status": "隔離候選與回歸驗證；對照正式站後再更新此表"
       }
     ],
@@ -23,9 +23,9 @@
     ],
     "lastCompleted": {
       "owner": "阿冬",
-      "commit": "2e7a0985dfc38bbd85346e14a51d3fbedc85008d",
-      "scope": "吞食6-2泗水撤民：北門領冊後步行赴渡口，船家收冊、安置、主動迎戰曹仁李典；撤敗回北門可再來，勝留渡口，核對末船才完成。無固定獎勵、酬謝道具、府印或武將入隊，不開6-3。走防仍4-2。",
-      "deployment": "https://d800759c.sgk-pgame.pages.dev",
+      "commit": "6087ed7d7af39f6829a1f98b9e448651c277707f",
+      "scope": "吞食6-3徐州交印：末船點清後回原城主府，陶謙託付、登記未返者、一次見證交印、聽糜竺小沛來報才完成。可中途出府再回；無新固定獎或府印道具，不自動赴小沛。走防仍4-2。",
+      "deployment": "https://7ef75227.sgk-pgame.pages.dev",
       "verifiedLive": true
     },
     "handoffReady": {
@@ -441,6 +441,22 @@
       ],
       "missing": [],
       "next": "接續6-3徐州交印；末船清點後由玩家本人回原城主府依序走四步。"
+    },
+    {
+      "id": "adong-20261217-swallow-xuzhou-seal",
+      "owner": "阿冬",
+      "status": "已發布並正式站驗收",
+      "commit": "6087ed7d7af39f6829a1f98b9e448651c277707f",
+      "scope": "吞食6-3徐州交印：末船點清後回原城主府，陶謙託付、登記未返者、一次見證交印、聽糜竺小沛來報才完成。可中途出府再回；無新固定獎或府印道具，不自動赴小沛。走防仍4-2。",
+      "deployment": "https://7ef75227.sgk-pgame.pages.dev",
+      "mobileVersion": "11ed7df623b0",
+      "verification": [
+        "2026-12-17 06:58 台北：正式站25份產物位元一致；手機尺寸真入口舊檔實際走完原府四段。",
+        "正式版PWA新裝與離線、舊版升級留檔均驗；手冊獨立試走不寫正式存檔，未驗實體iPhone。",
+        "07:34 重新核對正式站：6-3已實裝、7-1仍規劃，手機版本一致。"
+      ],
+      "missing": [],
+      "next": "7-1由徐州內城經驛路去小沛，館舍可暫緩或准借，再聽糜竺軍報和陳登留燈；不開7-2。"
     }
   ]
 }

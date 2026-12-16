@@ -6,7 +6,7 @@ const ensure=(b,m)=>{if(!b)throw new Error(m)};
 const replace=(s,p,r)=>{ensure(typeof p==='string'?s.includes(p):p.test(s),'Missing handbook anchor: '+p);return s.replace(p,r)};
 const get=p=>{const x={};x.window=x;vm.runInNewContext(read(path.join(root,p)),x,{timeout:1000});return x};
 const old=get('副章節劇情資料.js').StorySubchapters;
-const rows=get('攻略版本資料.js').GuideChapterRows;
+const guide=get('攻略版本資料.js'),{GuideChapterRows:rows,GuideEditions:editions}=guide;
 const ids=['1-1','1-2','1-3','2-1','2-2','2-3','2-4','3-1','3-2','3-3','4-1','4-2'];
 ensure(JSON.stringify(old.map(x=>x.id))===JSON.stringify(ids),'Unexpected historic chapter inventory');
 const specs={
@@ -55,11 +55,11 @@ for(const isSw of [false,true]){
  const rawClean=rawPlan.replace(/(<td>)<a href="討董會盟劇情提案.html">(4．討董會盟)<\/a>/,'$1<a href="#dong">$2</a>');
  let n=0;
  const planTable=rawClean.replace('<th>可變部分與關卡方向</th>','<th>可變部分與關卡方向</th><th>本款正式遊戲</th>').replace(/(<tbody>)([\s\S]*?)(<\/tbody>)/,(_,b,body,e)=>b+body.replace(/<tr>([\s\S]*?)<\/tr>/g,(_r,c)=>{
-   n++;const status=n<4?'已實裝':n===4?(isSw?'已實裝至討董章末離營':'已實裝至 4-2；4-3 起未接入'):(isSw&&n===5?'已實裝全章':isSw&&n===6?'已實裝全章（至 6-3 徐州交印）':'尚未接入；主線規劃');return '<tr data-design-chapter="'+n+'">'+c+'<td>'+status+'</td></tr>';
+   n++;const status=n<4?'已實裝':n===4?(isSw?'已實裝至討董章末離營':'已實裝至 4-2；4-3 起未接入'):(isSw&&n===5?'已實裝全章':isSw&&n===6?'已實裝全章（至 6-3 徐州交印）':isSw&&n===7&&rows.some(row=>row[0]==='7-1'&&row[3]==='已實裝')?'已實裝至 7-1 小沛求宿；水門戰及白門樓仍為規劃':'尚未接入；主線規劃');return '<tr data-design-chapter="'+n+'">'+c+'<td>'+status+'</td></tr>';
  })+e);
  ensure(n===20,'Outline row count changed');
  const ancillary=rows.filter(x=>x[0]==='後續').map(x=>'<li><strong>'+h(x[1])+'</strong>：'+h(x[isSw?3:2])+'。'+h(x[4])+'</li>').join('');
- const plan='<h1>蜀陣營主線架構｜'+name+'</h1><p class="story-path">'+a(home+'#archive','‹ 返回手冊・規劃紀錄')+' '+a(main,'查看本款主線攻略')+'</p><p class="story-provenance">沿用分版前定下的六篇二十章與故事分支。正式遊戲目前到 '+(isSw?'6-3':'4-2')+'；規劃不是可遊玩內容，也不是重測目錄。</p>'+chapterNav+'<section id="principles"><h2>主線與分支原則</h2><p>劇情解鎖、交通通行和獎勵分開判定。桃園未結義仍可依既有條件赴徐州；華陀初現與宛城勸降書為可選支線。普通戰鬥敗退不改變角色的劇情生死。</p></section>'+planTable+sections+'<section><h2>已定案或持續規劃的支線</h2><ul>'+ancillary+'</ul></section>';
+ const plan='<h1>蜀陣營主線架構｜'+name+'</h1><p class="story-path">'+a(home+'#archive','‹ 返回手冊・規劃紀錄')+' '+a(main,'查看本款主線攻略')+'</p><p class="story-provenance">沿用分版前定下的六篇二十章與故事分支。正式遊戲目前到 '+h(editions[isSw?'swallow':'defense'].last.split(' ')[0])+'；規劃不是可遊玩內容，也不是重測目錄。</p>'+chapterNav+'<section id="principles"><h2>主線與分支原則</h2><p>劇情解鎖、交通通行和獎勵分開判定。桃園未結義仍可依既有條件赴徐州；華陀初現與宛城勸降書為可選支線。普通戰鬥敗退不改變角色的劇情生死。</p></section>'+planTable+sections+'<section><h2>已定案或持續規劃的支線</h2><ul>'+ancillary+'</ul></section>';
  write(dir,progress,shell(base,'蜀陣營主線架構',plan));
  // The canonical old anchor path is kept inside each edition as well.
  write(dir,'蜀陣營主線架構.html',shell(base,'蜀陣營主線架構',plan));

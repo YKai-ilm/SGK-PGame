@@ -23,15 +23,18 @@ for(const edition of ['defense','swallow']){
   if(!s.includes('<base href="./">'))s=s.replace(/<head([^>]*)>/i,'<head$1><base href="./">');
   s=s.replace(/window\.GUIDE_PAGES=\[[^;]*?\];/,()=> 'window.GUIDE_PAGES='+JSON.stringify(pages)+';');
   const last=live.window.GuideEditions.swallow.last;
-  if(edition==='swallow'&&/^(4-[34]|5-[123]|6-[123]) /.test(last)){
+  const lastId=last.match(/^(\d+-\d+) /)?.[1];
+  if(edition==='swallow'&&lastId&&lastId!=='4-2'&&live.window.GuideChapterRows.some(row=>row[0]===lastId&&row[3]==='已實裝')){
    s=s.replace('正式遊戲主線維持 <strong>4-2 接應先鋒','正式遊戲主線至 <strong>'+last)
        .replace('以及 4-3 起另收錄的續篇。正式遊戲仍至 4-2 接應先鋒。','以及後續章節規劃。正式遊戲已至 '+last+'。')
        .replace(/正式遊戲(?:仍至|仍到)\s*4-2 接應先鋒/g,'正式遊戲已至 '+last)
-       .replace('續篇｜4-3 汜水交鋒到五丈原',(last.startsWith('6-3')?'4-3 至 6-3 已實裝｜第 7 章起為後續規劃':last.startsWith('6-2')?'4-3 至 6-2 已實裝｜6-3 起為後續規劃':last.startsWith('6-1')?'4-3 至 6-1 已實裝｜6-2 起為後續規劃':last.startsWith('5-3')?'4-3 至 5-3 已實裝｜第 6 章起為後續規劃':last.startsWith('5-2')?'4-3 至 5-2 已實裝｜5-3 起為後續規劃':last.startsWith('5-1')?'4-3 至 5-1 已實裝｜5-2 起為後續規劃':last.startsWith('4-4')?'4-3 至 4-4 已實裝｜第 5 章至五丈原為後續規劃':'4-3 汜水交鋒已實裝｜4-4 至五丈原為後續規劃'))
+       .replace('續篇｜4-3 汜水交鋒到五丈原',(Number(lastId.split('-')[0])>=7?'4-3 至 '+lastId+' 已實裝｜後續段落另列規劃':last.startsWith('6-3')?'4-3 至 6-3 已實裝｜第 7 章起為後續規劃':last.startsWith('6-2')?'4-3 至 6-2 已實裝｜6-3 起為後續規劃':last.startsWith('6-1')?'4-3 至 6-1 已實裝｜6-2 起為後續規劃':last.startsWith('5-3')?'4-3 至 5-3 已實裝｜第 6 章起為後續規劃':last.startsWith('5-2')?'4-3 至 5-2 已實裝｜5-3 起為後續規劃':last.startsWith('5-1')?'4-3 至 5-1 已實裝｜5-2 起為後續規劃':last.startsWith('4-4')?'4-3 至 4-4 已實裝｜第 5 章至五丈原為後續規劃':'4-3 汜水交鋒已實裝｜4-4 至五丈原為後續規劃'))
        .replace('正式遊戲目前在這裡收尾。從 4-3 汜水起是下方另外收錄的續篇與場景重測，','接應先鋒覆命後可向袁紹接 4-3 汜水交鋒；下方另保留續篇與場景重測，')
        .replaceAll('正式遊戲仍到 4-2；舊事件圖','正式遊戲已到 '+last.split(' ')[0]+'；舊事件圖')
        .replaceAll('正式主線仍到 4-2，這裡不寫入遊戲存檔','該章未接正式遊戲，這裡不寫入遊戲存檔')
        .replaceAll('只在攻略互動模擬，正式遊戲仍到 4-2。','本段只在攻略互動模擬，未接正式遊戲。');
+   const xiaopei=live.window.GuideChapterRows.find(row=>row[0]==='7-1'&&row[3]==='已實裝');
+   if(xiaopei)s=s.replaceAll('小沛借宿',xiaopei[1]);
   }
   if(name==='行旅手冊.html'&&!s.includes('guide-reading-order'))s=s.replace('<h2>場景與劇情</h2>','<h2>場景與劇情</h2><p class="guide-reading-order">主線攻略按章節閱讀流程與分支；主線規劃查看二十章安排與實裝狀態；場景圖鑑看原圖與事件位置，互動模擬用來試走對話。</p>');
   write(name,s);
@@ -45,7 +48,10 @@ for(const edition of ['defense','swallow']){
  const current=new Map(live.window.GuideChapterRows.filter(row=>/^\d/.test(row[0])).map(row=>[row[0],row[edition==='swallow'?3:2]]));
  for(const chapter of manifest.chapters){
   if(/手冊已收錄/.test(chapter.status)){chapter.guideStatus='手冊已收錄／可重測';chapter.status='規劃中／尚未接入正式遊戲';}
-  if(current.get(chapter.id)==='已實裝')chapter.status='已實裝';
+  if(current.get(chapter.id)==='已實裝'){
+   chapter.status='已實裝';
+   if(edition==='swallow'&&chapter.id==='7-1')chapter.name=live.window.GuideChapterRows.find(row=>row[0]===chapter.id)[1];
+  }
  }
  write('product-manifest.json',JSON.stringify(manifest,null,2));write('version.json',JSON.stringify({version,edition,pages}));
  console.log('Final handbook:',edition,pages.length,'pages',version);

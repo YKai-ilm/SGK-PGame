@@ -9,6 +9,9 @@ for(const name of ['pingyuan-town.webp','xiaopei-town.webp'])fs.copyFileSync(pat
 const read=n=>fs.readFileSync(path.join(target,n),'utf8'), write=(n,s)=>fs.writeFileSync(path.join(target,n),s);
 function replace(s,p,f){assert.match(s,p);return s.replace(p,f);}
 const scope={};scope.window=scope;vm.runInNewContext(read('吞食蜀線資料.js'),scope,{timeout:1000});
+vm.runInNewContext(fs.readFileSync(path.resolve(__dirname,'../攻略版本資料.js'),'utf8'),scope,{timeout:1000});
+const formalIds=new Set(scope.GuideChapterRows.filter(row=>row[3]==='已實裝').map(row=>row[0]));
+const xiaopeiLive=formalIds.has('7-1');
 const rounds={
 5:{name:'北地結援',home:'beiping',loc:'北平城與北平軍營分開；白狼坡連軍營。平原城與平原驛道分開。',
 nodes:{
@@ -69,8 +72,8 @@ const steps={
 '5-3':['北平交名冊後，從軍營自行選赴平原城。先抵城內，經城門走到獨立的平原驛道。','到驛道先聽公孫瓚交代安置，再向路旁的趙雲道別。他留在白馬軍，不加入編隊。','再問驛卒取得徐州難民線索；只讀公孫瓚對話不算收到軍報。','可以退回平原城，也不會被對話強制傳到徐州。','收到口信才完成本節。可從平原驛道再確認赴徐州；本節不發固定獎勵，也不新增大地圖捷徑。'],
 '6-1':['在平原驛道從驛卒接到口信後，自行確認赴徐州，先抵達原徐州內城；也可稍後再出發。','從內城步行到北門，先和書吏交談，再當面聽陶謙交代撤民。','完成陶謙的對話後向糜竺領撤民名冊。舊護糧劇情不必重打。','可回內城整備及重訪北門，原有城市服務照常，名冊不重複領取。','領冊後可由北門步行往泗水渡口接續 6-2。本段不開戰、不交印、也無固定獎勵。'],
 '6-2':['在徐州北門領冊後，從北門另行前往泗水渡口；先把撤民名冊交給船家。','在糧車旁找劉備安置百姓，再查明岔路軍情，自選迎戰曹仁、李典。','撤退或敗北回徐州北門，已交冊和安置進度保留，可回渡口重試。','勝後回到同一渡口，找船家點清末船；可以先回城，之後再來清點，不必重打。','點清末船才完成本節。只使用一般戰鬥結算，不另發章節獎；點清後可原路回城主府接續 6-3。'],
-'6-3':['船家清點末船後，從渡口回北門、走回徐州內城，進原城主府；只打贏而未清點，仍不能接交印。','先聽陶謙託付，再由劉備登記未返名單。兩個已在渡口團聚的孩子不列入名單。','完成登簿後請陶謙在府吏與糜竺見證下交印；最後向糜竺聽小沛來報，至此才完成本節。','每個階段皆可從原出口回內城再來，對話進度保留。接到來報後仍在徐州，不會自動跳城。','交印只記一次，不另發府印道具或固定獎；正式 7-1 小沛求宿尚未開放，可在手冊獨立試走。'],
-'7-1':['先進小沛城，再入館舍。館舍用共用客棧入口，離開必回小沛，不能跳到徐州。','呂布求宿與糜竺的徐州消息在館舍觸發，不讓事件畫面替代整座小沛。','與陳登問清下邳水門的留燈，才開下邳城外的水門入口。','可先退回小沛整備；跨城交通的正式鄰接另核，不把館舍出口寫成去下邳。','此段不判戰勝、不授呂布卡；水門戰、白門樓處置各有地點。'],
+'6-3':['船家清點末船後，從渡口回北門、走回徐州內城，進原城主府；只打贏而未清點，仍不能接交印。','先聽陶謙託付，再由劉備登記未返名單。兩個已在渡口團聚的孩子不列入名單。','完成登簿後請陶謙在府吏與糜竺見證下交印；最後向糜竺聽小沛來報，至此才完成本節。','每個階段皆可從原出口回內城再來，對話進度保留。接到來報後仍在徐州，不會自動跳城。','交印只記一次，不另發府印道具或固定獎。'+(xiaopeiLive?'聞報後可從徐州內城自行赴小沛。':'正式 7-1 小沛求宿尚未開放，可在手冊獨立試走。')+''],
+'7-1':xiaopeiLive?['徐州交印後，在城主府聽完糜竺的小沛來報。回徐州內城自行選赴小沛，先經驛路進城，再進館舍。','聽呂布說明求宿，可以暫緩再議，也可准他暫借館舍；不交城防，只登記一次。','准借後先問糜竺軍報，再問陳登水門留燈，才記下下邳交界的去向。','離館原路回小沛，驛路也可走回徐州。下邳交界只供確認去向，不進水門戰或下邳城內。','本段不發固定獎、不授呂布卡；7-2 水門戰及 7-3 白門樓處置仍為後續規劃。']:['先進小沛城，再入館舍。館舍用共用客棧入口，離開必回小沛，不能跳到徐州。','呂布求宿與糜竺的徐州消息在館舍觸發，不讓事件畫面替代整座小沛。','與陳登問清下邳水門的留燈，才開下邳城外的水門入口。','可先退回小沛整備；跨城交通的正式鄰接另核，不把館舍出口寫成去下邳。','此段不判戰勝、不授呂布卡；水門戰、白門樓處置各有地點。'],
 '7-2':['抵下邳城外，問明留燈後方可前往水門；外圍與城內分開。','在水門找陳登確認船與乾路，再迎高順、張遼。撤退保留可再次進場的條件。','勝後仍在水門，向陳登核對船、人、傷者；只看勝利畫面還不開後段。','沿原路回下邳城外，進下邳城，從城內再往白門樓。','守住撤離口不等於下邳易主，也不觸發呂布死亡或武將入列。'],
 '7-3':['水門清點後已能入下邳城，由城內前往白門樓。','見曹操、劉備議處置；呂布遭縛是章內敘事，不能由水門戰果代替。','另向糜竺確認徐州交接；記錄傷者與戶口後才完成本章。','離開白門樓回下邳城；白門樓不是商店或主官場所。','徐州暫由曹軍接手，沒有府印或永久卡獎勵。許都相關入口列下一章候選。']
 };
@@ -113,16 +116,16 @@ for(const n of [5,6,7]){
  const r=rounds[n], chapter=scope.SWALLOW_SHU_CHAPTERS.find(x=>x.chapter===n), sibling=links(n);
  let page=read(ch(n));page=replace(page,/<section id="stage-/ ,()=>ui(n)+'<section id="stage-');
  for(const s of chapter.stages){
-  const content=steps[s.id],formal=['5-1','5-2','5-3','6-1','6-2','6-3'].includes(s.id);assert.equal(content.length,5);
+  const content=steps[s.id],formal=formalIds.has(s.id);assert.equal(content.length,5);
   const header=['前置與抵達','現地問訊與操作','任務觸發與分支','返回與覆命','解鎖邊界'];
-  const facts=[['已有','保留 '+s.place+' 原候選的事件插圖與對白；「城鎮與任務轉點」已可測這一章的路線條件。'],['素材與接入狀態',n===6?'正式遊戲沿用徐州內城、獨立北門、泗水渡口與原城主府；第 6 章攻略仍可獨立試走。':n===5?'北平城、北平軍營、白狼坡、平原城與平原驛道皆已有可走的正式場景；手冊路線驗證依然獨立。':'小沛城圖已有候選，館舍沿用共用客棧；下邳城內與白門樓已補畫並接入攻略路線。水門任務外圍暫用既有城外水岸圖，沒有水閘構造，尚非水門專用底圖。本章正式機制尚未接入。'],['保留','正式遊戲仍到 4-2；舊事件圖與逐段重測保留，但不列作城鎮底圖或正式路線。']];
+  const facts=[['已有','保留 '+s.place+' 原候選的事件插圖與對白；「城鎮與任務轉點」已可測這一章的路線條件。'],['素材與接入狀態',n===6?'正式遊戲沿用徐州內城、獨立北門、泗水渡口與原城主府；第 6 章攻略仍可獨立試走。':n===5?'北平城、北平軍營、白狼坡、平原城與平原驛道皆已有可走的正式場景；手冊路線驗證依然獨立。':xiaopeiLive?'7-1 已接入正式遊戲，沿用小沛城圖及共用館舍；下邳交界圖只供查看方向。水門戰、下邳城內與白門樓仍是攻略規劃，不是 7-1 可進的地點。':'小沛城與館舍目前可在手冊試走，下邳城內與白門樓為攻略路線；本章正式機制尚未接入。'],['保留','正式遊戲目前到 '+scope.GuideEditions.swallow.last+'；事件圖和逐段重測保留，不拿來取代正式場景。']];
   articles+='<article data-chapter="'+s.id+'" hidden><p>'+a(plan+'#world-ch'+n,'‹ 主章節與副章節目錄')+'　'+a(ch(n)+'#world-route','開啟本章路線驗證')+'</p><h1>'+s.id+'．'+html(s.title)+'｜'+html(r.name)+'</h1><nav class="story-path" aria-label="本章副章節">'+sibling+'</nav><p class="story-provenance">'+(formal?'<strong>吞食蜀線 '+s.id+' 已實裝。</strong>以下為正式玩法；重測另行保存。':'<strong>續篇規劃・正式遊戲未開放。</strong>原事件插畫不代表已完成城鎮或關卡。')+'</p><h2>場所與人物</h2><p>'+html(s.id==='5-1'?'陳留 → 北平城內 → 北平城門 → 北平軍營。名冊由公孫瓚交付，斷車位置由軍吏說明。':r.loc+' 本段發生於'+s.place+'。')+'</p><p>'+html([...new Set([...s.intro,...s.outro].map(x=>x[0]))].join('、'))+'</p><h2>劇情順序</h2><ol>'+content.map((x,i)=>'<li><h3>'+header[i]+'</h3><p>'+html(x)+'</p></li>').join('')+'</ol><h2>分支與前置條件</h2><p>'+html(content[2]+' '+content[3])+'</p><h2>對話草案</h2><details><summary>展開原對白與戰後交接（劇透）</summary><ul>'+[...s.intro,...s.outro].map(x=>'<li>'+html(x.join('：'))+'</li>').join('')+'</ul></details><h2>獎勵與解鎖</h2><p>'+html(content[4])+(formal?' 手冊本身不讀寫正式存檔，也不發獎。':' 正式數值、獎勵與存檔未接；手冊本身不發獎。')+'</p><h2>與原有內容的對照</h2><div class="scroll"><table><tbody>'+facts.map(x=>'<tr><th scope="row">'+html(x[0])+'</th><td>'+html(x[1])+'</td></tr>').join('')+'</tbody></table></div><p>'+a(ch(n)+'#stage-'+s.id,'查看原事件圖與獨立重測')+'</p></article>';
   const re=new RegExp('(<section id="stage-'+s.id+'"><h2>[^<]+<\\/h2>)');
   page=replace(page,re,(_,p)=>p+'<p>'+a(d(s.id),(formal?'完整副章節解析（已實裝）':'完整副章節解析（續篇規劃）'))+'</p>');
  }
  write(ch(n),page);
  outline=replace(outline,new RegExp('(<tr data-design-chapter="'+n+'"><td>)([^<]+)(<\/td>)'),(_,open,title,close)=>open+a('#world-ch'+n,title)+close);
- outline=replace(outline,/<section><h2>已定案或持續規劃的支線/,()=>'<section id="world-ch'+n+'"><h2>第 '+n+' 章・'+html(r.name)+'</h2><p>'+html(r.loc)+'</p>'+chapterList(n)+(n===5?'<p>第 5 章 5-1 至 5-3 均已開放。</p>':n===6?'<p>第 6 章 6-1 至 6-3 均已開放；第 7 章仍可在攻略獨立試走。</p>':'<p>以下為續篇架構，正式遊戲尚未開放。</p>')+'</section><section><h2>已定案或持續規劃的支線');
+ outline=replace(outline,/<section><h2>已定案或持續規劃的支線/,()=>'<section id="world-ch'+n+'"><h2>第 '+n+' 章・'+html(r.name)+'</h2><p>'+html(r.loc)+'</p>'+chapterList(n)+(n===5?'<p>第 5 章 5-1 至 5-3 均已開放。</p>':n===6?'<p>第 6 章 6-1 至 6-3 均已開放。</p>':(xiaopeiLive?'<p>7-1 小沛求宿已開放；7-2 水門、7-3 白門樓仍是規劃。</p>':'<p>以下為續篇架構，正式遊戲尚未開放。</p>'))+'</section><section><h2>已定案或持續規劃的支線');
 }
 write(detail,replace(pages,/<p id="story-unknown"/,()=>articles+'<p id="story-unknown"'));write(plan,outline);
 console.log('Swallow handbook only: 9 structured details and 3 independent route candidates; state assertions passed.');
