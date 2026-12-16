@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-17",
+  "base": "f317448",
+  "scope": [
+    "6-3徐州交印攻略模擬",
+    "4-1..4-4同章導覽一致",
+    "第4章續篇與第5..7章逐列副章節簡介",
+    "二十章總表第5..7章連至副章節清單"
+  ],
+  "tests": [
+    "npm run build",
+    "test-seal-handover-browser.cjs",
+    "test-sishui-walkthrough-browser.cjs",
+    "test-handbook-reading-browser.cjs",
+    "test-guide-pages.cjs",
+    "test-handbook-architecture.cjs"
+  ],
+  "formalPlayableThrough": "4-2",
+  "gameBuildUnchanged": {
+    "defense": "851d99be2c9d",
+    "swallow": "eee878d2a978"
+  },
+  "originalImage": "共用室內場景/城主府大堂一-v2-側通道.png",
+  "browser": "Edge390×844觸控模擬，非手機真機",
+  "publication": "pending"
+}

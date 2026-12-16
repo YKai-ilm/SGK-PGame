@@ -40,7 +40,9 @@ actions:[
 ['ford','boat','list','船家：交付名冊、確認船次','已開始有序撤民，可以模擬迎戰曹軍先鋒。'],
 ['ford','win','boat','模擬守住撤民渡口','先鋒已退。還要在泗水確認最後一船。'],
 ['ford','count','win','船家：清點最後一船','撤民數已核對。走回徐州，由城內進原城主府。'],
-['palace','seal','count','陶謙：見證交印','交印已見證。救人和交印是兩件事，重訪不再交印。'],
+['palace','trust','count','陶謙：託付徐州','先聽託付，再核對未返者名冊。'],
+['palace','register','trust','劉備：登記未返者','已團聚的兩個孩子不列未返者；其他未返者另冊尋訪。'],
+['palace','seal','register','陶謙：見證交印','交印已見證。救人和交印是兩件事，重訪不再交印。'],
 ['palace','done','seal','糜竺：聽取小沛求宿軍報','收到小沛館舍事件線索，徐州原場景不撤換。']
 ]},
 7:{name:'徐州易主',home:'xiaopei',loc:'小沛為城，館舍是共用客棧事件；下邳城外水門為戰點，白門樓是處置現場，不是日常設施。',
@@ -67,7 +69,7 @@ const steps={
 '5-3':['北平交名冊後，先抵平原城，再走平原驛道。城鎮和驛道路點各自保留。','向公孫瓚交代安置；趙雲仍留白馬軍，不提前入列。','再問驛卒取得徐州難民線索；只讀公孫瓚對話不算收到軍報。','可以退回平原城，也不會被對話強制傳到徐州。','徐州北門接應是下一段；地圖道路與驛站的實際鄰接及費用尚待定，不以候選換區代替。'],
 '6-1':['收到平原驛道徐州線索，回原本的徐州城。城西、役所、城主府照舊。','去北門聽門吏與陶謙交代，先開城民退路，而非接管徐州。','向糜竺領名冊，確認船家在泗水接應；未領冊不出現渡路任務出口。','可先回徐州整備；北門、泗水不另造徐州城。','本段無戰鬥、無交印；後續才交名冊給船家。'],
 '6-2':['從徐州北門進泗水渡路，把撤民名冊交給船家，確認優先撤離者。','等撤離隊伍就位，再迎曹仁、李典先鋒。失敗後可回北門整備，不先結算。','勝後同一渡點向船家核對最後一船；只擊退敵軍不算撤民完成。','從渡路回北門、再入徐州，向城主府接回報；不換城圖、不瞬移。','不重複結算，不因戰鬥勝利自動拿府印。'],
-'6-3':['船家確認完成後，回原有徐州城主府；沒清點渡船，府內不出現交印。','與陶謙見證交印、在公簿記錄尚未返城者；不把先前引薦書當府印。','再向糜竺聽小沛來報。只交印，尚未完成對下一章的交接。','可離府回徐州城，城內日常場景保留；赴小沛須另走交通。','重入府不再辦一次交印；數值獎勵未定，手冊不發。'],
+'6-3':['船家確認完成後，回原有徐州城主府；沒清點渡船，府內不出現交印。','先聽陶謙託付，再由劉備登記尚未返城者，最後才見證交印。船家已確認團聚的兩個孩子不列未返名單；不把引薦書當府印。','再向糜竺聽小沛來報。只交印，尚未完成對下一章的交接。','可離府回徐州城，城內日常場景保留；赴小沛須另走交通。','重入府不再辦一次交印；數值獎勵未定，手冊不發。'],
 '7-1':['先進小沛城，再入館舍。館舍用共用客棧入口，離開必回小沛，不能跳到徐州。','呂布求宿與糜竺的徐州消息在館舍觸發，不讓事件畫面替代整座小沛。','與陳登問清下邳水門的留燈，才開下邳城外的水門入口。','可先退回小沛整備；跨城交通的正式鄰接另核，不把館舍出口寫成去下邳。','此段不判戰勝、不授呂布卡；水門戰、白門樓處置各有地點。'],
 '7-2':['抵下邳城外，問明留燈後方可前往水門；外圍與城內分開。','在水門找陳登確認船與乾路，再迎高順、張遼。撤退保留可再次進場的條件。','勝後仍在水門，向陳登核對船、人、傷者；只看勝利畫面還不開後段。','沿原路回下邳城外，進下邳城，從城內再往白門樓。','守住撤離口不等於下邳易主，也不觸發呂布死亡或武將入列。'],
 '7-3':['水門清點後已能入下邳城，由城內前往白門樓。','見曹操、劉備議處置；呂布遭縛是章內敘事，不能由水門戰果代替。','另向糜竺確認徐州交接；記錄傷者與戶口後才完成本章。','離開白門樓回下邳城；白門樓不是商店或主官場所。','徐州暫由曹軍接手，沒有府印或永久卡獎勵。許都相關入口列下一章候選。']
@@ -89,10 +91,12 @@ function selfTest(){
  const act=(n,s,k)=>assert.ok(perform(n,s,'act',k),k);
  let s=newState(5);assert.equal(perform(5,s,'route','wolf'),'');assert.ok(perform(5,s,'rooms'));assert.ok(perform(5,s,'return'));assert.equal(s.place,'beiping');
  move(5,s,'camp');assert.equal(perform(5,s,'route','wolf'),'');act(5,s,'letter');assert.equal(perform(5,s,'route','wolf'),'');act(5,s,'march');move(5,s,'wolf');act(5,s,'scout');assert.ok(perform(5,s,'retry'));assert.ok(!s.flags.has('win'));act(5,s,'win');assert.equal(perform(5,s,'act','roster'),'');act(5,s,'count');move(5,s,'camp');act(5,s,'roster');move(5,s,'beiping');move(5,s,'north');move(5,s,'pingyuan');move(5,s,'pingroad');act(5,s,'farewell');act(5,s,'done');assert.equal(perform(5,s,'act','done'),'');
- s=newState(6);move(6,s,'palace');assert.equal(perform(6,s,'act','seal'),'');move(6,s,'xuzhou');move(6,s,'gate');act(6,s,'alarm');act(6,s,'list');move(6,s,'ford');act(6,s,'boat');act(6,s,'win');act(6,s,'count');move(6,s,'gate');move(6,s,'xuzhou');move(6,s,'palace');act(6,s,'seal');act(6,s,'done');assert.equal(perform(6,s,'act','seal'),'');
+ s=newState(6);move(6,s,'palace');assert.equal(perform(6,s,'act','seal'),'');move(6,s,'xuzhou');move(6,s,'gate');act(6,s,'alarm');act(6,s,'list');move(6,s,'ford');act(6,s,'boat');act(6,s,'win');act(6,s,'count');move(6,s,'gate');move(6,s,'xuzhou');move(6,s,'palace');assert.equal(perform(6,s,'act','seal'),'');act(6,s,'trust');assert.equal(perform(6,s,'act','seal'),'');act(6,s,'register');act(6,s,'seal');act(6,s,'done');assert.equal(perform(6,s,'act','seal'),'');
  s=newState(7);move(7,s,'east');move(7,s,'outskirts');assert.equal(perform(7,s,'route','water'),'');assert.equal(perform(7,s,'route','xiapi'),'');move(7,s,'east');move(7,s,'xiaopei');move(7,s,'inn');act(7,s,'lodging');act(7,s,'lantern');move(7,s,'xiaopei');move(7,s,'east');move(7,s,'outskirts');move(7,s,'water');act(7,s,'plan');act(7,s,'win');assert.equal(perform(7,s,'route','tower'),'');act(7,s,'count');move(7,s,'outskirts');move(7,s,'xiapi');assert.ok(perform(7,s,'rooms'));assert.ok(perform(7,s,'return'));assert.equal(s.place,'xiapi');move(7,s,'tower');act(7,s,'hearing');act(7,s,'done');move(7,s,'xiapi');assert.ok(s.flags.has('done'));
 }
 selfTest();
+const chapterSummaries={"5-1":"抵北平城後入軍營領名冊、問清路線，再前往白狼坡接應邊民。","5-2":"與趙雲確認護送隊伍，擊退追兵後清點末車，再回北平軍營覆命。","5-3":"回平原安置百姓，與公孫瓚、趙雲話別，從驛卒得知徐州的難民消息。","6-1":"從徐州內城到北門問訊，聽陶謙交代、向糜竺領冊，安排泗水撤民。","6-2":"把名冊交給船家、安置百姓並擊退先鋒；清點最後一船後原路回城。","6-3":"回城主府聽陶謙託付，由劉備登記未返者，再見證交印、聽取小沛來報。","7-1":"在小沛館舍聽呂布求宿與徐州消息，再向陳登詢問下邳水門的留燈。","7-2":"在下邳水門確認撤離路線、迎戰追兵；戰後清點船與傷者，再返回城內。","7-3":"從下邳城到白門樓見證處置，再找糜竺確認徐州交接，留下許都後續線索。"};
+const chapterList=n=>'<ul class="story-cardlist">'+scope.SWALLOW_SHU_CHAPTERS.find(x=>x.chapter===n).stages.map(s=>'<li><strong>'+a(d(s.id),s.id+' '+s.title)+'</strong><br>'+html(chapterSummaries[s.id])+'</li>').join('')+'</ul>';
 const links=n=>scope.SWALLOW_SHU_CHAPTERS.find(x=>x.chapter===n).stages.map(s=>a(d(s.id),s.id+' '+s.title)).join('　');
 function ui(n){
  const css='<style>.shu-route{padding:1rem;border:1px solid #a7ac94;background:#fbfaf1;border-radius:10px}.shu-route .choices{display:flex;gap:.6rem;flex-wrap:wrap}.shu-route button{font:inherit;color:#23483d;background:#f0efdf;padding:.6rem .75rem;min-height:44px;border:1px solid #788c75;border-radius:5px;cursor:pointer}.shu-route button:focus-visible{outline:3px solid #245f66}.shu-route .task{background:#dde9e0}.shu-route img{width:100%;max-width:350px;height:auto;display:block;border-radius:6px}.shu-route img[hidden]{display:none}.shu-route [role=status]{min-height:1.3em}</style>';
@@ -111,13 +115,14 @@ for(const n of [5,6,7]){
  for(const s of chapter.stages){
   const content=steps[s.id];assert.equal(content.length,5);
   const header=['前置與抵達','現地問訊與操作','任務觸發與分支','返回與覆命','解鎖邊界'];
-  const facts=[['已有','保留 '+s.place+' 原候選的事件插圖與對白；「城鎮與任務轉點」已可測這一章的路線條件。'],['需補',n===6?'徐州北門與泗水渡路仍需獨立場景，原城主府沿用；正式戰鬥、任務與存檔尚未接入。':n===5?'北平城／營、白狼坡和平原驛道需各自場景，平原城圖已有候選；本章正式機制尚未接入。':'小沛城圖已有候選；下邳城、水門和白門樓各要獨立場景或事件層，本章正式機制尚未接入。'],['保留','正式遊戲仍到 4-2；舊事件圖與逐段重測保留，但不列作城鎮底圖或正式路線。']];
+  const facts=[['已有','保留 '+s.place+' 原候選的事件插圖與對白；「城鎮與任務轉點」已可測這一章的路線條件。'],['需補',n===6?'徐州北門與泗水渡口已在攻略連續試走使用獨立底圖，6-3沿用城主府一；正式戰鬥、任務與存檔尚未接入。':n===5?'北平城／營、白狼坡和平原驛道需各自場景，平原城圖已有候選；本章正式機制尚未接入。':'小沛城圖已有候選；下邳城、水門和白門樓各要獨立場景或事件層，本章正式機制尚未接入。'],['保留','正式遊戲仍到 4-2；舊事件圖與逐段重測保留，但不列作城鎮底圖或正式路線。']];
   articles+='<article data-chapter="'+s.id+'" hidden><p>'+a(plan+'#world-ch'+n,'‹ 主章節與副章節目錄')+'　'+a(ch(n)+'#world-route','開啟本章路線驗證')+'</p><h1>'+s.id+'．'+html(s.title)+'｜'+html(r.name)+'</h1><nav class="story-path" aria-label="本章副章節">'+sibling+'</nav><p class="story-provenance"><strong>續篇規劃・正式遊戲未開放。</strong>原場景圖是章內事件插畫，不代表已完成城鎮或關卡。</p><h2>場所與人物</h2><p>'+html(r.loc+' 本段發生於'+s.place+'。')+'</p><p>'+html([...new Set([...s.intro,...s.outro].map(x=>x[0]))].join('、'))+'</p><h2>劇情順序</h2><ol>'+content.map((x,i)=>'<li><h3>'+header[i]+'</h3><p>'+html(x)+'</p></li>').join('')+'</ol><h2>分支與前置條件</h2><p>'+html(content[2]+' '+content[3])+'</p><h2>對話草案</h2><details><summary>展開原對白與戰後交接（劇透）</summary><ul>'+[...s.intro,...s.outro].map(x=>'<li>'+html(x.join('：'))+'</li>').join('')+'</ul></details><h2>獎勵與解鎖</h2><p>'+html(content[4])+' 正式數值、獎勵與存檔未接；手冊本身不發獎。</p><h2>與原有內容的對照</h2><div class="scroll"><table><tbody>'+facts.map(x=>'<tr><th scope="row">'+html(x[0])+'</th><td>'+html(x[1])+'</td></tr>').join('')+'</tbody></table></div><p>'+a(ch(n)+'#stage-'+s.id,'查看原事件圖與獨立重測')+'</p></article>';
   const re=new RegExp('(<section id="stage-'+s.id+'"><h2>[^<]+<\\/h2>)');
   page=replace(page,re,(_,p)=>p+'<p>'+a(d(s.id),'完整副章節解析（續篇規劃）')+'</p>');
  }
  write(ch(n),page);
- outline=replace(outline,/<section><h2>已定案或持續規劃的支線/,()=>'<section id="world-ch'+n+'"><h2>第 '+n+' 章・'+html(r.name)+'</h2><p>'+html(r.loc)+'</p><p class="story-path">'+sibling+'</p><p>以下為續篇架構，正式遊戲尚未開放。</p></section><section><h2>已定案或持續規劃的支線');
+ outline=replace(outline,new RegExp('(<tr data-design-chapter="'+n+'"><td>)([^<]+)(<\/td>)'),(_,open,title,close)=>open+a('#world-ch'+n,title)+close);
+ outline=replace(outline,/<section><h2>已定案或持續規劃的支線/,()=>'<section id="world-ch'+n+'"><h2>第 '+n+' 章・'+html(r.name)+'</h2><p>'+html(r.loc)+'</p>'+chapterList(n)+'<p>以下為續篇架構，正式遊戲尚未開放。</p></section><section><h2>已定案或持續規劃的支線');
 }
 write(detail,replace(pages,/<p id="story-unknown"/,()=>articles+'<p id="story-unknown"'));write(plan,outline);
 console.log('Swallow handbook only: 9 structured details and 3 independent route candidates; state assertions passed.');

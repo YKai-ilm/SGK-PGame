@@ -3,13 +3,20 @@
   "updatedAt": "2026-12-17",
   "timezone": "Asia/Taipei",
   "repository": "https://github.com/YKai-ilm/SGK-PGame",
-  "verifiedRemoteMain": "8cbb759",
+  "verifiedRemoteMain": "f317448",
   "formalPlayableThrough": {
     "defense": "4-2",
     "swallow": "4-2"
   },
   "coordination": {
-    "activeImplementation": [],
+    "activeImplementation": [
+      {
+        "owner": "原 Work",
+        "scope": "6-3徐州交印攻略互動模擬與詳解；正式主線不變；修正4-1..4-4導覽、4至7章逐列副章節簡介",
+        "baseCommit": "f317448",
+        "status": "測試通過，發布中"
+      }
+    ],
     "messageDelivery": "原 Work 收得到阿冬交接；原 Work 發回來源聊天時工具回報 thread not found。此共用表作為不依賴私訊的交接入口。",
     "requestedFromAdong": [
       "如有其他未提交修改，在本表登記分支、檔案及範圍"
@@ -203,24 +210,26 @@
     },
     {
       "id": "story-6-3-seal-handover",
-      "owner": "待依使用者指示安排",
-      "status": "規劃未製作",
+      "owner": "原 Work",
+      "status": "已驗待發布／僅攻略模擬",
       "commit": null,
       "scope": "6-3徐州交印，阿冬只核對原圖，未寫程式；現有攻略候選不代表此段已實裝。",
       "files": [
+        "scripts/sishui-walkthrough/泗水撤民互動模擬.html",
+        "scripts/apply-handbook-sishui.cjs",
+        "scripts/apply-handbook-world-journey.cjs",
+        "scripts/test-seal-handover-browser.cjs",
         "共用室內場景/城主府大堂一-v2-側通道.png"
       ],
-      "verification": "原 Work已確認原PNG在Git；發布時對應同名WebP。",
+      "verification": "原Work Edge390×844：可先探府、勝未清點不開託付/交印、未登簿不能交印、每階段出府可接續、舊按鈕重點不重複交印、回訪不重領、不跳小沛、重置與正式存檔隔離皆通過。原城主府一底圖沿用。",
       "requirements": [
         "徐州內城進既有城主府一，可先探路，不能用撤民插畫代替大堂",
         "船家清點後：陶謙託付→劉備登記未返者→見證交印→糜竺報小沛呂布求宿",
         "已團聚孩子不列未返者，不自動跳小沛或決定收留，回訪不重領",
         "驗勝未清點不能交印、未登簿不能交印、中途出府可接續、交印只一次"
       ],
-      "missing": [
-        "後續實作授權與接手安排"
-      ],
-      "next": "依阿凱後續指示製作；攻略沿4-2副章節版式，閱讀與重測分開。"
+      "missing": [],
+      "next": "發布並點驗6-3入口；小沛後續另依指示，正式主線維持4-2。"
     }
   ]
 }

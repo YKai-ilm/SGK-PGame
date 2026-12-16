@@ -8,10 +8,13 @@ const boot=read('行旅手冊.html').match(/<script>window\.GUIDE_EDITION[\s\S]*
 page=page.replace('<head>','<head><base href="./">'+(boot||'<script>window.GUIDE_EDITION="swallow";window.GUIDE_VERSION="";window.GUIDE_PAGES=[];</script>'));
 write('泗水撤民互動模擬.html',page);
 write('場景測試設定.js',read('場景測試設定.js')+'\nSceneTestScenes["shu-6-2"]={name:"泗水撤民・連續試走",group:"徐州救難",engine:"standalone",standalone:true,url:"泗水撤民互動模擬.html?start=6-2"};\n');
+write('場景測試設定.js',read('場景測試設定.js')+'\nSceneTestScenes["shu-6-3"]={name:"徐州交印・連續試走",group:"徐州救難",engine:"standalone",standalone:true,url:"泗水撤民互動模擬.html?start=6-3"};\n');
 let runtime=read('場景重測.js');assert(runtime.includes("if(!routes[id])throw Error('未知的測試場景');"));
 runtime=runtime.replace("if(!routes[id])throw Error('未知的測試場景');","if(!routes[id])throw Error('未知的測試場景');\n  if(routes[id].standalone){window.top.location.href=routes[id].url;return;}");write('場景重測.js',runtime);
-const card='<section class="stage" id="sishui-walkthrough"><h2>泗水撤民連續試走</h2><p>攻略互動模擬，尚未接入正式遊戲。從北門領冊、渡口交冊、安置百姓，到模擬迎敵及船家清點；撤退可重試，勝後回城也能補清點。正式主線仍到 4-2，這裡不寫入遊戲存檔、不接續 6-3。</p><p><a href="泗水撤民互動模擬.html?start=6-2">從 6-1 前置進入泗水試走</a> · <a href="泗水撤民互動模擬.html">從第 5 章完整試走</a></p></section>';
+const card='<section class="stage" id="sishui-walkthrough"><h2>泗水撤民與徐州交印連續試走</h2><p>攻略互動模擬，尚未接入正式遊戲。從北門領冊、渡口交冊、安置百姓，到模擬迎敵及船家清點；撤退可重試，勝後回城也能補清點。正式主線仍到 4-2，這裡不寫入遊戲存檔、可接續 6-3：陶謙託付、劉備登簿、見證交印、糜竺來報。</p><p><a href="泗水撤民互動模擬.html?start=6-2">從 6-1 前置進入泗水試走</a> · <a href="泗水撤民互動模擬.html">從第 5 章完整試走</a> · <a href="泗水撤民互動模擬.html?start=6-3">從清點後試走 6-3 交印</a></p></section>';
 for(const name of ['場景重測.html','蜀線第6章攻略.html'])write(name,read(name).replace('</main>',card+'</main>'));
-write('副章節劇情.html',read('副章節劇情.html').replace('</body>', '<script>if(new URLSearchParams(location.search).get("id")==="6-2")document.querySelector("main").insertAdjacentHTML("beforeend",'+JSON.stringify(card)+');</script></body>'));
+write('副章節劇情.html',read('副章節劇情.html').replace('</body>', '<script>if(["6-2","6-3"].includes(new URLSearchParams(location.search).get("id")))document.querySelector("main").insertAdjacentHTML("beforeend",'+JSON.stringify(card)+');</script></body>'));
 write('劇情場景圖鑑資料.js',read('劇情場景圖鑑資料.js')+'\nStorySceneGuide.places.push('+JSON.stringify({id:'sishui-walkthrough',name:'泗水渡口',group:'徐州救難',image:'sishui-walkthrough/sishui.webp',status:'規劃／攻略互動模擬',desc:'阿冬 12/16 獨立繪製的渡口場景；原始 PNG 保留，正式遊戲未接入。',npc:'船家、劉備、曹軍先鋒',guide:'北門領冊後交給船家，再安置百姓、模擬迎敵、清點最後一船。',preview:'泗水撤民互動模擬.html?start=6-2'})+');\n');
 console.log('Integrated guide-only Sishui walkthrough; formal game unchanged');
+
+write("劇情場景圖鑑資料.js",read("劇情場景圖鑑資料.js")+"\nStorySceneGuide.places.push("+JSON.stringify({id:"xuzhou-seal-simulation",name:"徐州城主府・交印",group:"徐州救難",image:"共用室內場景/城主府大堂一-v2-側通道.webp",status:"規劃／攻略互動模擬",desc:"沿用城主府一原圖；非新增正式主線。",npc:"陶謙、劉備、糜竺",guide:"先完成泗水清點，再託付、登簿、交印、聽取小沛消息。可中途出府返回。",preview:"泗水撤民互動模擬.html?start=6-3"})+");\n");

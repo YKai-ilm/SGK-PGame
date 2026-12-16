@@ -43,10 +43,10 @@ const art=entries.map(x=>{
  return '<article data-chapter="'+x.id+'" hidden><p>'+a(plan+'#dong','‹ 主章節與副章節目錄')+'　'+a(chapter+'#stage-'+x.id,'查看原事件圖與重測')+'</p><h1>'+x.id+'．'+h(x.title)+'｜討董會盟</h1><nav aria-label="本章副章節" class="story-path">'+sibling+'</nav><p class="story-provenance"><strong>續篇規劃・正式遊戲未開放。</strong>以下是參照原 Work 的流程設計，與現有手冊重測可操作的範圍不同。</p><h2>場所與人物</h2><p>'+h(x.loc)+'</p><p>'+h(x.cast)+'</p><h2>劇情順序</h2><ol>'+x.steps.map(([k,v])=>'<li><h3>'+h(k)+'</h3><p>'+h(v)+'</p></li>').join('')+'</ol><h2>分支與前置條件</h2><p>'+h(x.branches)+'</p><h2>對話草案</h2><p>保留目前手冊的章內對話草案；下列不是正式台詞。</p><details><summary>展開對白與戰後交接（劇透）</summary><ul>'+[...s.intro,...Object.values(s.partyDialogue||{}).flat(),...s.outro].map(([name,line])=>'<li>'+h(name+'：'+line)+'</li>').join('')+'</ul></details><h2>獎勵與解鎖</h2><p>'+h(x.rewards)+'</p><h2>與原有內容的對照</h2><div class="scroll"><table><tbody>'+x.facts.map(([k,v])=>'<tr><th scope="row">'+h(k)+'</th><td>'+h(v)+'</td></tr>').join('')+'</tbody></table></div><p>'+a(chapter+'#route-'+x.id,'查看關前場景候選')+'　'+a(chapter+'#stage-'+x.id,'查看事件圖與獨立重測')+'</p></article>';
 }).join('');
 let s=read(detail);
-s=replace(s,/(<article data-chapter="4-2" hidden>[\s\S]*?<nav[^>]*>)([\s\S]*?)(<\/nav>)/,(_,x,y,z)=>x+y+links+z);
+s=replace(s,/(<article data-chapter="4-[12]" hidden>[\s\S]*?<nav[^>]*>)([\s\S]*?)(<\/nav>)/g,(_,x,y,z)=>x+sibling+z);
 s=replace(s,/<p id="story-unknown"/,()=>art+'<p id="story-unknown"');write(detail,s);
 s=read(chapter);
 for(const x of entries)s=replace(s,new RegExp('(<(?:article|section)[^>]*id="stage-'+x.id+'"[^>]*>[\\s\\S]*?<h2[^>]*>[^<]+<\\/h2>)'),(_,heading)=>heading+'<p>'+a(d(x.id),'查看 '+x.id+' 完整副章節解析（續篇規劃）')+'</p>');
 write(chapter,s);
-s=read(plan);s=replace(s,/(<section id="dong">[\s\S]*?)(<\/section>)/,(_,x,y)=>x+'<h3>同章續篇規劃（正式未開放）</h3><p class="story-path">'+links+'</p>'+y);write(plan,s);
+s=read(plan);s=replace(s,/(<section id="dong">[\s\S]*?<ul class="story-cardlist">[\s\S]*?)(<\/ul>)/,(_,x,y)=>x+entries.map(e=>'<li><strong>'+a(d(e.id),e.id+' '+e.title)+'</strong><br>'+h(e.id==='4-3'?'接應覆命後領汜水軍令，到關前確認軍情、戰後清點，再回營接虎牢軍報。':'從聯軍營地往虎牢關前，確認軍情後迎戰；戰後回營覆命，接續北地邀約。')+'（續篇規劃，正式遊戲未開放。）</li>').join('')+y);write(plan,s);
 console.log('4-3 and 4-4 structured handbook details; only three Swallow guide pages.');
