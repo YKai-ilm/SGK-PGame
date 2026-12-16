@@ -3,24 +3,28 @@
   "updatedAt": "2026-12-17",
   "timezone": "Asia/Taipei",
   "repository": "https://github.com/YKai-ilm/SGK-PGame",
-  "verifiedRemoteMain": "744c7b6",
+  "verifiedRemoteMain": "8cbb759",
   "formalPlayableThrough": {
     "defense": "4-2",
     "swallow": "4-2"
   },
   "coordination": {
-    "activeImplementation": [
-      {
-        "owner": "原 Work",
-        "scope": "大地圖效能候選整合測試及6-2攻略互動模擬接入",
-        "baseCommit": "744c7b6",
-        "status": "驗證通過，準備發布；正式主線仍4-2"
-      }
-    ],
+    "activeImplementation": [],
     "messageDelivery": "原 Work 收得到阿冬交接；原 Work 發回來源聊天時工具回報 thread not found。此共用表作為不依賴私訊的交接入口。",
     "requestedFromAdong": [
       "如有其他未提交修改，在本表登記分支、檔案及範圍"
-    ]
+    ],
+    "lastCompleted": {
+      "owner": "原 Work",
+      "commit": "8cbb759",
+      "scope": "阿冬大地圖效能候選正式發布；6-2攻略互動模擬、場景圖鑑及詳解入口接入",
+      "deployment": "https://a5d15e95.sgk-pgame.pages.dev",
+      "verifiedLive": true,
+      "guideVersions": {
+        "defense": "6647a4a896e8aca0",
+        "swallow": "7e9ef8880902936b"
+      }
+    }
   },
   "items": [
     {
@@ -78,9 +82,9 @@
     {
       "id": "offline-6-2-walkthrough",
       "owner": "原 Work（沿用阿冬交付）",
-      "status": "已整合驗證，待發布攻略",
+      "status": "已發布攻略互動模擬／正式遊戲未接入",
       "scope": "北平、白狼坡、平原驛道到6-1徐州北門、6-2泗水渡口的累積離線試走。不同於Git已存在的簡化章節候選路線。",
-      "commit": null,
+      "commit": "8cbb759",
       "files": [
         "scripts/sishui-walkthrough/泗水撤民互動模擬.html",
         "scripts/sishui-walkthrough/assets",
@@ -88,7 +92,7 @@
         "scripts/apply-handbook-sishui.cjs",
         "scripts/test-sishui-walkthrough-browser.cjs"
       ],
-      "verification": "原Work Edge 390×844觸控：第5章到6-2完整試走、前置鎖定、撤退重試、勝後回城補清點、不重複清點、8張1024×1536圖片解碼、無橫向溢出、正式存檔不變均通過。只發布攻略模擬，不接正式主線或6-3。",
+      "verification": "原Work Edge 390×844觸控：第5章到6-2完整試走、前置鎖定、撤退重試、勝後回城補清點、不重複清點、8張1024×1536圖片解碼、無橫向溢出、正式存檔不變均通過。只發布攻略模擬，不接正式主線或6-3。 2026-12-17 Cloudflare發布成功；正式站手機尺寸完整試走通過。",
       "attachments": [
         {
           "name": "泗水渡口-v1.png",
@@ -110,26 +114,27 @@
         }
       ],
       "missing": [],
-      "next": "發布後點驗攻略入口；6-3另依使用者後續指示處理。",
+      "next": "6-3另依阿凱後續指示，不自動接正式遊戲；原始PNG和交付HTML仍保留。",
       "localReceiptPath": "C:/Users/user/sgk-handoff-20261217",
       "source": "阿冬於2026-12-16製作1024×1536泗水渡口獨立場景PNG，參考前版徐州北門畫風，並非撤民事件插畫。HTML含離線試走WebP副本；整合時保留原PNG。",
       "reportedVerification": "阿冬回報Chrome 390×844觸控離線實點：八圖解碼；領冊交船家才可安置；撤退回北門不結算、可重試；勝後停渡口，可先回城再補清點，不必重打；回訪不重領、未接6-3、無網路請求或存檔寫入。非正式遊戲。",
-      "originalPreservation": ".handoff-originals/泗水渡口-v1.png（Git忽略，原始SHA-256相符）；交付原件仍在C:/Users/user/sgk-handoff-20261217"
+      "originalPreservation": ".handoff-originals/泗水渡口-v1.png（Git忽略，原始SHA-256相符）；交付原件仍在C:/Users/user/sgk-handoff-20261217",
+      "deployment": "https://a5d15e95.sgk-pgame.pages.dev"
     },
     {
       "id": "world-map-performance-candidate",
       "owner": "原 Work（沿用阿冬補丁）",
-      "status": "已整合驗證，待發布",
+      "status": "已發布",
       "baseCommit": "91c7b51",
-      "commit": null,
+      "commit": "8cbb759",
       "scope": "只整合兩支地圖程式：狀態快照、鄰接表及每幀合併繪製。保留進城條件、遇敵與存檔。",
       "files": [
         "三國大地圖預覽.js",
         "variants/five-v-five/吞食大地圖.js"
       ],
-      "verification": "原Work最新基準Edge 390×844：首次407→131ms、重開308→76ms、拖曳513→185ms、雙指839→165ms；拖曳及縮放讀檔68297/136594→0/0，80個地點保留。長社→宛城抵達、舊書持有下煙遁入洞、走防進城條件和長社/宛城切換通過。兩版舊礦道拾取保持場景/捲動且不重發。非iPhone真機。",
+      "verification": "原Work最新基準Edge 390×844：首次407→131ms、重開308→76ms、拖曳513→185ms、雙指839→165ms；拖曳及縮放讀檔68297/136594→0/0，80個地點保留。長社→宛城抵達、舊書持有下煙遁入洞、走防進城條件和長社/宛城切換通過。兩版舊礦道拾取保持場景/捲動且不重發。非iPhone真機。 2026-12-17 Cloudflare發布成功；正式站手機尺寸完整試走通過。",
       "missing": [],
-      "next": "發布後核對Cloudflare部署與線上地圖程式。",
+      "next": "已完成，後續效能回報以此版為基準；尚未做iPhone真機測量。",
       "comparisonBaseCommit": "938e27b",
       "localReceiptPath": "C:/Users/user/sgk-world-map-20261216",
       "attachments": [
@@ -193,7 +198,8 @@
         }
       },
       "integrationBaseCommit": "744c7b6",
-      "historicalEvidenceLimit": "阿冬12/16毫秒數原始輸出缺件；本次已重新測量，未把舊手記當新測試證據。"
+      "historicalEvidenceLimit": "阿冬12/16毫秒數原始輸出缺件；本次已重新測量，未把舊手記當新測試證據。",
+      "deployment": "https://a5d15e95.sgk-pgame.pages.dev"
     },
     {
       "id": "story-6-3-seal-handover",

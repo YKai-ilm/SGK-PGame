@@ -39,12 +39,30 @@
     "test-guide-pages.cjs",
     "test-handbook-architecture.cjs",
     "test-five-v-five-travel.cjs",
-    "npm run build"
+    "npm run build",
+    "test-product-guides-browser.cjs",
+    "npm run release",
+    "正式站泗水完整試走"
   ],
   "testFixtureCorrections": [
     "舊地圖交付測試未提供煙遁，礦洞按現行規則必遇敵；補caveWard測試入洞，未改遊戲規則",
     "走防舊測試未含城池解鎖/錢包/遊戲外層條件，改採符合現行規則的獨立測試"
   ],
   "formalPlayableThrough": "4-2",
-  "publication": "pending"
+  "publication": {
+    "commit": "8cbb759",
+    "status": "Cloudflare success",
+    "url": "https://a5d15e95.sgk-pgame.pages.dev",
+    "production": "https://sgk-pgame.pages.dev",
+    "liveChecks": [
+      "正式站6-2入口、前置、撤退重試、勝後回城補清點、8圖解碼、存檔隔離皆通過",
+      "正式與固定部署網址的兩版手冊版本一致",
+      "兩支大地圖程式、走防首頁、泗水模擬頁與本機成品正規化換行及版本標記後內容一致"
+    ],
+    "versions": {
+      "defense": "6647a4a896e8aca0",
+      "swallow": "7e9ef8880902936b"
+    }
+  },
+  "buildNote": "手冊覆加流程須在完整build之後執行；直接對已覆加dist重跑build-handbooks會報already patched。本次release由完整build產生成品並通過檢查。兩環境版本hash不同，已比對固定部署與正式站版本及關鍵頁實際內容。"
 }

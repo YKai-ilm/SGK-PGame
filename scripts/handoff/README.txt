@@ -36,3 +36,11 @@ verification：驗證結果並註明本人實測或對方回報；missing：缺�
 交接記錄的更新不等於授權實作新劇情。實作範圍仍依阿凱指示。
 
 2026-12-17 泗水第二套交付限制：原圖與離線HTML僅在辦公室獨立交接資料夾保存，不公開上傳到Git分支；本表只記檔名、大小、SHA-256及收件位置，不登錄私人下載網址。不得因收件自動套版、發布或重畫。
+
+2026-12-17 本次整合完成
+- 遊戲及攻略提交：8cbb759，部署 https://a5d15e95.sgk-pgame.pages.dev
+- 大地圖效能已上線；6-2只在吞食攻略互動模擬，不推進正式主線（仍4-2）。
+- 入口：https://sgk-pgame.pages.dev/swallow/guide/泗水撤民互動模擬?start=6-2
+- 共用源碼與8張展示圖：scripts/sishui-walkthrough/；來源與SHA-256見來源.json。
+- 原PNG保留於辦公室 .handoff-originals/泗水渡口-v1.png；交付原件仍在 C:/Users/user/sgk-handoff-20261217，未公開原始附件。
+- 測試及正式站點驗詳見驗證-20261217.json；6-3尚待指示，沒有缺少6-2檔案。
