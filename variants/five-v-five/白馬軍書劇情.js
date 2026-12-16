@@ -10,7 +10,7 @@ window.WhiteHorseUI=(()=>{
  const index=(p=progress())=>phases.indexOf(p.phase);
  const eligible=()=>window.SWALLOW_CAMPAIGN===true&&!window.SceneTest?.active()&&window.DongFinaleUI?.northernInvitationReady()===true;
  const ownsScene=name=>eligible()&&index()>=0&&[town,gate,camp,office,inn].includes(name);
- const shouldResume=()=>{const name=JSON.parse(localStorage.getItem(cityKey)||'{}').scene;return ownsScene(name)||!!window.WhiteWolfUI?.ownsScene(name);};
+ const shouldResume=()=>{const name=JSON.parse(localStorage.getItem(cityKey)||'{}').scene;return ownsScene(name)||!!window.WhiteWolfUI?.ownsScene(name)||!!window.PingyuanUI?.ownsScene(name);};
  const point=(name,x,y,act)=>[name,x,y,act],move=n=>()=>api.go(n);
  const say=(who,line)=>api.talk([[who,line]]);
  const talk=(lines,phase)=>api.talk(lines,prefix+phase);
@@ -53,6 +53,7 @@ window.WhiteHorseUI=(()=>{
   if(name===gate)return {image:cityImage,points:[point('回城內',50,89,move(town)),point('赴軍營',84,16,move(camp))]};
   if(name===camp)return {image:'北平軍營-v1.webp',points:[
    point('回城門',50,89,move(gate)),point('公孫瓚',31,45,roster),point('軍吏',79,50,quartermaster),
+   ...[window.PingyuanUI?.campPoint()].filter(Boolean),
    ...(index()===2?[point('白狼坡',83,22,()=>window.WhiteWolfUI?.ownsScene('白狼坡')?api.go('白狼坡'):api.notice('已知斷車在白狼坡。5-2「白狼護民」尚未開放；可沿原路回北平城內整備。'))]:[])
   ]};
   const id=name===inn?'客棧':'役所',base=SharedInteriorScenes.find(x=>x.id===id);

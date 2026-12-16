@@ -13,7 +13,7 @@ function verifyPack(){
  assert.equal(hash(b),'e50909e40456037be79f2d1f435cc06883b84db8eb7c04f567bf2d5f551d0aa6');
  assert.equal(hash(b),candidate.hash);assert.equal(b.length,candidate.bytes);
  assert(manifest.assets.some(x=>x.file==='白狼護民劇情.js'));
- assert(!manifest.assets.some(x=>/白狼坡.+\.png$|^平原城內-v1/.test(x.file)));
+ assert(!manifest.assets.some(x=>/白狼坡.+\.png$|^平原.+\.png$/.test(x.file)));
  const tower=JSON.parse(fs.readFileSync(path.resolve(__dirname,'../dist/offline-manifest.json')));
  assert.ok(!tower.assets.some(x=>/^白狼護民劇情|^白狼坡-v1/.test(x.file)),'Swallow only');
 }
@@ -122,7 +122,7 @@ async function run(browser,offline){
  const final=await page.evaluate(()=>FiveVFiveGame.read());assert.equal(final.battle,null);assert.equal(final.coins,won.coins);assert.equal(final.world.current,'陳留');
  assert.equal(await page.evaluate(()=>WorldTravel.unlocked('北平')),false);
  assert.equal(await page.evaluate(k=>localStorage.getItem(k),defense),'{"sentinel":"other edition"}');
- assert.equal(await point('平原').count(),0);assert.deepEqual(bad,[]);
+ assert.equal(await point('赴平原').count(),1);assert.deepEqual(await page.evaluate(()=>PingyuanUI.progress()),{});assert.deepEqual(bad,[]);
  assert(await page.locator('#hotspots button').evaluateAll(buttons=>buttons.every(b=>{const r=document.createRange();r.selectNodeContents(b.firstElementChild);const text=r.getBoundingClientRect(),box=b.getBoundingClientRect();return text.left>=box.left-1&&text.right<=box.right+1;})),'mobile signs fit');
  await context.close();console.log('PASS '+(offline?'completely offline service worker':'390×844 true Swallow home, fail/retry')+' 白狼坡 scout→battle→末車清點→北平軍營交冊, no recruit/5-3/loot/map unlock');
 }

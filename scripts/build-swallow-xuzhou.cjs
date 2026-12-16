@@ -21,7 +21,7 @@ module.exports=async function(out){
   if(name==='徐州劇情.js')text=text.replace('住宿後士氣恢復至 100。','住宿後恢復存活武將生命與計策值；死亡武將仍需復活丹。').replace("location.href='雲龍山場景預覽.html';","if(!SceneTest.holdNavigation('雲龍山場景預覽.html'))location.href='雲龍山場景預覽.html';");
   fs.mkdirSync(path.dirname(path.join(out,name)),{recursive:true});fs.writeFileSync(path.join(out,name),text);
  }
- const passScripts=['汜水交鋒進度.js','汜水交鋒劇情.js','虎牢鏖戰進度.js','虎牢鏖戰劇情.js','討董章末劇情.js','白馬軍書劇情.js','白狼護民劇情.js'];for(const name of passScripts)fs.copyFileSync(path.join(variant,name),path.join(out,name));
+ const passScripts=['汜水交鋒進度.js','汜水交鋒劇情.js','虎牢鏖戰進度.js','虎牢鏖戰劇情.js','討董章末劇情.js','白馬軍書劇情.js','白狼護民劇情.js','平原話別劇情.js'];for(const name of passScripts)fs.copyFileSync(path.join(variant,name),path.join(out,name));
  const deps=['人物評定草案.js','武將品質草案.js','測試角色.js','武將戰鬥能力資料.js','武將戰鬥換算.js','武將裝備.js','裝備戰鬥.js','武將升星需求資料.js','軍師計策值.js','吞食養成.js','吞食驛路資料.js','game.js','吞食行旅計策.js'];
  const tag=n=>'<script src="'+n+'"></script>';
  let html=source.replace(/<script\b[^>]*src="[^"]*"[^>]*><\/script>/g,'');
@@ -35,6 +35,6 @@ module.exports=async function(out){
  // Reuse the published, provenance-verified q88 scene without placing the private original in the checkout or release.
  fs.copyFileSync(path.join(__dirname,'handbook-overlay','shu-scenes','sishui-approach.webp'),path.join(out,'汜水關前陣-v1.webp'));
  fs.copyFileSync(path.join(__dirname,'handbook-overlay','shu-scenes','hulao-approach.webp'),path.join(out,'虎牢關前陣-v1.webp'));
- for(const [source,name] of [["beiping.webp","北平城內-v1.webp"],["camp.webp","北平軍營-v1.webp"],["slope.webp","白狼坡-v1.webp"]])fs.copyFileSync(path.join(__dirname,"sishui-walkthrough","assets",source),path.join(out,name));
+ for(const [source,name] of [["beiping.webp","北平城內-v1.webp"],["camp.webp","北平軍營-v1.webp"],["slope.webp","白狼坡-v1.webp"],["pingyuan.webp","平原城內-v1.webp"],["road.webp","平原驛道-v1.webp"]])fs.copyFileSync(path.join(__dirname,"sishui-walkthrough","assets",source),path.join(out,name));
  for(const name of scenes){const target=path.join(out,name.replace('.png','.webp'));fs.mkdirSync(path.dirname(target),{recursive:true});await sharp(path.join(root,name)).webp({quality:88,effort:5}).toFile(target);}
 };

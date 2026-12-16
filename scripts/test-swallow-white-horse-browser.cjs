@@ -16,7 +16,7 @@ function verifyPack(){
   assert.equal(record.hash,hash(fs.readFileSync(path.join(__dirname,'sishui-walkthrough/assets',guide))));
  }
  assert(manifest.assets.some(x=>x.file==='白馬軍書劇情.js'));
- assert(!manifest.assets.some(x=>/^北平.+\.png$|^北平城門-v1|^平原城內-v1/.test(x.file)));
+ assert(!manifest.assets.some(x=>/^北平.+\.png$|^北平城門-v1|^平原.+\.png$/.test(x.file)));
  const tower=JSON.parse(fs.readFileSync(path.resolve(__dirname,'../dist/offline-manifest.json')));
  assert.ok(!tower.assets.some(x=>/^白馬軍書劇情|^北平城內-v1|^北平軍營-v1/.test(x.file)),'Swallow only');
 }

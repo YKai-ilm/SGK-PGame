@@ -3,16 +3,16 @@
   "updatedAt": "2026-12-17",
   "timezone": "Asia/Taipei",
   "repository": "https://github.com/YKai-ilm/SGK-PGame",
-  "verifiedRemoteMain": "db953a2c9b1a58b9be5cd020e9db64c6bb361b94",
+  "verifiedRemoteMain": "4782bdb754dc4d54c173bfaf97b58232ab489d98",
   "formalPlayableThrough": {
     "defense": "4-2",
-    "swallow": "5-1"
+    "swallow": "5-2"
   },
   "coordination": {
     "activeImplementation": [
       {
         "owner": "阿冬",
-        "scope": "5-2白狼護民",
+        "scope": "5-3平原話別",
         "status": "隔離候選與回歸驗證；對照正式站後再更新此表"
       }
     ],
@@ -23,9 +23,9 @@
     ],
     "lastCompleted": {
       "owner": "阿冬",
-      "commit": "db953a2c9b1a58b9be5cd020e9db64c6bb361b94",
-      "scope": "吞食正式5-1白馬軍書：陳留自主北行，在北平軍營領冊問路。新增討董成就手領：4-3、4-4各10碎片，章末整隊離營後20碎片與二階寶箱1。5-2未開；走防仍4-2。",
-      "deployment": "https://73988798.sgk-pgame.pages.dev",
+      "commit": "4782bdb754dc4d54c173bfaf97b58232ab489d98",
+      "scope": "吞食正式5-2白狼護民：北平軍營至白狼坡，趙雲核對待援車隊後手動開戰，撤敗回營重試；勝留坡點末車，再回營交冊，不發固定獎勵、不招募趙雲、不開5-3。走防仍4-2。",
+      "deployment": "https://58ba6440.sgk-pgame.pages.dev",
       "verifiedLive": true
     },
     "handoffReady": {
@@ -379,6 +379,22 @@
       ],
       "missing": [],
       "next": "5-2沿用白狼坡原圖，實戰、末車清點、回營交冊。5-3平原話別待另行接續。"
+    },
+    {
+      "id": "adong-20261217-swallow-white-wolf",
+      "owner": "阿冬",
+      "status": "已發布並正式站驗收",
+      "commit": "4782bdb754dc4d54c173bfaf97b58232ab489d98",
+      "scope": "吞食正式5-2白狼護民：北平軍營至白狼坡，趙雲核對待援車隊後手動開戰，撤敗回營重試；勝留坡點末車，再回營交冊，不發固定獎勵、不招募趙雲、不開5-3。走防仍4-2。",
+      "deployment": "https://58ba6440.sgk-pgame.pages.dev",
+      "mobileVersion": "a24269879f14",
+      "verification": [
+        "正式站18份資產與手冊對齊；390×844舊檔實走、退敗重試、原地清點末車、回營交冊通過。",
+        "原有5-1、討董章末、虎牢、汜水、商店、兩版手冊回歸；舊手機網頁版升級保留測試存檔及離線通過。",
+        "沿用正式手冊已有白狼坡WebP位元不變；原圖未重畫，走防、共同地圖與已發布成就不改。"
+      ],
+      "missing": [],
+      "next": "接續5-3：軍營交冊後自主北平至平原城，城門進獨立驛道，安置、趙雲話別、驛卒留徐州消息。"
     }
   ]
 }
