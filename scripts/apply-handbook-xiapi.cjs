@@ -1,0 +1,39 @@
+'use strict';
+// Shared scene art belongs in each guide; the formal games and their offline packs stay unchanged.
+const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),cp=require('node:child_process'),assert=require('node:assert/strict');
+const source=path.join(__dirname,'handbook-world-scenes');
+const data=JSON.parse(fs.readFileSync(path.join(source,'下邳素材來源.json'),'utf8'));
+const cache=path.resolve(__dirname,'../.asset-cache');fs.mkdirSync(cache,{recursive:true});
+const jobs=data.assets.map(a=>{
+ const input=path.join(source,a.original),bytes=fs.readFileSync(input);
+ assert.equal(crypto.createHash('sha256').update(bytes).digest('hex'),a.sha256,'Preserved original: '+a.name);
+ return {input,output:path.join(cache,a.sha256+'-q88-guide.webp'),width:a.width,height:a.height};
+});
+cp.execFileSync(process.execPath,['-e',`const fs=require('fs'),sharp=require('sharp');(async()=>{for(const j of JSON.parse(process.argv[1])){if(!fs.existsSync(j.output))await sharp(j.input).webp({quality:88,effort:5}).toFile(j.output);const m=await sharp(j.output).metadata();if(m.width!==j.width||m.height!==j.height)throw Error('Scene dimensions changed');}})().catch(e=>{console.error(e);process.exit(1)});`,JSON.stringify(jobs)],{cwd:path.resolve(__dirname,'..'),stdio:'inherit'});
+
+for(const edition of ['defense','swallow']){
+ const root=path.resolve(__dirname,'../dist',edition==='defense'?'guide':'swallow/guide');
+ const read=n=>fs.readFileSync(path.join(root,n),'utf8'),write=(n,s)=>fs.writeFileSync(path.join(root,n),s);
+ const putBefore=(n,marker,content)=>{const s=read(n);assert(s.includes(marker),n);write(n,s.replace(marker,()=>content+marker));};
+ fs.mkdirSync(path.join(root,'shu-scenes'),{recursive:true});
+ data.assets.forEach((a,i)=>fs.copyFileSync(jobs[i].output,path.join(root,'shu-scenes',a.published)));
+ fs.copyFileSync(path.join(__dirname,'handbook-overlay/shu-scenes/xiapi.webp'),path.join(root,'shu-scenes/xiapi.webp'));
+ const preview='下邳場景預覽.html';
+ const boot=read('行旅手冊.html').match(/<script>window\.GUIDE_(?:VERSION|EDITION)[\s\S]*?<\/script>/)?.[0];assert(boot);
+ const cards=[...data.assets.map(a=>({id:a.id,name:a.name,image:'shu-scenes/'+a.published,desc:a.name==='下邳城內'?'沿用徐州俯視城鎮畫風；街坊、役所院落、水道、商鋪與通往城樓的側道分開配置。':'城內側城門樓與開放前庭，留出戰後對話站位；並非日常商店或城主府。'})),{id:'xiapi-waterfront',name:'下邳城外水岸（沿用候選）',image:'shu-scenes/xiapi.webp',desc:'保留既有城外圖，供水門任務外圍接應使用；圖中是跨河陸路城門，沒有水閘，不能視為水門專用底圖。'}];
+ const simulation=edition==='swallow'?'<p><a href="蜀線第7章攻略.html#world-route">試走第 7 章地點與返回路線</a></p>':'<p>此處共用場景美術；走防第 7 章的正式戰鬥與互動尚未接入。</p>';
+ write(preview,'<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>下邳城內與白門樓・場景預覽</title>'+boot+'<style>body{margin:0;background:#f4f0e3;color:#294236;font:17px/1.8 system-ui}main{max-width:960px;margin:auto;padding:20px}a{color:#285c50}section{border:1px solid #c6ceb7;background:#fffdf4;padding:18px;margin:20px 0;border-radius:10px}img{display:block;width:100%;max-width:520px;height:auto;margin:auto}h1{font-size:28px}</style></head><body><main><p><a href="行旅手冊.html#scenes">返回本款行旅手冊</a> · <a href="劇情場景圖鑑.html">場景圖鑑</a></p><h1>下邳城內與白門樓</h1><p><strong>場景已補畫，正式遊戲尚未接入。</strong>兩款沿用相同美術，劇情與獎勵依各款進度分開。PNG 原圖完整保留，網頁使用原尺寸 WebP。</p>'+simulation+cards.map(c=>'<section id="'+c.id+'"><h2>'+c.name+'</h2><p>'+c.desc+'</p><img src="'+c.image+'" alt="'+c.name+'" width="1024" height="1536" loading="lazy"><p><a href="'+c.image+'">查看場景圖</a></p></section>').join('')+'</main><script src="攻略版本資料.js"></script><script src="攻略獨立介面.js"></script></body></html>');
+ const entries=cards.map(c=>({...c,group:'下邳',status:c.id==='xiapi-waterfront'?'沿用候選／非水門專用圖':'已繪場景／正式劇情未接入',npc:c.id==='baimen-tower'?'曹操、劉備、糜竺（規劃）':c.id==='xiapi-waterfront'?'陳登、船人（規劃）':'城中居民與店家（待配置）',guide:edition==='swallow'?'攻略路線可試走；正式主線仍到 4-2，不發獎、不寫入正式存檔。':'共用美術預覽；走防正式主線仍到 4-2，後段劇情另行接入。',preview:preview+'#'+c.id,previewOnly:true}));
+ write('劇情場景圖鑑資料.js',read('劇情場景圖鑑資料.js')+'\nStorySceneGuide.places.push(...'+JSON.stringify(entries)+');\n');
+ const catalog=read('劇情場景圖鑑.js');assert(catalog.includes("captions={"));write('劇情場景圖鑑.js',catalog.replace('captions={',"captions={'下邳':'共用場景美術；正式第7章尚未接入',"));
+ const home=read('行旅手冊.html'),heading='<h2>場景與劇情</h2>';assert(home.includes(heading));
+ write('行旅手冊.html',home.replace(heading,heading+'<p><a href="'+preview+'">下邳城內、白門樓與水岸候選預覽</a> · 已繪素材，正式劇情待接入</p>'));
+ // Document existing reward logic only. No candidate simulation is an achievement trigger.
+ const growth=edition==='swallow'?'養成與戰鬥攻略.html':'玩家武將攻略.html';
+ const achievement='<section id="achievement-continuity"><h2>劇情成就與後續章節</h2><p>本款既有成就沿用，完成與領取紀錄各自保存，不與另一款互通。正式劇情成就目前接到 4-2「接應先鋒」；4-3 以後及第 5～7 章的攻略模擬不解鎖成就、不發獎。</p><p>建立玩家卡後，已接入的副章節首次完成可領玩家碎片 10 片；已接入的主章完成可領 20 片與二級寶箱 1 個。主章目前為桃園聚義、黃巾烽火；徐州點兵主章與討董會盟主章尚無整章領獎條目，不能由單一副章替代。</p><p>已接副章：關張相識、桃園三結義、桃園首戰、運糧護衛、義勇成軍、糜家小女、華陀初現、初戰黃巾、漢軍會師、宛城討伐、討伐三張、檄文再起、接應先鋒。依各段完整對話、交付與覆命判定，不只看戰鬥勝利。</p><p>舊存檔達成條件仍可補領；已領取的不重發。舊檔若只領過主章碎片，可補二級寶箱而不再領碎片。宛城與廣宗十倍強攻的「強人所難 1／2」各為 20 鑽石及自由屬性卡（低）1 張；三公隱藏討伐另依完成與覆命條件領取自由屬性分配卡。</p></section>';
+ putBefore(growth,'</main>',achievement);
+ // The defense guide's old short enumeration omitted later implemented subchapters.
+ if(edition==='defense')write(growth,read(growth).replace(/已接入：關張相識（關張正式同行）[\s\S]*?其餘未實裝章節尚不發放。/,'已接副章與主章請見下方「劇情成就與後續章節」；依完整任務、交付與覆命判定，未實裝章節不發放。'));
+ const updatedHome=read('行旅手冊.html');const growthHeading=updatedHome.match(/<h2>養成(?:和獎勵)?<\/h2>/)?.[0];assert(growthHeading,'growth heading');write('行旅手冊.html',updatedHome.replace(growthHeading,growthHeading+'<p><a href="'+growth+'#achievement-continuity">劇情成就・已接章節與補領規則</a></p>'));
+}
+console.log('Xiapi/Baimen original PNGs verified; q88 WebP scenes in both guides, chapter 7 preview only; existing achievement documentation restored.');

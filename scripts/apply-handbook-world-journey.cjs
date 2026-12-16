@@ -48,12 +48,12 @@ actions:[
 7:{name:'徐州易主',home:'xiaopei',loc:'小沛為城，館舍是共用客棧事件；下邳城外水門為戰點，白門樓是處置現場，不是日常設施。',
 nodes:{
 xiaopei:['小沛城','城鎮',[['入小沛館舍','inn'],['往徐州—下邳轉場候選','east']],true,'shu-scenes/xiaopei-town.webp'],
-inn:['小沛館舍','共用客棧／章內事件',[['離開，回小沛城','xiaopei']],false],
+inn:['小沛館舍','共用客棧／章內事件',[['離開，回小沛城','xiaopei']],false,'共用室內場景/客棧-v1.webp'],
 east:['徐州—下邳轉場候選','手冊換區，不代表大地圖直連',[['回小沛城','xiaopei'],['到下邳城外','outskirts']],false],
-outskirts:['下邳城外','城外轉點',[['回徐州—下邳轉場','east'],['去下邳水門','water','lantern'],['入下邳城','xiapi','count']],false],
-water:['下邳水門','受戰事控制的渡口',[['回下邳城外','outskirts']],false],
-xiapi:['下邳城','城鎮（此劇情時段暫管）',[['回下邳城外','outskirts'],['赴白門樓見證後續','tower','count']],true],
-tower:['白門樓','戰後處置事件',[['離開，回下邳城','xiapi']],false]},
+outskirts:['下邳城外','城外轉點',[['回徐州—下邳轉場','east'],['去下邳水門','water','lantern'],['入下邳城','xiapi','count']],false,'shu-scenes/xiapi.webp'],
+water:['下邳水門','水門任務外圍水岸；沿用城外候選，未畫水閘',[['回下邳城外','outskirts']],false,'shu-scenes/xiapi.webp'],
+xiapi:['下邳城','城鎮（此劇情時段暫管）',[['回下邳城外','outskirts'],['赴白門樓見證後續','tower','count']],true,'shu-scenes/xiapi-town.webp'],
+tower:['白門樓','戰後處置事件',[['離開，回下邳城','xiapi']],false,'shu-scenes/baimen-tower.webp']},
 actions:[
 ['inn','lodging',null,'呂布與糜竺：聽求宿與徐州消息','已記下館舍交涉與徐州船隻去向。此處仍能回小沛城。'],
 ['inn','lantern','lodging','陳登：問水門留燈','問到船人留燈，開下邳水門任務入口。'],
@@ -103,7 +103,7 @@ function ui(n){
  const js='(()=>{const rounds='+JSON.stringify({[n]:rounds[n]})+';'+[newState,visible,perform].join('\n')+'\n'+
  'const assert={ok(){}};const n='+n+',r=rounds[n],host=document.querySelector(".shu-route");let s=newState(n),msg="";const by=k=>host.querySelector("[data-route="+k+"]");'+
  'function button(label,verb,key){const b=document.createElement("button");b.type="button";b.textContent=label;if(verb==="act")b.classList.add("task");b.addEventListener("click",()=>{if(verb==="reset"){s=newState(n);msg="已重新開始此章候選路線。";}else msg=perform(n,s,verb,key);render();by("where").focus();});by("choices").append(b);}'+
- 'function render(){const node=r.nodes[s.place];by("where").textContent=s.origin?"共用室內設施":node[0];by("kind").textContent=s.origin?"僅測試設施分流與返回；不交易、不收費。":node[1];by("status").textContent=msg;by("choices").replaceChildren();const art=by("image");if(!s.origin&&node[4]){art.src=node[4];art.alt=node[0]+(s.place==="xuzhou"?"既有場景底圖":"新繪城鎮候選底圖");art.hidden=false;by("caption").textContent=art.alt;}else{art.hidden=true;art.removeAttribute("src");by("caption").textContent="";}'+
+ 'function render(){const node=r.nodes[s.place];by("where").textContent=s.origin?"共用室內設施":node[0];by("kind").textContent=s.origin?"僅測試設施分流與返回；不交易、不收費。":node[1];by("status").textContent=msg;by("choices").replaceChildren();const art=by("image");if(!s.origin&&node[4]){art.src=node[4];art.alt=node[0]+(["water","outskirts"].includes(s.place)?"・沿用城外水岸候選（未畫水閘）":"・攻略場景底圖");art.hidden=false;by("caption").textContent=art.alt;}else{art.hidden=true;art.removeAttribute("src");by("caption").textContent="";}'+
  'if(s.origin){by("kind").textContent="役所與主官場所分開；另保留客棧、驛站、道具／武器／防具鋪與編輯所。此處只驗返回來源城。";button("離開設施，回"+node[0],"return");return;}'+
  'for(const e of visible(n,s))button(e[0],"route",e[1]);if(node[3])button("查看共用室內設施","rooms");for(const t of r.actions.filter(x=>x[0]===s.place&&(!x[2]||s.flags.has(x[2]))&&!s.flags.has(x[1]))){button(t[3],"act",t[1]);if(t[1]==="win")button("模擬撤退，不結算","retry");}button("重置此章候選","reset");}render();})();';
  return css+'<section class="shu-route" id="world-route"><h2>城鎮與任務轉點｜路線驗證</h2><p><strong>手冊候選，非正式遊戲。</strong>只測試此章的地點、任務入口、戰後回址及覆命。每章可獨立驗證，重新整理清空；不讀寫玩家存檔。「模擬取勝」不是實際戰鬥，跨城換區按鈕不是已定案的驛站或相鄰道路。</p><p>'+html(rounds[n].loc)+'</p><p>'+html(({5:"本段從收到虎牢營地邀約後的北平開始。",6:"本段從已在平原驛道收到徐州線索後開始。",7:"本段從徐州城主府已得知小沛求宿後開始。" })[n])+'</p><h3 data-route="where" tabindex="-1"></h3><p data-route="kind"></p><img data-route="image" width="1024" height="1536" alt="" hidden><p data-route="caption"></p><div class="choices" data-route="choices"></div><p data-route="status" role="status"></p></section><script>'+js+'</script>';
@@ -115,7 +115,7 @@ for(const n of [5,6,7]){
  for(const s of chapter.stages){
   const content=steps[s.id];assert.equal(content.length,5);
   const header=['前置與抵達','現地問訊與操作','任務觸發與分支','返回與覆命','解鎖邊界'];
-  const facts=[['已有','保留 '+s.place+' 原候選的事件插圖與對白；「城鎮與任務轉點」已可測這一章的路線條件。'],['需補',n===6?'徐州北門與泗水渡口已在攻略連續試走使用獨立底圖，6-3沿用城主府一；正式戰鬥、任務與存檔尚未接入。':n===5?'北平城／營、白狼坡和平原驛道需各自場景，平原城圖已有候選；本章正式機制尚未接入。':'小沛城圖已有候選；下邳城、水門和白門樓各要獨立場景或事件層，本章正式機制尚未接入。'],['保留','正式遊戲仍到 4-2；舊事件圖與逐段重測保留，但不列作城鎮底圖或正式路線。']];
+  const facts=[['已有','保留 '+s.place+' 原候選的事件插圖與對白；「城鎮與任務轉點」已可測這一章的路線條件。'],['素材與接入狀態',n===6?'徐州北門與泗水渡口已在攻略連續試走使用獨立底圖，6-3沿用城主府一；正式戰鬥、任務與存檔尚未接入。':n===5?'北平城、北平軍營、白狼坡、平原城及平原驛道五張場景均已有圖，已用於攻略連續試走；本章正式戰鬥、任務與存檔尚未接入。':'小沛城圖已有候選，館舍沿用共用客棧；下邳城內與白門樓已補畫並接入攻略路線。水門任務外圍暫用既有城外水岸圖，沒有水閘構造，尚非水門專用底圖。本章正式機制尚未接入。'],['保留','正式遊戲仍到 4-2；舊事件圖與逐段重測保留，但不列作城鎮底圖或正式路線。']];
   articles+='<article data-chapter="'+s.id+'" hidden><p>'+a(plan+'#world-ch'+n,'‹ 主章節與副章節目錄')+'　'+a(ch(n)+'#world-route','開啟本章路線驗證')+'</p><h1>'+s.id+'．'+html(s.title)+'｜'+html(r.name)+'</h1><nav class="story-path" aria-label="本章副章節">'+sibling+'</nav><p class="story-provenance"><strong>續篇規劃・正式遊戲未開放。</strong>原場景圖是章內事件插畫，不代表已完成城鎮或關卡。</p><h2>場所與人物</h2><p>'+html(r.loc+' 本段發生於'+s.place+'。')+'</p><p>'+html([...new Set([...s.intro,...s.outro].map(x=>x[0]))].join('、'))+'</p><h2>劇情順序</h2><ol>'+content.map((x,i)=>'<li><h3>'+header[i]+'</h3><p>'+html(x)+'</p></li>').join('')+'</ol><h2>分支與前置條件</h2><p>'+html(content[2]+' '+content[3])+'</p><h2>對話草案</h2><details><summary>展開原對白與戰後交接（劇透）</summary><ul>'+[...s.intro,...s.outro].map(x=>'<li>'+html(x.join('：'))+'</li>').join('')+'</ul></details><h2>獎勵與解鎖</h2><p>'+html(content[4])+' 正式數值、獎勵與存檔未接；手冊本身不發獎。</p><h2>與原有內容的對照</h2><div class="scroll"><table><tbody>'+facts.map(x=>'<tr><th scope="row">'+html(x[0])+'</th><td>'+html(x[1])+'</td></tr>').join('')+'</tbody></table></div><p>'+a(ch(n)+'#stage-'+s.id,'查看原事件圖與獨立重測')+'</p></article>';
   const re=new RegExp('(<section id="stage-'+s.id+'"><h2>[^<]+<\\/h2>)');
   page=replace(page,re,(_,p)=>p+'<p>'+a(d(s.id),'完整副章節解析（續篇規劃）')+'</p>');

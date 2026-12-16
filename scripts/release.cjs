@@ -13,6 +13,7 @@ run('git',['add','--','宛城礦洞路線圖.js','AGENTS.md','scripts/test-mine-
 run('git',['add','--','scripts/test-swallow-mouse-browser.cjs','scripts/test-defense-mouse-browser.cjs','scripts/test-mouse-guide-browser.cjs','scripts/test-mine-treasure-audit.cjs','scripts/test-mine-treasure-audit-browser.cjs','scripts/test-scene-catalog-recovery-browser.cjs','scripts/test-office-placement-browser.cjs']);
 run('git',['add','--','scripts/build-handbooks.cjs','scripts/apply-handbook-overlay.cjs','scripts/finalize-handbooks.cjs','scripts/test-handbook-architecture.cjs','scripts/test-handbook-reading-browser.cjs']);
 run('git',['add','--','scripts/apply-handbook-fourth-chapter.cjs','scripts/apply-handbook-world-journey.cjs','scripts/test-seal-handover-browser.cjs','scripts/apply-handbook-sishui.cjs','scripts/sishui-walkthrough','scripts/test-sishui-walkthrough-browser.cjs','scripts/test-map-handoff-browser.cjs','scripts/test-map-defense-handoff-browser.cjs','scripts/test-loot-position-handoff-browser.cjs','scripts/handoff']);
+run('git',['add','--','scripts/apply-handbook-xiapi.cjs','scripts/test-xiapi-guide-browser.cjs','scripts/handbook-world-scenes/下邳素材來源.json','scripts/handbook-world-scenes/originals/下邳城內-v1.png','scripts/handbook-world-scenes/originals/白門樓-v1.png']);
 const diff=cp.spawnSync('git',['diff','--cached','--quiet']);if(diff.status===1)run('git',['commit','-m',process.argv[2]||'Update game and mobile release']);else if(diff.status!==0)process.exit(diff.status);
 run('git',['push','-u','origin','main']);
 

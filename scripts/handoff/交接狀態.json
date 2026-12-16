@@ -3,13 +3,21 @@
   "updatedAt": "2026-12-17",
   "timezone": "Asia/Taipei",
   "repository": "https://github.com/YKai-ilm/SGK-PGame",
-  "verifiedRemoteMain": "9287027",
+  "verifiedRemoteMain": "e6df0c0094badf50ec11404f2d1b432e400364c6",
   "formalPlayableThrough": {
     "defense": "4-2",
     "swallow": "4-2"
   },
   "coordination": {
-    "activeImplementation": [],
+    "activeImplementation": [
+      {
+        "owner": "原 Work",
+        "scope": "補畫下邳城內與白門樓、評估水門舊圖、修正第5章素材說明；另核對兩版成就接續",
+        "base": "e6df0c0",
+        "status": "本機驗證通過，準備發布與正式站複驗",
+        "date": "2026-12-17"
+      }
+    ],
     "messageDelivery": "原 Work 收得到阿冬交接；原 Work 發回來源聊天時工具回報 thread not found。此共用表作為不依賴私訊的交接入口。",
     "requestedFromAdong": [
       "如有其他未提交修改，在本表登記分支、檔案及範圍"
@@ -230,6 +238,36 @@
       "verification": "正式站手機尺寸逐項點擊通過；走防12個與吞食23個副章節目錄皆有詳解目標，保留規劃/正式狀態。",
       "missing": [],
       "next": "新增副章節時同步總表、逐列清單、詳解同章導覽、圖鑑及重測，不只補單一頁。"
+    },
+    {
+      "id": "xiapi-scenes-and-achievements-20261217",
+      "owner": "原 Work",
+      "status": "已驗未發布",
+      "commit": null,
+      "scope": "下邳城內／白門樓原圖與兩版圖鑑預覽；吞食第7章路線配圖；第5章素材舊說明修正；兩版既有成就接續說明",
+      "files": [
+        "scripts/apply-handbook-xiapi.cjs",
+        "scripts/apply-handbook-world-journey.cjs",
+        "scripts/handbook-world-scenes/下邳素材來源.json",
+        "scripts/handbook-world-scenes/originals/下邳城內-v1.png",
+        "scripts/handbook-world-scenes/originals/白門樓-v1.png",
+        "scripts/test-xiapi-guide-browser.cjs"
+      ],
+      "verification": [
+        "手機390×844兩版圖鑑、放大預覽、養成成就入口通過",
+        "第7章水門前置、撤退、清點、城內與白門樓往返及存檔不變通過",
+        "新原PNG SHA-256與1024×1536核對；WebP品質88、原尺寸；未加入正式離線下載",
+        "成就10/20片、主章寶箱補領、歷史防重複、吞食手機領獎與兩款存檔隔離測試通過",
+        "4-1~4-4導覽、6-3交印路線回歸通過"
+      ],
+      "missing": [],
+      "remaining": [
+        "第7章現有的是規劃路線與獨立重測，不是完整正式遊戲",
+        "水門外圍沿用xiapi.webp；有橋與陸路城門，沒有水閘，不當成水門專用圖",
+        "第5章五圖均有WebP，部分原始PNG仍未從阿冬取得，勿重畫",
+        "正式主線及成就仍到4-2，後續實裝須另外接戰鬥、存檔及完成資格"
+      ],
+      "next": "阿冬接手先核對main與本表。依阿凱指示接續小沛求宿／第7章；本次新圖直接沿用，不重畫或覆蓋，原有6-2/6-3成果保留。"
     }
   ]
 }

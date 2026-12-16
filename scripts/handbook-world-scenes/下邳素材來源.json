@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-17",
+  "tool": "built-in image_gen",
+  "status": "已補畫／攻略預覽與路線驗證；正式遊戲未接入",
+  "reference": "徐州城內城-v3-王宮役所對調.png",
+  "assets": [
+    {
+      "id": "xiapi-town",
+      "name": "下邳城內",
+      "original": "originals/下邳城內-v1.png",
+      "published": "xiapi-town.webp",
+      "prompt": "Use case: stylized-concept. Create a NEW game location background: 下邳城內 (Xiapi inner city), portrait 1024x1536, no text. Use attached image ONLY as a STYLE reference, do NOT reproduce its exact street layout. Match its high oblique overhead miniature-town illustration, lovingly rendered timber, grey ceramic roof tiles, warm natural sunlight, soft shadows, abundant trees and pots, crisp painterly three-dimensional materials. Ancient Chinese Three Kingdoms RPG exploration background. A believable riverside fortified county city neighborhood: central navigable stone-and-earth street curves toward a modest governor compound in upper left, a separate small administrative courtyard, ordinary homes and several varied shopfronts with restrained props such as cloth awning, baskets, forge equipment, armor stand and stable; do not cram every facility. A narrow drainage canal crosses the middle right beside willow trees, small practical stone bridge, NOT a broad moat dividing the map. Stone city wall runs along upper/right edge with a clear walkable side lane heading to an offscreen gate tower; foreground main road is open to bottom edge. Give the city its own asymmetrical street pattern, small well square and living courtyards. Buildings and furniture readable at mobile size, passages actually connect, visually balanced open spaces for later NPC cards. No text, signage lettering, UI, labels, people, silhouettes, soldiers, dramatic battle, flood, modern items, photo-real camera sky/horizon, heavy dark mood, flat vector look. The reference's scale, color treatment and detailed miniature illustration style take priority. New image, not an alteration of the existing XuZhou asset.",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 4116715,
+      "sha256": "dcdd0cf35a16bd7f3b42325fbfdadd7778ec0c3efc0837cfe5f8787b41eb6ba3"
+    },
+    {
+      "id": "baimen-tower",
+      "name": "白門樓",
+      "original": "originals/白門樓-v1.png",
+      "published": "baimen-tower.webp",
+      "prompt": "Use case: stylized-concept. Create a NEW game location background: 白門樓 Baimen Gate Tower in Xiapi, portrait 1024x1536. Attached image is ONLY a STYLE reference: same high oblique overhead ancient Chinese miniature-town illustration, warm sunlight, detailed tactile stone/timber/grey roof tiles, gentle painterly shadows, readable mobile game environment. Different location and composition from reference. Show the CITY-FACING INNER SIDE of a substantial pale weathered limestone gatehouse, a restrained double-tier grey-tiled timber watchtower above its broad gate arch. Wall crosses the upper third on a diagonal with parapet walk, credible stone staircase along one side physically connects ground to the rampart. Keep tower fully visible, no cut-off roof. Upper gate tower dominates upper half but leaves a broad dry paved forecourt in middle and lower half, suitable for later Cao Cao/Liu Bei/Lu Bu dialogue cards; no characters at all. Gate arch opens onto a short visible roadway, no water inside arch. One modest guardroom along left edge, a large shade tree and simple resting bench at right edge, small military supply props pushed near wall only. Foreground road leads back into city, stone pavement has natural wear and a few plants at edges. No tribunal room, throne, palace hall, skulls, execution implements, hanging ropes, battle or flooding. Historical game interpretation, matching the established reference aesthetic rather than a historical-photo reconstruction. No writing, plaques with text, labels, NPCs, fixed banners bearing symbols, UI, watermark. Do not turn this into a wide panorama, do not use a low camera/horizon; maintain elevated miniature scene perspective and consistent building scale.",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 3766935,
+      "sha256": "d486a1d1c36a22fcd8fa427fb06a638191cd953ff37a531e3d56ab2c59d8f640"
+    }
+  ],
+  "reused": {
+    "source": "../handbook-overlay/shu-scenes/xiapi.webp",
+    "purpose": "下邳城外水岸／水門任務外圍候選",
+    "limitation": "圖中是橋梁與陸路城門，沒有水閘；只能沿用水岸接應外景，不視為水門專用底圖。保留舊事件圖不重畫。"
+  },
+  "publishing": "PNG原圖永久保存；建置產生品質88、原尺寸WebP供兩版圖鑑及吞食攻略使用。未列入正式遊戲離線章節。"
+}
