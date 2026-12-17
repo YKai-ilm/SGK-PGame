@@ -1,19 +1,19 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-17T10:37:01+08:00",
+  "updatedAt": "2026-12-17T10:43:57+08:00",
   "timezone": "Asia/Taipei",
   "repository": "https://github.com/YKai-ilm/SGK-PGame",
-  "verifiedRemoteMain": "542762cad81ac863fc59a7b4fcec27096f707843",
+  "verifiedRemoteMain": "6867576fb514007f4e5374ac115015519247ae4d",
   "formalPlayableThrough": {
     "defense": "4-2",
-    "swallow": "12-3"
+    "swallow": "13-1"
   },
   "coordination": {
     "activeImplementation": [
       {
         "owner": "阿冬",
-        "scope": "13-1 江陵議盟",
-        "status": "江陵南渡正式候選與手機端/手冊已過專項驗收，等待廣泛預檢與正式站復驗；13-2 荊南河谷專圖已備"
+        "scope": "13-2 武陵零陵",
+        "status": "獨立底圖、單一真戰、分開清點與手冊已過專項驗收，等待廣泛預檢與正式站復驗；長沙城外專圖已備"
       }
     ],
     "messageDelivery": "原 Work 收得到阿冬交接；原 Work 發回來源聊天時工具回報 thread not found。此共用表作為不依賴私訊的交接入口。",
@@ -23,9 +23,9 @@
     ],
     "lastCompleted": {
       "owner": "阿冬",
-      "commit": "542762cad81ac863fc59a7b4fcec27096f707843",
-      "scope": "吞食第 12 章完：水寨清點與聽完魯肅後自選赴華容。查遺盔、辨民車、與劉備商議留路，再向前哨讀完末句才結章。",
-      "deployment": "https://9ac4b7a1.sgk-pgame.pages.dev",
+      "commit": "6867576fb514007f4e5374ac115015519247ae4d",
+      "scope": "吞食 13-1 江陵議盟：華容末句後自選赴江陵南渡、原路往返。先議盟再分讀四郡回函：長沙空契僅看，書吏最後分冊安營。",
+      "deployment": "https://5aae6a0f.sgk-pgame.pages.dev",
       "verifiedLive": true
     },
     "handoffReady": {
@@ -724,6 +724,20 @@
         "走防仍至 4-2，共用地圖及分版前封存未動。"
       ],
       "next": "13-1 由華容自選赴江陵南渡，議盟與四郡回函分冊登記，不開船、不預先決定婚盟或其他郡縣。"
+    },
+    {
+      "id": "published-swallow-stage131",
+      "owner": "阿冬",
+      "status": "已發布及驗收",
+      "commit": "6867576fb514007f4e5374ac115015519247ae4d",
+      "deployment": "https://5aae6a0f.sgk-pgame.pages.dev",
+      "scope": "吞食 13-1 江陵議盟：華容末句後自選赴江陵南渡、原路往返。先議盟再分讀四郡回函：長沙空契僅看，書吏最後分冊安營。",
+      "verification": [
+        "正式手機網頁 066d57c38b9b；舊存檔、觸控、可暫緩、原路返回、新裝離線均驗。",
+        "正版行旅手冊獨立路線可逐封查閱，不寫帳戶存檔。",
+        "不開船、婚盟、攻城、13-2 或獎物。走防、地圖及分版前封存仍舊。"
+      ],
+      "next": "13-2 玩家自行赴荊南河谷，武陵渡運與零陵春糧分開，戰後兩項各做，才可覆命。"
     }
   ]
 }

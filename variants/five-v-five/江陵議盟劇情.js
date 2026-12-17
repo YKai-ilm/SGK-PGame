@@ -39,7 +39,8 @@ window.JianglingCouncilUI=(()=>{
   if(!ownsScene(name))return null;
   const p=progress(),points=[
    ['看石階',29,33,()=>say('旁白','石階只到近岸。使節另走江路，玩家此處不上船、不渡江。')],
-   ['回華容',50,91,()=>api.go(road)]
+   ['回華容',50,91,()=>api.go(road)],
+   ...[window.SouthernValleyUI?.departurePoint()].filter(Boolean)
   ];
   switch(p.phase){
    case 'arrived':points.push(['魯肅',21,44,()=>talk([

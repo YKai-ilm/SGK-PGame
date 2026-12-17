@@ -76,6 +76,8 @@ for(const edition of ['defense','swallow']){
   {id:'huarong-road-live',group:'赤壁',name:'華容道',image:'shu-scenes/huarong-road.webp',desc:'先問前哨，再查遺盔、辨逃難民車；向劉備問退路，回報前哨才結章。',npc:'前哨、逃難者、劉備',status:'正式場景／12-3',guide:'能回赤壁水寨，不開戰或前往江陵。',preview:'副章節劇情.html?id=12-3',previewOnly:false});
  if(edition==='swallow'&&scope.window.GuideChapterRows.some(r=>r[0]==='13-1'&&r[3]==='已實裝'))entries.push(
   {id:'jiangling-south-landing-live',group:'荊南',name:'江陵南渡',image:'shu-scenes/jiangling-south-landing.webp',desc:'先找到魯肅與劉備，再讀四郡回函、由書吏分冊。長沙封內附空白田契，不視為讓地。',npc:'魯肅、劉備、書吏',status:'正式場景／13-1',guide:'繫舟只看，不開其它郡縣。',preview:'副章節劇情.html?id=13-1',previewOnly:false});
+ if(edition==='swallow'&&scope.window.GuideChapterRows.some(r=>r[0]==='13-2'&&r[3]==='已實裝'))entries.push(
+  {id:'southern-jingzhou-valley-live',group:'荊南',name:'荊南河谷',image:'shu-scenes/southern-jingzhou-valley.webp',desc:'武陵渡工與渡冊在左，右側零陵糧棚。守糧一戰後先完成兩件事才覆命。',npc:'郡吏、劉備、武陵渡工、零陵守糧卒',status:'正式場景／13-2',guide:'可原路返江陵；渡冊不是登舟選項。',preview:'副章節劇情.html?id=13-2',previewOnly:false});
  write('劇情場景圖鑑資料.js',read('劇情場景圖鑑資料.js')+'\nStorySceneGuide.places.push(...'+JSON.stringify(entries)+');\n');
  const caption=towerLive?'吞食第 7 章已開放；水門戰與白門樓交接分開。':live?'吞食 7-2 水門與清點後入城已開放；白門樓仍為規劃':'共用場景美術；正式第7章尚未接入';
  const catalog=read('劇情場景圖鑑.js');assert(catalog.includes("captions={"));write('劇情場景圖鑑.js',catalog.replace('captions={',"captions={'下邳':'"+caption+"',"));

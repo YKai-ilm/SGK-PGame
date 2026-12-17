@@ -106,7 +106,8 @@ async function run(browser,offline){
  await speak('看回函');await pick('長沙（已查）');await finish();assert.equal((await progress()).phase,'letters');
  await speak('魯肅');await page.locator('#nextLine').tap();assert.match(await page.locator('#line').textContent(),/兩家若同意，當面議定/);await finish();assert.equal((await progress()).phase,'consulted');
  await speak('書吏');await page.locator('#nextLine').tap();assert.match(await page.locator('#line').textContent(),/不動其他郡縣/);await page.reload();await stage(landing);
- assert.equal(await page.evaluate(()=>JianglingCouncilUI.completed()),false);await finish();await dismiss();assert.equal(await page.evaluate(()=>JianglingCouncilUI.completed()),true);
+ await no('赴河谷');assert.equal(await page.evaluate(()=>JianglingCouncilUI.completed()),false);await finish();await dismiss();assert.equal(await page.evaluate(()=>JianglingCouncilUI.completed()),true);
+ await speak('赴河谷');await pick('稍後再去');await stage(landing);assert.equal((await profile()).storyEvents.southernValley,undefined);
  await shot('江陵南渡-完成手機驗證.png');
  for(const n of ['乘船','過河','赴武陵','赴零陵','荊南河谷','婚盟','領田契','迎敵','領獎'])await no(n);
  await travel('回華容',road);await depart();await speak('書吏');await finish();assert.equal((await progress()).phase,'filed');
