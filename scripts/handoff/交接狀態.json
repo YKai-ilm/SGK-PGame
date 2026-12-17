@@ -1,24 +1,24 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-17T12:48:41+08:00",
+  "updatedAt": "2026-12-17T12:52:20+08:00",
   "timezone": "Asia/Taipei",
   "repository": "https://github.com/YKai-ilm/SGK-PGame",
-  "verifiedRemoteMain": "c674795f8d32f279a56bdb0454c5dbfe40df9c9f",
+  "verifiedRemoteMain": "a087d767bccccdc5783b2c97137aef9f779754e8",
   "formalPlayableThrough": {
     "defense": "4-2",
-    "swallow": "18-4"
+    "swallow": "19-1"
   },
   "coordination": {
     "activeImplementation": [
       {
         "owner": "阿冬",
-        "scope": "19-1 兩道詔書",
-        "status": "用正式白帝末句測試存檔驗證兩案分送；獨立手冊、手機與離線候選已核，正式待核。"
+        "scope": "19-2 瀘水採診",
+        "status": "驗真19-1前情，東、南回牒分開，原生水戰與各次點名，候選手機、手冊及離線通過。"
       },
       {
         "owner": "阿冬",
-        "scope": "19-2 瀘水採診至第20章五丈原",
-        "status": "依原案各段可走場景與手冊素材已備，繼續實測正式承接及發布。"
+        "scope": "19-3 舊驛至第20章五丈原",
+        "status": "底圖與各段原案程式已備，繼續逐段接入驗收；未開正式。"
       }
     ],
     "messageDelivery": "原 Work 收得到阿冬交接；原 Work 發回來源聊天時工具回報 thread not found。此共用表作為不依賴私訊的交接入口。",
@@ -28,9 +28,9 @@
     ],
     "lastCompleted": {
       "owner": "阿冬",
-      "commit": "c674795f8d32f279a56bdb0454c5dbfe40df9c9f",
-      "scope": "白帝託孤可原路返夷陵，照護、口授、諸葛領命及核封分冊，尚書末句正式登記劉禪承統。",
-      "deployment": "https://871270e7.sgk-pgame.pages.dev",
+      "commit": "a087d767bccccdc5783b2c97137aef9f779754e8",
+      "scope": "白帝承統後可自選赴成都尚書臺，先送東渡通使，另送南驛問路，使節末句只記已送不冒填回信。",
+      "deployment": "https://675eab87.sgk-pgame.pages.dev",
       "verifiedLive": true
     },
     "handoffReady": {

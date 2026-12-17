@@ -78,6 +78,7 @@ window.SouthernDecreesUI=(()=>{
     ['使節','兩事分回，不牽連地方商旅。']
    ],'closed')]);
   }
+  points.push(...(window.LushuiTriageUI?.officePoints()||[]));
   return {image:'成都尚書臺-v1.webp',points};
  }
  function finish(action){
@@ -89,7 +90,7 @@ window.SouthernDecreesUI=(()=>{
   if(Object.hasOwn(receipts,flag))next.sent={...p.sent,[flag]:receipts[flag]};
   else next[flag]=flag==='closed'?'separate-dispatches-read-back-v1':true;
   save(s,next);api.end();api.render();
-  if(flag==='closed')api.notice('兩道詔書已分送；東渡和山驛各自等回信，未開放瀘水。');
+  if(flag==='closed')api.notice('兩道詔書已分送；東渡和山驛回報各核，不等於都已回覆。');
   return true;
  }
  return {install:c=>api=c,ownsScene,departurePoint,scene,finish,completed};
