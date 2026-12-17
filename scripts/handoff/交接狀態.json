@@ -1,19 +1,24 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-17T11:17:09+08:00",
+  "updatedAt": "2026-12-17T11:22:36+08:00",
   "timezone": "Asia/Taipei",
   "repository": "https://github.com/YKai-ilm/SGK-PGame",
-  "verifiedRemoteMain": "0dfcbd4aa475c3b4c00ad0dd47a5b9237e5ea46b",
+  "verifiedRemoteMain": "88f004bf76f0b8b51b238afb08982a372f99817a",
   "formalPlayableThrough": {
     "defense": "4-2",
-    "swallow": "13-5"
+    "swallow": "14-1"
   },
   "coordination": {
     "activeImplementation": [
       {
         "owner": "阿冬",
-        "scope": "14-1 涪城接印",
-        "status": "涪城會館與四段受託、手冊已在候選驗收；只收戍書，正在核對正式版"
+        "scope": "14-2 葭萌迎援",
+        "status": "候選已真戰、手機觸控及斷網測試；發布另核正式站。"
+      },
+      {
+        "owner": "阿冬",
+        "scope": "14-3 雒城前哨",
+        "status": "已對照原案、備妥獨立底圖；只在正式 14-2 基底確立後整合。"
       }
     ],
     "messageDelivery": "原 Work 收得到阿冬交接；原 Work 發回來源聊天時工具回報 thread not found。此共用表作為不依賴私訊的交接入口。",
@@ -23,9 +28,9 @@
     ],
     "lastCompleted": {
       "owner": "阿冬",
-      "commit": "0dfcbd4aa475c3b4c00ad0dd47a5b9237e5ea46b",
-      "scope": "吞食第13章完成至江上婚盟：兩人各自表意、魯肅確認條款後孫夫人本人同意封信，荊南書吏另冊才結章；涪城只先有來信。",
-      "deployment": "https://2b542a4b.sgk-pgame.pages.dev",
+      "commit": "88f004bf76f0b8b51b238afb08982a372f99817a",
+      "scope": "吞食 14-1 涪城接印：江口迎使亭可選陸路到涪城會館，依序四談，劉備只收守門戍書，不收成都印。",
+      "deployment": "https://da171d5f.sgk-pgame.pages.dev",
       "verifiedLive": true
     },
     "handoffReady": {
@@ -807,6 +812,19 @@
         "遠舟僅看；無上船、換地、戰、固定獎或14-1 入口。走防、地圖及分版前封存均保留。"
       ],
       "next": "14-1另經本人選擇赴涪城會館，聽四個人，最後只是收守門戍書，不收成都印。"
+    },
+    {
+      "id": "published-swallow-stage141",
+      "owner": "阿冬",
+      "status": "已發布及驗收",
+      "commit": "88f004bf76f0b8b51b238afb08982a372f99817a",
+      "deployment": "https://da171d5f.sgk-pgame.pages.dev",
+      "scope": "吞食 14-1 涪城接印：江口迎使亭可選陸路到涪城會館，依序四談，劉備只收守門戍書，不收成都印。",
+      "verification": [
+        "正式站手機尺寸、連結、圖片快取及斷網通過，PWA 0e2fa7ee195e。",
+        "舊存檔婚盟另冊後可往返、可暫緩；無成都、戰、獎或 14-2。未更動走防、大地圖或封存。"
+      ],
+      "next": "葭萌須另自選前往；問訊、查車、迎援與戰後分流各自記錄。"
     }
   ]
 }

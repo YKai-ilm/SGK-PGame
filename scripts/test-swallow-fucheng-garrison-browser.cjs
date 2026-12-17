@@ -107,9 +107,9 @@ async function run(browser,offline){
  await travel('回使亭',pavilion);await depart();assert.deepEqual(await progress(),{phase:'ledger'});
  await speak('龐統');assert.match(await page.locator('#line').textContent(),/谷口看的是糧/);await finish();assert.deepEqual(await progress(),{phase:'terms'});
  await speak('劉備');assert.match(await page.locator('#line').textContent(),/只收戍書，不收成都的印/);await page.locator('#nextLine').tap();assert.match(await page.locator('#line').textContent(),/軍糧按冊/);await page.reload();await stage(hall);
- assert.equal(await page.evaluate(()=>FuchengGarrisonUI.completed()),false);
- await finish();await dismiss();assert.equal(await page.evaluate(()=>FuchengGarrisonUI.completed()),true);await shot('涪城會館-完成手機驗證.png');
- for(const n of ['赴葭萌','葭萌關道','進成都','領成都印','領戍書','招募','迎敵','領獎'])await no(n);
+ assert.equal(await page.evaluate(()=>FuchengGarrisonUI.completed()),false);await no('赴葭萌');
+ await finish();await dismiss();assert.equal(await page.evaluate(()=>FuchengGarrisonUI.completed()),true);await speak('赴葭萌');await pick('稍後再去');await stage(hall);assert.equal((await profile()).storyEvents.jiamengRelief,undefined);await shot('涪城會館-完成手機驗證.png');
+ for(const n of ['葭萌關道','進成都','領成都印','領戍書','招募','迎敵','領獎'])await no(n);
  await travel('回使亭',pavilion);await depart();await speak('劉備');assert.match(await page.locator('#line').textContent(),/戍書已記.*不重收/);await finish();
  await travel('回使亭',pavilion);await travel('回桂陽',office);await travel('回長沙','長沙城外');await travel('回河谷','荊南河谷');await travel('回南渡','江陵南渡');await travel('回華容','華容道');await travel('回水寨','赤壁水寨');await travel('回柴桑','柴桑江營');await travel('回橋頭','長坂橋頭');await travel('回後隊','坡下後隊');await travel('回坡下','長坂坡下');await travel('回樊城南門',gate);
  const after=await profile();assert.deepEqual(after.storyEvents,{...before.storyEvents,fuchengGarrison:{phase:'accepted'}});

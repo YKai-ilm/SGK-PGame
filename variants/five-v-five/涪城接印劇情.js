@@ -23,7 +23,7 @@ window.FuchengGarrisonUI=(()=>{
  }
  function scene(name){
   if(!ownsScene(name))return null;
-  const points=[['回使亭',50,90,()=>api.go(from)]];
+  const points=[['回使亭',50,90,()=>api.go(from)],...[window.JiamengReliefUI?.departurePoint()].filter(Boolean)];
   switch(phase()){
    case 'arrived':points.push(['劉璋',50,32,()=>talk([
     ['劉璋','張魯在北，我請玄德來守門。'],
