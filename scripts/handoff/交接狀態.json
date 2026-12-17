@@ -3,17 +3,17 @@
   "updatedAt": "2026-12-17",
   "timezone": "Asia/Taipei",
   "repository": "https://github.com/YKai-ilm/SGK-PGame",
-  "verifiedRemoteMain": "a6ab08efc796db951cdcaf9a37834dbbeb9b3200",
+  "verifiedRemoteMain": "aebd50c6eb8ff9a64bce706c404fc8cb640bea88",
   "formalPlayableThrough": {
     "defense": "4-2",
-    "swallow": "9-1"
+    "swallow": "9-2"
   },
   "coordination": {
     "activeImplementation": [
       {
         "owner": "阿冬",
-        "scope": "9-2 城門三聲",
-        "status": "候選已實玩，待正式站驗收更新此表"
+        "scope": "9-3 汝南再結援",
+        "status": "候選已測；仍以正式站驗收確認開放"
       }
     ],
     "messageDelivery": "原 Work 收得到阿冬交接；原 Work 發回來源聊天時工具回報 thread not found。此共用表作為不依賴私訊的交接入口。",
@@ -23,9 +23,9 @@
     ],
     "lastCompleted": {
       "owner": "阿冬",
-      "commit": "a6ab08efc796db951cdcaf9a37834dbbeb9b3200",
-      "scope": "吞食 9-1 前路有故人：徐州分道後由玩家確認赴古城，先在獨立驛道問無名故人，再往西門外找守卒聽提醒。城門仍關，鼓僅查看，未確認關張、無戰、無編隊變動或固定獎。",
-      "deployment": "https://fa135473.sgk-pgame.pages.dev",
+      "commit": "aebd50c6eb8ff9a64bce706c404fc8cb640bea88",
+      "scope": "吞食 9-2 城門三聲：西門外核舊約與關羽到場，先擂兩聲再迎蔡陽。勝留外門、第三聲後由玩家另行入西門前庭，認張飛與關羽後再登簿。敗退保留兩聲，不強加收藏或編隊。",
+      "deployment": "https://3d20fc40.sgk-pgame.pages.dev",
       "verifiedLive": true
     },
     "handoffReady": {
@@ -569,6 +569,22 @@
       ],
       "missing": [],
       "next": "9-2 原西門外問舊約，前兩鼓、單場迎蔡陽、第三鼓開門，進門前庭後才相認點名。"
+    },
+    {
+      "id": "adong-20261217-swallow-gucheng-drums",
+      "owner": "阿冬",
+      "status": "已發布並正式站驗收",
+      "commit": "aebd50c6eb8ff9a64bce706c404fc8cb640bea88",
+      "scope": "吞食 9-2 城門三聲：西門外核舊約與關羽到場，先擂兩聲再迎蔡陽。勝留外門、第三聲後由玩家另行入西門前庭，認張飛與關羽後再登簿。敗退保留兩聲，不強加收藏或編隊。",
+      "deployment": "https://3d20fc40.sgk-pgame.pages.dev",
+      "mobileVersion": "8a3431856a6e",
+      "verification": [
+        "公開站正式遊戲、手冊與新前庭場景逐位一致；390×844 觸控以舊 9-1 檔原敵數取勝，第三聲和手動入門分開，實際相認後才登簿。",
+        "正式新裝及離線；同源從 9-1 安裝升級保留舊檔，未用實體 iPhone。",
+        "手冊互動不寫入正式存檔，9-3 原為規劃；兩種大地圖及分版前封存不變。"
+      ],
+      "missing": [],
+      "next": "9-3 從前庭自選赴汝南，劉備點名、趙雲本人答允才取得故事配置資格、驛卒邀約另計，仍不開新野。"
     }
   ]
 }

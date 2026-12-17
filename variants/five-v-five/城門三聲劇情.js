@@ -110,6 +110,7 @@ window.GuchengDrumsUI=(()=>{
    ['城門軍吏','記到場者劉備、關羽、張飛。未到者不代答，舊名簿不重複登記。'],
    ['劉備','人已相認，不必改動原有編制。城外有需要仍可折返。']
   ],'listed')]);
+  const runan=window.RunanSupportUI?.departurePoint();if(runan)lines.push(runan);
   return {image:'古城西門前庭-v1.webp',points:lines};
  }
  function finish(action){
@@ -117,7 +118,7 @@ window.GuchengDrumsUI=(()=>{
   const flag=action.slice(prefix.length),a=api.state.active;
   if(a?.action!==action||a.index!==a.lines.length-1||!GuchengDrums.advance(flag))throw Error('請先完成古城當前的交代。');
   api.end();api.render();
-  if(flag==='listed')api.notice('已記下現場相認與點名，城門三聲完成。可原路退出；汝南後續尚未開放。');
+  if(flag==='listed')api.notice('已記下現場相認與點名，城門三聲完成。可原路退出，或從前庭自行確認赴汝南。');
   return true;
  }
  return {install:c=>api=c,ownsScene,westPoints,drumPoint,scene,finish,completed:()=>gateOpen()&&progress().listed===true};

@@ -130,7 +130,8 @@ async function run(browser,offline){
  await speak('點名');assert.match(await page.locator('#line').textContent(),/劉備、關羽、張飛/);await finish();await dismiss();await page.reload();await stage(court);
  assert.equal(await page.evaluate(()=>GuchengDrumsUI.completed()),true);
  await speak('點名');assert.match(await page.locator('#line').textContent(),/不再重列/);await finish();
- for(const n of ['進古城內城','去汝南','趙雲','迎追兵','第四聲'])await no(n);
+ for(const n of ['進古城內城','趙雲','迎追兵','第四聲'])await no(n);
+ await speak('赴汝南');await pick('稍後再去');await stage(court);
  await travel('返西門外',west);await travel('回驛道',road);await travel('回徐州路','徐州方向驛道');await travel('回許都','許都外驛');
  const p=await profile();assert.deepEqual(p.rewards,{...rewards,wallet:{...rewards.wallet,coins:won.coins}});
  assert.deepEqual(p.storyEvents.xuzhouSplit,split);assert.deepEqual(p.storyEvents.guchengLead,{phase:'warned'});

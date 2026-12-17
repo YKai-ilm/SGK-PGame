@@ -1,7 +1,13 @@
 'use strict';
 window.SwallowGrowth=(()=>{
  const profile=()=>JSON.parse(localStorage.getItem('sgk-swallow-interface-preview-v1')||'{}');
- function names(s){return [...new Set([...s.party.map(u=>u.name),...Object.keys(s.reserves||{}),...(s.shop?.heroes||[])])];}
+ // Camp recruitment authorizes only Swallow's story lineup, never the shared permanent collection.
+ function runanAvailable(p=profile()){return window.SWALLOW_CAMPAIGN===true&&(p.storyFaction||p.faction||'蜀')==='蜀'&&p.storyEvents?.guchengDrums?.listed===true&&['joined','heard'].includes(p.storyEvents?.runanSupport?.phase);}
+ function storyOnly(name,s,p=profile()){
+  return name==='趙雲'&&runanAvailable(p)&&!p.storyEvents.runanSupport.alreadyRostered&&!(s.shop?.heroes||[]).includes(name)&&
+   !['story','battle'].some(mode=>(p.unlocks?.[mode]?.heroes||[]).includes(name));
+ }
+ function names(s){return [...new Set([...s.party.map(u=>u.name),...Object.keys(s.reserves||{}),...(s.shop?.heroes||[]),...(runanAvailable()?['趙雲']:[])])];}
  function person(name){return OFFICER_PROPOSAL.entries.find(p=>p.name===name);}
  function record(s,name){s.officers??={};return s.officers[name]??={level:1,stars:1,xp:0};}
  function equipmentState(s){return {equipment:s.equipment||{},unlocks:{story:{heroes:names(s)}}};}
@@ -33,7 +39,7 @@ window.SwallowGrowth=(()=>{
  function strategyBreakdown(name,level=1){const value=StrategyPoints.breakdown(name,level);if(!StrategyPoints.canAppoint(name))return value;const intelligence=HERO_COMBAT_DATA[name].abilities.int,bonus=Math.floor((level-1)*intelligence*3/200)+Math.floor(intelligence/10);return {base:value.base,bonus,total:value.base+bonus};}
  function support(s){if(s.battle?.substitutions?.some(r=>r.role==='strategist'))return {base:0,bonus:0,total:0};const name=s.support?.strategist,u=s.party.find(u=>u.name===name)||s.reserves?.[name];return strategyBreakdown(u?.hp>0?name:null,name?record(s,name).level:1)||{base:0,bonus:0,total:0};}
  function saveArmy(cells,roles,formation,gates={}){if(window.SwallowRoster&&!SwallowRoster.canEdit())throw Error('請前往編輯所調整軍陣');const g=FiveVFiveGame,s=g.read();if(s.battle)throw Error('請先離開戰鬥再整備');if(cells.length!==15)throw Error('布陣盤須為三排五格');const f=g.formations[formation];if(!f)throw Error('陣型不存在');if(formation!=='free'&&cells.some((name,i)=>name&&!f.rows.some((r,n)=>r*5+f.columns[n]-1===i)))throw Error('請使用指定陣位，或切換自由擺設');if(formation==='bagua'&&cells.filter(Boolean).length===5&&(!cells[gates.life]||!cells[gates.death]||gates.life===gates.death))throw Error('請指定不同的生門與死門武將');const fighters=cells.filter(Boolean),all=[...fighters,roles.strategist,roles.quartermaster].filter(Boolean),owned=names(s);if(!fighters.length||fighters.length>5)throw Error('一般隊伍請配置1至5名武將');if(new Set(all).size!==all.length)throw Error('同名武將只能配置一個位置');window.SwallowRoster?.validate(cells,roles);for(const n of all)if(!owned.includes(n)||person(n)?.holdingOnly||window.SwallowRoster&&!SwallowRoster.eligible(n))throw Error('只能配置已持有的參戰武將');if(roles.strategist&&!StrategyPoints.canAppoint(roles.strategist))throw Error('軍師需智力65以上');const units=new Map([...Object.values(s.reserves||{}),...s.party].map(u=>[u.name,u]));s.reserves=Object.fromEntries([...units].filter(([name])=>!fighters.includes(name)));s.party=fighters.map(n=>units.get(n));s.support={...roles};s.formation=formation;s.formationGates={...gates};s.formationOrder=s.party.map((_,i)=>i);s.formationCells=cells.map((name,i)=>name?i:null).filter(i=>i!==null);s.spMax=support(s).total;s.sp=Math.min(s.sp,s.spMax);s.armyConfigured=true;sync(s);localStorage.setItem(g.key,JSON.stringify(s));}
- return {sync,stats,record,names,equipmentState,train,star,equip,support,strategyBreakdown,saveArmy};
+ return {sync,stats,record,names,storyOnly,equipmentState,train,star,equip,support,strategyBreakdown,saveArmy};
 })();
 
 // Swallow-only presentation adapter; the shared defense equipment definitions stay unchanged.
