@@ -3,17 +3,17 @@
   "updatedAt": "2026-12-17",
   "timezone": "Asia/Taipei",
   "repository": "https://github.com/YKai-ilm/SGK-PGame",
-  "verifiedRemoteMain": "5437cec8a8d9f8cb7e28ba9a9d2ecf4750c68e2e",
+  "verifiedRemoteMain": "68bea70c05d37dc8d521f1be9547df79c3c8d565",
   "formalPlayableThrough": {
     "defense": "4-2",
-    "swallow": "7-1"
+    "swallow": "7-2"
   },
   "coordination": {
     "activeImplementation": [
       {
         "owner": "阿冬",
-        "scope": "7-2 下邳水門",
-        "status": "正式驗收前仍為候選；合併後只以正式站通過時的回報為準"
+        "scope": "7-3 白門樓議後",
+        "status": "實作已驗候選；是否正式開放以正式站驗收為準"
       }
     ],
     "messageDelivery": "原 Work 收得到阿冬交接；原 Work 發回來源聊天時工具回報 thread not found。此共用表作為不依賴私訊的交接入口。",
@@ -23,9 +23,9 @@
     ],
     "lastCompleted": {
       "owner": "阿冬",
-      "commit": "5437cec8a8d9f8cb7e28ba9a9d2ecf4750c68e2e",
-      "scope": "吞食 7-1 小沛求宿：徐州內城自行赴小沛，原路進館舍／返回；可暫緩或准借一次，聽完糜竺軍報與陳登留燈才開下邳交界。不入隊、不發固定獎，不開 7-2；走防仍 4-2。",
-      "deployment": "https://b8974f28.sgk-pgame.pages.dev",
+      "commit": "68bea70c05d37dc8d521f1be9547df79c3c8d565",
+      "scope": "吞食 7-2 下邳水門：從交界步行到城外，問舟人，再進專用水門確認撤離。勝回原地，核對船、人、傷者才可從城外入下邳城；退敗回城外可再試，不開白門樓。",
+      "deployment": "https://61d9ca7f.sgk-pgame.pages.dev",
       "verifiedLive": true
     },
     "handoffReady": {
@@ -473,6 +473,22 @@
       ],
       "missing": [],
       "next": "7-2 玩家從交界步行到城外，再進專用水門；勝後核對船、人、傷者才入城。白門樓仍屬 7-3。"
+    },
+    {
+      "id": "adong-20261217-swallow-xiapi-watergate",
+      "owner": "阿冬",
+      "status": "已發布並正式站驗收",
+      "commit": "68bea70c05d37dc8d521f1be9547df79c3c8d565",
+      "scope": "吞食 7-2 下邳水門：從交界步行到城外，問舟人，再進專用水門確認撤離。勝回原地，核對船、人、傷者才可從城外入下邳城；退敗回城外可再試，不開白門樓。",
+      "deployment": "https://61d9ca7f.sgk-pgame.pages.dev",
+      "mobileVersion": "5cb817b58d29",
+      "verification": [
+        "正式站 22 份遊戲與手冊產物逐位一致；390×844 手機觸控舊檔實玩法，確認退敗／重試、勝回同一水門、清點後才入城。",
+        "正式站新裝與離線、同源從前版升級保留合成舊檔；沒有使用實體 iPhone。",
+        "手冊試走不改正式存檔；走防玩法不變，分版前封存完全不變。"
+      ],
+      "missing": [],
+      "next": "7-3 由下邳城內赴白門樓，議事後向糜竺交接；不發新獎、不直接開許都。"
     }
   ]
 }

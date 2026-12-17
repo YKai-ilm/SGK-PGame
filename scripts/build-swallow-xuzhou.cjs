@@ -56,5 +56,7 @@ module.exports=async function(out){
  if(gateMeta.format!=='webp'||gateMeta.width!==1024||gateMeta.height!==1536)throw Error('下邳水門必須使用 1024×1536 專用 WebP');
  fs.copyFileSync(gateArt,path.join(out,'下邳水門-v1.webp'));
  await sharp(path.join(worldScenes,'originals','下邳城內-v1.png')).webp({quality:88,effort:5}).toFile(path.join(out,'下邳城內-v1.webp'));
+ // Reuse the exact existing handbook art conversion, without adding or shipping an original PNG.
+ await sharp(path.join(worldScenes,'originals','白門樓-v1.png')).webp({quality:88,effort:5}).toFile(path.join(out,'白門樓-v1.webp'));
  for(const name of scenes){const target=path.join(out,name.replace('.png','.webp'));fs.mkdirSync(path.dirname(target),{recursive:true});await sharp(path.join(root,name)).webp({quality:88,effort:5}).toFile(target);}
 };

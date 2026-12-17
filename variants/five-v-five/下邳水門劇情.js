@@ -41,11 +41,13 @@ window.XiapiGate=(()=>{
 })();
 window.XiapiGateUI=(()=>{
  let api,busy=false;
- const {slope:water,camp:outer}=XiapiGate,edge='小沛至下邳交界',town='下邳城內',prefix='xiapi-watergate:';
+ const {slope:water,camp:outer}=XiapiGate,edge='小沛至下邳交界',town='下邳城內',tower='白門樓',storyKey='sgk-swallow-interface-preview-v1',prefix='xiapi-watergate:';
  const q=XiapiGate.progress,eligible=XiapiGate.eligible;
  const say=(who,line)=>api.talk([[who,line]]);
  const talk=(lines,flag)=>api.talk(lines,prefix+flag),move=n=>()=>api.go(n);
- const ownsScene=name=>eligible()&&(name===outer||name===water&&q().lantern===true||name===town&&q().checked===true);
+ const towerReady=()=>eligible()&&q().checked===true&&q().prepared===true&&!!q().wonRun;
+ const chapter=()=>JSON.parse(localStorage.getItem(storyKey)||'{}').storyEvents?.xiapiHandover?.phase;
+ const ownsScene=name=>eligible()&&(name===outer||name===water&&q().lantern===true||name===town&&q().checked===true||name===tower&&towerReady());
  function chen(){
   const p=q();
   if(p.checked){say('陳登','船、人、傷者先前已點妥，循原路可回城外；不必再點。');return;}
@@ -90,8 +92,27 @@ window.XiapiGateUI=(()=>{
    if(p.checked)points.push(['進城內',44,43,move(town)]);
    return {image:'小沛至下邳交界-v1.webp',points};
   }
-  if(name===town)return {image:'下邳城內-v1.webp',points:[
-   ['回城外',50,90,move(outer)],['告示',69,47,()=>say('城中書吏','百姓與傷者先安頓。此時未議城務，也未有白門樓的軍令。')]
+  if(name===town){
+   const points=[['回城外',50,90,move(outer)],['告示',69,47,()=>say('城中書吏',chapter()==='closed'?'傷者與戶口已另列，徐州城務暫由曹軍接手。':'百姓與傷者先安頓。曹操、劉備正在白門樓商議後續。')]];
+   if(towerReady())points.push(['赴白門樓',58,22,move(tower)]);
+   return {image:'下邳城內-v1.webp',points};
+  }
+  if(name===tower)return {image:'白門樓-v1.webp',points:[
+   ['回城內',50,91,move(town)],
+   ['曹操',41,24,()=>chapter()?
+    say('劉備','白門樓已議過。徐州後續按糜竺所交名冊辦理。'):
+    talk([
+     ['曹操','呂布已縛於樓前。水門只報守住撤口，樓中另議守備、城務，先聽此事。'],
+     ['劉備','受傷的人先醫治，還未歸家的戶口也要查清。水門的船冊不可拿來代替城中簿冊。'],
+     ['曹操','我軍暫管城務。交接的清冊，請另向糜竺核實。']
+    ],'hearing')],
+   ...(chapter()?[['糜竺',70,55,()=>chapter()==='closed'?
+    say('糜竺','傷者與戶口已有交接紀錄。離樓循原路回下邳城。'):
+    talk([
+     ['糜竺','我把傷者與待查戶口分冊記下，名單照實交接，不把已安置的百姓再列作失散。'],
+     ['劉備','徐州城務暫由曹軍接理；這次只交接紀錄，不另交府印。'],
+     ['糜竺','簿冊已記妥。要離開白門樓，循原路回下邳城。']
+    ],'handover')]]:[])
   ]};
   const points=[
    ['陳登',29,44,chen],['民船',72,49,()=>say('舟人',p.checked?'船已核對，傷者有人照料。':'民船暫泊在此。先向陳登核對接應的人與路。')],
@@ -103,10 +124,20 @@ window.XiapiGateUI=(()=>{
  function finish(action){
   if(!action?.startsWith(prefix))return false;
   const flag=action.slice(prefix.length),active=api.state.active;
+  if(flag==='hearing'||flag==='handover'){
+   const required=flag==='hearing'?undefined:'heard';
+   if(!towerReady()||api.state.scene!==tower||active?.action!==action||active.index!==active.lines.length-1||chapter()!==required)
+    throw Error('請先完成白門樓當前的交代。');
+   const save=JSON.parse(localStorage.getItem(storyKey));
+   save.storyEvents.xiapiHandover={phase:flag==='hearing'?'heard':'closed'};
+   localStorage.setItem(storyKey,JSON.stringify(save));api.end();api.render();
+   if(flag==='handover')api.notice('徐州交接已記錄，第七章完成。可循原路回下邳城；許都尚未開放。');
+   return true;
+  }
   if(!eligible()||api.state.scene!==(flag==='lantern'?outer:water)||active?.action!==action||
    active.index!==active.lines.length-1||(!XiapiGate.advance(flag)&&!q()[flag]))throw Error('請先完成水門當前的交代。');
   api.end();api.render();
-  if(flag==='checked')api.notice('船、人、傷者已核對。可返回下邳城外，再入城安頓；白門樓段尚未開放。');
+  if(flag==='checked')api.notice('船、人、傷者已核對。可返回下邳城外，再入城安頓。城內另有通往白門樓的側路。');
   return true;
  }
  return {install:c=>api=c,ownsScene,edgePoint,scene,finish};

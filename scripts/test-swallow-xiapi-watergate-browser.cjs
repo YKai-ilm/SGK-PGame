@@ -10,15 +10,17 @@ const hash=b=>crypto.createHash('sha256').update(b).digest('hex');
 function verifyPack(){
  const game=path.resolve(__dirname,'../dist/swallow'),m=JSON.parse(fs.readFileSync(path.join(game,'offline-manifest.json')));
  const water='下邳水門-v1.webp',town='下邳城內-v1.webp',src=path.join(__dirname,'handbook-world-scenes/xiapi-watergate.webp');
- for(const file of [water,town,'下邳水門劇情.js']){
+ for(const file of [water,town,'白門樓-v1.webp','下邳水門劇情.js']){
   const data=fs.readFileSync(path.join(game,file)),a=m.assets.find(x=>x.file===file);
   assert.equal(a.hash,hash(data));assert.equal(a.bytes,data.length);
   if(file===water){assert.equal(a.hash,hash(fs.readFileSync(src)));assert.equal(a.hash,'640dcb96caf7cab7aba38c9ca6af0e9914ac48b77300a0063ddf4cd1d4a8abda');}
  }
  assert.notEqual(hash(fs.readFileSync(path.join(game,water))),hash(fs.readFileSync(path.join(game,'小沛至下邳交界-v1.webp'))));
- assert(!m.assets.some(a=>/^白門樓-v1|^下邳.*\.png$/.test(a.file)));
+ assert.equal(hash(fs.readFileSync(path.join(game,'白門樓-v1.webp'))),'0b7930e10ad9cb3292ed12621811b27abfbd948c855e67c439e89b7a944f82eb');
+ assert.deepEqual(fs.readFileSync(path.join(game,'白門樓-v1.webp')),fs.readFileSync(path.join(game,'guide/shu-scenes/baimen-tower.webp')));
+ assert(!m.assets.some(a=>/^(白門樓|下邳).*\.png$/.test(a.file)));
  const tower=JSON.parse(fs.readFileSync(path.resolve(__dirname,'../dist/offline-manifest.json')));
- assert(!tower.assets.some(x=>/^下邳水門|^下邳城內-v1/.test(x.file)));
+ assert(!tower.assets.some(x=>/^下邳水門|^下邳城內-v1|^白門樓-v1/.test(x.file)));
 }
 async function run(browser,offline){
  const context=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,serviceWorkers:offline?'allow':'block'});
@@ -84,7 +86,9 @@ async function run(browser,offline){
   {pei:'briefed',scene:edge,expected:'徐州城'},
   {seal:'sealed',scene:water,expected:'徐州城'},
   {faction:'吳',scene:outside,expected:'徐州城'},
-  {scene:water,expected:'徐州城'}
+  {scene:water,expected:'徐州城'},
+  {scene:'白門樓',expected:'徐州城',storyEvents:{xiapiHandover:{phase:'closed'}}},
+  {scene:'白門樓',expected:'徐州城',storyEvents:{xiapiWatergate:{lantern:true,prepared:true,wonRun:'prior-win'},xiapiHandover:{phase:'closed'}}}
  ]){
   await seed(change);assert.equal(await point('赴城外').count(),0);assert.equal(await point('陳登').count(),0);
  }
@@ -120,20 +124,35 @@ async function run(browser,offline){
  });
  assert.equal(won.outcome,'victory');assert(won.coins>43210);assert.deepEqual(won.loot,[]);
  await back(water);assert.equal((await progress()).wonRun,won.run);assert.equal(await point('迎敵').count(),0);
- await exitWater();assert.equal(await point('進城內').count(),0);await enterWater();
+ await exitWater();assert.equal(await point('進城內').count(),0);assert.equal(await point('赴白門樓').count(),0);await enterWater();
  await speak('陳登');assert.match(await page.locator('#line').textContent(),/船已夠數.*傷者/);
  await page.locator('#nextLine').tap();await page.reload();assert(!(await progress()).checked);
  await finish();await dismiss();assert((await progress()).checked);await exitWater();
  await speak('進城內');await stage(town);await asset('下邳城內-v1.webp');await show('下邳城內-手機驗證.png');
- for(const n of ['白門樓','曹操','呂布'])assert.equal(await point(n).count(),0);
+ for(const n of ['曹操','呂布','糜竺'])assert.equal(await point(n).count(),0);
+ await speak('赴白門樓');await stage('白門樓');await asset('白門樓-v1.webp');await show('白門樓-手機驗證.png');
+ assert.equal(await point('糜竺').count(),0);assert.equal(await point('迎敵').count(),0);
+ await speak('回城內');await stage(town);await page.reload();await speak('赴白門樓');
+ await speak('曹操');await page.locator('#nextLine').tap();await page.reload();
+ assert.equal((await profile()).storyEvents.xiapiHandover,undefined);await finish();
+ assert.deepEqual((await profile()).storyEvents.xiapiHandover,{phase:'heard'});
+ assert.equal(await battle(),null);await speak('回城內');await stage(town);await speak('赴白門樓');
+ await speak('糜竺');await page.locator('#nextLine').tap();await page.reload();
+ assert.deepEqual((await profile()).storyEvents.xiapiHandover,{phase:'heard'});await finish();await dismiss();
+ assert.deepEqual((await profile()).storyEvents.xiapiHandover,{phase:'closed'});await page.reload();
+ await speak('糜竺');assert.match(await page.locator('#line').textContent(),/已有交接紀錄/);await finish();
+ await speak('曹操');assert.match(await page.locator('#line').textContent(),/已議過/);await finish();
+ assert.deepEqual((await profile()).storyEvents.xiapiHandover,{phase:'closed'});
+ for(const n of ['許都','赴許都','迎敵','呂布'])assert.equal(await point(n).count(),0);
+ assert.equal(await battle(),null);await speak('回城內');await stage(town);
  await speak('回城外');await stage(outside);await enterWater();await speak('陳登');await finish();assert((await progress()).checked);
  const p=await profile();assert.deepEqual(p.rewards,{...rewards,wallet:{...rewards.wallet,coins:won.coins}});
  assert.deepEqual(p.storyEvents.xiaopeiStay,{phase:'routed'});assert.deepEqual(p.storyEvents.xuzhouSeal,{phase:'news'});
  assert.deepEqual(p.unlocks.story.heroes,['劉備','關羽','張飛']);assert.deepEqual(p.chests,{story:{trainingXP:120}});
- assert.deepEqual(Object.keys(p.storyEvents).sort(),['dongCoalition','dongFinale','dongHulao','dongRelief','dongSishui','existing','northEscort','northLetter','pingyuanFarewell','xiaopeiStay','xiapiWatergate','xuzhouEvacuation','xuzhouRelief','xuzhouSeal']);
+ assert.deepEqual(Object.keys(p.storyEvents).sort(),['dongCoalition','dongFinale','dongHulao','dongRelief','dongSishui','existing','northEscort','northLetter','pingyuanFarewell','xiaopeiStay','xiapiHandover','xiapiWatergate','xuzhouEvacuation','xuzhouRelief','xuzhouSeal']);
  assert.equal(await page.evaluate(k=>localStorage.getItem(k),defense),'{"sentinel":"other edition"}');
  assert.equal(await page.evaluate(()=>FiveVFiveGame.worldCurrent()),'徐州');assert.equal(await page.evaluate(()=>FiveVFiveGame.read().coins),won.coins);
  assert.equal(await page.evaluate(()=>WorldTravel.unlocked('下邳')),false);assert.deepEqual(bad,[]);
- await context.close();console.log('PASS '+(offline?'completely offline service worker':'390×844 true Swallow home, fail/retry')+' 下邳城外交接→水門準備→玩家迎敵→回水門核船人傷者→原路入下邳，無白門樓/7-3/固定獎');
+ await context.close();console.log('PASS '+(offline?'completely offline service worker':'390×844 true Swallow home, fail/retry')+' 下邳城外交接→水門準備→玩家迎敵→回水門核船人傷者→原路入下邳→白門樓議事、糜竺一次性交接→原路折返，無許都/新戰/固定獎');
 }
 (async()=>{let b;try{verifyPack();b=await playwright.chromium.launch(bin?{executablePath:bin,args:['--no-sandbox']}:{channel:'msedge'});await run(b,false);await run(b,true);}finally{await b?.close();server.close();}})().catch(e=>{console.error(e);process.exitCode=1;});

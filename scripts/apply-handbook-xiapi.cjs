@@ -14,6 +14,7 @@ cp.execFileSync(process.execPath,['-e',`const fs=require('fs'),sharp=require('sh
 
 for(const edition of ['defense','swallow']){
  const live=edition==='swallow'&&scope.window.GuideChapterRows.some(r=>r[0]==='7-2'&&r[3]==='已實裝');
+ const towerLive=edition==='swallow'&&scope.window.GuideChapterRows.some(r=>r[0]==='7-3'&&r[3]==='已實裝');
  const root=path.resolve(__dirname,'../dist',edition==='defense'?'guide':'swallow/guide');
  const read=n=>fs.readFileSync(path.join(root,n),'utf8'),write=(n,s)=>fs.writeFileSync(path.join(root,n),s);
  const putBefore=(n,marker,content)=>{const s=read(n);assert(s.includes(marker),n);write(n,s.replace(marker,()=>content+marker));};
@@ -28,16 +29,16 @@ for(const edition of ['defense','swallow']){
   cards.push({id:'xiapi-watergate',name:'下邳水門',image:'shu-scenes/xiapi-watergate.webp',desc:'吞食 7-2 的水門專用底圖：由下邳城外步行進場，先向陳登確認船與乾路，勝後回到同一處核對船、人、傷者。'});
  }
  const title=live?'下邳城外、水門、城內與白門樓':'下邳城內與白門樓';
- const access=live?'吞食 7-2 下邳水門已開放。':'場景已補畫，正式遊戲尚未接入。';
- const boundary=live?'清點後可由城外入城；白門樓是 7-3 規劃。':'兩款沿用相同美術，劇情與獎勵依各款進度分開。';
+ const access=towerLive?'吞食 7-2 下邳水門與 7-3 白門樓已開放。':live?'吞食 7-2 下邳水門已開放。':'場景已補畫，正式遊戲尚未接入。';
+ const boundary=towerLive?'水門清點後由城外入城，再從城內前往白門樓交接。':live?'清點後可由城外入城；白門樓是 7-3 規劃。':'兩款沿用相同美術，劇情與獎勵依各款進度分開。';
  const simulation=edition==='swallow'?'<p><a href="蜀線第7章攻略.html#world-route">試走第 7 章地點與返回路線</a></p>':'<p>此處共用場景美術；走防第 7 章的正式戰鬥與互動尚未接入。</p>';
  write(preview,'<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+title+'・場景預覽</title>'+boot+'<style>body{margin:0;background:#f4f0e3;color:#294236;font:17px/1.8 system-ui}main{max-width:960px;margin:auto;padding:20px}a{color:#285c50}section{border:1px solid #c6ceb7;background:#fffdf4;padding:18px;margin:20px 0;border-radius:10px}img{display:block;width:100%;max-width:520px;height:auto;margin:auto}h1{font-size:28px}</style></head><body><main><p><a href="行旅手冊.html#scenes">返回本款行旅手冊</a> · <a href="劇情場景圖鑑.html">場景圖鑑</a></p><h1>'+title+'</h1><p><strong>'+access+'</strong>'+boundary+'PNG 原圖完整保留，網頁使用原尺寸 WebP。</p>'+simulation+cards.map(c=>'<section id="'+c.id+'"><h2>'+c.name+'</h2><p>'+c.desc+'</p><img src="'+c.image+'" alt="'+c.name+'" width="1024" height="1536" loading="lazy"><p><a href="'+c.image+'">查看場景圖</a></p></section>').join('')+'</main><script src="攻略版本資料.js"></script><script src="攻略獨立介面.js"></script></body></html>');
- const entries=cards.map(c=>({...c,group:'下邳',status:live&&c.id==='xiapi-watergate'?'正式場景／7-2':live&&c.id==='xiapi-town'?'正式場景／7-2 清點後可入城':live&&c.id==='xiapi-waterfront'?'正式轉點／非水門專用圖':c.id==='xiapi-waterfront'?'沿用候選／非水門專用圖':'已繪場景／正式劇情未接入',npc:live&&c.id==='xiapi-watergate'?'陳登、高順、張遼':c.id==='baimen-tower'?'曹操、劉備、糜竺（規劃）':c.id==='xiapi-waterfront'?'陳登、船人（規劃）':'城中居民與店家（待配置）',guide:live?(c.id==='baimen-tower'?'7-3 規劃；尚未開放。':'正式 7-2 可達；手冊不發獎、不讀寫正式存檔。'):edition==='swallow'?'攻略路線可試走；下邳尚未接入正式遊戲，不發獎、不寫入正式存檔。':'共用美術預覽；走防正式主線仍到 4-2，後段劇情另行接入。',preview:preview+'#'+c.id,previewOnly:!live||c.id==='baimen-tower'}));
+ const entries=cards.map(c=>({...c,group:'下邳',status:towerLive&&c.id==='baimen-tower'?'正式場景／7-3':live&&c.id==='xiapi-watergate'?'正式場景／7-2':live&&c.id==='xiapi-town'?'正式場景／7-2 清點後可入城':live&&c.id==='xiapi-waterfront'?'正式轉點／非水門專用圖':c.id==='xiapi-waterfront'?'沿用候選／非水門專用圖':'已繪場景／正式劇情未接入',npc:towerLive&&c.id==='baimen-tower'?'曹操、劉備、糜竺':live&&c.id==='xiapi-watergate'?'陳登、高順、張遼':c.id==='baimen-tower'?'曹操、劉備、糜竺（規劃）':c.id==='xiapi-waterfront'?'陳登、船人（規劃）':'城中居民與店家（待配置）',guide:live?(c.id==='baimen-tower'?(towerLive?'7-3 正式場景；非新戰鬥。':'7-3 規劃；尚未開放。'):'正式 7-2 可達；手冊不發獎、不讀寫正式存檔。'):edition==='swallow'?'攻略路線可試走；下邳尚未接入正式遊戲，不發獎、不寫入正式存檔。':'共用美術預覽；走防正式主線仍到 4-2，後段劇情另行接入。',preview:preview+'#'+c.id,previewOnly:!live||c.id==='baimen-tower'&&!towerLive}));
  write('劇情場景圖鑑資料.js',read('劇情場景圖鑑資料.js')+'\nStorySceneGuide.places.push(...'+JSON.stringify(entries)+');\n');
- const caption=live?'吞食 7-2 水門與清點後入城已開放；白門樓仍為規劃':'共用場景美術；正式第7章尚未接入';
+ const caption=towerLive?'吞食第 7 章已開放；水門戰與白門樓交接分開。':live?'吞食 7-2 水門與清點後入城已開放；白門樓仍為規劃':'共用場景美術；正式第7章尚未接入';
  const catalog=read('劇情場景圖鑑.js');assert(catalog.includes("captions={"));write('劇情場景圖鑑.js',catalog.replace('captions={',"captions={'下邳':'"+caption+"',"));
  const link=live?'下邳城外、水門、城內與白門樓場景圖':'下邳城內、白門樓與水岸候選預覽';
- const status=live?'7-2 已開放；白門樓仍為規劃':'已繪素材，正式劇情待接入';
+ const status=towerLive?'7-2 水門與 7-3 白門樓皆已開放':live?'7-2 已開放；白門樓仍為規劃':'已繪素材，正式劇情待接入';
  const home=read('行旅手冊.html'),heading='<h2>場景與劇情</h2>';assert(home.includes(heading));
  write('行旅手冊.html',home.replace(heading,heading+'<p><a href="'+preview+'">'+link+'</a> · '+status+'</p>'));
  // Document existing reward logic only. No candidate simulation is an achievement trigger.

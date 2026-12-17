@@ -10,7 +10,7 @@ process.env.PORT='42813';const server=require('./serve.cjs');
   const live=edition==='swallow';
   const base=origin+(edition==='defense'?'/guide/':'/swallow/guide/');
   await p.goto(base+'行旅手冊.html');await p.getByRole('link',{name:live?'下邳城外、水門、城內與白門樓場景圖':'下邳城內、白門樓與水岸候選預覽',exact:true}).click();
-  assert.match(await p.locator('main').innerText(),live?/吞食 7-2 下邳水門已開放。.*白門樓是 7-3 規劃。/s:/正式遊戲尚未接入/);
+  assert.match(await p.locator('main').innerText(),live?/吞食 7-2 下邳水門與 7-3 白門樓已開放。.*從城內前往白門樓交接。/s:/正式遊戲尚未接入/);
   assert.match(await p.locator('#xiapi-waterfront').innerText(),/沒有水閘/);
   for(const [id,w,h]of [['xiapi-town',1024,1536],['baimen-tower',1024,1536],['xiapi-waterfront',900,1350]]){
    const image=p.locator('#'+id+' img');await image.scrollIntoViewIfNeeded();await image.evaluate(i=>i.decode());assert.deepEqual(await image.evaluate(i=>[i.naturalWidth,i.naturalHeight]),[w,h]);
@@ -33,8 +33,9 @@ process.env.PORT='42813';const server=require('./serve.cjs');
  await click('曹操與劉備：見證白門樓處置');await click('糜竺：確認徐州交接');await click('離開，回下邳城');await art('xiapi-town.webp');assert.equal(await p.evaluate(()=>JSON.stringify({...localStorage})),before);
  const metadata=JSON.parse(fs.readFileSync('scripts/handbook-world-scenes/下邳素材來源.json'));
  for(const a of metadata.assets){const bytes=fs.readFileSync('scripts/handbook-world-scenes/'+a.original);assert.equal(crypto.createHash('sha256').update(bytes).digest('hex'),a.sha256);}
- assert.doesNotMatch(fs.readFileSync('dist/offline-manifest.json','utf8'),/xiapi-watergate|下邳水門-v1/);
+ assert.doesNotMatch(fs.readFileSync('dist/offline-manifest.json','utf8'),/xiapi-watergate|下邳水門-v1|白門樓-v1/);
  assert.match(fs.readFileSync('dist/swallow/offline-manifest.json','utf8'),/下邳水門-v1\.webp/);
+ assert.match(fs.readFileSync('dist/swallow/offline-manifest.json','utf8'),/白門樓-v1\.webp/);
  for(const file of ['dist/offline-manifest.json','dist/swallow/offline-manifest.json'])assert.doesNotMatch(fs.readFileSync(file,'utf8'),/baimen-tower|下邳城內-v1\.png|白門樓-v1\.png/);
  assert.deepEqual(errors,[]);console.log('PASS both catalogs and previews; preserved PNG hashes/1024x1536; no originals or planned art in game offline packs; chapter5 corrected; chapter7 water prerequisite, retreat, correct art, return, save isolation; both achievement guide links');
  }finally{await browser?.close();server.close();}})().catch(e=>{console.error(e);process.exitCode=1;});
