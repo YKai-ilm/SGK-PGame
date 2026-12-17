@@ -112,6 +112,8 @@ for(const edition of ['defense','swallow']){
   {"id":"yiling-forest-retreat-live","group":"西川","name":"夷陵山林","image":"shu-scenes/yiling-forest-retreat.webp","desc":"夷陵山林有獨立底圖與右坡；勝後仍須實走撤線、清點後隊並依原俘冊查證。","npc":"斥候、劉備、護送軍士、醫營書吏、參軍、軍信使；關平限原案真救回時","status":"正式場景／18-3","guide":"閬中營務完成才赴夷陵。森林戰只打通撤線；實走右坡、點後隊，按麥城各案核原俘或訃報，最後參軍才登記。","preview":"副章節劇情.html?id=18-3","previewOnly":false});
  if(edition==='swallow'&&scope.window.GuideChapterRows.some(r=>r[0]==='18-4'&&r[3]==='已實裝'))entries.push(
   {"id":"baidi-evening-hall-live","group":"西川","name":"白帝城・託孤","image":"shu-scenes/baidi-evening-hall.webp","desc":"白帝託孤室內有獨立底圖，可以原路回夷陵；照護、口授、領命、核封與承統分記，不開整座白帝城。","npc":"醫官、劉備、諸葛亮、尚書","status":"正式場景／18-4","guide":"護送隊的夷陵退報正式入冊後，自選赴白帝。醫官、劉備口授與諸葛領命分寫；另核封遺命，尚書末句才正式記承統。","preview":"副章節劇情.html?id=18-4","previewOnly":false});
+ /* GUIDE19_PLACES */
+ if(edition==='swallow'&&scope.window.GuideChapterRows.some(r=>r[0]==='19-1'&&r[3]==='已實裝'))entries.push({"id":"chengdu-chancellery-live","group":"南中","name":"成都尚書臺","image":"shu-scenes/chengdu-chancellery.webp","desc":"成都尚書臺有獨立底圖，北不入成都內城。東務案和南中問路案分開，送出並不表示回信。","npc":"劉禪、諸葛亮、尚書與使節","status":"正式場景／19-1","guide":"劉禪承統正式入冊後，自選往尚書臺。先交東渡通使書，再送南中山驛問書；讀完使節末句才算分送完成。","preview":"副章節劇情.html?id=19-1","previewOnly":false}); /* GUIDE19_ENTRY */
  if(edition==='swallow'&&scope.window.GuideChapterRows.some(r=>r[0]==='18-1'&&r[3]==='已實裝'))entries.push(
   {id:'chengdu-suburban-altar-live',group:'西川',name:'成都郊壇',image:'shu-scenes/chengdu-suburban-altar.webp',desc:'軍籍分案、先行禮，東征另詔；最後尚書才登簿。',npc:'尚書、劉備',status:'正式場景／18-1',guide:'各依前章結果宣讀分案；原路回麥城，無戰、無軍甲。',preview:'副章節劇情.html?id=18-1',previewOnly:false});
  if(edition==='swallow'&&scope.window.GuideChapterRows.some(r=>r[0]==='16-1'&&r[3]==='已實裝'))entries.push(

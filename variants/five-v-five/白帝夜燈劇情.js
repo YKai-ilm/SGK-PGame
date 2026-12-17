@@ -70,6 +70,7 @@ window.BaidiTestamentUI=(()=>{
    case 'recorded':points.push(['尚書',23,40,()=>talk('recorded')]);break;
    default:if(completed())points.push(['看禮簿',23,40,()=>say('尚書','遺命及承統已各記。吳蜀邊報與南中來訊另案，不在此處發詔。')]);break;
   }
+  points.push(...[window.SouthernDecreesUI?.departurePoint()].filter(Boolean));
   return {image:'白帝夜燈-v1.webp',points};
  }
  function finish(flag){
@@ -81,7 +82,7 @@ window.BaidiTestamentUI=(()=>{
   p[phase]=p.yilingRun;
   if(phase==='recorded')p.succession='劉禪';
   localStorage.setItem(key,JSON.stringify(s));api.end();api.render();
-  if(phase==='recorded')api.notice('白帝夜燈完成：遺命及承統已登簿；邊報另議，未開新路。');
+  if(phase==='recorded')api.notice('白帝夜燈完成：遺命及承統已登簿；邊報另議；可在白帝另選赴成都尚書臺，並非這裡發詔。');
   return true;
  }
  return {install:c=>api=c,ownsScene,departurePoint,scene,finish,completed,result};

@@ -1,24 +1,24 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-17T12:44:49+08:00",
+  "updatedAt": "2026-12-17T12:48:41+08:00",
   "timezone": "Asia/Taipei",
   "repository": "https://github.com/YKai-ilm/SGK-PGame",
-  "verifiedRemoteMain": "1bd8880a5d75c0b49e1042d4309625b9a1d678a7",
+  "verifiedRemoteMain": "c674795f8d32f279a56bdb0454c5dbfe40df9c9f",
   "formalPlayableThrough": {
     "defense": "4-2",
-    "swallow": "18-3"
+    "swallow": "18-4"
   },
   "coordination": {
     "activeImplementation": [
       {
         "owner": "阿冬",
-        "scope": "18-4 白帝夜燈",
-        "status": "照護、口授、領命、核封與正式承統各自記錄，本地遊戲、手冊與手機離線成功，等待正式核對。"
+        "scope": "19-1 兩道詔書",
+        "status": "用正式白帝末句測試存檔驗證兩案分送；獨立手冊、手機與離線候選已核，正式待核。"
       },
       {
         "owner": "阿冬",
-        "scope": "第19章南中與第20章北伐",
-        "status": "原案專用場景齊備，候選分節待接入現行版並驗證，未開正式玩法。"
+        "scope": "19-2 瀘水採診至第20章五丈原",
+        "status": "依原案各段可走場景與手冊素材已備，繼續實測正式承接及發布。"
       }
     ],
     "messageDelivery": "原 Work 收得到阿冬交接；原 Work 發回來源聊天時工具回報 thread not found。此共用表作為不依賴私訊的交接入口。",
@@ -28,9 +28,9 @@
     ],
     "lastCompleted": {
       "owner": "阿冬",
-      "commit": "1bd8880a5d75c0b49e1042d4309625b9a1d678a7",
-      "scope": "夷陵實戰開退路，右坡撤離、後隊清點、依麥城已核狀態處理醫營交接，末句記退報。",
-      "deployment": "https://b0fa9a0c.sgk-pgame.pages.dev",
+      "commit": "c674795f8d32f279a56bdb0454c5dbfe40df9c9f",
+      "scope": "白帝託孤可原路返夷陵，照護、口授、諸葛領命及核封分冊，尚書末句正式登記劉禪承統。",
+      "deployment": "https://871270e7.sgk-pgame.pages.dev",
       "verifiedLive": true
     },
     "handoffReady": {
