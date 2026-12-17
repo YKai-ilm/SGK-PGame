@@ -1,19 +1,19 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-17",
+  "updatedAt": "2026-12-17T10:25:07+08:00",
   "timezone": "Asia/Taipei",
   "repository": "https://github.com/YKai-ilm/SGK-PGame",
-  "verifiedRemoteMain": "926e597d5b72a87cd014442efb7b21ae19020284",
+  "verifiedRemoteMain": "05c51532f82950134dcca96c0db56a38d495fb14",
   "formalPlayableThrough": {
     "defense": "4-2",
-    "swallow": "11-3"
+    "swallow": "12-1"
   },
   "coordination": {
     "activeImplementation": [
       {
         "owner": "阿冬",
-        "scope": "12-1 江上會議",
-        "status": "柴桑江營專圖與四段流程已接候選，等待正式同步驗收"
+        "scope": "12-2 赤壁應火",
+        "status": "候選戰鬥、回寨清點與逐段手冊已整合，驗收後同步手機與正式站"
       }
     ],
     "messageDelivery": "原 Work 收得到阿冬交接；原 Work 發回來源聊天時工具回報 thread not found。此共用表作為不依賴私訊的交接入口。",
@@ -23,9 +23,9 @@
     ],
     "lastCompleted": {
       "owner": "阿冬",
-      "commit": "926e597d5b72a87cd014442efb7b21ae19020284",
-      "scope": "吞食第 11 章完成：交接孩子後，由後隊可自主赴長坂橋頭近岸。軍士、劉備核名冊、驛使口信末句才結；未返仍列失聯，不進江夏或渡橋。",
-      "deployment": "https://8962bb09.sgk-pgame.pages.dev",
+      "commit": "05c51532f82950134dcca96c0db56a38d495fb14",
+      "scope": "吞食 12-1 江上會議：從長坂橋頭自主赴柴桑江營，依序完成魯肅、周瑜、諸葛亮與軍需對話，只確認接應舟。",
+      "deployment": "https://bd0ebf94.sgk-pgame.pages.dev",
       "verifiedLive": true
     },
     "handoffReady": {
@@ -683,6 +683,19 @@
         "不判糜夫人生死、不開新戰，保留舊存檔、走防及分版前封存。"
       ],
       "next": "12-1 依約另赴柴桑江營，依序魯肅、周瑜、諸葛亮與軍需確認接應舟，不開水寨或點火。"
+    },
+    {
+      "id": "published-swallow-stage121",
+      "owner": "阿冬",
+      "status": "已發布及驗收",
+      "commit": "05c51532f82950134dcca96c0db56a38d495fb14",
+      "deployment": "https://bd0ebf94.sgk-pgame.pages.dev",
+      "scope": "吞食 12-1 江上會議：從長坂橋頭自主赴柴桑江營，依序完成魯肅、周瑜、諸葛亮與軍需對話，只確認接應舟。",
+      "verification": [
+        "正式站手機尺寸觸控舊 11-3 存檔，驗證可暫緩與往返，不渡橋、不開戰。",
+        "手冊副章節與獨立模擬不改正式存檔；手機離線版 bc4999854905 通過。"
+      ],
+      "next": "12-2 赤壁水寨以獨立戰場和戰後清點接續。"
     }
   ]
 }

@@ -23,7 +23,7 @@ window.ChaisangCouncilUI=(()=>{
  }
  function scene(name){
   if(!ownsScene(name))return null;
-  const points=[['回橋頭',50,91,()=>api.go(bridge)]];
+  const points=[['回橋頭',50,91,()=>api.go(bridge)],...[window.RedCliffsEscortUI?.departurePoint()].filter(Boolean)];
   switch(phase()){
    case 'arrived':points.push(['魯肅',22,41,()=>talk([
     ['魯肅','荊州多了一面旗，江東就少了一重屏障。'],

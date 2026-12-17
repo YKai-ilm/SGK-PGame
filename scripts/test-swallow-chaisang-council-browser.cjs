@@ -98,8 +98,8 @@ async function run(browser,offline){
  await speak('諸葛亮');assert.match(await page.locator('#line').textContent(),/名冊/);await finish();assert.deepEqual(await progress(),{phase:'listed'});
  await travel('回橋頭',bridge);await depart();await speak('軍需');assert.match(await page.locator('#line').textContent(),/火船還未離岸/);
  await page.locator('#nextLine').tap();assert.match(await page.locator('#line').textContent(),/接應舟/);await page.reload();await stage(camp);
- assert.equal(await page.evaluate(()=>ChaisangCouncilUI.completed()),false);assert.deepEqual(await progress(),{phase:'listed'});
- await finish();await dismiss();assert.equal(await page.evaluate(()=>ChaisangCouncilUI.completed()),true);await shot('柴桑江營-完成手機驗證.png');
+ assert.equal(await page.evaluate(()=>ChaisangCouncilUI.completed()),false);await no('赴水寨');assert.deepEqual(await progress(),{phase:'listed'});
+ await finish();await dismiss();assert.equal(await page.evaluate(()=>ChaisangCouncilUI.completed()),true);await speak('赴水寨');await pick('稍後再去');await stage(camp);assert.equal((await profile()).storyEvents.redCliffsEscort,undefined);await shot('柴桑江營-完成手機驗證.png');
  for(const n of ['上船','出航','發火','渡江','赴江夏','黃蓋','迎敵','赤壁水寨','領獎'])await no(n);
  await travel('回橋頭',bridge);await depart();await speak('軍需');await finish();assert.deepEqual(await progress(),{phase:'ready'});
  await travel('回橋頭',bridge);await travel('回後隊',rear);await travel('回坡下',slope);await travel('回樊城南門',gate);
