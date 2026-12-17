@@ -34,7 +34,7 @@ module.exports=async function(out){
   }
   fs.mkdirSync(path.dirname(path.join(out,name)),{recursive:true});fs.writeFileSync(path.join(out,name),text);
  }
- const passScripts=['汜水交鋒進度.js','汜水交鋒劇情.js','虎牢鏖戰進度.js','虎牢鏖戰劇情.js','討董章末劇情.js','白馬軍書劇情.js','白狼護民劇情.js','平原話別劇情.js','故城新難劇情.js','泗水撤民劇情.js','徐州交印劇情.js','小沛求宿劇情.js'];for(const name of passScripts)fs.copyFileSync(path.join(variant,name),path.join(out,name));
+ const passScripts=['汜水交鋒進度.js','汜水交鋒劇情.js','虎牢鏖戰進度.js','虎牢鏖戰劇情.js','討董章末劇情.js','白馬軍書劇情.js','白狼護民劇情.js','平原話別劇情.js','故城新難劇情.js','泗水撤民劇情.js','徐州交印劇情.js','小沛求宿劇情.js','下邳水門劇情.js'];for(const name of passScripts)fs.copyFileSync(path.join(variant,name),path.join(out,name));
  const deps=['人物評定草案.js','武將品質草案.js','測試角色.js','武將戰鬥能力資料.js','武將戰鬥換算.js','武將裝備.js','裝備戰鬥.js','武將升星需求資料.js','軍師計策值.js','吞食養成.js','吞食驛路資料.js','game.js','吞食行旅計策.js'];
  const tag=n=>'<script src="'+n+'"></script>';
  let html=source.replace(/<script\b[^>]*src="[^"]*"[^>]*><\/script>/g,'');
@@ -51,5 +51,10 @@ module.exports=async function(out){
  for(const [source,name] of [["beiping.webp","北平城內-v1.webp"],["camp.webp","北平軍營-v1.webp"],["slope.webp","白狼坡-v1.webp"],["pingyuan.webp","平原城內-v1.webp"],["road.webp","平原驛道-v1.webp"],["north.webp","徐州北門-v1.webp"],["sishui.webp","泗水渡口-v1.webp"]])fs.copyFileSync(path.join(__dirname,"sishui-walkthrough","assets",source),path.join(out,name));
  fs.copyFileSync(path.join(__dirname,'handbook-world-scenes','xiaopei-town.webp'),path.join(out,'小沛城內-v1.webp'));
  fs.copyFileSync(path.join(__dirname,'handbook-overlay','shu-scenes','xiapi.webp'),path.join(out,'小沛至下邳交界-v1.webp'));
+ const worldScenes=path.join(__dirname,'handbook-world-scenes');
+ const gateArt=path.join(worldScenes,'xiapi-watergate.webp'), gateMeta=await sharp(gateArt).metadata();
+ if(gateMeta.format!=='webp'||gateMeta.width!==1024||gateMeta.height!==1536)throw Error('下邳水門必須使用 1024×1536 專用 WebP');
+ fs.copyFileSync(gateArt,path.join(out,'下邳水門-v1.webp'));
+ await sharp(path.join(worldScenes,'originals','下邳城內-v1.png')).webp({quality:88,effort:5}).toFile(path.join(out,'下邳城內-v1.webp'));
  for(const name of scenes){const target=path.join(out,name.replace('.png','.webp'));fs.mkdirSync(path.dirname(target),{recursive:true});await sharp(path.join(root,name)).webp({quality:88,effort:5}).toFile(target);}
 };

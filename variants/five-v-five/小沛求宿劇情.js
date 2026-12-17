@@ -53,7 +53,8 @@ window.XiaopeiStayUI=(()=>{
   ]};
   if(name===edge)return {image:'小沛至下邳交界-v1.webp',points:[
    ['回小沛',50,89,move(town)],
-   ['看去向',54,35,()=>api.notice('陳登的留燈線索已記下。眼前只是小沛至下邳的交界，尚未抵達水門。7-2 尚未開放。')]
+   ['看去向',54,35,()=>api.notice('陳登的留燈線索已記下。眼前只是小沛至下邳的交界，尚未抵達水門。可由交界前往下邳城外。')],
+   ...[window.XiapiGateUI?.edgePoint()].filter(Boolean)
   ]};
   const points=[['回小沛',48,91,move(town)]];
   if(phase<=1)points.push(['呂布',38,46,lu]);

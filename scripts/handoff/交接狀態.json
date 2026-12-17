@@ -3,17 +3,17 @@
   "updatedAt": "2026-12-17",
   "timezone": "Asia/Taipei",
   "repository": "https://github.com/YKai-ilm/SGK-PGame",
-  "verifiedRemoteMain": "6087ed7d7af39f6829a1f98b9e448651c277707f",
+  "verifiedRemoteMain": "5437cec8a8d9f8cb7e28ba9a9d2ecf4750c68e2e",
   "formalPlayableThrough": {
     "defense": "4-2",
-    "swallow": "6-3"
+    "swallow": "7-1"
   },
   "coordination": {
     "activeImplementation": [
       {
         "owner": "阿冬",
-        "scope": "7-1小沛求宿",
-        "status": "隔離候選與回歸驗證；對照正式站後再更新此表"
+        "scope": "7-2 下邳水門",
+        "status": "正式驗收前仍為候選；合併後只以正式站通過時的回報為準"
       }
     ],
     "messageDelivery": "原 Work 收得到阿冬交接；原 Work 發回來源聊天時工具回報 thread not found。此共用表作為不依賴私訊的交接入口。",
@@ -23,9 +23,9 @@
     ],
     "lastCompleted": {
       "owner": "阿冬",
-      "commit": "6087ed7d7af39f6829a1f98b9e448651c277707f",
-      "scope": "吞食6-3徐州交印：末船點清後回原城主府，陶謙託付、登記未返者、一次見證交印、聽糜竺小沛來報才完成。可中途出府再回；無新固定獎或府印道具，不自動赴小沛。走防仍4-2。",
-      "deployment": "https://7ef75227.sgk-pgame.pages.dev",
+      "commit": "5437cec8a8d9f8cb7e28ba9a9d2ecf4750c68e2e",
+      "scope": "吞食 7-1 小沛求宿：徐州內城自行赴小沛，原路進館舍／返回；可暫緩或准借一次，聽完糜竺軍報與陳登留燈才開下邳交界。不入隊、不發固定獎，不開 7-2；走防仍 4-2。",
+      "deployment": "https://b8974f28.sgk-pgame.pages.dev",
       "verifiedLive": true
     },
     "handoffReady": {
@@ -457,6 +457,22 @@
       ],
       "missing": [],
       "next": "7-1由徐州內城經驛路去小沛，館舍可暫緩或准借，再聽糜竺軍報和陳登留燈；不開7-2。"
+    },
+    {
+      "id": "adong-20261217-swallow-xiaopei",
+      "owner": "阿冬",
+      "status": "已發布並正式站驗收",
+      "commit": "5437cec8a8d9f8cb7e28ba9a9d2ecf4750c68e2e",
+      "scope": "吞食 7-1 小沛求宿：徐州內城自行赴小沛，原路進館舍／返回；可暫緩或准借一次，聽完糜竺軍報與陳登留燈才開下邳交界。不入隊、不發固定獎，不開 7-2；走防仍 4-2。",
+      "deployment": "https://b8974f28.sgk-pgame.pages.dev",
+      "mobileVersion": "49114f729ab0",
+      "verification": [
+        "2026-12-17 07:46 台北：正式站 18 份產物逐位元核對；390×844 觸控用舊存檔走完全段。",
+        "實點手冊首頁、規劃、7-1 詳解及獨立試走；不改正式存檔。",
+        "公開站 PWA 新裝、離線及原站舊版升級留檔通過；未驗實體 iPhone。"
+      ],
+      "missing": [],
+      "next": "7-2 玩家從交界步行到城外，再進專用水門；勝後核對船、人、傷者才入城。白門樓仍屬 7-3。"
     }
   ]
 }

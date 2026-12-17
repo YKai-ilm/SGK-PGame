@@ -26,6 +26,7 @@ for(const edition of ['defense','swallow']){
   const lastId=last.match(/^(\d+-\d+) /)?.[1];
   if(edition==='swallow'&&lastId&&lastId!=='4-2'&&live.window.GuideChapterRows.some(row=>row[0]===lastId&&row[3]==='已實裝')){
    s=s.replace('正式遊戲主線維持 <strong>4-2 接應先鋒','正式遊戲主線至 <strong>'+last)
+       .replace('4-3 起僅開放攻略與場景重測。','正式進度之後的章節僅收錄攻略與場景重測。')
        .replace('以及 4-3 起另收錄的續篇。正式遊戲仍至 4-2 接應先鋒。','以及後續章節規劃。正式遊戲已至 '+last+'。')
        .replace(/正式遊戲(?:仍至|仍到)\s*4-2 接應先鋒/g,'正式遊戲已至 '+last)
        .replace('續篇｜4-3 汜水交鋒到五丈原',(Number(lastId.split('-')[0])>=7?'4-3 至 '+lastId+' 已實裝｜後續段落另列規劃':last.startsWith('6-3')?'4-3 至 6-3 已實裝｜第 7 章起為後續規劃':last.startsWith('6-2')?'4-3 至 6-2 已實裝｜6-3 起為後續規劃':last.startsWith('6-1')?'4-3 至 6-1 已實裝｜6-2 起為後續規劃':last.startsWith('5-3')?'4-3 至 5-3 已實裝｜第 6 章起為後續規劃':last.startsWith('5-2')?'4-3 至 5-2 已實裝｜5-3 起為後續規劃':last.startsWith('5-1')?'4-3 至 5-1 已實裝｜5-2 起為後續規劃':last.startsWith('4-4')?'4-3 至 4-4 已實裝｜第 5 章至五丈原為後續規劃':'4-3 汜水交鋒已實裝｜4-4 至五丈原為後續規劃'))

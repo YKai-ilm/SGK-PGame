@@ -19,7 +19,7 @@ function verifyPack(){
   assert.equal(hash(b),expected);assert.equal(hash(b),r.hash);assert.equal(r.bytes,b.length);
  }
  assert(man.assets.some(x=>x.file==='小沛求宿劇情.js'));
- assert(!man.assets.some(x=>/^小沛.+\.png$|^下邳水門-v1/.test(x.file)));
+ assert(!man.assets.some(x=>/^小沛.+\.png$|^下邳水門.+\.png$/.test(x.file)));
  const tower=JSON.parse(fs.readFileSync(path.resolve(__dirname,'../dist/offline-manifest.json')));
  assert(!tower.assets.some(x=>/^小沛求宿劇情|^小沛城內-v1|^小沛至下邳交界-v1/.test(x.file)));
 }
@@ -119,7 +119,7 @@ async function run(browser,offline){
  assert.deepEqual(await progress(),{phase:'routed'});assert.equal(await point('陳登').count(),0);
  await go('index.html');await page.locator('[data-page="journey"]').first().tap();await page.locator('#depart').tap();await stage(lodge);
  await returnTown();await speak('往交界');await stage(edge);await asset('小沛至下邳交界-v1.webp');
- await speak('看去向');assert.match(await page.locator('#menu[open]').textContent(),/尚未抵達水門.*7-2 尚未開放/);await capture('下邳交界-手機驗證.png');await pick('關閉');
+ await speak('看去向');assert.match(await page.locator('#menu[open]').textContent(),/尚未抵達水門.*前往下邳城外/);await capture('下邳交界-手機驗證.png');await pick('關閉');
  await page.reload();await stage(edge);await returnTown();await enterLodge();
  for(const n of ['呂布','糜竺','陳登'])assert.equal(await point(n).count(),0);
  const p=await profile();assert.deepEqual(p.rewards,claims.rewards);assert.deepEqual(p.chests,claims.chests);assert.equal(p.playerOfficer.fragments,40);

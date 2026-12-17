@@ -55,7 +55,7 @@ for(const isSw of [false,true]){
  const rawClean=rawPlan.replace(/(<td>)<a href="討董會盟劇情提案.html">(4．討董會盟)<\/a>/,'$1<a href="#dong">$2</a>');
  let n=0;
  const planTable=rawClean.replace('<th>可變部分與關卡方向</th>','<th>可變部分與關卡方向</th><th>本款正式遊戲</th>').replace(/(<tbody>)([\s\S]*?)(<\/tbody>)/,(_,b,body,e)=>b+body.replace(/<tr>([\s\S]*?)<\/tr>/g,(_r,c)=>{
-   n++;const status=n<4?'已實裝':n===4?(isSw?'已實裝至討董章末離營':'已實裝至 4-2；4-3 起未接入'):(isSw&&n===5?'已實裝全章':isSw&&n===6?'已實裝全章（至 6-3 徐州交印）':isSw&&n===7&&rows.some(row=>row[0]==='7-1'&&row[3]==='已實裝')?'已實裝至 7-1 小沛求宿；水門戰及白門樓仍為規劃':'尚未接入；主線規劃');return '<tr data-design-chapter="'+n+'">'+c+'<td>'+status+'</td></tr>';
+   n++;const status=n<4?'已實裝':n===4?(isSw?'已實裝至討董章末離營':'已實裝至 4-2；4-3 起未接入'):(isSw&&n===5?'已實裝全章':isSw&&n===6?'已實裝全章（至 6-3 徐州交印）':isSw&&n===7&&rows.some(row=>row[0]==='7-2'&&row[3]==='已實裝')?'已實裝至 7-2 下邳水門；白門樓仍為規劃':isSw&&n===7&&rows.some(row=>row[0]==='7-1'&&row[3]==='已實裝')?'已實裝至 7-1 小沛求宿；水門戰及白門樓仍為規劃':'尚未接入；主線規劃');return '<tr data-design-chapter="'+n+'">'+c+'<td>'+status+'</td></tr>';
  })+e);
  ensure(n===20,'Outline row count changed');
  const ancillary=rows.filter(x=>x[0]==='後續').map(x=>'<li><strong>'+h(x[1])+'</strong>：'+h(x[isSw?3:2])+'。'+h(x[4])+'</li>').join('');
