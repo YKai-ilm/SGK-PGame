@@ -82,6 +82,7 @@ window.LangzhongWatchUI=(()=>{
    }
   }else if(!completed())points.push(['參軍',51,47,()=>talk('closed')]);
   else points.push(['參軍',51,47,()=>say('參軍',p.result.status==='rescued'?'張飛仍活著，醫官簽了休養，未入本次前鋒名簿。':'兩處值更的證詞已核，張飛遇害由本段存記，前鋒另派。')]);
+  const yiling=window.YilingRetreatUI?.departurePoint();if(yiling)points.push(yiling);
   return {image:'閬中東征營-v1.webp',points};
  }
  function finish(action){

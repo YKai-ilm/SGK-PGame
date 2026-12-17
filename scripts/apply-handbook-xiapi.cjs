@@ -108,6 +108,8 @@ for(const edition of ['defense','swallow']){
   {id:'huarong-refuge-shelter-live',group:'赤壁',name:'華容避難歇腳處',image:'shu-scenes/huarong-refuge-shelter.webp',desc:'華容留路後可訪同批逃難者與前哨，原路回，不改主線。',npc:'逃難者、前哨',status:'正式可選探訪／12-3',guide:'近側木棚在正式留路後可見，不開後段捷徑。',preview:'副章節劇情.html?id=12-3',previewOnly:false});
  if(edition==='swallow'&&scope.window.GuideChapterRows.some(r=>r[0]==='18-2'&&r[3]==='已實裝'))entries.push(
   {"id":"langzhong-expedition-camp-live","group":"西川","name":"閬中東征營","image":"shu-scenes/langzhong-expedition-camp.webp","desc":"閬中東征營獨立底圖，可回成都郊壇；首份現場證據入記前可暫緩或改辦，不以選項或戰鬥決定張飛去向。","npc":"守營官、參軍、護送軍士、醫官、兩處值更官","status":"正式場景／18-2","guide":"成都郊壇尚書末句登禮後，自選赴閬中。轉帳與醫官簽護，或兩處值更分證；參軍先核張飛，再點兵結案。無夷陵入口。","preview":"副章節劇情.html?id=18-2","previewOnly":false});
+ if(edition==='swallow'&&scope.window.GuideChapterRows.some(r=>r[0]==='18-3'&&r[3]==='已實裝'))entries.push(
+  {"id":"yiling-forest-retreat-live","group":"西川","name":"夷陵山林","image":"shu-scenes/yiling-forest-retreat.webp","desc":"夷陵山林有獨立底圖與右坡；勝後仍須實走撤線、清點後隊並依原俘冊查證。","npc":"斥候、劉備、護送軍士、醫營書吏、參軍、軍信使；關平限原案真救回時","status":"正式場景／18-3","guide":"閬中營務完成才赴夷陵。森林戰只打通撤線；實走右坡、點後隊，按麥城各案核原俘或訃報，最後參軍才登記。","preview":"副章節劇情.html?id=18-3","previewOnly":false});
  if(edition==='swallow'&&scope.window.GuideChapterRows.some(r=>r[0]==='18-1'&&r[3]==='已實裝'))entries.push(
   {id:'chengdu-suburban-altar-live',group:'西川',name:'成都郊壇',image:'shu-scenes/chengdu-suburban-altar.webp',desc:'軍籍分案、先行禮，東征另詔；最後尚書才登簿。',npc:'尚書、劉備',status:'正式場景／18-1',guide:'各依前章結果宣讀分案；原路回麥城，無戰、無軍甲。',preview:'副章節劇情.html?id=18-1',previewOnly:false});
  if(edition==='swallow'&&scope.window.GuideChapterRows.some(r=>r[0]==='16-1'&&r[3]==='已實裝'))entries.push(

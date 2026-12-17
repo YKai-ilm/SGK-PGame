@@ -1,24 +1,24 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-17T12:35:27+08:00",
+  "updatedAt": "2026-12-17T12:39:25+08:00",
   "timezone": "Asia/Taipei",
   "repository": "https://github.com/YKai-ilm/SGK-PGame",
-  "verifiedRemoteMain": "bb9986fec0dc0679550f893c2803dfee34a2cbcb",
+  "verifiedRemoteMain": "1d8c393d60a6117aa56f21d7878bc444e6800b96",
   "formalPlayableThrough": {
     "defense": "4-2",
-    "swallow": "18-1"
+    "swallow": "18-2"
   },
   "coordination": {
     "activeImplementation": [
       {
         "owner": "阿冬",
-        "scope": "18-2 閬中更鼓",
-        "status": "實際前章禮簿、兩路證詞、覆命、手機與離線候選驗過，正式待核。"
+        "scope": "18-3 夷陵退路",
+        "status": "原案三種人證、真戰、退離與醫營交接候選，正式待核。"
       },
       {
         "owner": "阿冬",
-        "scope": "18-3 夷陵退路至 18-4 白帝夜燈",
-        "status": "原案素材、候選程式及手冊適配齊，未開正式玩法。"
+        "scope": "18-4 白帝夜燈與第19章南中",
+        "status": "依原案保留軍籍、承統與使節報文；場景圖與候選程式已備，未開正式玩法。"
       }
     ],
     "messageDelivery": "原 Work 收得到阿冬交接；原 Work 發回來源聊天時工具回報 thread not found。此共用表作為不依賴私訊的交接入口。",
@@ -28,9 +28,9 @@
     ],
     "lastCompleted": {
       "owner": "阿冬",
-      "commit": "bb9986fec0dc0679550f893c2803dfee34a2cbcb",
-      "scope": "成都郊壇可陸路往返，依麥城軍籍分案，玩家獨立行禮，尚書末句登簿，不出征。",
-      "deployment": "https://ba18e261.sgk-pgame.pages.dev",
+      "commit": "1d8c393d60a6117aa56f21d7878bc444e6800b96",
+      "scope": "閬中東征營可自主前往、證詞前可改整備、分路核實張飛與前營覆命，保留舊收藏及隊伍。",
+      "deployment": "https://017a46b7.sgk-pgame.pages.dev",
       "verifiedLive": true
     },
     "handoffReady": {
