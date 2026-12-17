@@ -120,9 +120,9 @@ async function run(browser,offline){
  await speak('清點舟');await page.locator('#nextLine').tap();await page.reload();await stage(front);await no('魯肅');assert.equal((await progress()).checked,undefined);
  await finish();assert.equal((await progress()).checked,true);
  await speak('魯肅');await page.locator('#nextLine').tap();assert.match(await page.locator('#line').textContent(),/別用一場勝報/);
- await page.reload();await stage(front);assert.equal(await page.evaluate(()=>RedCliffsEscortUI.completed()),false);await finish();await dismiss();
- assert.equal(await page.evaluate(()=>RedCliffsEscortUI.completed()),true);await shot('赤壁水寨-清點後手機驗證.png');
- for(const n of ['迎敵','上船','渡江','前往江夏','赴華容','華容道','領獎'])await no(n);
+ await page.reload();await stage(front);await no('赴華容');assert.equal(await page.evaluate(()=>RedCliffsEscortUI.completed()),false);await finish();await dismiss();
+ assert.equal(await page.evaluate(()=>RedCliffsEscortUI.completed()),true);await speak('赴華容');await pick('稍後再去');await stage(front);assert.equal((await profile()).storyEvents.huarongRelief,undefined);await shot('赤壁水寨-清點後手機驗證.png');
+ for(const n of ['迎敵','上船','渡江','前往江夏','華容道','領獎'])await no(n);
  await travel('回柴桑',camp);await depart();await speak('魯肅');await finish();assert.equal(await page.evaluate(()=>RedCliffsEscortUI.completed()),true);
  await travel('回柴桑',camp);await travel('回橋頭',bridge);await travel('回後隊','坡下後隊');await travel('回坡下','長坂坡下');await travel('回樊城南門',gate);
  const after=await profile();assert.deepEqual(after.storyEvents,{...before.storyEvents,redCliffsEscort:await progress()});

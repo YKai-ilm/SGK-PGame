@@ -69,7 +69,7 @@ window.RedCliffsEscortUI=(()=>{
  }
  function scene(name){
   if(!ownsScene(name))return null;
-  const p=progress(),points=[['回柴桑',50,91,()=>api.go(camp)]];
+  const p=progress(),points=[['回柴桑',50,91,()=>api.go(camp)],...[window.HuarongReliefUI?.departurePoint()].filter(Boolean)];
   if(!p.briefed)points.push(['黃蓋',19,36,()=>talk([
    ['黃蓋','我船發燈兩次，再依約前進。'],
    ['黃蓋','若風變了，寧可收回，不許讓載傷人的船靠近。']

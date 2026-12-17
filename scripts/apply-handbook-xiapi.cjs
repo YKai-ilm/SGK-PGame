@@ -71,7 +71,9 @@ for(const edition of ['defense','swallow']){
  if(edition==='swallow'&&scope.window.GuideChapterRows.some(r=>r[0]==='12-1'&&r[3]==='已實裝'))entries.push(
   {id:'chaisang-river-camp-live',group:'柴桑',name:'柴桑江營',image:'shu-scenes/chaisang-river-camp.webp',desc:'先與魯肅、周瑜議事，再登荊州名冊、確認接應舟。碼頭不啟航。',npc:'魯肅、周瑜、諸葛亮、軍需',status:'正式場景／12-1',guide:'可回橋頭；不是赤壁水寨。',preview:'副章節劇情.html?id=12-1',previewOnly:false});
  if(edition==='swallow'&&scope.window.GuideChapterRows.some(r=>r[0]==='12-2'&&r[3]==='已實裝'))entries.push(
-  {id:'red-cliffs-water-camp-live',group:'赤壁',name:'赤壁水寨',image:'shu-scenes/red-cliffs-water-camp.webp',desc:'黃蓋、周瑜交代後才可迎戰。勝留水寨，另清點接應舟並聽魯肅；可以原路回柴桑。',npc:'黃蓋、周瑜、魯肅',status:'正式場景／12-2',guide:'不登舟或開華容道。',preview:'副章節劇情.html?id=12-2',previewOnly:false});
+  {id:'red-cliffs-water-camp-live',group:'赤壁',name:'赤壁水寨',image:'shu-scenes/red-cliffs-water-camp.webp',desc:'黃蓋、周瑜交代後才可迎戰。勝留水寨，另清點接應舟並聽魯肅；可以原路回柴桑。',npc:'黃蓋、周瑜、魯肅',status:'正式場景／12-2',guide:'不登舟；赴華容另見 12-3。',preview:'副章節劇情.html?id=12-2',previewOnly:false});
+ if(edition==='swallow'&&scope.window.GuideChapterRows.some(r=>r[0]==='12-3'&&r[3]==='已實裝'))entries.push(
+  {id:'huarong-road-live',group:'赤壁',name:'華容道',image:'shu-scenes/huarong-road.webp',desc:'先問前哨，再查遺盔、辨逃難民車；向劉備問退路，回報前哨才結章。',npc:'前哨、逃難者、劉備',status:'正式場景／12-3',guide:'能回赤壁水寨，不開戰或前往江陵。',preview:'副章節劇情.html?id=12-3',previewOnly:false});
  write('劇情場景圖鑑資料.js',read('劇情場景圖鑑資料.js')+'\nStorySceneGuide.places.push(...'+JSON.stringify(entries)+');\n');
  const caption=towerLive?'吞食第 7 章已開放；水門戰與白門樓交接分開。':live?'吞食 7-2 水門與清點後入城已開放；白門樓仍為規劃':'共用場景美術；正式第7章尚未接入';
  const catalog=read('劇情場景圖鑑.js');assert(catalog.includes("captions={"));write('劇情場景圖鑑.js',catalog.replace('captions={',"captions={'下邳':'"+caption+"',"));
