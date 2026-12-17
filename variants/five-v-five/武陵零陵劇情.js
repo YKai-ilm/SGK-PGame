@@ -63,6 +63,7 @@ window.SouthernValleyUI=(()=>{
   if(!ownsScene(name))return null;
   const p=progress(),points=[
    ['回南渡',50,91,()=>api.go(landing)],
+   ...[window.ChangshaNegotiationUI?.departurePoint()].filter(Boolean),
    ['看遠路',62,21,()=>say('旁白','遠處谷路目前只供查看，不通往其他城。')]
   ];
   if(!p.briefed)points.push(['郡吏',47,41,()=>talk([

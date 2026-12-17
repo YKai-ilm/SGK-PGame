@@ -3,11 +3,20 @@ window.SwallowGrowth=(()=>{
  const profile=()=>JSON.parse(localStorage.getItem('sgk-swallow-interface-preview-v1')||'{}');
  // Camp recruitment authorizes only Swallow's story lineup, never the shared permanent collection.
  function runanAvailable(p=profile()){return window.SWALLOW_CAMPAIGN===true&&(p.storyFaction||p.faction||'蜀')==='蜀'&&p.storyEvents?.guchengDrums?.listed===true&&['joined','heard'].includes(p.storyEvents?.runanSupport?.phase);}
- function storyOnly(name,s,p=profile()){
-  return name==='趙雲'&&runanAvailable(p)&&!p.storyEvents.runanSupport.alreadyRostered&&!(s.shop?.heroes||[]).includes(name)&&
-   !['story','battle'].some(mode=>(p.unlocks?.[mode]?.heroes||[]).includes(name));
+ const changshaRecruits={黃忠:'huangAgreed',魏延:'weiAgreed'};
+ function changshaRecruitsAvailable(p=profile()){
+  if(window.SWALLOW_CAMPAIGN!==true||(p.storyFaction||p.faction||'蜀')!=='蜀')return [];
+  const valley=p.storyEvents?.southernValley,d=p.storyEvents?.changshaNegotiation;
+  if(valley?.reported!==true||valley.grainReturned!==true||valley.ferryLedgerRecorded!==true||!valley.wonRun||valley.last?.runId!==valley.wonRun||valley.last?.outcome!=='victory'||
+     d?.prepared!==true||typeof d.wonRun!=='string'||!d.wonRun||d.last?.runId!==d.wonRun||d.last?.outcome!=='victory')return [];
+  return Object.keys(changshaRecruits).filter(name=>d[changshaRecruits[name]]===true);
  }
- function names(s){return [...new Set([...s.party.map(u=>u.name),...Object.keys(s.reserves||{}),...(s.shop?.heroes||[]),...(runanAvailable()?['趙雲']:[])])];}
+ function storyOnly(name,s,p=profile()){
+  const zhao=name==='趙雲'&&runanAvailable(p)&&!p.storyEvents.runanSupport.alreadyRostered;
+  const changsha=changshaRecruitsAvailable(p).includes(name)&&!p.storyEvents.changshaNegotiation.alreadyRostered?.[name];
+  return (zhao||changsha)&&!(s.shop?.heroes||[]).includes(name)&&!['story','battle'].some(mode=>(p.unlocks?.[mode]?.heroes||[]).includes(name));
+ }
+ function names(s){return [...new Set([...s.party.map(u=>u.name),...Object.keys(s.reserves||{}),...(s.shop?.heroes||[]),...(runanAvailable()?['趙雲']:[]),...changshaRecruitsAvailable()])];}
  function person(name){return OFFICER_PROPOSAL.entries.find(p=>p.name===name);}
  function record(s,name){s.officers??={};return s.officers[name]??={level:1,stars:1,xp:0};}
  function equipmentState(s){return {equipment:s.equipment||{},unlocks:{story:{heroes:names(s)}}};}

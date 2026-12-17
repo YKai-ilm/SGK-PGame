@@ -1,19 +1,19 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-17T10:43:57+08:00",
+  "updatedAt": "2026-12-17T10:51:20+08:00",
   "timezone": "Asia/Taipei",
   "repository": "https://github.com/YKai-ilm/SGK-PGame",
-  "verifiedRemoteMain": "6867576fb514007f4e5374ac115015519247ae4d",
+  "verifiedRemoteMain": "61b07378263f8f55edcd507a5be4fa7aefd2843d",
   "formalPlayableThrough": {
     "defense": "4-2",
-    "swallow": "13-1"
+    "swallow": "13-2"
   },
   "coordination": {
     "activeImplementation": [
       {
         "owner": "阿冬",
-        "scope": "13-2 武陵零陵",
-        "status": "獨立底圖、單一真戰、分開清點與手冊已過專項驗收，等待廣泛預檢與正式站復驗；長沙城外專圖已備"
+        "scope": "13-3 長沙兩將",
+        "status": "長沙城外、真比兵、分開同意/候補及手冊已通過專項與廣泛驗收，等待正式站核對；桂陽郡署專圖已備"
       }
     ],
     "messageDelivery": "原 Work 收得到阿冬交接；原 Work 發回來源聊天時工具回報 thread not found。此共用表作為不依賴私訊的交接入口。",
@@ -23,9 +23,9 @@
     ],
     "lastCompleted": {
       "owner": "阿冬",
-      "commit": "6867576fb514007f4e5374ac115015519247ae4d",
-      "scope": "吞食 13-1 江陵議盟：華容末句後自選赴江陵南渡、原路往返。先議盟再分讀四郡回函：長沙空契僅看，書吏最後分冊安營。",
-      "deployment": "https://5aae6a0f.sgk-pgame.pages.dev",
+      "commit": "61b07378263f8f55edcd507a5be4fa7aefd2843d",
+      "scope": "吞食 13-2 武陵零陵：江陵另赴荊南河谷，交告示、查哨，再迎邢道榮與劉度。同一谷先後確認零陵還糧與武陵渡冊，兩件皆有才覆命。",
+      "deployment": "https://2bba0928.sgk-pgame.pages.dev",
       "verifiedLive": true
     },
     "handoffReady": {
@@ -738,6 +738,20 @@
         "不開船、婚盟、攻城、13-2 或獎物。走防、地圖及分版前封存仍舊。"
       ],
       "next": "13-2 玩家自行赴荊南河谷，武陵渡運與零陵春糧分開，戰後兩項各做，才可覆命。"
+    },
+    {
+      "id": "published-swallow-stage132",
+      "owner": "阿冬",
+      "status": "已發布及驗收",
+      "commit": "61b07378263f8f55edcd507a5be4fa7aefd2843d",
+      "deployment": "https://2bba0928.sgk-pgame.pages.dev",
+      "scope": "吞食 13-2 武陵零陵：江陵另赴荊南河谷，交告示、查哨，再迎邢道榮與劉度。同一谷先後確認零陵還糧與武陵渡冊，兩件皆有才覆命。",
+      "verification": [
+        "正式手機網頁 007351788105；真首屏舊檔、撤敗回江陵、回來重試、勝回河谷、兩項獨立完成，均已核。",
+        "正式行旅手冊獨立路線、新安裝完全離線及新專圖驗畢。",
+        "無登船、攻城、固定卡獎或提前進長沙；走防、共用地圖、分版前封存不動。"
+      ],
+      "next": "13-3 長沙城外，與黃忠比兵；勝後須黃忠、魏延各自答允，才可手動安排劇情候補。"
     }
   ]
 }

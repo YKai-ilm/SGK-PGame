@@ -117,9 +117,10 @@ async function run(browser,offline){
  assert.equal((await progress())[firstFlag],true);assert.equal((await progress())[secondFlag],undefined);await no('郡吏');await shot('荊南河谷-兩義務分開手機驗證.png');
  await travel('回南渡',landing);await depart();assert.equal((await progress())[firstFlag],true);await no('郡吏');
  await speak(second);await finish();assert.equal((await progress())[secondFlag],true);
- await speak('郡吏');await page.locator('#nextLine').tap();assert.match(await page.locator('#line').textContent(),/武陵.*開渡來議.*零陵.*被扣的糧/);await page.reload();await stage(valley);
+ await speak('郡吏');await page.locator('#nextLine').tap();assert.match(await page.locator('#line').textContent(),/武陵.*開渡來議.*零陵.*被扣的糧/);await page.reload();await stage(valley);await no('赴長沙');
  assert.equal(await page.evaluate(()=>SouthernValleyUI.completed()),false);await finish();await dismiss();assert.equal(await page.evaluate(()=>SouthernValleyUI.completed()),true);
- for(const n of ['迎敵','搭船','過河','進武陵','進零陵','赴長沙','黃忠','領獎'])await no(n);
+ await speak('赴長沙');await pick('稍後再去');await stage(valley);assert.equal((await profile()).storyEvents.changshaNegotiation,undefined);
+ for(const n of ['迎敵','搭船','過河','進武陵','進零陵','黃忠','領獎'])await no(n);
  await speak(first);await finish();await speak(second);await finish();
  await travel('回南渡',landing);await depart();assert.equal(await page.evaluate(()=>SouthernValleyUI.completed()),true);
  await travel('回南渡',landing);await travel('回華容','華容道');await travel('回水寨','赤壁水寨');await travel('回柴桑','柴桑江營');await travel('回橋頭','長坂橋頭');await travel('回後隊','坡下後隊');await travel('回坡下','長坂坡下');await travel('回樊城南門',gate);
