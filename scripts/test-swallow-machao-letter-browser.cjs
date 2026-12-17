@@ -132,6 +132,7 @@ async function run(browser,offline){
  await speak('軍吏');assert.match(await page.locator('#line').textContent(),offline?/東路已到，北路已到/:/東路未到，北路已到/);await finish();
  await shot('雒城軍帳-北路已核手機驗證.png');
  for(const n of ['赴成都','出西門','成都城郊','領獎'])await no(n);
+ assert.equal(await point('赴城郊').count(),offline?1:0,'only two authentic reports offer next scene');
  await speak('赴巴郡');await pick('確認赴江營');await stage('巴郡江營');await travel('回軍帳',tent);await goGate();
  await speak('馬超');assert.match(await page.locator('#line').textContent(),/不必重簽/);await finish();await travel('回軍帳',tent);
  const after=await profile();const {bajunParley,...rest}=after.storyEvents;const {bajunParley:eastBefore,...eventsBefore}=before.storyEvents;

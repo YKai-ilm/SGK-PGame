@@ -74,6 +74,7 @@ window.LuochengConferenceUI=(()=>{
   }
   const bajun=window.BajunParleyUI?.departurePoint();if(bajun)points.push(bajun);
   const northern=window.MachaoLetterUI?.headquartersPoints()||[];points.push(...northern);
+  const chengdu=window.ChengduSealUI?.departurePoint();if(chengdu)points.push(chengdu);
   return {image:'雒城軍帳-v1.webp',points};
  }
  function finish(action){
