@@ -15,7 +15,7 @@ window.SwallowGrowth=(()=>{
  const playableEquipmentOfficer=name=>{const p=person(name);return !!p&&!p.holdingOnly;};
  function stats(s,name){const p=person(name);if(!p||p.holdingOnly)return null;const r=record(s,name),q=OFFICER_QUALITY.evaluate(p).quality,base=p.playerCard&&window.SwallowRoster?.player()?PlayerOfficer.combatStats(SwallowRoster.player()):HeroCombat.permanent(HeroCombat.calculate(p,q,r.stars),r.level);return EquipmentBattle.previewBase(equipmentState(s),'story',name,window.AttributePills?AttributePills.adjusted(name,base,s):base,playableEquipmentOfficer);}
  function sync(s){
-  if(s.battle&&!s.battle.outcome)return;
+  if(s.battle&&(!s.battle.outcome||s.battle.changbanRescue))return;
   const saved=profile().equipment?.story;s.equipment??={};s.equipment.story??={items:[],loadouts:{}};const inventory=s.equipment.story;
   for(const item of saved?.items||[])if(!inventory.items.some(i=>i.id===item.id))inventory.items.push({...item});
   for(const item of inventory.items)if(item.effect==='qingnangRemnant'||item.name==='青囊書（殘）')item.description=FiveVFiveGame.qingnangDescription;

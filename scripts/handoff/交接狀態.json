@@ -3,17 +3,17 @@
   "updatedAt": "2026-12-17",
   "timezone": "Asia/Taipei",
   "repository": "https://github.com/YKai-ilm/SGK-PGame",
-  "verifiedRemoteMain": "cada4ce2501e68f39a795f91cc0725690c7c380d",
+  "verifiedRemoteMain": "22c04bc710c879b94d31bb9983bf7fe546a55b95",
   "formalPlayableThrough": {
     "defense": "4-2",
-    "swallow": "10-3"
+    "swallow": "11-1"
   },
   "coordination": {
     "activeImplementation": [
       {
         "owner": "阿冬",
-        "scope": "11-1 樊城改旗",
-        "status": "專圖與三段對話已通過候選，仍以正式站驗收確認"
+        "scope": "11-2 坡下找車",
+        "status": "專用兩張圖與原生救援流程已接候選，仍須驗臨時編隊及正式手機同步"
       }
     ],
     "messageDelivery": "原 Work 收得到阿冬交接；原 Work 發回來源聊天時工具回報 thread not found。此共用表作為不依賴私訊的交接入口。",
@@ -23,9 +23,9 @@
     ],
     "lastCompleted": {
       "owner": "阿冬",
-      "commit": "cada4ce2501e68f39a795f91cc0725690c7c380d",
-      "scope": "吞食第 10 章完成：三訪回鄉路後可赴南道。徐庶與劉備確認退路，一場曹仁李典；勝仍在南道。另選護送至收隊處，聽斥候末句才結。",
-      "deployment": "https://844dcb2c.sgk-pgame.pages.dev",
+      "commit": "22c04bc710c879b94d31bb9983bf7fe546a55b95",
+      "scope": "吞食 11-1 樊城改旗：從南道外收隊處自行赴樊城南門，依次問斥候易旗、劉備分冊、軍士缺車。可以原路返回，不進城、不過河、不直接進長坂。",
+      "deployment": "https://12b66916.sgk-pgame.pages.dev",
       "verifiedLive": true
     },
     "handoffReady": {
@@ -641,6 +641,20 @@
         "正式 10-3 本身不開樊城、襄陽、長坂；不改隊伍收藏或給定額章節獎。"
       ],
       "next": "11-1 從收隊處自選赴樊城南門外；斥候易旗、劉備安排分冊、軍士缺車線索。"
+    },
+    {
+      "id": "published-swallow-stage111",
+      "owner": "阿冬",
+      "status": "已發布及驗收",
+      "commit": "22c04bc710c879b94d31bb9983bf7fe546a55b95",
+      "deployment": "https://12b66916.sgk-pgame.pages.dev",
+      "scope": "吞食 11-1 樊城改旗：從南道外收隊處自行赴樊城南門，依次問斥候易旗、劉備分冊、軍士缺車。可以原路返回，不進城、不過河、不直接進長坂。",
+      "verification": [
+        "手機網頁 e18d256ae956；正式 390×844 真入口舊10-3、未聽上一段末句不能選入口，三段順序、原路返回、重載過。",
+        "樊城南門外正式手機新裝和全新離線圖相符，攻略試走不寫遊戲存檔。",
+        "只記糜夫人的車輛失聯與坡旗，不寫生死、不調原隊、無新增戰鬥。"
+      ],
+      "next": "11-2 另行赴坡下，暫時讓趙雲上陣，勝後須實際送孩子到後隊再完成交接。"
     }
   ]
 }

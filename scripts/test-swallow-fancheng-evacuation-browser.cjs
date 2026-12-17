@@ -95,8 +95,9 @@ async function run(browser,offline){
  await speak('斥候');await finish();assert.deepEqual(await progress(),{phase:'flagged'});await no('軍士');
  await speak('劉備');assert.match(await page.locator('#line').textContent(),/河邊/);await finish();assert.deepEqual(await progress(),{phase:'listed'});
  await speak('軍士');assert.match(await page.locator('#line').textContent(),/糜夫人.*車/);await page.locator('#nextLine').tap();assert.match(await page.locator('#line').textContent(),/坡上.*旗標/);await page.reload();await stage(gate);
- assert.deepEqual(await progress(),{phase:'listed'});assert.equal(await page.evaluate(()=>FanchengEvacuationUI.completed()),false);
+ assert.deepEqual(await progress(),{phase:'listed'});await no('赴長坂坡下');assert.equal(await page.evaluate(()=>FanchengEvacuationUI.completed()),false);
  await finish();await dismiss();assert.deepEqual(await progress(),{phase:'missing'});
+ await speak('赴長坂坡下');await pick('稍後再去');await stage(gate);assert.equal((await profile()).storyEvents.changbanRescue,undefined);
  await page.reload();await stage(gate);assert.equal(await page.evaluate(()=>FanchengEvacuationUI.completed()),true);
  for(const name of ['進樊城','過河','去長坂','赴長坂','趙雲','糜夫人','阿斗','迎敵'])await no(name);
  await speak('軍士');assert.match(await page.locator('#line').textContent(),/人的下落尚未查明/);await finish();

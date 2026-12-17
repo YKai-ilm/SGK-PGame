@@ -30,7 +30,8 @@ window.FanchengEvacuationUI=(()=>{
   const points=[
    ['看閉門與城旗',32,28,()=>say('旁白','南門關閉，城頭的旗已更換；此處不能進城。')],
    ['看河岸',78,30,()=>say('旁白','河岸是離城百姓的集合方向，此處不渡河。')],
-   ['回收隊處',50,91,()=>api.go(rally)]
+   ['回收隊處',50,91,()=>api.go(rally)],
+   ...[window.ChangbanRescueUI?.departurePoint()].filter(Boolean)
   ];
   points.push(['斥候',23,43,()=>now==='arrived'?talk([
    ['斥候','城頭的旗上午還屬荊州，中午已經換了姓。'],
