@@ -54,7 +54,7 @@
    }
    if(phase==='reply')return p.order==='supply'?[['核井口撤路',27,51,()=>talk('wellReply')]]:[['核山脊前哨',77,43,()=>talk('ridgeReply')]];
    if(phase==='report')return [['軍吏會報',50,56,()=>talk('report')]];
-   return [['看街亭會報',50,56,()=>note('軍吏','已記本次護路，不靠重讀再發戰果。')]];
+   return [...[window.ChencangReturnUI?.departurePoint()].filter(Boolean),['看街亭會報',50,56,()=>note('軍吏','已記本次護路，不靠重讀再發戰果。')]];
   }
  });
 }

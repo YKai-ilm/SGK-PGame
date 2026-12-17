@@ -1,24 +1,24 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-17T13:21:11+08:00",
+  "updatedAt": "2026-12-17T13:26:49+08:00",
   "timezone": "Asia/Taipei",
   "repository": "https://github.com/YKai-ilm/SGK-PGame",
-  "verifiedRemoteMain": "7c5a826008fd3eeca206ce768f8e99b2576463f3",
+  "verifiedRemoteMain": "0c026d74bbb446a9b65736feb9b12cafe2819c18",
   "formalPlayableThrough": {
     "defense": "4-2",
-    "swallow": "20-1"
+    "swallow": "20-2"
   },
   "coordination": {
     "activeImplementation": [
       {
         "owner": "阿冬",
-        "scope": "20-2 街亭兩策",
-        "status": "祁山正式末句後，護井或接前哨兩方案及各自覆報候選驗過，手機離線通過，正式待核。"
+        "scope": "20-3 陳倉回策",
+        "status": "真街亭末句承接後現地核補給，已驗候選城外攻防、撤敗回路及軍吏覆報。"
       },
       {
         "owner": "阿冬",
-        "scope": "20-3 陳倉至 20-5 五丈原",
-        "status": "依原案準備正式資料與手冊，尚未正式。"
+        "scope": "20-4 武都陰平與20-5 五丈原燈",
+        "status": "兩地名冊與原案兩支結尾候選備妥，待核正式遊戲、手冊及手機。"
       }
     ],
     "messageDelivery": "原 Work 收得到阿冬交接；原 Work 發回來源聊天時工具回報 thread not found。此共用表作為不依賴私訊的交接入口。",
@@ -28,9 +28,9 @@
     ],
     "lastCompleted": {
       "owner": "阿冬",
-      "commit": "7c5a826008fd3eeca206ce768f8e99b2576463f3",
-      "scope": "定盟後循陸路至祁山，勝後仍須姜維本人同意及核登，不更換隊伍。另移除重複歷史驗證以改善晚期舊檔進場。",
-      "deployment": "https://a5b9d382.sgk-pgame.pages.dev",
+      "commit": "0c026d74bbb446a9b65736feb9b12cafe2819c18",
+      "scope": "街亭兩種整備可在戰前改令，戰後按本次命令查回報，再由軍吏正式登記。",
+      "deployment": "https://69a04053.sgk-pgame.pages.dev",
       "verifiedLive": true
     },
     "handoffReady": {
