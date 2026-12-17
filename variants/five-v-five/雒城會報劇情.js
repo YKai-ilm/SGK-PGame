@@ -66,6 +66,7 @@ window.LuochengConferenceUI=(()=>{
     ],'closed');
    }]);
   }
+  const bajun=window.BajunParleyUI?.departurePoint();if(bajun)points.push(bajun);
   return {image:'雒城軍帳-v1.webp',points};
  }
  function finish(action){

@@ -123,9 +123,10 @@ async function run(browser,offline){
  await speak('赴雒城');await pick('確認赴雒城山徑');await stage(mountain);await goTent();
  await speak(first+'已送');assert.match(await page.locator('#line').textContent(),/不再重送/);await finish();
  await speak(second+'托盤');await pick('確認送'+second);await finish();assert.equal(await complete(),false);
- await speak('軍吏');assert.match(await page.locator('#line').textContent(),/還沒有任何一路回報/);await page.locator('#nextLine').tap();
+ await no('赴巴郡');await speak('軍吏');assert.match(await page.locator('#line').textContent(),/還沒有任何一路回報/);await page.locator('#nextLine').tap();
  await page.reload();await stage(tent);assert.equal(await complete(),false);await finish();await dismiss();assert.equal(await complete(),true);
- for(const n of ['龐統','迎敵','赴巴郡','赴葭萌','赴成都','領獎'])await no(n);
+ for(const n of ['龐統','迎敵','赴葭萌','赴成都','領獎'])await no(n);
+ assert.equal(await point('赴巴郡').count(),1,'15-1 may offer east-road travel after the last line only');
  await shot('雒城軍帳-兩信完成手機驗證.png');
  await travel('回山徑',mountain);await goTent();await speak('軍吏');
  assert.match(await page.locator('#line').textContent(),/不是已收到回報/);await finish();

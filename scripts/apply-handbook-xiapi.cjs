@@ -90,6 +90,9 @@ for(const edition of ['defense','swallow']){
   {id:'luocheng-mountain-path-live',group:'西川',name:'雒城山徑',image:'shu-scenes/luocheng-mountain-path.webp',desc:'從葭萌另赴，原路可回。勝後查前哨並另選救援或查軍報。',npc:'斥候、龐統、軍醫、目擊者、軍吏、傳令',status:'正式場景／14-3',guide:'可回葭萌，戰報末句才定案。',preview:'副章節劇情.html?id=14-3',previewOnly:false});
  if(edition==='swallow'&&scope.window.GuideChapterRows.some(r=>r[0]==='14-4'&&r[3]==='已實裝'))entries.push(
   {id:'luocheng-field-hq-live',group:'西川',name:'雒城軍帳',image:'shu-scenes/luocheng-field-hq.webp',desc:'北路守葭萌，東路往巴郡；各送一份文書，回報須另等。',npc:'軍吏、劉備、傳令兵',status:'正式場景／14-4',guide:'可原路回雒城山徑，不開成都。',preview:'副章節劇情.html?id=14-4',previewOnly:false});
+ if(edition==='swallow'&&scope.window.GuideChapterRows.some(r=>r[0]==='15-1'&&r[3]==='已實裝'))entries.push(
+  {id:'bajun-river-camp-live',group:'西川',name:'巴郡江營',image:'shu-scenes/bajun-river-camp.webp',desc:'東路接引與退敗整備處，打勝後另回營記錄。',npc:'軍吏',status:'正式場景／15-1',guide:'可回雒城軍帳，也可步行至江岸。',preview:'副章節劇情.html?id=15-1',previewOnly:false},
+  {id:'bajun-riverbank-live',group:'西川',name:'巴郡江岸',image:'shu-scenes/bajun-riverbank.webp',desc:'問守情後迎戰；勝後解繩、安置原守軍、由嚴顏親自答允。',npc:'蜀軍前鋒、嚴顏、軍吏',status:'正式場景／15-1',guide:'北岸渡口是線索，不開乘舟或巴郡城。',preview:'副章節劇情.html?id=15-1',previewOnly:false});
  if(edition==='swallow'&&scope.window.GuideChapterRows.some(r=>r[0]==='14-2'&&r[3]==='已實裝'))entries.push(
   {id:'jiameng-road-live',group:'西川',name:'葭萌關道',image:'shu-scenes/jiameng-road.webp',desc:'先問關吏、法正與查糧車，岩地一戰後再分流空滿車。',npc:'關吏、法正、糧民、龐統',status:'正式場景／14-2',guide:'原路回涪城；結案後另選赴雒城山徑，不能進城。',preview:'副章節劇情.html?id=14-2',previewOnly:false});
  write('劇情場景圖鑑資料.js',read('劇情場景圖鑑資料.js')+'\nStorySceneGuide.places.push(...'+JSON.stringify(entries)+');\n');
