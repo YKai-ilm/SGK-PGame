@@ -34,6 +34,14 @@ for(const edition of ['defense','swallow']){
  const simulation=edition==='swallow'?'<p><a href="蜀線第7章攻略.html#world-route">試走第 7 章地點與返回路線</a></p>':'<p>此處共用場景美術；走防第 7 章的正式戰鬥與互動尚未接入。</p>';
  write(preview,'<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+title+'・場景預覽</title>'+boot+'<style>body{margin:0;background:#f4f0e3;color:#294236;font:17px/1.8 system-ui}main{max-width:960px;margin:auto;padding:20px}a{color:#285c50}section{border:1px solid #c6ceb7;background:#fffdf4;padding:18px;margin:20px 0;border-radius:10px}img{display:block;width:100%;max-width:520px;height:auto;margin:auto}h1{font-size:28px}</style></head><body><main><p><a href="行旅手冊.html#scenes">返回本款行旅手冊</a> · <a href="劇情場景圖鑑.html">場景圖鑑</a></p><h1>'+title+'</h1><p><strong>'+access+'</strong>'+boundary+'PNG 原圖完整保留，網頁使用原尺寸 WebP。</p>'+simulation+cards.map(c=>'<section id="'+c.id+'"><h2>'+c.name+'</h2><p>'+c.desc+'</p><img src="'+c.image+'" alt="'+c.name+'" width="1024" height="1536" loading="lazy"><p><a href="'+c.image+'">查看場景圖</a></p></section>').join('')+'</main><script src="攻略版本資料.js"></script><script src="攻略獨立介面.js"></script></body></html>');
  const entries=cards.map(c=>({...c,group:'下邳',status:towerLive&&c.id==='baimen-tower'?'正式場景／7-3':live&&c.id==='xiapi-watergate'?'正式場景／7-2':live&&c.id==='xiapi-town'?'正式場景／7-2 清點後可入城':live&&c.id==='xiapi-waterfront'?'正式轉點／非水門專用圖':c.id==='xiapi-waterfront'?'沿用候選／非水門專用圖':'已繪場景／正式劇情未接入',npc:towerLive&&c.id==='baimen-tower'?'曹操、劉備、糜竺':live&&c.id==='xiapi-watergate'?'陳登、高順、張遼':c.id==='baimen-tower'?'曹操、劉備、糜竺（規劃）':c.id==='xiapi-waterfront'?'陳登、船人（規劃）':'城中居民與店家（待配置）',guide:live?(c.id==='baimen-tower'?(towerLive?'7-3 正式場景；非新戰鬥。':'7-3 規劃；尚未開放。'):'正式 7-2 可達；手冊不發獎、不讀寫正式存檔。'):edition==='swallow'?'攻略路線可試走；下邳尚未接入正式遊戲，不發獎、不寫入正式存檔。':'共用美術預覽；走防正式主線仍到 4-2，後段劇情另行接入。',preview:preview+'#'+c.id,previewOnly:!live||c.id==='baimen-tower'&&!towerLive}));
+ if(edition==='swallow'&&scope.window.GuideChapterRows.some(r=>r[0]==='8-1'&&r[3]==='已實裝')){
+  const eight=[
+   {id:'xuchang-town-live',name:'許昌城內（許都）',image:'shu-scenes/xuchang-town.webp',desc:'青梅聞雷正式城鎮場景。可往官署門前，或原路回赴許都驛路；街巷不代表店家已開。',npc:'市井居民'},
+   {id:'xudu-office-live',name:'許都官署門前',image:'shu-scenes/xudu.webp',desc:'沿用原官署前庭圖作轉點；城內和青梅庭各有底圖。',npc:'官署'},
+   {id:'xudu-plum-live',name:'許都青梅庭',image:'shu-scenes/xudu-plum-court.webp',desc:'先聽青梅問答，雷起收杯後再向內侍問東廊；東廊只提示，不開外驛。',npc:'曹操、劉備、內侍'}
+  ];
+  entries.push(...eight.map(c=>({...c,group:'許都',status:'正式場景／8-1',guide:'本節無戰鬥、新固定獎或武將入隊。',preview:'副章節劇情.html?id=8-1',previewOnly:false})));
+ }
  write('劇情場景圖鑑資料.js',read('劇情場景圖鑑資料.js')+'\nStorySceneGuide.places.push(...'+JSON.stringify(entries)+');\n');
  const caption=towerLive?'吞食第 7 章已開放；水門戰與白門樓交接分開。':live?'吞食 7-2 水門與清點後入城已開放；白門樓仍為規劃':'共用場景美術；正式第7章尚未接入';
  const catalog=read('劇情場景圖鑑.js');assert(catalog.includes("captions={"));write('劇情場景圖鑑.js',catalog.replace('captions={',"captions={'下邳':'"+caption+"',"));

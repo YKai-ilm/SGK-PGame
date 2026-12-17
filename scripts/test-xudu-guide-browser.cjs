@@ -1,0 +1,36 @@
+'use strict';
+const assert=require('node:assert/strict'),{chromium}=require(process.env.PLAYWRIGHT_PATH||(process.platform==='win32'?process.env.USERPROFILE+'/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright':'playwright'));
+const remote=process.env.GUIDE_SITE;
+process.env.PORT='42846';
+const server=remote?null:require('./serve.cjs');
+(async()=>{let browser;try{
+ const proxy=remote&&process.env.HTTPS_PROXY?{server:new URL(process.env.HTTPS_PROXY).origin}:undefined;
+ browser=await chromium.launch({headless:true,proxy,...(process.env.BROWSER_EXECUTABLE?{executablePath:process.env.BROWSER_EXECUTABLE,args:['--no-sandbox','--disable-dev-shm-usage']}:process.platform==='win32'?{channel:'msedge'}:{})});
+ const page=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true,serviceWorkers:'block'}),errors=[];
+ page.on('pageerror',e=>errors.push(e.message));
+ const base=(remote||'http://127.0.0.1:42846')+'/swallow/guide/';
+ const go=(n,s='')=>page.goto(base+encodeURI(n+(remote?'':'.html'))+s);
+ await go('行旅手冊');assert.match(await page.locator('main').innerText(),/8-1 青梅聞雷/);
+ await go('劇情進度與規劃');
+ const ch=page.locator('#world-ch8');assert.match(await ch.innerText(),/8-1 青梅聞雷已開放；8-2 衣帶出關、8-3 徐州分道仍是規劃/);
+ await ch.getByRole('link',{name:'8-1 青梅聞雷',exact:true}).tap();
+ const article=page.locator('article[data-chapter="8-1"]');await article.waitFor();
+ assert.match(await article.innerText(),/吞食蜀線 8-1 已實裝/);assert.match(await article.innerText(),/東廊只是線索/);
+ const before=await page.evaluate(()=>{localStorage.setItem('xudu-guide-sentinel','unchanged');return JSON.stringify(Object.entries(localStorage));});
+ await article.getByRole('link',{name:'開啟本章路線驗證',exact:true}).tap();
+ await page.locator('#world-route').waitFor();
+ assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'章攻略不可溢出手機版寬度');
+ const click=n=>page.locator('.shu-route').getByRole('button',{name:n,exact:true}).tap();
+ const art=async n=>{const img=page.locator('[data-route="image"]');assert((await img.getAttribute('src')).endsWith('/'+n));await img.evaluate(i=>i.decode());};
+ await click('赴許都驛路');await click('進許昌城內');await art('xuchang-town.webp');await click('去官署門前');await art('xudu.webp');await click('入青梅庭');await art('xudu-plum-court.webp');
+ assert.equal(await page.getByRole('button',{name:'內侍：問東廊',exact:true}).count(),0);
+ await click('聽曹操與劉備');await click('回官署門前');await click('入青梅庭');await click('內侍：問東廊');
+ assert.match(await page.locator('[data-route="status"]').innerText(),/還沒交信/);
+ assert.equal(await page.getByRole('button',{name:/去外驛|領信|出關/}).count(),0);
+ for(const n of ['回官署門前','回許昌城內','回許都驛路','回下邳城外'])await click(n);
+ assert.equal(await page.evaluate(()=>JSON.stringify(Object.entries(localStorage))),before);
+ for(const id of ['8-2','8-3']){await go('副章節劇情','?id='+id);const planned=page.locator('article[data-chapter="'+id+'"]');await planned.waitFor();assert.match(await planned.innerText(),/正式遊戲未開放/);}
+ await go('劇情場景圖鑑');await page.locator('[data-filter="許都"]').tap();
+ const cards=page.locator('#groups article.card');for(const n of ['許昌城內（許都）','許都官署門前','許都青梅庭'])assert.equal(await cards.getByRole('heading',{name:n,exact:true}).count(),1);
+ assert.deepEqual(errors,[]);console.log('PASS 390×844 guide 8-1 official status, map cards, clickable returns, safe independent replay and 8-2/8-3 locked');
+ }finally{await browser?.close();server?.close();}})().catch(e=>{console.error(e);process.exitCode=1});

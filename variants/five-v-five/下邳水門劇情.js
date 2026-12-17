@@ -90,6 +90,7 @@ window.XiapiGateUI=(()=>{
     ['劉備','路認得了。待走到水門，再請陳登點船與乾路。']
    ],'lantern')]);
    if(p.checked)points.push(['進城內',44,43,move(town)]);
+   const xudu=window.XuduPlumUI?.departurePoint();if(xudu)points.push(xudu);
    return {image:'小沛至下邳交界-v1.webp',points};
   }
   if(name===town){
@@ -131,7 +132,7 @@ window.XiapiGateUI=(()=>{
    const save=JSON.parse(localStorage.getItem(storyKey));
    save.storyEvents.xiapiHandover={phase:flag==='hearing'?'heard':'closed'};
    localStorage.setItem(storyKey,JSON.stringify(save));api.end();api.render();
-   if(flag==='handover')api.notice('徐州交接已記錄，第七章完成。可循原路回下邳城；許都尚未開放。');
+   if(flag==='handover')api.notice('徐州交接已記錄，第七章完成。可循原路回下邳城。要赴許都時，請到下邳城外自行確認。');
    return true;
   }
   if(!eligible()||api.state.scene!==(flag==='lantern'?outer:water)||active?.action!==action||
@@ -140,5 +141,5 @@ window.XiapiGateUI=(()=>{
   if(flag==='checked')api.notice('船、人、傷者已核對。可返回下邳城外，再入城安頓。城內另有通往白門樓的側路。');
   return true;
  }
- return {install:c=>api=c,ownsScene,edgePoint,scene,finish};
+ return {install:c=>api=c,ownsScene,edgePoint,scene,finish,chapterCompleted:()=>towerReady()&&chapter()==='closed'};
 })();

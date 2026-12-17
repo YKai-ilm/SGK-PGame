@@ -5,13 +5,13 @@ const html=(x)=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&g
 const a=(url,label)=>'<a href="'+html(url)+'">'+html(label)+'</a>';
 const detail='副章節劇情.html', plan='劇情進度與規劃.html';
 const d=id=>detail+'?id='+id, ch=n=>'蜀線第'+n+'章攻略.html';
-for(const name of ['pingyuan-town.webp','xiaopei-town.webp'])fs.copyFileSync(path.join(__dirname,'handbook-world-scenes',name),path.join(target,'shu-scenes',name));
+for(const name of ['pingyuan-town.webp','xiaopei-town.webp','xuchang-town.webp','xudu-plum-court.webp'])fs.copyFileSync(path.join(__dirname,'handbook-world-scenes',name),path.join(target,'shu-scenes',name));
 const read=n=>fs.readFileSync(path.join(target,n),'utf8'), write=(n,s)=>fs.writeFileSync(path.join(target,n),s);
 function replace(s,p,f){assert.match(s,p);return s.replace(p,f);}
 const scope={};scope.window=scope;vm.runInNewContext(read('吞食蜀線資料.js'),scope,{timeout:1000});
 vm.runInNewContext(fs.readFileSync(path.resolve(__dirname,'../攻略版本資料.js'),'utf8'),scope,{timeout:1000});
 const formalIds=new Set(scope.GuideChapterRows.filter(row=>row[3]==='已實裝').map(row=>row[0]));
-const xiaopeiLive=formalIds.has('7-1'), xiapiLive=formalIds.has('7-2'), xiapiChapterLive=formalIds.has('7-3');
+const xiaopeiLive=formalIds.has('7-1'), xiapiLive=formalIds.has('7-2'), xiapiChapterLive=formalIds.has('7-3'), xuduLive=formalIds.has('8-1');
 const rounds={
 5:{name:'北地結援',home:'beiping',loc:'北平城與北平軍營分開；白狼坡連軍營。平原城與平原驛道分開。',
 nodes:{
@@ -65,6 +65,17 @@ actions:[
 ['water','count','win','陳登：核對船與傷者',xiapiChapterLive?'撤離已核對。請回城外，再進下邳城；由城內赴白門樓。':'撤離已核對。請回城外，再進下邳城。手冊可獨立預覽白門樓；正式遊戲尚未開放。'],
 ['tower','hearing','count','曹操與劉備：見證白門樓處置','戰後處置另記；不是水門戰利品。'],
 ['tower','done','hearing','糜竺：確認徐州交接','徐州暫交曹軍；不收府印、不發正式武將卡。']
+ ]},
+8:{name:'許都暗流',home:'xiapiOutside',loc:'許昌就是許都。驛路、城內、官署門前與青梅庭是四處不同的地方。這個試走只到 8-1 的線索，不開外驛。',
+nodes:{
+xiapiOutside:['下邳城外','已完成白門樓交接後的手冊起點',[['赴許都驛路','xuduRoad']],false,'shu-scenes/xiapi.webp'],
+xuduRoad:['赴許都驛路','任務驛路，不開共享大地圖捷徑',[['回下邳城外','xiapiOutside'],['進許昌城內','xuchang']],false],
+xuchang:['許昌城內','許都街巷',[['回許都驛路','xuduRoad'],['去官署門前','office']],false,'shu-scenes/xuchang-town.webp'],
+office:['許都官署門前','官署轉點',[['回許昌城內','xuchang'],['入青梅庭','plum']],false,'shu-scenes/xudu.webp'],
+plum:['許都青梅庭','庭院與杯案',[['回官署門前','office']],false,'shu-scenes/xudu-plum-court.webp']},
+actions:[
+['plum','heard',null,'聽曹操與劉備','雷響後侍者收杯，不把這番話記在名冊上。可先離開；須另外向內侍問路。'],
+['plum','routed','heard','內侍：問東廊','內侍只指明驛舍的方向，還沒交信。青梅聞雷完成；外驛和文書另屬後續。']
 ]}};
 const steps={
 '5-1':['討董正式整隊離營後，在陳留選「任務：應北地邀約」，再確認北行，到北平城內；可選稍後再去。','從城內經同圖城門進軍營，向公孫瓚領邊民名冊，再向軍吏問斷車位置。','問得路線後才出現「白狼坡」字卡。可選擇前往白狼坡；需另外確認待援車隊，不會自動開戰。','可循城門回北平城內，客棧與役所可以往返；不開免費大地圖路或驛站捷徑。','5-1 不戰鬥、不發獎、不招募趙雲，也不開平原。救援、清點、交回名冊留到下一節。'],
@@ -75,7 +86,10 @@ const steps={
 '6-3':['船家清點末船後，從渡口回北門、走回徐州內城，進原城主府；只打贏而未清點，仍不能接交印。','先聽陶謙託付，再由劉備登記未返名單。兩個已在渡口團聚的孩子不列入名單。','完成登簿後請陶謙在府吏與糜竺見證下交印；最後向糜竺聽小沛來報，至此才完成本節。','每個階段皆可從原出口回內城再來，對話進度保留。接到來報後仍在徐州，不會自動跳城。','交印只記一次，不另發府印道具或固定獎。'+(xiaopeiLive?'聞報後可從徐州內城自行赴小沛。':'正式 7-1 小沛求宿尚未開放，可在手冊獨立試走。')+''],
 '7-1':xiaopeiLive?['徐州交印後，在城主府聽完糜竺的小沛來報。回徐州內城自行選赴小沛，先經驛路進城，再進館舍。','聽呂布說明求宿，可以暫緩再議，也可准他暫借館舍；不交城防，只登記一次。','准借後先問糜竺軍報，再問陳登水門留燈，才記下下邳交界的去向。','離館原路回小沛，驛路也可走回徐州。'+(xiapiLive?'聽完留燈後，由下邳交界自行前往城外，接續 7-2。':'下邳交界只供確認去向，不進水門戰或下邳城內。'),'本段不發固定獎、不授呂布卡；'+(xiapiChapterLive?'水門任務另進 7-2；白門樓交接另屬 7-3。':xiapiLive?'水門任務另進 7-2，白門樓處置仍為規劃。':'7-2 水門戰及 7-3 白門樓處置仍為後續規劃。')]:['先進小沛城，再入館舍。館舍用共用客棧入口，離開必回小沛，不能跳到徐州。','呂布求宿與糜竺的徐州消息在館舍觸發，不讓事件畫面替代整座小沛。','與陳登問清下邳水門的留燈，才開下邳城外的水門入口。','可先退回小沛整備；跨城交通的正式鄰接另核，不把館舍出口寫成去下邳。','此段不判戰勝、不授呂布卡；水門戰、白門樓處置各有地點。'],
 '7-2':['在小沛館舍聽完陳登的水門留燈，再從小沛經下邳交界步行到下邳城外。找舟人問燈號，再由城外進水門。','在水門找陳登確認船與乾路，再主動迎戰高順、張遼。撤退或敗退回下邳城外，保留撤離安排，可再來迎戰。','勝後回到同一座水門；向陳登核對船、人、傷者才完成，可先離開再回來清點，不用重打。','清點後沿原路回下邳城外，再進下邳城。'+(xiapiChapterLive?'可從城內自行去白門樓，處置與交接另屬 7-3。':xiapiLive?'正式遊戲尚不能進白門樓；手冊的處置預覽另計。':'手冊可從城內試走白門樓。'),'守住撤離口不等於下邳易主；不觸發呂布死亡或武將入列，也沒有新增固定成就或獎勵。'],
-'7-3':['7-2 在原水門核對船、人、傷者後，由下邳城外自行進城內，再從城內前往白門樓。','先見曹操與劉備。曹操說呂布已遭縛、處置另議；劉備請先登記城中傷者和滯留戶口。此處不另開一場戰鬥。','再找糜竺確認徐州暫由曹軍接手，由糜竺確認交接後才算全章完成。','可先離開再回來；白門樓只回下邳城內。交接後仍在原地，不會自動赴許都。','沒有府印、武將入隊或固定獎勵；許都安排屬下一章。']
+'7-3':['7-2 在原水門核對船、人、傷者後，由下邳城外自行進城內，再從城內前往白門樓。','先見曹操與劉備。曹操說呂布已遭縛、處置另議；劉備請先登記城中傷者和滯留戶口。此處不另開一場戰鬥。','再找糜竺確認徐州暫由曹軍接手，由糜竺確認交接後才算全章完成。','可先離開再回來；白門樓只回下邳城內。交接後仍在原地，不會自動赴許都。','沒有府印、武將入隊或固定獎勵；許都安排屬下一章。'+(xuduLive?'交接後需從白門樓原路出城，再另行確認赴許都。':'')],
+'8-1':['白門樓完成糜竺交接後，由樓內原路回下邳城內，再到下邳城外。選「赴許都」確認出發，也能稍後再去。','走任務驛路進許昌城內（即許都），從城內進官署門前，再入獨立青梅庭。街巷可查看，不替代官署入口。','聽曹操問英雄、劉備以救民作答；響雷後侍者收杯，這番話不入名冊。聽完才可另外向內侍問東廊。','聽內侍指向東廊並提醒避開點名廊，才完成此節。從庭院回官署、回許昌城內、再走原驛路回下邳城外，中途離開仍可續接。','東廊只是線索，正式外驛、衣帶信與出關文書另屬 8-2。這一段沒有戰鬥、固定獎勵或武將入隊，也不開共享大地圖捷徑。'],
+'8-2':['以下是原案規劃，不是已可走的許都外驛。從青梅庭得知東廊消息後，另到外驛找內侍。','在外驛確認衣帶信；與赴徐州的出關文書是不同事件。','沒有文書不可直接離開；等街道、關口與返回點另驗後實裝。','離關循正式出入口，不由拿信自動跳城；驛卒提示車冑封門。','不提前觸發徐州分道或改同伴生死。'],
+'8-3':['以下是原案規劃。持有效文書從外驛回徐州外圍，查明車冑封門後再選行動。','以接應受困同伴為目的；不把戰鬥勝利直接當全隊撤出。','撤退仍可回原路重整，不視為撤離成功。','離開徐州外驛後才記隊伍分散；失聯不等同身故。','保持既有收藏；後續古城點名另屬第 9 章。']
 };
 function newState(n){assert.ok(rounds[n]);return {place:rounds[n].home,origin:null,flags:new Set()};}
 function visible(n,s){const r=rounds[n];return r.nodes[s.place][2].filter(x=>!x[2]||s.flags.has(x[2]));}
@@ -96,9 +110,10 @@ function selfTest(){
  move(5,s,'camp');assert.equal(perform(5,s,'route','wolf'),'');act(5,s,'letter');assert.equal(perform(5,s,'route','wolf'),'');act(5,s,'march');move(5,s,'wolf');act(5,s,'scout');assert.ok(perform(5,s,'retry'));assert.ok(!s.flags.has('win'));act(5,s,'win');assert.equal(perform(5,s,'act','roster'),'');act(5,s,'count');move(5,s,'camp');act(5,s,'roster');move(5,s,'beiping');move(5,s,'north');move(5,s,'pingyuan');move(5,s,'pingroad');act(5,s,'farewell');act(5,s,'done');assert.equal(perform(5,s,'act','done'),'');
  s=newState(6);move(6,s,'palace');assert.equal(perform(6,s,'act','seal'),'');move(6,s,'xuzhou');move(6,s,'gate');act(6,s,'alarm');act(6,s,'list');move(6,s,'ford');act(6,s,'boat');act(6,s,'win');act(6,s,'count');move(6,s,'gate');move(6,s,'xuzhou');move(6,s,'palace');assert.equal(perform(6,s,'act','seal'),'');act(6,s,'trust');assert.equal(perform(6,s,'act','seal'),'');act(6,s,'register');act(6,s,'seal');act(6,s,'done');assert.equal(perform(6,s,'act','seal'),'');
  s=newState(7);move(7,s,'east');move(7,s,'outskirts');assert.equal(perform(7,s,'route','water'),'');assert.equal(perform(7,s,'route','xiapi'),'');move(7,s,'east');move(7,s,'xiaopei');move(7,s,'inn');act(7,s,'lodging');act(7,s,'lantern');move(7,s,'xiaopei');move(7,s,'east');move(7,s,'outskirts');move(7,s,'water');act(7,s,'plan');act(7,s,'win');assert.equal(perform(7,s,'route','tower'),'');act(7,s,'count');move(7,s,'outskirts');move(7,s,'xiapi');assert.ok(perform(7,s,'rooms'));assert.ok(perform(7,s,'return'));assert.equal(s.place,'xiapi');move(7,s,'tower');act(7,s,'hearing');act(7,s,'done');move(7,s,'xiapi');assert.ok(s.flags.has('done'));
+ s=newState(8);assert.equal(perform(8,s,'act','heard'),'');move(8,s,'xuduRoad');move(8,s,'xuchang');move(8,s,'office');move(8,s,'plum');assert.equal(perform(8,s,'act','routed'),'');act(8,s,'heard');move(8,s,'office');move(8,s,'plum');act(8,s,'routed');assert.equal(perform(8,s,'route','outerRelay'),'');move(8,s,'office');move(8,s,'xuchang');move(8,s,'xuduRoad');move(8,s,'xiapiOutside');
 }
 selfTest();
-const chapterSummaries={"5-1":"在陳留自主北行，經北平城與城門到軍營領名冊、問清白狼坡方向後可接續 5-2。","5-2":"與趙雲確認護送隊伍，擊退追兵後清點末車，再回北平軍營覆命。","5-3":"回平原安置百姓，與公孫瓚、趙雲話別，從驛卒得知徐州的難民消息。","6-1":"從徐州內城到北門問訊，聽陶謙交代、向糜竺領冊，安排泗水撤民。","6-2":"把名冊交給船家、安置百姓並擊退先鋒；清點最後一船後原路回城。","6-3":"回城主府聽陶謙託付，由劉備登記未返者，再見證交印、聽取小沛來報。","7-1":"在小沛館舍聽呂布求宿與徐州消息，再向陳登詢問下邳水門的留燈。","7-2":"在下邳水門確認撤離路線、主動迎戰；戰後回同一水門核對船、人、傷者，再由城外入城。","7-3":"從下邳城到白門樓見證處置，再找糜竺確認徐州交接，留下許都後續線索。"};
+const chapterSummaries={"5-1":"在陳留自主北行，經北平城與城門到軍營領名冊、問清白狼坡方向後可接續 5-2。","5-2":"與趙雲確認護送隊伍，擊退追兵後清點末車，再回北平軍營覆命。","5-3":"回平原安置百姓，與公孫瓚、趙雲話別，從驛卒得知徐州的難民消息。","6-1":"從徐州內城到北門問訊，聽陶謙交代、向糜竺領冊，安排泗水撤民。","6-2":"把名冊交給船家、安置百姓並擊退先鋒；清點最後一船後原路回城。","6-3":"回城主府聽陶謙託付，由劉備登記未返者，再見證交印、聽取小沛來報。","7-1":"在小沛館舍聽呂布求宿與徐州消息，再向陳登詢問下邳水門的留燈。","7-2":"在下邳水門確認撤離路線、主動迎戰；戰後回同一水門核對船、人、傷者，再由城外入城。","7-3":"從下邳城到白門樓見證處置，再找糜竺確認徐州交接，留下許都後續線索。","8-1":"從下邳城外自行赴許都；經許昌城內、官署門前入青梅庭，聽完問答再問內侍東廊。","8-2":"許都外驛的衣帶信與出關文書另記，正式尚未開放。","8-3":"從徐州外驛接應撤出，分散不判身故；正式尚未開放。"};
 const chapterList=n=>'<ul class="story-cardlist">'+scope.SWALLOW_SHU_CHAPTERS.find(x=>x.chapter===n).stages.map(s=>'<li><strong>'+a(d(s.id),s.id+' '+s.title)+'</strong><br>'+html(chapterSummaries[s.id])+'</li>').join('')+'</ul>';
 const links=n=>scope.SWALLOW_SHU_CHAPTERS.find(x=>x.chapter===n).stages.map(s=>a(d(s.id),s.id+' '+s.title)).join('　');
 function ui(n){
@@ -109,23 +124,34 @@ function ui(n){
  'function render(){const node=r.nodes[s.place];by("where").textContent=s.origin?"共用室內設施":node[0];by("kind").textContent=s.origin?"僅測試設施分流與返回；不交易、不收費。":node[1];by("status").textContent=msg;by("choices").replaceChildren();const art=by("image");if(!s.origin&&node[4]){art.src=node[4];art.alt=node[0]+(s.place==="outskirts"||(s.place==="water"&&node[4].endsWith("/xiapi.webp"))?"・城外水岸圖（非水閘）":s.place==="water"?"・水門專用底圖":"・攻略場景底圖");art.hidden=false;by("caption").textContent=art.alt;}else{art.hidden=true;art.removeAttribute("src");by("caption").textContent="";}'+
  'if(s.origin){by("kind").textContent="役所與主官場所分開；另保留客棧、驛站、道具／武器／防具鋪與編輯所。此處只驗返回來源城。";button("離開設施，回"+node[0],"return");return;}'+
  'for(const e of visible(n,s))button(e[0],"route",e[1]);if(node[3])button("查看共用室內設施","rooms");for(const t of r.actions.filter(x=>x[0]===s.place&&(!x[2]||s.flags.has(x[2]))&&!s.flags.has(x[1]))){button(t[3],"act",t[1]);if(t[1]==="win")button("模擬撤退，不結算","retry");}button("重置此章候選","reset");}render();})();';
- return css+'<section class="shu-route" id="world-route"><h2>城鎮與任務轉點｜路線驗證</h2><p><strong>手冊候選，非正式遊戲。</strong>只測試此章的地點、任務入口、戰後回址及覆命。每章可獨立驗證，重新整理清空；不讀寫玩家存檔。「模擬取勝」不是實際戰鬥，跨城換區按鈕不是已定案的驛站或相鄰道路。</p><p>'+html(rounds[n].loc)+'</p><p>'+html(({5:"本段從收到虎牢營地邀約後的北平開始。",6:"本段從已在平原驛道收到徐州線索後開始。",7:"本段從徐州城主府已得知小沛求宿後開始。" })[n])+'</p><h3 data-route="where" tabindex="-1"></h3><p data-route="kind"></p><img data-route="image" width="1024" height="1536" alt="" hidden><p data-route="caption"></p><div class="choices" data-route="choices"></div><p data-route="status" role="status"></p></section><script>'+js+'</script>';
+ return css+'<section class="shu-route" id="world-route"><h2>城鎮與任務轉點｜路線驗證</h2><p><strong>手冊候選，非正式遊戲。</strong>只測試此章的地點、任務入口、戰後回址及覆命。每章可獨立驗證，重新整理清空；不讀寫玩家存檔。「模擬取勝」不是實際戰鬥，跨城換區按鈕不是已定案的驛站或相鄰道路。</p><p>'+html(rounds[n].loc)+'</p><p>'+html(({5:"本段從收到虎牢營地邀約後的北平開始。",6:"本段從已在平原驛道收到徐州線索後開始。",7:"本段從徐州城主府已得知小沛求宿後開始。",8:"本段從已完成白門樓交接的下邳城外開始。試走只到青梅庭問路，不含 8-2 和 8-3。" })[n])+'</p><h3 data-route="where" tabindex="-1"></h3><p data-route="kind"></p><img data-route="image" width="1024" height="1536" alt="" hidden><p data-route="caption"></p><div class="choices" data-route="choices"></div><p data-route="status" role="status"></p></section><script>'+js+'</script>';
 }
 let pages=read(detail),outline=read(plan),articles='';
-for(const n of [5,6,7]){
+for(const n of [5,6,7,8]){
  const r=rounds[n], chapter=scope.SWALLOW_SHU_CHAPTERS.find(x=>x.chapter===n), sibling=links(n);
  let page=read(ch(n));page=replace(page,/<section id="stage-/ ,()=>ui(n)+'<section id="stage-');
  for(const s of chapter.stages){
   const content=steps[s.id],formal=formalIds.has(s.id);assert.equal(content.length,5);
   const header=['前置與抵達','現地問訊與操作','任務觸發與分支','返回與覆命','解鎖邊界'];
-  const facts=[['已有','保留 '+s.place+' 原候選的事件插圖與對白；「城鎮與任務轉點」已可測這一章的路線條件。'],['素材與接入狀態',n===6?'正式遊戲沿用徐州內城、獨立北門、泗水渡口與原城主府；第 6 章攻略仍可獨立試走。':n===5?'北平城、北平軍營、白狼坡、平原城與平原驛道皆已有可走的正式場景；手冊路線驗證依然獨立。':xiapiChapterLive?'小沛、下邳城外、水門、城內與白門樓皆可走；白門樓用城內側門樓及前庭原圖。圖鑑可看底圖，手冊試走另存。':xiapiLive?'小沛城與館舍可走；下邳交界、城外及專用水門皆已接入。清點後可入下邳城；白門樓只留在手冊規劃與獨立模擬。':xiaopeiLive?'7-1 已接入正式遊戲，沿用小沛城圖及共用館舍；下邳交界圖只供查看方向。水門戰、下邳城內與白門樓仍是攻略規劃，不是 7-1 可進的地點。':'小沛城與館舍目前可在手冊試走，下邳城內與白門樓為攻略路線；本章正式機制尚未接入。'],['保留','正式遊戲目前到 '+scope.GuideEditions.swallow.last+'；事件圖和逐段重測保留，不拿來取代正式場景。']];
+  const facts=[['已有','保留 '+s.place+' 原候選的事件插圖與對白；「城鎮與任務轉點」已可測這一章的路線條件。'],['素材與接入狀態',n===6?'正式遊戲沿用徐州內城、獨立北門、泗水渡口與原城主府；第 6 章攻略仍可獨立試走。':n===8?'許昌城內與青梅庭使用各自的專用底圖，官署門前沿用原官署圖。只正式開放 8-1 的庭院與線索。':n===5?'北平城、北平軍營、白狼坡、平原城與平原驛道皆已有可走的正式場景；手冊路線驗證依然獨立。':xiapiChapterLive?'小沛、下邳城外、水門、城內與白門樓皆可走；白門樓用城內側門樓及前庭原圖。圖鑑可看底圖，手冊試走另存。':xiapiLive?'小沛城與館舍可走；下邳交界、城外及專用水門皆已接入。清點後可入下邳城；白門樓只留在手冊規劃與獨立模擬。':xiaopeiLive?'7-1 已接入正式遊戲，沿用小沛城圖及共用館舍；下邳交界圖只供查看方向。水門戰、下邳城內與白門樓仍是攻略規劃，不是 7-1 可進的地點。':'小沛城與館舍目前可在手冊試走，下邳城內與白門樓為攻略路線；本章正式機制尚未接入。'],['保留','正式遊戲目前到 '+scope.GuideEditions.swallow.last+'；事件圖和逐段重測保留，不拿來取代正式場景。']];
   articles+='<article data-chapter="'+s.id+'" hidden><p>'+a(plan+'#world-ch'+n,'‹ 主章節與副章節目錄')+'　'+a(ch(n)+'#world-route','開啟本章路線驗證')+'</p><h1>'+s.id+'．'+html(s.title)+'｜'+html(r.name)+'</h1><nav class="story-path" aria-label="本章副章節">'+sibling+'</nav><p class="story-provenance">'+(formal?'<strong>吞食蜀線 '+s.id+' 已實裝。</strong>以下為正式玩法；重測另行保存。':'<strong>續篇規劃・正式遊戲未開放。</strong>原事件插畫不代表已完成城鎮或關卡。')+'</p><h2>場所與人物</h2><p>'+html(s.id==='5-1'?'陳留 → 北平城內 → 北平城門 → 北平軍營。名冊由公孫瓚交付，斷車位置由軍吏說明。':r.loc+' 本段發生於'+s.place+'。')+'</p><p>'+html([...new Set([...s.intro,...s.outro].map(x=>x[0]))].join('、'))+'</p><h2>劇情順序</h2><ol>'+content.map((x,i)=>'<li><h3>'+header[i]+'</h3><p>'+html(x)+'</p></li>').join('')+'</ol><h2>分支與前置條件</h2><p>'+html(content[2]+' '+content[3])+'</p><h2>對話草案</h2><details><summary>展開原對白與戰後交接（劇透）</summary><ul>'+[...s.intro,...s.outro].map(x=>'<li>'+html(x.join('：'))+'</li>').join('')+'</ul></details><h2>獎勵與解鎖</h2><p>'+html(content[4])+(formal?' 手冊本身不讀寫正式存檔，也不發獎。':' 正式數值、獎勵與存檔未接；手冊本身不發獎。')+'</p><h2>與原有內容的對照</h2><div class="scroll"><table><tbody>'+facts.map(x=>'<tr><th scope="row">'+html(x[0])+'</th><td>'+html(x[1])+'</td></tr>').join('')+'</tbody></table></div><p>'+a(ch(n)+'#stage-'+s.id,'查看原事件圖與獨立重測')+'</p></article>';
   const re=new RegExp('(<section id="stage-'+s.id+'"><h2>[^<]+<\\/h2>)');
   page=replace(page,re,(_,p)=>p+'<p>'+a(d(s.id),(formal?'完整副章節解析（已實裝）':'完整副章節解析（續篇規劃）'))+'</p>');
+  const stageImages={'7-2':['xiapi','xiapi-watergate','下邳水門','原下邳城外水岸'], '7-3':['xiapi','baimen-tower','白門樓','原下邳城外水岸'], '8-1':['xudu','xudu-plum-court','許都青梅庭','原許都官署門前']};
+  const imgPair=stageImages[s.id];
+  if(formal&&imgPair){
+   const [old,newName,title,oldLabel]=imgPair;
+   const start=page.indexOf('<section id="stage-'+s.id+'">'),stop=page.indexOf('</section>',start);
+   assert(start>=0&&stop>start);
+   const stageHtml=page.slice(start,stop);
+   const imageRx=new RegExp('<img[^>]*src="shu-scenes/'+old+'[.]webp"[^>]*>');
+   page=page.slice(0,start)+replace(stageHtml,imageRx,()=>'<figure><img loading="lazy" decoding="async" src="shu-scenes/'+newName+'.webp" alt="'+title+'正式場景底圖" width="1024" height="1536" style="width:100%;max-width:360px;height:auto;display:block;border-radius:8px"><figcaption>'+title+'・正式場景底圖</figcaption></figure><details><summary>查看'+oldLabel+'參照圖</summary><img loading="lazy" decoding="async" src="shu-scenes/'+old+'.webp" alt="'+oldLabel+'參照圖" width="900" height="1350" style="width:100%;max-width:360px;height:auto;display:block;border-radius:8px"></details>')+page.slice(stop);
+  }
  }
+ if(n===8){page=page.replace('alt="許都外驛場景"','alt="許都官署參照圖（非外驛實景）"').replace('alt="徐州外驛場景"','alt="原事件參照圖（非徐州外驛實景）"');}
  write(ch(n),page);
- outline=replace(outline,new RegExp('(<tr data-design-chapter="'+n+'"><td>)([^<]+)(<\/td>)'),(_,open,title,close)=>open+a('#world-ch'+n,title)+close);
- outline=replace(outline,/<section><h2>已定案或持續規劃的支線/,()=>'<section id="world-ch'+n+'"><h2>第 '+n+' 章・'+html(r.name)+'</h2><p>'+html(r.loc)+'</p>'+chapterList(n)+(n===5?'<p>第 5 章 5-1 至 5-3 均已開放。</p>':n===6?'<p>第 6 章 6-1 至 6-3 均已開放。</p>':(xiapiChapterLive?'<p>第 7 章 7-1 至 7-3 均已開放，許都另屬下一章。</p>':xiapiLive?'<p>7-1 小沛求宿與 7-2 下邳水門已開放；7-3 白門樓仍是規劃。</p>':xiaopeiLive?'<p>7-1 小沛求宿已開放；7-2 水門、7-3 白門樓仍是規劃。</p>':'<p>以下為續篇架構，正式遊戲尚未開放。</p>'))+'</section><section><h2>已定案或持續規劃的支線');
+ outline=replace(outline,new RegExp('(<tr data-design-chapter="'+n+'">(?:<td rowspan="[0-9]+">[^<]*</td>)?<td>)([^<]+)(<\/td>)'),(_,open,title,close)=>open+a('#world-ch'+n,title)+close);
+ outline=replace(outline,/<section><h2>已定案或持續規劃的支線/,()=>'<section id="world-ch'+n+'"><h2>第 '+n+' 章・'+html(r.name)+'</h2><p>'+html(r.loc)+'</p>'+chapterList(n)+(n===5?'<p>第 5 章 5-1 至 5-3 均已開放。</p>':n===8?'<p>8-1 青梅聞雷已開放；8-2 衣帶出關、8-3 徐州分道仍是規劃。</p>':n===6?'<p>第 6 章 6-1 至 6-3 均已開放。</p>':(xiapiChapterLive?'<p>第 7 章 7-1 至 7-3 均已開放，許都另屬下一章。</p>':xiapiLive?'<p>7-1 小沛求宿與 7-2 下邳水門已開放；7-3 白門樓仍是規劃。</p>':xiaopeiLive?'<p>7-1 小沛求宿已開放；7-2 水門、7-3 白門樓仍是規劃。</p>':'<p>以下為續篇架構，正式遊戲尚未開放。</p>'))+'</section><section><h2>已定案或持續規劃的支線');
 }
 write(detail,replace(pages,/<p id="story-unknown"/,()=>articles+'<p id="story-unknown"'));write(plan,outline);
 console.log('Swallow handbook only: 9 structured details and 3 independent route candidates; state assertions passed.');

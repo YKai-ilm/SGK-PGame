@@ -1,0 +1,63 @@
+'use strict';
+window.XuduPlumUI=(()=>{
+ let api;
+ const key='sgk-swallow-interface-preview-v1',prefix='xudu-plum:',outer='下邳城外',road='赴許都驛路',town='許昌城內',office='許都官署門前',court='許都青梅庭';
+ const phases=['departed','heard','routed'];
+ const read=()=>JSON.parse(localStorage.getItem(key)||'{}');
+ const phase=(s=read())=>s.storyEvents?.xuduPlum?.phase;
+ const available=()=>window.SWALLOW_CAMPAIGN===true&&window.XiapiGateUI?.chapterCompleted()===true;
+ const ownsScene=n=>available()&&phases.includes(phase())&&[road,town,office,court].includes(n);
+ const completed=()=>available()&&phase()==='routed';
+ const say=(who,line)=>api.talk([[who,line]]);
+ const talk=(lines,next)=>api.talk(lines,prefix+next);
+ const move=n=>()=>api.go(n);
+ function departurePoint(){
+  if(!available())return null;
+  return ['赴許都',29,50,()=>{
+   if(!available()||api.state.scene!==outer)return;
+   api.menu('青梅聞雷','劉備打算到許都交代徐州後續。可先留在下邳；赴許都後也能照原路返回。',[
+    ['確認赴許都',()=>{
+     if(!available()||api.state.scene!==outer)return;
+     const s=read();
+     if(!phases.includes(phase(s))){s.storyEvents.xuduPlum={phase:'departed'};localStorage.setItem(key,JSON.stringify(s));}
+     api.go(road);
+    }],['稍後再去',()=>{}]
+   ]);
+  }];
+ }
+ function scene(name){
+  if(!ownsScene(name))return null;
+  if(name===road)return {image:'平原驛道-v1.webp',points:[['入許昌',51,38,move(town)],['回下邳',50,90,move(outer)]]};
+  if(name===town)return {image:'許昌城內-v1.webp',points:[
+   ['去官署',32,29,move(office)],['市井',69,48,()=>say('城中居民','此地是許昌，也有人稱許都。官署在前面的西側街口。')],
+   ['回驛路',50,91,move(road)]
+  ]};
+  if(name===office)return {image:'許都官署門前-v1.webp',points:[['入青梅庭',60,39,move(court)],['回城內',50,91,move(town)]]};
+  const now=phase(),points=[
+   ['回官署',50,91,move(office)],
+   ['點名廊',22,24,()=>say('旁白','廊下有人在點名，這裡不是出入青梅庭的路。')],
+   ['曹操',34,55,()=>phase()==='departed'?talk([
+    ['曹操','你走過幾座城，總見過能當英雄的人。何不說一二？'],
+    ['劉備','可開城門讓人逃難的，未必坐高位；上了高臺的，也未必記得城下有誰。'],
+    ['旁白','庭外雷驟，侍者進來收去杯案。這一問沒有落到名冊上。']
+   ],'heard'):say('旁白','杯案已收，不再重問。')]
+  ];
+  if(now==='heard')points.push(['內侍',80,45,()=>talk([
+   ['內侍','出庭往東，別走近侍點名的廊道。有人有話，要在驛舍當面說。'],
+   ['劉備','東廊的方向記下了。我們先在庭外等候，不擾了通報。']
+  ],'routed')]);
+  if(now==='routed')points.push(['看東廊',89,49,()=>say('旁白','辨出往東的廊道。通往外驛的後續尚未開放，請由原路離庭。')]);
+  return {image:'許都青梅庭-v1.webp',points};
+ }
+ function finish(action){
+  if(!action?.startsWith(prefix))return false;
+  const next=action.slice(prefix.length),s=read(),active=api.state.active;
+  const before=next==='heard'?'departed':next==='routed'?'heard':null;
+  if(!ownsScene(court)||api.state.scene!==court||!before||phase(s)!==before||active?.action!==action||active.index!==active.lines.length-1)
+   throw Error('請先完成青梅庭當前的交代。');
+  s.storyEvents.xuduPlum={phase:next};localStorage.setItem(key,JSON.stringify(s));api.end();api.render();
+  if(next==='routed')api.notice('已辨明東廊方向，青梅聞雷完成。外驛後續尚未開放。');
+  return true;
+ }
+ return {install:c=>api=c,ownsScene,departurePoint,scene,finish,completed};
+})();
