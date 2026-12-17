@@ -3,17 +3,17 @@
   "updatedAt": "2026-12-17",
   "timezone": "Asia/Taipei",
   "repository": "https://github.com/YKai-ilm/SGK-PGame",
-  "verifiedRemoteMain": "cd8114e2ad1993f834536aff74189fc73f294294",
+  "verifiedRemoteMain": "a6ab08efc796db951cdcaf9a37834dbbeb9b3200",
   "formalPlayableThrough": {
     "defense": "4-2",
-    "swallow": "8-3"
+    "swallow": "9-1"
   },
   "coordination": {
     "activeImplementation": [
       {
         "owner": "阿冬",
-        "scope": "9-1 前路有故人",
-        "status": "獨立候選驗收；是否正式開放以正式站核對為準"
+        "scope": "9-2 城門三聲",
+        "status": "候選已實玩，待正式站驗收更新此表"
       }
     ],
     "messageDelivery": "原 Work 收得到阿冬交接；原 Work 發回來源聊天時工具回報 thread not found。此共用表作為不依賴私訊的交接入口。",
@@ -23,9 +23,9 @@
     ],
     "lastCompleted": {
       "owner": "阿冬",
-      "commit": "cd8114e2ad1993f834536aff74189fc73f294294",
-      "scope": "吞食 8-3 徐州分道：聽封城後自行赴外驛，與車冑交涉、主動接戰；敗退可回驛道。勝後只有從集結岔路確認撤離才記失散與古城線索；不改隊伍收藏、正式編制或人物生死。",
-      "deployment": "https://9962b11d.sgk-pgame.pages.dev",
+      "commit": "a6ab08efc796db951cdcaf9a37834dbbeb9b3200",
+      "scope": "吞食 9-1 前路有故人：徐州分道後由玩家確認赴古城，先在獨立驛道問無名故人，再往西門外找守卒聽提醒。城門仍關，鼓僅查看，未確認關張、無戰、無編隊變動或固定獎。",
+      "deployment": "https://fa135473.sgk-pgame.pages.dev",
       "verifiedLive": true
     },
     "handoffReady": {
@@ -553,6 +553,22 @@
       ],
       "missing": [],
       "next": "9-1 由徐州方向驛道確認赴古城，先聽驛卒，再至西門外聽守卒；9-2 才有三鼓、蔡陽和相認。"
+    },
+    {
+      "id": "adong-20261217-swallow-gucheng-lead",
+      "owner": "阿冬",
+      "status": "已發布並正式站驗收",
+      "commit": "a6ab08efc796db951cdcaf9a37834dbbeb9b3200",
+      "scope": "吞食 9-1 前路有故人：徐州分道後由玩家確認赴古城，先在獨立驛道問無名故人，再往西門外找守卒聽提醒。城門仍關，鼓僅查看，未確認關張、無戰、無編隊變動或固定獎。",
+      "deployment": "https://fa135473.sgk-pgame.pages.dev",
+      "mobileVersion": "30d4771e9e24",
+      "verification": [
+        "正式站資產與手冊逐位核對；390×844 觸控舊檔、有無真正撤離、兩段對話中途關閉重載、正確回到原驛道，均通過。",
+        "正式站新裝、西門外場景離線與同源從 8-3 升級保留存檔通過；未實地用 iPhone。",
+        "手冊試走不讀寫正式存檔，9-2/9-3 標示規劃，兩版共用大地圖及分版前封存不變。"
+      ],
+      "missing": [],
+      "next": "9-2 原西門外問舊約，前兩鼓、單場迎蔡陽、第三鼓開門，進門前庭後才相認點名。"
     }
   ]
 }
