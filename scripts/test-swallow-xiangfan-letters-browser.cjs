@@ -146,20 +146,23 @@ async function run(browser,offline){
  assert(result.won);assert.deepEqual(result.loot,[]);assert.deepEqual(result.reward,{coins:265,xp:1203});assert.equal(result.coins,before.rewards.wallet.coins+265);
  await page.evaluate(()=>{const g=FiveVFiveGame;SwallowCampaign.settle();const s=g.read();s.villageCoinsReceived=s.coins-s.battle.reward.coins;localStorage.setItem(g.key,JSON.stringify(s));});
  await page.reload();await page.waitForFunction(()=>!!window.FiveVFiveGame);assert.equal(await page.evaluate(()=>FiveVFiveGame.read().coins),result.coins,'partial settlement reload cannot pay twice');
- await back(camp);assert.equal((await progress()).routeReport,undefined);await no('驛卒');await no('迎敵');
+ await back(camp);assert.equal((await progress()).routeReport,undefined);await no('驛卒');await no('迎敵');await no('赴荒渡');
  const afterBattle=await army();
  await speak('核回路');assert.match(await page.locator('#line').textContent(),/不是因此交門/);await page.locator('#nextLine').tap();assert.match(await page.locator('#line').textContent(),/沒有可以走的舊渡口/);
  await page.reload();await stage(camp);assert.equal((await progress()).routeReport,undefined);await no('驛卒');await finish();assert.equal(await completed(),false);
  await travel('回蜀營',origin);await depart();await speak('驛卒');assert.match(await page.locator('#line').textContent(),/樊城並未因此落入我手。吳軍已接下荊州重鎮/);
  await page.locator('#nextLine').tap();assert.match(await page.locator('#line').textContent(),/往麥城走/);await shot('襄樊外圍-駐守及分流戰報手機驗證.png');
- await page.reload();await stage(camp);assert.equal(await completed(),false);await finish();await dismiss();assert.equal(await completed(),true);
+ await page.reload();await stage(camp);assert.equal(await completed(),false);await no('赴荒渡');await finish();await dismiss();assert.equal(await completed(),true);assert.equal(await point('赴荒渡').count(),1);
  for(const n of ['入樊城','赴麥城','去荒渡','江口荒渡','領獎','迎敵'])await no(n);
  await shot('襄樊外圍-回路已報手機驗證.png');
  await travel('回蜀營',origin);await depart();await speak('驛卒');assert.match(await page.locator('#line').textContent(),/南面道路要另查/);await finish();
  const after=await profile();assert.deepEqual(after.storyEvents,{...before.storyEvents,xiangfanLetters:await progress()});assert.deepEqual(after.unlocks,before.unlocks);assert.deepEqual(after.chests,before.chests);assert.deepEqual(after.rewards,{...before.rewards,wallet:{...before.rewards.wallet,coins:result.coins}});
  assert.deepEqual(await army(),afterBattle);for(const k of ['party','reserve','collection','formation','order','slots','gear','world'])assert.deepEqual(beforeArmy[k],afterBattle[k],k);
  for(const [n,count] of Object.entries(afterBattle.inventory))assert(count<=(beforeArmy.inventory[n]||0),'no added item '+n);
+ await speak('赴荒渡');await pick('確認赴荒渡');await stage('江口荒渡');
+ await asset('江口荒渡-v1.webp');await no('迎敵');await no('赴夜渡');await travel('回襄樊',camp);
+ assert.deepEqual((await profile()).storyEvents.jiangkouRollCall,{arrived:true},'actual full native predecessor reaches ferry without fates');
  assert.deepEqual(bad,[]);assert.equal(await page.evaluate(k=>localStorage.getItem(k),defense),'{"sentinel":"other edition"}');
- console.log('PASS '+(offline?'SW全斷網／渡口先、舊背水滿隊可退':'真首頁390×844城防先／敗退重試')+'；原敵HP '+hp.join('/')+'、'+result.round+'回合；不佔樊城、不開江口荒渡或麥城、不判人物生死。');await context.close();
+ console.log('PASS '+(offline?'SW全斷網／渡口先、舊背水滿隊可退':'真首頁390×844城防先／敗退重試')+'；原敵HP '+hp.join('/')+'、'+result.round+'回合；不佔樊城，驛卒末句後才可自選赴荒渡；不開麥城或人物結局。');await context.close();
 }
 (async()=>{try{verifyPack();for(const offline of [false,true]){const b=await playwright.chromium.launch(bin?{executablePath:bin,args:['--no-sandbox']}:{channel:'msedge'});try{await run(b,offline);}finally{await b.close();}}}finally{server.close();}})().catch(e=>{console.error(e);process.exitCode=1;});

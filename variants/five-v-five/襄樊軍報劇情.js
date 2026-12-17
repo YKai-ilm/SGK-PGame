@@ -95,6 +95,7 @@ window.XiangfanLettersUI=(()=>{
    ['驛卒','南面的人馬分批往麥城走，不再沿大路。此處只收這道回報。']
   ],'jingzhouReport')]);
   else points.push(['驛卒',66,60,()=>say('驛卒','襄樊軍報已記，南面道路要另查。城門和舊渡口不在這裡開放。')]);
+  const abandoned=window.JiangkouRollCallUI?.departurePoint();if(abandoned)points.push(abandoned);
   return {image:'襄樊外圍-v1.webp',points};
  }
  function finish(action){
