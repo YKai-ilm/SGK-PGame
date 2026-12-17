@@ -150,7 +150,7 @@ async function run(browser,offline){
  await speak('讀軍報');assert.match(await page.locator('#line').textContent(),/曹操撤兵/);await page.locator('#nextLine').tap();assert.match(await page.locator('#line').textContent(),/只是推薦/);await shot('漢水蜀營-軍報推薦手機驗證.png');
  await page.reload();await stage(camp);assert.equal((await progress()).withdrawalReport,undefined);await no('使者');await finish();assert.equal(await completed(),false);
  await travel('回山麓',mountainApproach);await depart();await speak('使者');assert.match(await page.locator('#line').textContent(),/荊州遠道來信/);
- await page.locator('#nextLine').tap();await page.reload();await stage(camp);assert.equal(await completed(),false);await finish();await dismiss();assert.equal(await completed(),true);
+ await page.locator('#nextLine').tap();await page.reload();await stage(camp);assert.equal(await completed(),false);await no('赴襄樊');await finish();await dismiss();assert.equal(await completed(),true);assert.equal(await point('赴襄樊').count(),1);
  for(const n of ['渡漢水','封漢中王','領獎','赴荊州','往襄樊','迎敵'])await no(n);
  await shot('漢水蜀營-荊州口信完成手機驗證.png');
  await travel('回山麓',mountainApproach);await depart();await speak('使者');assert.match(await page.locator('#line').textContent(),/不重複發送/);await finish();
@@ -158,6 +158,6 @@ async function run(browser,offline){
  assert.deepEqual(await army(),afterBattle);for(const k of ['party','reserve','collection','formation','order','slots','gear','world'])assert.deepEqual(beforeArmy[k],afterBattle[k],k);
  for(const [n,count] of Object.entries(afterBattle.inventory))assert(count<=(beforeArmy.inventory[n]||0),'no added item '+n);
  assert.deepEqual(bad,[]);assert.equal(await page.evaluate(k=>localStorage.getItem(k),defense),'{"sentinel":"other edition"}');
- console.log('PASS '+(offline?'SW全斷網／屯糧先、舊背水滿隊可退':'真首頁390×844前軍先／敗退重試')+'；原敵HP '+hp.join('/')+'、'+result.round+'回合；撤兵、推薦與荊州末句必要，無17-1、封爵或渡江。');await context.close();
+ console.log('PASS '+(offline?'SW全斷網／屯糧先、舊背水滿隊可退':'真首頁390×844前軍先／敗退重試')+'；原敵HP '+hp.join('/')+'、'+result.round+'回合；撤兵、推薦與荊州末句必要，沒有封爵或渡江；使者末句後才顯赴襄樊。');await context.close();
 }
 (async()=>{try{verifyPack();for(const offline of [false,true]){const b=await playwright.chromium.launch(bin?{executablePath:bin,args:['--no-sandbox']}:{channel:'msedge'});try{await run(b,offline);}finally{await b.close();}}}finally{server.close();}})().catch(e=>{console.error(e);process.exitCode=1;});

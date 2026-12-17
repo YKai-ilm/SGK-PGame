@@ -98,6 +98,8 @@ for(const edition of ['defense','swallow']){
   {id:'dingjun-foothills-live',group:'漢中',name:'定軍山麓',image:'shu-scenes/dingjun-foothills.webp',desc:'兩翼各收令；岩地戰後兩路驛騎核報，才正式定本段紀錄。',npc:'觀旗兵、法正、兩路驛騎、糧官',status:'正式場景／16-2',guide:'可回陽平；勝敗不直接改任何人物命運。',preview:'副章節劇情.html?id=16-2',previewOnly:false});
  if(edition==='swallow'&&scope.window.GuideChapterRows.some(r=>r[0]==='16-3'&&r[3]==='已實裝'))entries.push(
   {id:'hanshui-shu-camp-live',group:'漢中',name:'漢水蜀營',image:'shu-scenes/hanshui-shu-camp.webp',desc:'先收整前軍與屯糧，水域防守後回營聽軍報與荊州來信。',npc:'參軍、劉備、軍報、荊州使者',status:'正式場景／16-3',guide:'可回定軍山；不渡江、不在此受封。',preview:'副章節劇情.html?id=16-3',previewOnly:false});
+ if(edition==='swallow'&&scope.window.GuideChapterRows.some(r=>r[0]==='17-1'&&r[3]==='已實裝'))entries.push(
+  {id:'xiangfan-outskirts-live',group:'荊州',name:'襄樊外圍',image:'shu-scenes/xiangfan-outskirts.webp',desc:'城防信、渡口信各問；水地迎擊後覆核南路再聽驛卒。',npc:'前哨、襄樊掌旗官、驛卒',status:'正式場景／17-1',guide:'可回漢水蜀營；沒有進樊城、江口或上船。',preview:'副章節劇情.html?id=17-1',previewOnly:false});
  if(edition==='swallow'&&scope.window.GuideChapterRows.some(r=>r[0]==='16-1'&&r[3]==='已實裝'))entries.push(
   {id:'yangping-valley-live',group:'漢中',name:'漢中陽平谷口',image:'shu-scenes/yangping-valley.webp',desc:'先問糧路並選岩地守糧，勝後核末車、梁燈及參軍正式放行。',npc:'軍糧官、斥候、押車人、守燈卒、參軍',status:'正式場景／16-1',guide:'可從成都城郊往返；定軍山尚為下節消息。',preview:'副章節劇情.html?id=16-1',previewOnly:false});
  if(edition==='swallow'&&scope.window.GuideChapterRows.some(r=>r[0]==='15-1'&&r[3]==='已實裝'))entries.push(

@@ -95,6 +95,7 @@ window.HanshuiCampUI=(()=>{
    ['使者','東邊渡口卻疏落許久。此處只先把口信記下。']
   ],'jingzhouLetter')]);
   else points.push(['使者',55,56,()=>say('使者','荊州口信已留，不重複發送。營外原路返定軍山，這裡不另開渡口。')]);
+  const xiangfan=window.XiangfanLettersUI?.departurePoint();if(xiangfan)points.push(xiangfan);
   return {image:'漢水蜀營-v1.webp',points};
  }
  function finish(action){

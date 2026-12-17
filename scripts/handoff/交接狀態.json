@@ -1,24 +1,24 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-17T12:05:21+08:00",
+  "updatedAt": "2026-12-17T12:10:45+08:00",
   "timezone": "Asia/Taipei",
   "repository": "https://github.com/YKai-ilm/SGK-PGame",
-  "verifiedRemoteMain": "6dbdd60d5ab21ae335f35e1805365473f67d1cb2",
+  "verifiedRemoteMain": "355bb04dba19f66c9237132a68ddd709528d1d17",
   "formalPlayableThrough": {
     "defense": "4-2",
-    "swallow": "16-2"
+    "swallow": "16-3"
   },
   "coordination": {
     "activeImplementation": [
       {
         "owner": "阿冬",
-        "scope": "16-3 漢水迴營",
-        "status": "兩種整備順序皆過候選真戰；保留水戰特性、舊陣且本戰能撤。正式版另驗。"
+        "scope": "17-1 襄樊軍報",
+        "status": "兩信分核、水地戰及回路軍報候選已驗；正式部署後另核。"
       },
       {
         "owner": "阿冬",
-        "scope": "17-1、17-2 及可選補強",
-        "status": "襄樊、荒渡、麥城各有獨立底圖；葭萌前哨用藥與華容歇腳另做正式驗收。"
+        "scope": "17-2／17-3 荊州赴麥城",
+        "status": "荒渡與夜渡兩圖及歷史流程已核；個人三冊不以戰勝或失聯判命運。"
       }
     ],
     "messageDelivery": "原 Work 收得到阿冬交接；原 Work 發回來源聊天時工具回報 thread not found。此共用表作為不依賴私訊的交接入口。",
@@ -28,9 +28,9 @@
     ],
     "lastCompleted": {
       "owner": "阿冬",
-      "commit": "6dbdd60d5ab21ae335f35e1805365473f67d1cb2",
-      "scope": "吞食 16-2 定軍山令：左右翼各收軍令，勝後兩路同場證據另核、戰報末句才記，糧官最後一句收尾。",
-      "deployment": "https://78644b1f.sgk-pgame.pages.dev",
+      "commit": "355bb04dba19f66c9237132a68ddd709528d1d17",
+      "scope": "吞食第16章已完成至漢水迴營：前軍屯糧各查，真勝只記曹操撤兵，推薦不等於受封，荊州使者末句才閉章。",
+      "deployment": "https://227e9cd6.sgk-pgame.pages.dev",
       "verifiedLive": true
     },
     "handoffReady": {
@@ -929,6 +929,19 @@
         "只改本段命運紀錄，不改正式隊形、道具或地圖；沒有漢水入口。"
       ],
       "next": "糧官正式閉段後可另赴漢水蜀營；前軍與屯糧各查，漢中王只推薦，荊州口信才結章。"
+    },
+    {
+      "id": "published-swallow-stage163",
+      "owner": "阿冬",
+      "status": "已發布及驗收",
+      "commit": "355bb04dba19f66c9237132a68ddd709528d1d17",
+      "deployment": "https://227e9cd6.sgk-pgame.pages.dev",
+      "scope": "吞食第16章已完成至漢水迴營：前軍屯糧各查，真勝只記曹操撤兵，推薦不等於受封，荊州使者末句才閉章。",
+      "verification": [
+        "真首頁390×844 舊檔、舊背水陣本場可撤及正常261金1182XP；正式手冊與fresh斷網通過。PWA 03cbabdc61fe。",
+        "不渡江、不受封、不發物或改隊伍，不開襄樊入口；走防和封存保留。"
+      ],
+      "next": "漢水使者真最後一句後，另自選去襄樊，城防與渡口兩信分報。"
     }
   ]
 }
