@@ -3,17 +3,17 @@
   "updatedAt": "2026-12-17",
   "timezone": "Asia/Taipei",
   "repository": "https://github.com/YKai-ilm/SGK-PGame",
-  "verifiedRemoteMain": "2b67ecdf8edd189d247acd71659164aa034f8c4e",
+  "verifiedRemoteMain": "b19adeecccb711fbb34882d30a7305c977065484",
   "formalPlayableThrough": {
     "defense": "4-2",
-    "swallow": "9-3"
+    "swallow": "10-1"
   },
   "coordination": {
     "activeImplementation": [
       {
         "owner": "阿冬",
-        "scope": "10-1 新野安民",
-        "status": "整合行旅手冊與手機驗收，未以本表宣告正式開放"
+        "scope": "10-2 茅廬三訪",
+        "status": "外景內景與順序均過候選，仍以正式站驗收確認開放"
       }
     ],
     "messageDelivery": "原 Work 收得到阿冬交接；原 Work 發回來源聊天時工具回報 thread not found。此共用表作為不依賴私訊的交接入口。",
@@ -23,9 +23,9 @@
     ],
     "lastCompleted": {
       "owner": "阿冬",
-      "commit": "2b67ecdf8edd189d247acd71659164aa034f8c4e",
-      "scope": "吞食第 9 章完成。古城前庭登簿後可自行赴汝南營地，清點後由趙雲本人答允，僅新增可自行編輯的劇情候補。新野邀約另問，本版不開新野。",
-      "deployment": "https://cf51edee.sgk-pgame.pages.dev",
+      "commit": "b19adeecccb711fbb34882d30a7305c977065484",
+      "scope": "吞食 10-1 新野安民：汝南聽邀後自主赴新野鄉路；先聽劉表、劉備，再找穀倉外徐庶辨鄉車才結。可原路返回，不招募、無獎或戰鬥。",
+      "deployment": "https://b796893f.sgk-pgame.pages.dev",
       "verifiedLive": true
     },
     "handoffReady": {
@@ -599,6 +599,20 @@
         "獨立手冊路線不寫遊戲存檔；走防與封存頁未改。"
       ],
       "next": "10-1 確認赴新野鄉路後，先問劉表、劉備再找徐庶辨車印，可回汝南。"
+    },
+    {
+      "id": "published-swallow-stage101",
+      "owner": "阿冬",
+      "status": "已發布及驗收",
+      "commit": "b19adeecccb711fbb34882d30a7305c977065484",
+      "deployment": "https://b796893f.sgk-pgame.pages.dev",
+      "scope": "吞食 10-1 新野安民：汝南聽邀後自主赴新野鄉路；先聽劉表、劉備，再找穀倉外徐庶辨鄉車才結。可原路返回，不招募、無獎或戰鬥。",
+      "verification": [
+        "手機網頁 2b0ef114887c；正式遊戲新野鄉路與行旅手冊、角色順序相符。",
+        "正式 390×844 觸控舊 9-3；中途離場和重載保持個別對話進度，新裝及斷網可載場景。",
+        "正式手冊獨立試走不寫存檔；10-2、10-3 仍標後續規劃。走防玩法及分版前封存未更動。"
+      ],
+      "next": "10-2 隆中三訪必須兩次真正回鄉路；二訪看留圖，三訪入草堂聽完承諾。"
     }
   ]
 }

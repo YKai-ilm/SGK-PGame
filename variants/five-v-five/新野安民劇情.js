@@ -35,7 +35,8 @@ window.XinyeReliefUI=(()=>{
   if(now!=='departed')points.push(['徐庶',67,45,()=>now==='agreed'?talk([
    ['徐庶','看穀倉外的車印。有一隊是鄉車不是軍車，請別將他們當敵。'],
    ['劉備','只記下鄉車走的方向，不擾百姓。此處先看清，不另進城。']
-  ],'heard'):say('徐庶','穀倉外是鄉車走過的痕跡。新野城內和另外兩條路還沒開放。')]);
+  ],'heard'):say('徐庶','穀倉外是鄉車走過的痕跡。新野城內和南道還沒開放；妥當後可自選去隆中。')]);
+  const visit=window.LongzhongVisitsUI?.departurePoint();if(visit)points.push(visit);
   return {image:'新野鄉路-v1.webp',points};
  }
  function finish(action){
@@ -45,7 +46,7 @@ window.XinyeReliefUI=(()=>{
   if(!before||!ownsScene(road)||api.state.scene!==road||phase(s)!==before||active?.action!==action||active.index!==active.lines.length-1)
    throw Error('請先完成新野鄉路當前的交代。');
   save(s,next);api.end();api.render();
-  if(next==='heard')api.notice('已辨清穀倉外是鄉車痕跡，新野安民完成。可沿原路回汝南，其他後續尚未開放。');
+  if(next==='heard')api.notice('已辨清穀倉外是鄉車痕跡，新野安民完成。可沿原路回汝南，或自行往隆中。新野南道尚未開放。');
   return true;
  }
  return {install:c=>api=c,ownsScene,departurePoint,scene,finish,completed};

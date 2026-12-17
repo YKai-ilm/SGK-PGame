@@ -98,7 +98,8 @@ async function run(browser,offline){
  await travel('回汝南',camp);await depart();await speak('徐庶');await finish();await dismiss();assert.deepEqual(await progress(),{phase:'heard'});
  await page.reload();await stage(road);assert.equal(await page.evaluate(()=>XinyeReliefUI.completed()),true);
  await speak('徐庶');assert.match(await page.locator('#line').textContent(),/鄉車走過/);await finish();
- for(const n of ['進新野城','入新野城','去南道','新野南道','隆中','諸葛亮','迎敵','屯糧','耕種'])await no(n);
+ for(const n of ['進新野城','入新野城','去南道','新野南道','諸葛亮','迎敵','屯糧','耕種'])await no(n);
+ await speak('赴隆中');await pick('稍後再去');await stage(road);
  await travel('回汝南',camp);await travel('回古城',court);
  const p=await profile();assert.deepEqual(p.rewards,rewards);assert.deepEqual(p.storyEvents.runanSupport,{phase:'heard'});assert.deepEqual(p.storyEvents.guchengDrums,drums);
  assert.deepEqual(p.unlocks.story,{heroes:['劉備','關羽','張飛'],letters:[]});assert.deepEqual(p.chests,{story:{trainingXP:120}});

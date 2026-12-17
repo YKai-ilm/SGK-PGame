@@ -54,7 +54,10 @@ for(const edition of ['defense','swallow']){
  if(edition==='swallow'&&scope.window.GuideChapterRows.some(r=>r[0]==='9-3'&&r[3]==='已實裝'))entries.push(
   {id:'runan-camp-live',group:'汝南',name:'汝南營地',image:'shu-scenes/runan-camp.webp',desc:'清點走散的人，向趙雲本人確認願留下，最後問驛卒新野邀約。由原路可回古城前庭。',npc:'劉備、趙雲、驛卒',status:'正式場景／9-3',guide:'不是商店或外驛；赴新野另見 10-1。',preview:'副章節劇情.html?id=9-3',previewOnly:false});
  if(edition==='swallow'&&scope.window.GuideChapterRows.some(r=>r[0]==='10-1'&&r[3]==='已實裝'))entries.push(
-  {id:'xinye-country-road-live',group:'新野',name:'新野鄉路',image:'shu-scenes/xinye-country-road.webp',desc:'從汝南應邀前往；在鄉路聽劉表、劉備，再向穀倉外徐庶認車印，可以原路返回。',npc:'劉表、劉備、徐庶',status:'正式場景／10-1',guide:'不是新野城、隆中或南道。',preview:'副章節劇情.html?id=10-1',previewOnly:false});
+  {id:'xinye-country-road-live',group:'新野',name:'新野鄉路',image:'shu-scenes/xinye-country-road.webp',desc:'從汝南應邀前往；在鄉路聽劉表、劉備，再向穀倉外徐庶認車印，可以原路返回。',npc:'劉表、劉備、徐庶',status:'正式場景／10-1',guide:'不是新野城或南道；隆中從鄉路另行前往。',preview:'副章節劇情.html?id=10-1',previewOnly:false});
+ if(edition==='swallow'&&scope.window.GuideChapterRows.some(r=>r[0]==='10-2'&&r[3]==='已實裝'))entries.push(
+  {id:'longzhong-cottage-live',group:'隆中',name:'隆中茅廬外',image:'shu-scenes/longzhong-cottage.webp',desc:'前兩次只拜訪童子；各自回到新野鄉路再來。第三訪才聽說先生在屋內。',npc:'童子',status:'正式場景／10-2',guide:'可走下方原路回新野鄉路。',preview:'副章節劇情.html?id=10-2',previewOnly:false},
+  {id:'longzhong-hall-live',group:'隆中',name:'隆中草堂',image:'shu-scenes/longzhong-hall.webp',desc:'第三訪自主入屋，聽完諸葛亮本人答覆；可以原路回茅廬外。',npc:'諸葛亮、劉備',status:'正式場景／10-2',guide:'聽了承諾不會自動改編隊、發卡或開南道。',preview:'副章節劇情.html?id=10-2',previewOnly:false});
  write('劇情場景圖鑑資料.js',read('劇情場景圖鑑資料.js')+'\nStorySceneGuide.places.push(...'+JSON.stringify(entries)+');\n');
  const caption=towerLive?'吞食第 7 章已開放；水門戰與白門樓交接分開。':live?'吞食 7-2 水門與清點後入城已開放；白門樓仍為規劃':'共用場景美術；正式第7章尚未接入';
  const catalog=read('劇情場景圖鑑.js');assert(catalog.includes("captions={"));write('劇情場景圖鑑.js',catalog.replace('captions={',"captions={'下邳':'"+caption+"',"));
