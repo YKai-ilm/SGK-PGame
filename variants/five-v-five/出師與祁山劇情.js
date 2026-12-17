@@ -127,7 +127,7 @@ window.QishanExpeditionUI=(()=>{
   if(phase==='battle')points.push(['山徑迎敵',49,58,()=>{if(here(front))api.menu('打通祁山前軍山徑','一場交鋒；戰後才另談姜維去留，不以敗軍名冊當入伍同意。可先原路回去整備。',[['開始作戰',start],['稍作整備',()=>{}]]);}]);
   if(phase==='consent')points.push(['姜維',49,58,()=>talk('consent')]);
   if(phase==='enlisted')points.push(['軍帳核登',34,44,()=>{if(here(front))api.menu('核登姜維入軍','只核本人同意及軍令；天水鄉人與祁山郡縣不列在這本軍籍。不強制更換陣位。',[['確認核登',()=>talk('enlisted')],['稍後核登',()=>{}]]);}]);
-  if(phase==='closed')points.push(['看前軍道冊',34,44,()=>api.talk([['軍吏','姜維已依本人意願入軍。郡縣各有一冊，沒有一同算作降伏。']])]);
+  if(phase==='closed')points.push(...[window.JietingPlansUI?.departurePoint()].filter(Boolean),['看前軍道冊',34,44,()=>api.talk([['軍吏','姜維已依本人意願入軍。郡縣各有一冊，沒有一同算作降伏。']])]);
   return {image:'祁山南口-v1.webp',points};
  }
  function finish(flag){
