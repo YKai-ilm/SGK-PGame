@@ -35,6 +35,7 @@ window.JiangkouAllianceUI=(()=>{
   if(!ownsScene(name))return null;
   const points=[
    ['回桂陽',50,91,()=>api.go(from)],
+   ...[window.FuchengGarrisonUI?.departurePoint()].filter(Boolean),
    ['望使船',85,16,()=>say('旁白','使船遠在江面，只能遠望；此處不是登船口。')]
   ];
   switch(phase()){

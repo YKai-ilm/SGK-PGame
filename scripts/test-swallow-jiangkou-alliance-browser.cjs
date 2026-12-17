@@ -106,11 +106,11 @@ async function run(browser,offline){
  await page.locator('#nextLine').tap();assert.match(await page.locator('#line').textContent(),/盟信我自己封/);await page.reload();await stage(pavilion);
  assert.deepEqual(await progress(),{phase:'clauses'});await no('荊南書吏');await finish();assert.deepEqual(await progress(),{phase:'sealed'});
  await speak('荊南書吏');assert.match(await page.locator('#line').textContent(),/婚盟另冊/);await page.locator('#nextLine').tap();assert.match(await page.locator('#line').textContent(),/益州來信.*赴涪城/);await page.reload();await stage(pavilion);
- assert.equal(await page.evaluate(()=>JiangkouAllianceUI.completed()),false);
+ assert.equal(await page.evaluate(()=>JiangkouAllianceUI.completed()),false);await no('赴涪城');
  if(await page.locator('#resume').isVisible())await page.locator('#resume').tap();
  await page.locator('#closeTalk').tap();await travel('回桂陽',office);await depart();assert.deepEqual(await progress(),{phase:'sealed'});
- await speak('荊南書吏');await finish();await dismiss();assert.equal(await page.evaluate(()=>JiangkouAllianceUI.completed()),true);await shot('江口迎使亭-完成手機驗證.png');
- for(const n of ['封盟信','上船','領聘禮','領盟信','赴涪城','涪城會館','迎敵','領獎'])await no(n);
+ await speak('荊南書吏');await finish();await dismiss();assert.equal(await page.evaluate(()=>JiangkouAllianceUI.completed()),true);await speak('赴涪城');await pick('稍後再去');await stage(pavilion);assert.equal((await profile()).storyEvents.fuchengGarrison,undefined);await shot('江口迎使亭-完成手機驗證.png');
+ for(const n of ['封盟信','上船','領聘禮','領盟信','涪城會館','迎敵','領獎'])await no(n);
  await travel('回桂陽',office);await depart();await speak('荊南書吏');assert.match(await page.locator('#line').textContent(),/不重封/);await finish();
  await travel('回桂陽',office);await travel('回長沙','長沙城外');await travel('回河谷','荊南河谷');await travel('回南渡','江陵南渡');await travel('回華容','華容道');await travel('回水寨','赤壁水寨');await travel('回柴桑','柴桑江營');await travel('回橋頭','長坂橋頭');await travel('回後隊','坡下後隊');await travel('回坡下','長坂坡下');await travel('回樊城南門',gate);
  const after=await profile();assert.deepEqual(after.storyEvents,{...before.storyEvents,jiangkouAlliance:{phase:'recorded'}});
