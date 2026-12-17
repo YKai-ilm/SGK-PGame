@@ -127,6 +127,7 @@ window.LushuiTriageUI=(()=>{
    ['醫工','孟獲若願來見，換個地方同談；這裡不另開路。']
   ],'closed')]);
   else if(completed())points.push(['醫工',20,48,()=>say('醫工','病者與返去的人各按冊結案，仍可原路回成都尚書臺。')]);
+  points.push(...[window.OldPostParoleUI?.departurePoint()].filter(Boolean));
   return {image:'瀘水渡口-v1.webp',points};
  }
  function finish(flag){

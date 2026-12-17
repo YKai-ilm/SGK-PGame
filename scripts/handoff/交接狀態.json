@@ -1,24 +1,24 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-17T12:52:20+08:00",
+  "updatedAt": "2026-12-17T12:56:16+08:00",
   "timezone": "Asia/Taipei",
   "repository": "https://github.com/YKai-ilm/SGK-PGame",
-  "verifiedRemoteMain": "a087d767bccccdc5783b2c97137aef9f779754e8",
+  "verifiedRemoteMain": "30b12983894bcf11f43a43115e0c5e8003f30716",
   "formalPlayableThrough": {
     "defense": "4-2",
-    "swallow": "19-1"
+    "swallow": "19-2"
   },
   "coordination": {
     "activeImplementation": [
       {
         "owner": "阿冬",
-        "scope": "19-2 瀘水採診",
-        "status": "驗真19-1前情，東、南回牒分開，原生水戰與各次點名，候選手機、手冊及離線通過。"
+        "scope": "19-3 營門兩縱",
+        "status": "已用真前段結案測試檔驗收兩次各有憑據的放行與原尾句；正式待核。"
       },
       {
         "owner": "阿冬",
-        "scope": "19-3 舊驛至第20章五丈原",
-        "status": "底圖與各段原案程式已備，繼續逐段接入驗收；未開正式。"
+        "scope": "19-4 山寨再會至第20章五丈原",
+        "status": "原案各段圖片、程式及指南俱備候選；待接現行版與正式驗收。"
       }
     ],
     "messageDelivery": "原 Work 收得到阿冬交接；原 Work 發回來源聊天時工具回報 thread not found。此共用表作為不依賴私訊的交接入口。",
@@ -28,9 +28,9 @@
     ],
     "lastCompleted": {
       "owner": "阿冬",
-      "commit": "a087d767bccccdc5783b2c97137aef9f779754e8",
-      "scope": "白帝承統後可自選赴成都尚書臺，先送東渡通使，另送南驛問路，使節末句只記已送不冒填回信。",
-      "deployment": "https://675eab87.sgk-pgame.pages.dev",
+      "commit": "30b12983894bcf11f43a43115e0c5e8003f30716",
+      "scope": "原生瀘水渡口可在南驛回報後陸路到訪；東回另案，水戰後分別處理病者與識水道者，再由醫工末句結案。",
+      "deployment": "https://41f501ff.sgk-pgame.pages.dev",
       "verifiedLive": true
     },
     "handoffReady": {
