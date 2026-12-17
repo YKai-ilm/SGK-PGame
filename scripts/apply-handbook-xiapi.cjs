@@ -94,6 +94,8 @@ for(const edition of ['defense','swallow']){
   {id:'jiameng-north-gate-live',group:'西川',name:'葭萌北口',image:'shu-scenes/jiameng-north-gate.webp',desc:'守卒核來書，馬超親署，軍馬另冊，最後本人答願北守。',npc:'守卒、馬超、使者',status:'正式場景／15-2',guide:'從雒城軍帳可先走北路，回軍帳另覆核北路。',preview:'副章節劇情.html?id=15-2',previewOnly:false});
  if(edition==='swallow'&&scope.window.GuideChapterRows.some(r=>r[0]==='15-3'&&r[3]==='已實裝'))entries.push(
   {id:'chengdu-outskirts-live',group:'西川',name:'成都城郊',image:'shu-scenes/chengdu-outskirts.webp',desc:'城郊官倉與民市各查，勝後公開交印、維持開市。',npc:'劉璋、府吏、劉循、劉備',status:'正式場景／15-3',guide:'兩路回報後才自行赴城郊；不開城內或漢中。',preview:'副章節劇情.html?id=15-3',previewOnly:false});
+ if(edition==='swallow'&&scope.window.GuideChapterRows.some(r=>r[0]==='16-2'&&r[3]==='已實裝'))entries.push(
+  {id:'dingjun-foothills-live',group:'漢中',name:'定軍山麓',image:'shu-scenes/dingjun-foothills.webp',desc:'兩翼各收令；岩地戰後兩路驛騎核報，才正式定本段紀錄。',npc:'觀旗兵、法正、兩路驛騎、糧官',status:'正式場景／16-2',guide:'可回陽平；勝敗不直接改任何人物命運。',preview:'副章節劇情.html?id=16-2',previewOnly:false});
  if(edition==='swallow'&&scope.window.GuideChapterRows.some(r=>r[0]==='16-1'&&r[3]==='已實裝'))entries.push(
   {id:'yangping-valley-live',group:'漢中',name:'漢中陽平谷口',image:'shu-scenes/yangping-valley.webp',desc:'先問糧路並選岩地守糧，勝後核末車、梁燈及參軍正式放行。',npc:'軍糧官、斥候、押車人、守燈卒、參軍',status:'正式場景／16-1',guide:'可從成都城郊往返；定軍山尚為下節消息。',preview:'副章節劇情.html?id=16-1',previewOnly:false});
  if(edition==='swallow'&&scope.window.GuideChapterRows.some(r=>r[0]==='15-1'&&r[3]==='已實裝'))entries.push(

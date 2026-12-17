@@ -140,12 +140,12 @@ async function run(browser,offline){
  await page.reload();assert.equal(await page.evaluate(()=>FiveVFiveGame.read().coins),result.coins,'partial settlement reload must not pay twice');
  await back(valley);assert.equal(await close(),false);await no('核梁燈');await no('參軍');
  await speak('核後車');await finish();assert.equal((await progress()).convoyChecked,true);await no('參軍');
- await speak('核梁燈');await finish();assert.equal(await close(),false);await speak('參軍');await page.locator('#nextLine').tap();await page.reload();await stage(valley);assert.equal(await close(),false);await finish();await dismiss();assert.equal(await close(),true);await shot('陽平谷口-正式覆命.png');
+ await speak('核梁燈');await finish();assert.equal(await close(),false);await speak('參軍');await page.locator('#nextLine').tap();await page.reload();await stage(valley);assert.equal(await close(),false);await no('上定軍山');await finish();await dismiss();assert.equal(await close(),true);assert.equal(await point('上定軍山').count(),1);await shot('陽平谷口-正式覆命.png');
  for(const label of ['迎敵','核後車','核梁燈','赴定軍山','領獎'])await no(label);
  await travel('回城郊',front);await travelValley();await speak('軍糧官');await finish();assert.equal(await close(),true);
  const after=await profile();assert.deepEqual(after.storyEvents,{...before.storyEvents,yangpingFreight:await progress()});assert.deepEqual(after.unlocks,before.unlocks);assert.deepEqual(after.chests,before.chests);assert.deepEqual(after.rewards,{...before.rewards,wallet:{...before.rewards.wallet,coins:result.coins}});
  assert.deepEqual(bad,[]);assert.equal(await page.evaluate(k=>localStorage.getItem(k),defense),'{"sentinel":"other edition"}');
- console.log('PASS 390×844 '+(offline?'offline':'online')+' native battle, retreat/retry, convoy/lamp/final report, unchanged roster unlocks and no next chapter');
+ console.log('PASS 390×844 '+(offline?'offline':'online')+' native battle, retreat/retry, convoy/lamp/final report, unchanged roster unlocks and voluntary next stage only after final report');
  await context.close();
 }
 (async()=>{try{verifyPack();for(const offline of [false,true]){const b=await playwright.chromium.launch(bin?{executablePath:bin,args:['--no-sandbox']}:{channel:'msedge'});try{await run(b,offline);}finally{await b.close();}}}finally{server.close();}})().catch(e=>{console.error(e);process.exitCode=1;});

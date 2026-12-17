@@ -85,6 +85,7 @@ window.YangpingFreightUI=(()=>{
    ['參軍','下一仗在定軍山，到時另候軍令。']
   ],'closed')]);
   else points.push(['軍糧官',25,43,()=>say('軍糧官','這批輜重已放行，沒有第二份軍糧要點。要返成都，仍走原路。')]);
+  const dingjun=window.DingjunOrdersUI?.departurePoint();if(dingjun)points.push(dingjun);
   return {image:'漢中陽平谷口-v1.webp',points};
  }
  function finish(action){
