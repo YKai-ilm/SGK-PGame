@@ -61,6 +61,8 @@ for(const edition of ['defense','swallow']){
  if(edition==='swallow'&&scope.window.GuideChapterRows.some(r=>r[0]==='10-3'&&r[3]==='已實裝'))entries.push(
   {id:'xinye-south-road-live',group:'新野',name:'新野南道',image:'shu-scenes/xinye-south-road.webp',desc:'聽徐庶、劉備布置南撤，打一場守路；普通回鄉路不算護送。',npc:'徐庶、劉備',status:'正式場景／10-3',guide:'勝後可另走南路到收隊處。',preview:'副章節劇情.html?id=10-3',previewOnly:false},
   {id:'xinye-south-rally-live',group:'新野',name:'南道外・收隊處',image:'shu-scenes/xinye-south-rally.webp',desc:'實際護送至此再問斥候，才算章末完成，可原路返回。',npc:'斥候',status:'正式場景／10-3',guide:'不通襄陽、樊城或長坂。',preview:'副章節劇情.html?id=10-3',previewOnly:false});
+ if(edition==='swallow'&&scope.window.GuideChapterRows.some(r=>r[0]==='11-1'&&r[3]==='已實裝'))entries.push(
+  {id:'fancheng-south-gate-live',group:'樊城',name:'樊城南門外',image:'shu-scenes/fancheng-south-gate.webp',desc:'先查易旗，分開離城與留城名冊，最後問軍士缺車線索；可循原路返回收隊處。',npc:'斥候、劉備、軍士',status:'正式場景／11-1',guide:'不進樊城、不過河、不開長坂。',preview:'副章節劇情.html?id=11-1',previewOnly:false});
  write('劇情場景圖鑑資料.js',read('劇情場景圖鑑資料.js')+'\nStorySceneGuide.places.push(...'+JSON.stringify(entries)+');\n');
  const caption=towerLive?'吞食第 7 章已開放；水門戰與白門樓交接分開。':live?'吞食 7-2 水門與清點後入城已開放；白門樓仍為規劃':'共用場景美術；正式第7章尚未接入';
  const catalog=read('劇情場景圖鑑.js');assert(catalog.includes("captions={"));write('劇情場景圖鑑.js',catalog.replace('captions={',"captions={'下邳':'"+caption+"',"));

@@ -85,6 +85,7 @@ window.XinyeRetreatUI=(()=>{
   const p=progress();
   if(name===rally)return {image:'新野南道收隊處-v1.webp',points:[
    ['回南道',50,91,move(front)],
+   ...[window.FanchengEvacuationUI?.departurePoint()].filter(Boolean),
    ['看橋',46,42,()=>say('前隊','過橋的鄉親先在此收隊。遠處不是已開放的路口。')],
    ['斥候',73,29,()=>!p.escorted?say('斥候','待眾人從南側撤出，才能開始收隊。'):p.reported?say('斥候','荊襄消息已記下。此處只供收隊，可循原路返回。'):talk([
     ['斥候','荊襄變旗，劉琮已降。襄陽不宜再留，當先安排向南的鄉親。'],
@@ -113,7 +114,7 @@ window.XinyeRetreatUI=(()=>{
   const flag=action.slice(prefix.length),a=api.state.active;
   if(a?.action!==action||a.index!==a.lines.length-1||!XinyeRetreat.advance(flag))throw Error('請先完成新野南道當前的交代。');
   api.end();api.render();
-  if(flag==='reported')api.notice('南道百姓已撤出，荊襄消息已記下。新野退路完成；目前可循原路返回。');
+  if(flag==='reported')api.notice('南道百姓已撤出，荊襄消息已記下。新野退路完成，可自選赴樊城南門，或循原路返回。');
   return true;
  }
  return {install:c=>api=c,ownsScene,departurePoint,scene,finish,completed:()=>eligible()&&progress().reported===true};

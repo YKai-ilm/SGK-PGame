@@ -128,12 +128,13 @@ async function run(browser,offline){
  await speak('南側出口');await pick('稍候再走');await stage(front);assert.equal((await progress()).escorted,undefined);
  await travel('回鄉路',road);await no('斥候');assert.equal((await progress()).escorted,undefined);
  await depart();await speak('南側出口');await pick('護送撤出');await stage(rally);await asset('新野南道收隊處-v1.webp');await shot('南道收隊處-手機驗證.png');
- assert.equal((await progress()).escorted,true);assert.equal((await progress()).reported,undefined);await speak('看橋');await finish();await stage(rally);
+ assert.equal((await progress()).escorted,true);assert.equal((await progress()).reported,undefined);await no('赴樊城南門');await speak('看橋');await finish();await stage(rally);
  await speak('斥候');assert.match(await page.locator('#line').textContent(),/劉琮已降/);await page.locator('#nextLine').tap();await page.reload();await stage(rally);
  assert.equal((await progress()).reported,undefined);await resumeIfHidden();await page.locator('#closeTalk').tap();await travel('回南道',front);
  await travel('南側出口',rally);await speak('斥候');await finish();await dismiss();assert.equal((await progress()).reported,true);
  await page.reload();await stage(rally);assert.equal(await page.evaluate(()=>XinyeRetreatUI.completed()),true);
  await speak('斥候');assert.match(await page.locator('#line').textContent(),/只供收隊/);await finish();
+ await speak('赴樊城南門');await pick('稍後再去');await stage(rally);assert.equal((await profile()).storyEvents.fanchengEvacuation,undefined);
  for(const n of ['進襄陽','赴樊城','去長坂','糜夫人','阿斗','迎敵'])await no(n);
  await travel('回南道',front);await travel('回鄉路',road);await travel('回汝南','汝南營地');
  const p=await profile();assert.deepEqual(p.rewards,{...rewards,wallet:{...rewards.wallet,coins:won.coins}});assert.deepEqual(p.storyEvents.longzhongVisits,{phase:'promised'});assert.deepEqual(p.storyEvents.runanSupport,{phase:'heard'});
