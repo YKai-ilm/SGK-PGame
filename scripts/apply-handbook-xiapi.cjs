@@ -46,6 +46,9 @@ for(const edition of ['defense','swallow']){
   if(scope.window.GuideChapterRows.some(r=>r[0]==='8-3'&&r[3]==='已實裝'))entries.push({id:'xuzhou-outer-post-live',group:'徐州',name:'徐州外驛（封城）',image:'shu-scenes/xuzhou-outer-post.webp',desc:'車冑封城後的外驛；驛棚、原路與部隊撤離的集結岔路分開。無入城口，勝後要走集結岔路才記分道。',npc:'車冑、外驛守軍',status:'正式場景／8-3',guide:'可回徐州方向驛道；古城會合屬第9章。',preview:'副章節劇情.html?id=8-3',previewOnly:false});
 
  }
+ if(edition==='swallow'&&scope.window.GuideChapterRows.some(r=>r[0]==='9-1'&&r[3]==='已實裝'))entries.push(
+  {id:'gucheng-approach-live',group:'古城',name:'古城驛道',image:'shu-scenes/gucheng-approach.webp',desc:'右側驛棚聽故人線索；知道方向後可去古城西門外，底部可回徐州方向驛道。',npc:'驛卒、劉備',status:'正式場景／9-1',guide:'此處只問去向與安排傷者，沒有相認或入隊。',preview:'副章節劇情.html?id=9-1',previewOnly:false},
+  {id:'gucheng-westgate-live',group:'古城',name:'古城西門外',image:'shu-scenes/gucheng-westgate.webp',desc:'西門外守卒交代追兵與放箭提醒。閉門不開；鼓台僅可查看，底部回驛道。',npc:'守卒',status:'正式場景／9-1',guide:'三鼓、蔡陽與相認另屬9-2，尚未開放。',preview:'副章節劇情.html?id=9-1',previewOnly:false});
  write('劇情場景圖鑑資料.js',read('劇情場景圖鑑資料.js')+'\nStorySceneGuide.places.push(...'+JSON.stringify(entries)+');\n');
  const caption=towerLive?'吞食第 7 章已開放；水門戰與白門樓交接分開。':live?'吞食 7-2 水門與清點後入城已開放；白門樓仍為規劃':'共用場景美術；正式第7章尚未接入';
  const catalog=read('劇情場景圖鑑.js');assert(catalog.includes("captions={"));write('劇情場景圖鑑.js',catalog.replace('captions={',"captions={'下邳':'"+caption+"',"));

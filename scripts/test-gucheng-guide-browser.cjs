@@ -1,0 +1,35 @@
+'use strict';
+const assert=require('node:assert/strict'),{chromium}=require(process.env.PLAYWRIGHT_PATH||(process.platform==='win32'?process.env.USERPROFILE+'/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright':'playwright'));
+const remote=process.env.GUIDE_SITE;
+process.env.PORT='42847';
+const server=remote?null:require('./serve.cjs');
+(async()=>{let browser;try{
+ const proxy=remote&&process.env.HTTPS_PROXY?{server:new URL(process.env.HTTPS_PROXY).origin}:undefined;
+ browser=await chromium.launch({headless:true,proxy,...(process.env.BROWSER_EXECUTABLE?{executablePath:process.env.BROWSER_EXECUTABLE,args:['--no-sandbox','--disable-dev-shm-usage']}:process.platform==='win32'?{channel:'msedge'}:{})});
+ const p=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true,serviceWorkers:'block'}),errors=[];
+ p.on('pageerror',e=>errors.push(e.message));
+ const base=(remote||'http://127.0.0.1:42847')+'/swallow/guide/';
+ const go=(n,s='')=>p.goto(base+encodeURI(n+(remote?'':'.html'))+s);
+ await go('劇情進度與規劃');const ch=p.locator('#world-ch9');
+ assert.match(await ch.innerText(),/9-1 前路有故人已開放；9-2 城門三聲、9-3 汝南再結援仍是規劃/);
+ await ch.getByRole('link',{name:'9-1 前路有故人',exact:true}).tap();
+ const a=p.locator('article[data-chapter="9-1"]');await a.waitFor();
+ assert.match(await a.innerText(),/吞食蜀線 9-1 已實裝/);
+ const before=await p.evaluate(()=>{localStorage.setItem('gucheng-guide-test','unchanged');return JSON.stringify(Object.entries(localStorage));});
+ await a.getByRole('link',{name:'開啟本章路線驗證',exact:true}).tap();
+ await p.locator('#world-route').waitFor();assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ const click=n=>p.locator('.shu-route').getByRole('button',{name:n,exact:true}).tap();
+ const art=async n=>{const img=p.locator('[data-route="image"]');assert((await img.getAttribute('src')).endsWith('/'+n));await img.evaluate(i=>i.decode());};
+ await click('赴古城驛道');await art('gucheng-approach.webp');
+ assert.equal(await p.getByRole('button',{name:'赴古城西門外',exact:true}).count(),0);
+ await click('驛卒：聽故人線索');await click('赴古城西門外');await art('gucheng-westgate.webp');
+ await click('守卒：詢問西口');
+ assert.match(await p.locator('[data-route="status"]').innerText(),/三鼓與相認是下一節/);
+ assert.equal(await p.getByRole('button',{name:/敲鼓|入城|開戰/}).count(),0);
+ await click('回古城驛道');await click('回徐州方向驛道');
+ assert.equal(await p.evaluate(()=>JSON.stringify(Object.entries(localStorage))),before);
+ for(const id of ['9-2','9-3']){await go('副章節劇情','?id='+id);const a=p.locator('article[data-chapter="'+id+'"]');await a.waitFor();assert.match(await a.innerText(),/正式遊戲未開放/);}
+ await go('劇情場景圖鑑');await p.locator('[data-filter="古城"]').tap();
+ for(const n of ['古城驛道','古城西門外'])assert.equal(await p.locator('#groups article.card').getByRole('heading',{name:n,exact:true}).count(),1);
+ assert.deepEqual(errors,[]);console.log('PASS 390×844 chapter 9 guide doors and independent playback; 9-2/9-3 remain closed');
+ }finally{await browser?.close();server?.close();}})().catch(e=>{console.error(e);process.exitCode=1});

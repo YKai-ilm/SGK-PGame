@@ -41,7 +41,7 @@ window.XuzhouSplitUI=(()=>{
  function roadPoints(){
   if(!eligible())return [];
   const points=[['往外驛',55,25,()=>{if(!eligible()||api.state.scene!==road)return;XuzhouSplit.arrive();api.go(post);}]];
-  if(progress().routed)points.push(['古城去向',18,64,()=>say('旁白','回程中幾路同伴走散，並非死訊。尚未到古城，可先循來路回許都。')]);
+  if(progress().routed)points.push(window.GuchengLeadUI?.departurePoint()||['古城去向',18,64,()=>say('旁白','回程中幾路同伴走散，並非死訊。尚未到古城，可先循來路回許都。')]);
   return points;
  }
  function challenge(){

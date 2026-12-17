@@ -116,7 +116,7 @@ async function run(browser,offline){
  await travel('原路退出',road);await no('古城去向');assert.equal((await progress()).routed,undefined);await page.reload();await stage(road);
  await travel('往外驛',post);await speak('集結岔路');await pick('確認撤離');await stage(road);assert.equal((await progress()).routed,true);
  assert.match(await page.locator('#line').textContent(),/敗報當死訊/);await page.reload();await stage(road);await finish();
- assert.equal(await page.evaluate(()=>XuzhouSplitUI.completed()),true);await speak('古城去向');await finish();await stage(road);
+ assert.equal(await page.evaluate(()=>XuzhouSplitUI.completed()),true);await speak('古城去向');await pick('稍後再去');await stage(road);
  for(const n of ['進徐州','進古城','赴古城','前往第九章'])await no(n);
  await travel('往外驛',post);await no('集結岔路');await no('迎敵');await travel('原路退出',road);await travel('回許都','許都外驛');
  const p=await profile();assert.deepEqual(p.rewards,{...rewards,wallet:{...rewards.wallet,coins:won.coins}});
