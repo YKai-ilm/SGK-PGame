@@ -121,6 +121,7 @@ window.NanzhongReunionUI=(()=>{
    ['軍記官','第六回正逢水漲，兩寨只各出嚮導做交換；孟獲的木牌留在營口，仍放他回去。']
   ],'closed')]);
   else if(completed())points.push(['軍記官',75,52,()=>say('軍記官','傷者均已接，嚮導另冊，木牌留營口。這不是盟約，可原路回舊驛。')]);
+  points.push(...[window.SouthernAccordUI?.departurePoint()].filter(Boolean));
   return {image:'南中山寨-v1.webp',points};
  }
  function finish(flag){

@@ -1,24 +1,24 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-17T13:01:49+08:00",
+  "updatedAt": "2026-12-17T13:06:09+08:00",
   "timezone": "Asia/Taipei",
   "repository": "https://github.com/YKai-ilm/SGK-PGame",
-  "verifiedRemoteMain": "230d4adb3f406adac3c5bbb44369ffee5ee28268",
+  "verifiedRemoteMain": "a333556844fbee4ed75dbf17143fa57142d6b036",
   "formalPlayableThrough": {
     "defense": "4-2",
-    "swallow": "19-3"
+    "swallow": "19-4"
   },
   "coordination": {
     "activeImplementation": [
       {
         "owner": "阿冬",
-        "scope": "19-4 山寨再會",
-        "status": "依舊驛正式回報接續，原生森林戰及兩軍傷患、嚮導、木牌分開驗過；正式待核。"
+        "scope": "19-5 七縱定盟",
+        "status": "真19-4銜接、森林戰、退線三證、雙方末句與手機離線候選通過；正式待核。"
       },
       {
         "owner": "阿冬",
-        "scope": "19-5 七縱定盟至第20章五丈原",
-        "status": "各段場景和原案流程完成候選，尚未正式。"
+        "scope": "第20章出師至五丈原燈",
+        "status": "原案流程和手冊接入工具備妥，等待正式南中末句接續。"
       }
     ],
     "messageDelivery": "原 Work 收得到阿冬交接；原 Work 發回來源聊天時工具回報 thread not found。此共用表作為不依賴私訊的交接入口。",
@@ -28,9 +28,9 @@
     ],
     "lastCompleted": {
       "owner": "阿冬",
-      "commit": "230d4adb3f406adac3c5bbb44369ffee5ee28268",
-      "scope": "舊驛可陸路往返，兩次放行各有獨立證明，原案孟獲拒降末句才完成。",
-      "deployment": "https://40d5ee57.sgk-pgame.pages.dev",
+      "commit": "a333556844fbee4ed75dbf17143fa57142d6b036",
+      "scope": "赴南中山寨真森林戰，兩軍傷者、撤軍、嚮導與木牌依同場憑據各記；並未結盟。",
+      "deployment": "https://b16505b3.sgk-pgame.pages.dev",
       "verifiedLive": true
     },
     "handoffReady": {
