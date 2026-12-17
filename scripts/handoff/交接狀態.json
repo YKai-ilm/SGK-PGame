@@ -1,24 +1,24 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-17T11:41:28+08:00",
+  "updatedAt": "2026-12-17T11:46:07+08:00",
   "timezone": "Asia/Taipei",
   "repository": "https://github.com/YKai-ilm/SGK-PGame",
-  "verifiedRemoteMain": "c0e2991ccb6eaaea9d13dd55277e3ff8de1fb3a0",
+  "verifiedRemoteMain": "70afc352458174e489aed5680d4b6cfc77c6bf57",
   "formalPlayableThrough": {
     "defense": "4-2",
-    "swallow": "14-4"
+    "swallow": "15-1"
   },
   "coordination": {
     "activeImplementation": [
       {
         "owner": "阿冬",
-        "scope": "15-1 巴郡釋嚴顏",
-        "status": "江營／江岸與原生水地戰、嚴顏本人同意、東路回報已過候選測試；正式發布後另驗。"
+        "scope": "15-2 馬超來書",
+        "status": "北線獨立章節、本人署名、軍馬另冊、舊裝與隊形保留已實測；候選手冊與手機更新驗收中。"
       },
       {
         "owner": "阿冬",
-        "scope": "15-2 馬超來書",
-        "status": "已有獨立葭萌北口原圖；原案查先署名、軍馬分冊及本人北守，回軍帳另覆核北路。"
+        "scope": "15-3 成都交印",
+        "status": "已畫成都城郊獨立圖，原案兩冊實際收報才可另行前往。"
       }
     ],
     "messageDelivery": "原 Work 收得到阿冬交接；原 Work 發回來源聊天時工具回報 thread not found。此共用表作為不依賴私訊的交接入口。",
@@ -28,9 +28,9 @@
     ],
     "lastCompleted": {
       "owner": "阿冬",
-      "commit": "c0e2991ccb6eaaea9d13dd55277e3ff8de1fb3a0",
-      "scope": "吞食第14章全至雒城會報：兩種前哨結局可赴軍帳，東巴郡與北葭萌分開送信，軍吏末句閉章，兩路均仍待回報。",
-      "deployment": "https://4febbc47.sgk-pgame.pages.dev",
+      "commit": "70afc352458174e489aed5680d4b6cfc77c6bf57",
+      "scope": "吞食 15-1 巴郡釋嚴顏：東路各自走江營與江岸，水地退敗可重來；勝後解繩、安置守軍與嚴顏本人答允，再回江營東冊覆命。",
+      "deployment": "https://e0eb5833.sgk-pgame.pages.dev",
       "verifiedLive": true
     },
     "handoffReady": {
@@ -864,6 +864,19 @@
         "出信不是已收回報，不開第15章、改隊伍或給獎；走防及封存維持原狀。"
       ],
       "next": "第15章各路獨立；東路先經巴郡江營至江岸，西門或成都須等兩路實際回報。"
+    },
+    {
+      "id": "published-swallow-stage151",
+      "owner": "阿冬",
+      "status": "已發布及驗收",
+      "commit": "70afc352458174e489aed5680d4b6cfc77c6bf57",
+      "deployment": "https://e0eb5833.sgk-pgame.pages.dev",
+      "scope": "吞食 15-1 巴郡釋嚴顏：東路各自走江營與江岸，水地退敗可重來；勝後解繩、安置守軍與嚴顏本人答允，再回江營東冊覆命。",
+      "verification": [
+        "正式站實戰普通137金與600經驗、手冊觸控、舊檔及真斷網皆驗，PWA 7ac38985409f。",
+        "已有嚴顏卡裝不變，答允後只開編輯所手動配置；東路覆命不寫北冊，不開北岸渡口或成都。"
+      ],
+      "next": "北路另從軍帳出發，不必等東路先收；兩路都收到才另赴成都城郊。"
     }
   ]
 }

@@ -1,0 +1,33 @@
+'use strict';
+const assert=require('node:assert/strict'),vm=require('node:vm'),fs=require('node:fs'),path=require('node:path');
+const src=fs.readFileSync(path.join(__dirname,'../variants/five-v-five/馬超來書劇情.js'),'utf8');
+const origin='雒城軍帳',gate='葭萌北口';
+for(const east of [false,true]){
+ let eligible=false,opened,notices=0;
+ const secret={storyFaction:'蜀',storyEvents:{luochengConference:{northSent:true},prior:{keep:true},...(east?{bajunParley:{reported:true}}:{})},rewards:{wallet:{coins:901}},unlocks:{story:{heroes:[]}}};
+ const army={party:[{name:east?'馬超':'劉備',hp:83}],shop:{heroes:[]}};
+ let saved=JSON.stringify(secret);
+ const env={SWALLOW_CAMPAIGN:true,LuochengConferenceUI:{completed:()=>eligible},FiveVFiveGame:{key:'army'},localStorage:{getItem:k=>k==='army'?JSON.stringify(army):saved,setItem:(_,v)=>saved=v}};
+ env.window=env;
+ const api={state:{scene:origin,active:null},talk:(lines,action)=>api.state.active={lines,action,index:0},menu:(a,b,choices)=>opened=Object.fromEntries(choices),go:place=>{api.state.scene=place;api.end();},end:()=>api.state.active=null,render:()=>{},notice:()=>notices++};
+ vm.runInNewContext(src,env);const ui=env.MachaoLetterUI;ui.install(api);
+ const flags=()=>JSON.parse(saved).storyEvents.machaoLetter;
+ const click=label=>{const p=(api.state.scene===origin?ui.headquartersPoints():ui.scene(api.state.scene).points).find(([name])=>name===label);assert(p,label);p[3]();};
+ const no=label=>assert(!ui.scene(api.state.scene).points.some(([n])=>n===label),label);
+ const last=()=>{const a=api.state.active;a.index=a.lines.length-1;return ui.finish(a.action);};
+ assert.deepEqual(Array.from(ui.headquartersPoints()),[]);eligible=true;
+ assert.equal(ui.ownsScene(gate),false);click('赴北口');opened['稍後再去']();assert.equal(flags(),undefined);
+ click('赴北口');opened['確認赴北口']();no('馬超');
+ click('守卒');assert.throws(()=>ui.finish(api.state.active.action));last();
+ click('馬超');last();click('請署名');opened['稍後再議']();assert.equal(flags().signed,undefined);
+ click('回軍帳');assert.equal(ui.completed(),false);assert(!ui.headquartersPoints().some(([n])=>n==='核北路報'));
+ click('赴北口');opened['確認赴北口']();click('請署名');opened['請本人署名']();assert.throws(()=>ui.finish(api.state.active.action));last();
+ no('馬超');click('使者');last();assert.equal(flags().agreed,undefined);
+ click('馬超');last();assert.equal(!!flags().alreadyRostered,east);assert.equal(ui.completed(),false);no('核北路報');
+ click('回軍帳');click('核北路報');assert.throws(()=>ui.finish(api.state.active.action));last();assert.equal(ui.completed(),true);assert.equal(notices,2);
+ click('北報已核');assert(!api.state.active.action);
+ assert.deepEqual(JSON.parse(saved),{...secret,storyEvents:{...secret.storyEvents,machaoLetter:{arrived:true,briefed:true,heard:true,signed:true,horsesLogged:true,...(east?{alreadyRostered:true}:{}),agreed:true,northReport:true}}});
+ const other=JSON.parse(saved);other.storyFaction='魏';const retained=saved;saved=JSON.stringify(other);assert(!ui.completed());assert.deepEqual(Array.from(ui.headquartersPoints()),[]);saved=retained;
+ env.SWALLOW_CAMPAIGN=false;assert(!ui.completed());assert.deepEqual(Array.from(ui.headquartersPoints()),[]);
+}
+console.log('PASS north independent of east, explicit personal signature, horses separate, consent and physical HQ report last line; no duplicate or changed old state.');

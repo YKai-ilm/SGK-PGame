@@ -11,21 +11,30 @@ window.SwallowGrowth=(()=>{
      d?.prepared!==true||typeof d.wonRun!=='string'||!d.wonRun||d.last?.runId!==d.wonRun||d.last?.outcome!=='victory')return [];
   return Object.keys(changshaRecruits).filter(name=>d[changshaRecruits[name]]===true);
  }
- function bajunAvailable(p=profile()){
+ function luochengConferenceRecorded(p){
   if(window.SWALLOW_CAMPAIGN!==true||(p.storyFaction||p.faction||'蜀')!=='蜀')return false;
-  const prev=p.storyEvents?.luochengConference,f=p.storyEvents?.luochengSignal,d=p.storyEvents?.bajunParley,id=f?.wonRun;
+  const prev=p.storyEvents?.luochengConference,f=p.storyEvents?.luochengSignal,id=f?.wonRun;
   const knownFate=typeof id==='string'&&!!id&&f.guardChecked===true&&f.medicBriefed===true&&f.last?.runId===id&&f.last.outcome==='victory'&&f.fateRun===id&&
    (f.fate==='recovering'&&f.route==='rescue'&&f.treatedRun===id||f.fate==='deadConfirmed'&&f.route==='press'&&f.witnessRun===id&&f.musterRun===id);
-  return knownFate&&['arrived','briefed','ordered','eastSent','northSent','closed'].every(k=>prev?.[k]===true)&&!!d&&
+  return knownFate&&['arrived','briefed','ordered','eastSent','northSent','closed'].every(k=>prev?.[k]===true);
+ }
+ function bajunAvailable(p=profile()){
+  const d=p.storyEvents?.bajunParley;
+  return luochengConferenceRecorded(p)&&!!d&&
    ['arrived','frontEntered','prepared','released','assured','agreed'].every(k=>d[k]===true)&&typeof d.wonRun==='string'&&!!d.wonRun&&d.last?.runId===d.wonRun&&d.last.outcome==='victory';
+ }
+ function machaoAvailable(p=profile()){
+  const d=p.storyEvents?.machaoLetter;
+  return luochengConferenceRecorded(p)&&!!d&&['arrived','briefed','heard','signed','horsesLogged','agreed'].every(k=>d[k]===true);
  }
  function storyOnly(name,s,p=profile()){
   const zhao=name==='趙雲'&&runanAvailable(p)&&!p.storyEvents.runanSupport.alreadyRostered;
   const changsha=changshaRecruitsAvailable(p).includes(name)&&!p.storyEvents.changshaNegotiation.alreadyRostered?.[name];
   const bajun=name==='嚴顏'&&bajunAvailable(p)&&p.storyEvents.bajunParley.alreadyRostered!==true;
-  return (zhao||changsha||bajun)&&!(s.shop?.heroes||[]).includes(name)&&!['story','battle'].some(mode=>(p.unlocks?.[mode]?.heroes||[]).includes(name));
+  const machao=name==='馬超'&&machaoAvailable(p)&&p.storyEvents.machaoLetter.alreadyRostered!==true;
+  return (zhao||changsha||bajun||machao)&&!(s.shop?.heroes||[]).includes(name)&&!['story','battle'].some(mode=>(p.unlocks?.[mode]?.heroes||[]).includes(name));
  }
- function names(s){return [...new Set([...s.party.map(u=>u.name),...Object.keys(s.reserves||{}),...(s.shop?.heroes||[]),...(runanAvailable()?['趙雲']:[]),...changshaRecruitsAvailable(),...(bajunAvailable()?['嚴顏']:[])])];}
+ function names(s){return [...new Set([...s.party.map(u=>u.name),...Object.keys(s.reserves||{}),...(s.shop?.heroes||[]),...(runanAvailable()?['趙雲']:[]),...changshaRecruitsAvailable(),...(bajunAvailable()?['嚴顏']:[]),...(machaoAvailable()?['馬超']:[])])];}
  function person(name){return OFFICER_PROPOSAL.entries.find(p=>p.name===name);}
  function record(s,name){s.officers??={};return s.officers[name]??={level:1,stars:1,xp:0};}
  function equipmentState(s){return {equipment:s.equipment||{},unlocks:{story:{heroes:names(s)}}};}

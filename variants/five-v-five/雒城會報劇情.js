@@ -31,7 +31,10 @@ window.LuochengConferenceUI=(()=>{
   const north=dir==='northSent',label=north?'北路':'東路';
   const p=progress();
   if(api.state.scene!==tent||!ownsScene(tent)||p.briefed!==true||p.ordered!==true)return;
-  if(p[dir]===true)return say('軍吏',label+'的信已送出，尚待回報，不再重送。');
+  if(p[dir]===true){
+   const received=dir==='northSent'?window.MachaoLetterUI?.completed()===true:window.BajunParleyUI?.completed()===true;
+   return say('軍吏',received?label+'後續回報已入另冊；原信不重送。':label+'的信已送出，尚待回報，不再重送。');
+  }
   api.menu(label+'文書',north?'沿葭萌守北路，各處按原籍分守，照料沿路民戶。':'東往巴郡，先議安民，再由沿路守將自定去留。',[
    ['確認送'+label,()=>{
     const now=progress();
@@ -59,7 +62,10 @@ window.LuochengConferenceUI=(()=>{
    points.push([p.northSent===true?'北路已送':'北路托盤',15,41,()=>dispatch('northSent')]);
    points.push([p.eastSent===true?'東路已送':'東路托盤',23,51,()=>dispatch('eastSent')]);
    if(p.northSent===true&&p.eastSent===true)points.push(['軍吏',47,42,()=>{
-    if(completed())return say('軍吏','東、北兩封信已記送出；不是已收到回報。不再重送。');
+    if(completed()){
+     const east=window.BajunParleyUI?.completed()===true,north=window.MachaoLetterUI?.completed()===true;
+     return say('軍吏',east||north?('後續回報分冊：東路'+(east?'已到':'未到')+'，北路'+(north?'已到':'未到')+'。原信不重送。'):'東、北兩封信已記送出；不是已收到回報。不再重送。');
+    }
     talk([
      ['軍吏','兩份文書分開記。現在都是已送出，還沒有任何一路回報。'],
      ['軍吏','東路往巴郡，北路守葭萌。取成都之前，還要等兩路都得回報。']
@@ -67,6 +73,7 @@ window.LuochengConferenceUI=(()=>{
    }]);
   }
   const bajun=window.BajunParleyUI?.departurePoint();if(bajun)points.push(bajun);
+  const northern=window.MachaoLetterUI?.headquartersPoints()||[];points.push(...northern);
   return {image:'雒城軍帳-v1.webp',points};
  }
  function finish(action){

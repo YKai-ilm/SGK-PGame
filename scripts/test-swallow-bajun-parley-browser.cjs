@@ -95,7 +95,8 @@ async function run(browser,offline){
  const tent='雒城軍帳',camp='巴郡江營',shore='巴郡江岸',run='old-143',size=offline?5:4;
  const readySignal={arrived:true,briefed:true,guardChecked:true,wonRun:run,last:{runId:run,outcome:'victory'},medicBriefed:true,fate:'recovering',fateRun:run,route:'rescue',treatedRun:run};
  const conference={arrived:true,briefed:true,ordered:true,northSent:true,eastSent:true,closed:true};
- const deploy=async(change={})=>{await seed({scene:tent,size,storyEvents:{...storyEvents,luochengSignal:readySignal,luochengConference:conference,...change}});
+ const northPrior=offline?{machaoLetter:{arrived:true,briefed:true,heard:true,signed:true,horsesLogged:true,agreed:true,northReport:true}}:{};
+ const deploy=async(change={})=>{await seed({scene:tent,size,storyEvents:{...storyEvents,luochengSignal:readySignal,luochengConference:conference,...northPrior,...change}});
   if(offline)await page.evaluate(k=>{const s=JSON.parse(localStorage.getItem(k));s.formation='backwater';s.party[4].name='嚴顏';s.shop={heroes:['嚴顏']};s.officers.嚴顏={level:15,stars:1,xp:9};s.equipmentImported=true;s.equipment={story:{items:[{id:'prior-yanyan-sword',name:'舊刀',slot:'weapon',str:2,weapon:'刀'}],loadouts:{嚴顏:{weapon:'prior-yanyan-sword'}}}};localStorage.setItem(k,JSON.stringify(s));},party);
   await enter(tent);
  };
@@ -140,6 +141,7 @@ async function run(browser,offline){
  const recruited=await status();assert.deepEqual(recruited,{...battleDone,available:true,story:!offline,...(offline?{}:{reserve:[...battleDone.reserve,'嚴顏'],officer:{level:1,stars:1,xp:0}})});assert.equal(await close(),false);
  for(const n of ['入巴郡城','去北岸渡口','領獎','赴葭萌北口'])await no(n);
  await travel('回江營',camp);await speak('東路回報');await page.locator('#nextLine').tap();
+ assert.match(await page.locator('#line').textContent(),offline?/北路先前的回報留在另一冊/:/北路還未回報/);
  assert.equal(await close(),false);await page.reload();await stage(camp);assert.equal(await close(),false);await finish();await dismiss();assert.equal(await close(),true);
  await shot('巴郡江營-東路回報手機驗證.png');
  await travel('回軍帳',tent);await toCamp();await speak('東路回報');assert.match(await page.locator('#line').textContent(),/不是北路回報/);await finish();
@@ -156,7 +158,7 @@ async function run(browser,offline){
   await page.reload();await page.waitForFunction(()=>!!window.FiveVFiveGame);assert.equal((await status()).party.filter(n=>n==='嚴顏').length,1);
  }
  assert.deepEqual(bad,[]);assert.equal(await page.evaluate(k=>localStorage.getItem(k),defense),'{"sentinel":"other edition"}');
- console.log('PASS '+(offline?'真首頁390×844／SW全斷網，舊有嚴顏滿隊、背水可撤':'真首頁390×844／撤敗重試，嚴顏空白候補與真編輯所')+'；敵原HP='+hp.join('/')+'、第'+result.round+'回合、'+result.reward.coins+'金/'+result.reward.xp+'經驗；只東路回報。');
+ console.log('PASS '+(offline?'真首頁390×844／SW全斷網，舊有嚴顏滿隊、背水可撤且保留已完成北路':'真首頁390×844／撤敗重試，嚴顏空白候補與真編輯所')+'；敵原HP='+hp.join('/')+'、第'+result.round+'回合、'+result.reward.coins+'金/'+result.reward.xp+'經驗；只東路回報。');
  await context.close();
 }
 (async()=>{try{verifyPack();for(const offline of [false,true]){const b=await playwright.chromium.launch(bin?{executablePath:bin,args:['--no-sandbox']}:{channel:'msedge'});try{await run(b,offline);}finally{await b.close();}}}finally{server.close();}})().catch(e=>{console.error(e);process.exitCode=1;});

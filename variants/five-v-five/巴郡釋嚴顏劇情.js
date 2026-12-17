@@ -78,7 +78,7 @@ window.BajunParleyUI=(()=>{
    const points=[['回軍帳',49,91,()=>api.go(origin)],['赴江岸',51,45,enterFront]];
    if(won(p)&&p.agreed===true)points.push(['東路回報',79,52,()=>p.reported?say('軍吏','巴郡東路已記回報；不是北路回報，不重登。'):talk([
     ['劉備','放人、照約安置守軍，北岸送糧渡口也已問明。先把這封實情送報。'],
-    ['軍吏','此是巴郡東路的回報，與葭萌北路分冊；北路還未回報。']
+    ['軍吏',window.MachaoLetterUI?.completed()===true?'此是巴郡東路的回報；葭萌北路先前的回報留在另一冊。':'此是巴郡東路的回報，與葭萌北路分冊；北路還未回報。']
    ],'reported')]);
    return {image:'巴郡江營-v1.webp',points};
   }
@@ -116,7 +116,7 @@ window.BajunParleyUI=(()=>{
   if(a?.action!==action||a.index!==a.lines.length-1||!m.advance(flag))throw Error('請先完成巴郡現地的交代。');
   api.end();api.render();
   if(flag==='agreed')api.notice('嚴顏同意協助，可在編輯所自行配置。現有上陣武將不變。請原路回江營。');
-  if(flag==='reported')api.notice('巴郡東路已回報；葭萌北路另冊，仍無回報。');
+  if(flag==='reported')api.notice('巴郡東路已回報；葭萌北路另冊，不因本次回報而改變。');
   return true;
  }
  return {install:c=>api=c,ownsScene,departurePoint,scene,finish,completed};
