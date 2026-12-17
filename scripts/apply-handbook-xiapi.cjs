@@ -82,6 +82,8 @@ for(const edition of ['defense','swallow']){
   {id:'changsha-outskirts-live',group:'荊南',name:'長沙城外',image:'shu-scenes/changsha-outskirts.webp',desc:'閉城門與城外糧棚分開。先談私糧再比兵，兩將戰後各自答允。',npc:'黃忠、蜀軍使節、軍吏、魏延',status:'正式場景／13-3',guide:'不開城門、不強制換編隊，可回荊南河谷。',preview:'副章節劇情.html?id=13-3',previewOnly:false});
  if(edition==='swallow'&&scope.window.GuideChapterRows.some(r=>r[0]==='13-4'&&r[3]==='已實裝'))entries.push(
   {id:'guiyang-county-office-live',group:'荊南',name:'桂陽郡署',image:'shu-scenes/guiyang-county-office.webp',desc:'趙範說欠糧與流言，使者確認不另加徵，郡吏待玩家確認後分冊交印。',npc:'趙範、使者、郡吏',status:'正式場景／13-4',guide:'原路回長沙外。交印與婚盟另議。',preview:'副章節劇情.html?id=13-4',previewOnly:false});
+ if(edition==='swallow'&&scope.window.GuideChapterRows.some(r=>r[0]==='13-5'&&r[3]==='已實裝'))entries.push(
+  {id:'jiangkou-envoy-pavilion-live',group:'荊南',name:'江口迎使亭',image:'shu-scenes/jiangkou-envoy-pavilion.webp',desc:'孫夫人與劉備各自表意，魯肅核條，孫夫人親封，再由書吏另冊。',npc:'孫夫人、劉備、魯肅、荊南書吏',status:'正式場景／13-5',guide:'可原路回桂陽；遠船只看，涪城只來信。',preview:'副章節劇情.html?id=13-5',previewOnly:false});
  write('劇情場景圖鑑資料.js',read('劇情場景圖鑑資料.js')+'\nStorySceneGuide.places.push(...'+JSON.stringify(entries)+');\n');
  const caption=towerLive?'吞食第 7 章已開放；水門戰與白門樓交接分開。':live?'吞食 7-2 水門與清點後入城已開放；白門樓仍為規劃':'共用場景美術；正式第7章尚未接入';
  const catalog=read('劇情場景圖鑑.js');assert(catalog.includes("captions={"));write('劇情場景圖鑑.js',catalog.replace('captions={',"captions={'下邳':'"+caption+"',"));

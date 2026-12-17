@@ -102,11 +102,11 @@ async function run(browser,offline){
  await speak('交印登冊');await pick('確認交印登冊');await page.locator('#nextLine').tap();await page.reload();await stage(office);assert.deepEqual(await progress(),{phase:'terms'});await no('郡吏');
  await finish();assert.deepEqual(await progress(),{phase:'seal'});await no('交印登冊');
  await speak('郡吏');assert.match(await page.locator('#line').textContent(),/四郡已分開登冊/);await page.locator('#nextLine').tap();assert.match(await page.locator('#line').textContent(),/使船.*只是一則後續消息/);await page.reload();await stage(office);
- assert.equal(await page.evaluate(()=>GuiyangSettlementUI.completed()),false);
+ assert.equal(await page.evaluate(()=>GuiyangSettlementUI.completed()),false);await no('赴迎使亭');
  if(await page.locator('#resume').isVisible())await page.locator('#resume').tap();
  await page.locator('#closeTalk').tap();await travel('回長沙',front);await depart();assert.deepEqual(await progress(),{phase:'seal'});
- await speak('郡吏');await finish();await dismiss();assert.equal(await page.evaluate(()=>GuiyangSettlementUI.completed()),true);await shot('桂陽郡署-完成手機驗證.png');
- for(const n of ['交印登冊','入城','迎敵','招募','領印信','議婚','上船','赴迎使亭','江口迎使亭','領獎'])await no(n);
+ await speak('郡吏');await finish();await dismiss();assert.equal(await page.evaluate(()=>GuiyangSettlementUI.completed()),true);await speak('赴迎使亭');await pick('稍後再去');await stage(office);assert.equal((await profile()).storyEvents.jiangkouAlliance,undefined);await shot('桂陽郡署-完成手機驗證.png');
+ for(const n of ['交印登冊','入城','迎敵','招募','領印信','議婚','上船','江口迎使亭','領獎'])await no(n);
  await travel('回長沙',front);await depart();await speak('郡吏');assert.match(await page.locator('#line').textContent(),/不再重辦/);await finish();
  await travel('回長沙',front);await travel('回河谷',valley);await travel('回南渡',landing);await travel('回華容','華容道');await travel('回水寨','赤壁水寨');await travel('回柴桑','柴桑江營');await travel('回橋頭','長坂橋頭');await travel('回後隊','坡下後隊');await travel('回坡下','長坂坡下');await travel('回樊城南門',gate);
  const after=await profile();assert.deepEqual(after.storyEvents,{...before.storyEvents,guiyangSettlement:{phase:'filed'}});

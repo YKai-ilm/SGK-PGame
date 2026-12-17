@@ -33,7 +33,7 @@ window.GuiyangSettlementUI=(()=>{
  }
  function scene(name){
   if(!ownsScene(name))return null;
-  const points=[['回長沙',50,91,()=>api.go(from)]];
+  const points=[['回長沙',50,91,()=>api.go(from)],...[window.JiangkouAllianceUI?.departurePoint()].filter(Boolean)];
   switch(phase()){
    case 'arrived':points.push(['趙範',40,35,()=>talk([
     ['趙範','長沙已有回音。郡庫尚欠糧。'],

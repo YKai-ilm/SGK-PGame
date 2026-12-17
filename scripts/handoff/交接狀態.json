@@ -1,19 +1,19 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-17T11:03:59+08:00",
+  "updatedAt": "2026-12-17T11:10:20+08:00",
   "timezone": "Asia/Taipei",
   "repository": "https://github.com/YKai-ilm/SGK-PGame",
-  "verifiedRemoteMain": "bc62d5d342aabb893c96384060445589a541ac54",
+  "verifiedRemoteMain": "d1a9c3612c3209e994862c7c65cb7697028814d1",
   "formalPlayableThrough": {
     "defense": "4-2",
-    "swallow": "13-3"
+    "swallow": "13-4"
   },
   "coordination": {
     "activeImplementation": [
       {
         "owner": "阿冬",
-        "scope": "13-4 桂陽安民",
-        "status": "郡署專圖、可返回與交印流程、正式手冊已完成候選整合驗收，等待上線同步；13-5 另段"
+        "scope": "13-5 江上婚盟",
+        "status": "迎使亭專圖、本人封信與另冊、手冊與手機候選已過專項驗收，等待完整預檢與正式站核對"
       }
     ],
     "messageDelivery": "原 Work 收得到阿冬交接；原 Work 發回來源聊天時工具回報 thread not found。此共用表作為不依賴私訊的交接入口。",
@@ -23,9 +23,9 @@
     ],
     "lastCompleted": {
       "owner": "阿冬",
-      "commit": "bc62d5d342aabb893c96384060445589a541ac54",
-      "scope": "吞食既有章節補強：許昌三店共用買賣、柴桑軍需一次醫糧、徐州救難正式主章手領；不另外開關。",
-      "deployment": "https://18efd1aa.sgk-pgame.pages.dev",
+      "commit": "d1a9c3612c3209e994862c7c65cb7697028814d1",
+      "scope": "吞食 13-4 桂陽安民：兩將都答允後自行赴郡署。趙範與使者說明欠糧和不加徵，玩家確認後由郡吏末句分冊交印。",
+      "deployment": "https://a034b456.sgk-pgame.pages.dev",
       "verifiedLive": true
     },
     "handoffReady": {
@@ -780,6 +780,20 @@
         "攻略/手機離線同步；走防程式共用檔中的吞食條件不改走防行為，地圖及分版前封存不動。"
       ],
       "next": "13-4 桂陽郡署交印獨立於使船和婚盟；13-5 後續。"
+    },
+    {
+      "id": "published-swallow-stage134",
+      "owner": "阿冬",
+      "status": "已發布及驗收",
+      "commit": "d1a9c3612c3209e994862c7c65cb7697028814d1",
+      "deployment": "https://a034b456.sgk-pgame.pages.dev",
+      "scope": "吞食 13-4 桂陽安民：兩將都答允後自行赴郡署。趙範與使者說明欠糧和不加徵，玩家確認後由郡吏末句分冊交印。",
+      "verification": [
+        "正式手機網頁 a6b8efeefc50；舊檔、兩人門檻、可暫緩、返回重載、一次分冊、完全離線已驗。",
+        "正式行旅手冊及新場景圖已驗，維持走防、大地圖和分版前封存。",
+        "交印獨立，無婚盟、渡船、戰鬥、固定獎或13-5。"
+      ],
+      "next": "13-5 自選赴江口迎使亭，孫夫人本人封信後，荊南書吏另冊才結章。涪城只來信。"
     }
   ]
 }

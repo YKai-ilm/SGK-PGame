@@ -40,6 +40,7 @@ window.XuzhouReliefUI=(()=>{
  }
  function augment(name,points){window.XiaopeiStayUI?.augment(name,points);window.XuzhouSealUI?.augment(name,points);if(name===town&&ownsScene(north))points.push(['往北門',51,50,()=>api.go(north)]);}
  function scene(name){
+  const alliance=window.JiangkouAllianceUI?.scene(name);if(alliance)return alliance;
   const guiyang=window.GuiyangSettlementUI?.scene(name);if(guiyang)return guiyang;
   const changsha=window.ChangshaNegotiationUI?.scene(name);if(changsha)return changsha;
   const valley=window.SouthernValleyUI?.scene(name);if(valley)return valley;
@@ -83,6 +84,7 @@ window.XuzhouReliefUI=(()=>{
   return {image:'徐州北門-v1.webp',points};
  }
  function finish(action){
+  if(window.JiangkouAllianceUI?.finish(action))return true;
   if(window.GuiyangSettlementUI?.finish(action))return true;
   if(window.ChangshaNegotiationUI?.finish(action))return true;
   if(window.SouthernValleyUI?.finish(action))return true;
@@ -118,5 +120,5 @@ window.XuzhouReliefUI=(()=>{
   if(next===3)api.notice('撤民名冊已記下。故城新難完成。可從北門往泗水渡口。');
   return true;
  }
- return {install:c=>{api=c;window.SishuiEvacUI?.install(c);window.XuzhouSealUI?.install(c);window.XiaopeiStayUI?.install(c);window.XiapiGateUI?.install(c);window.XuduPlumUI?.install(c);window.XuduPassageUI?.install(c);window.XuzhouSplitUI?.install(c);window.GuchengLeadUI?.install(c);window.GuchengDrumsUI?.install(c);window.RunanSupportUI?.install(c);window.XinyeReliefUI?.install(c);window.LongzhongVisitsUI?.install(c);window.XinyeRetreatUI?.install(c);window.FanchengEvacuationUI?.install(c);window.ChangbanRescueUI?.install(c);window.ChangbanRollCallUI?.install(c);window.ChaisangCouncilUI?.install(c);window.RedCliffsEscortUI?.install(c);window.HuarongReliefUI?.install(c);window.JianglingCouncilUI?.install(c);window.SouthernValleyUI?.install(c);window.ChangshaNegotiationUI?.install(c);window.GuiyangSettlementUI?.install(c);},ownsScene,departurePoint,exitOption,augment,scene,finish,progress};
+ return {install:c=>{api=c;window.SishuiEvacUI?.install(c);window.XuzhouSealUI?.install(c);window.XiaopeiStayUI?.install(c);window.XiapiGateUI?.install(c);window.XuduPlumUI?.install(c);window.XuduPassageUI?.install(c);window.XuzhouSplitUI?.install(c);window.GuchengLeadUI?.install(c);window.GuchengDrumsUI?.install(c);window.RunanSupportUI?.install(c);window.XinyeReliefUI?.install(c);window.LongzhongVisitsUI?.install(c);window.XinyeRetreatUI?.install(c);window.FanchengEvacuationUI?.install(c);window.ChangbanRescueUI?.install(c);window.ChangbanRollCallUI?.install(c);window.ChaisangCouncilUI?.install(c);window.RedCliffsEscortUI?.install(c);window.HuarongReliefUI?.install(c);window.JianglingCouncilUI?.install(c);window.SouthernValleyUI?.install(c);window.ChangshaNegotiationUI?.install(c);window.GuiyangSettlementUI?.install(c);window.JiangkouAllianceUI?.install(c);},ownsScene,departurePoint,exitOption,augment,scene,finish,progress};
 })();
