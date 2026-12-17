@@ -1,24 +1,24 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-17T11:22:36+08:00",
+  "updatedAt": "2026-12-17T11:28:39+08:00",
   "timezone": "Asia/Taipei",
   "repository": "https://github.com/YKai-ilm/SGK-PGame",
-  "verifiedRemoteMain": "88f004bf76f0b8b51b238afb08982a372f99817a",
+  "verifiedRemoteMain": "6e84870a330afa890d7d417182cadc9d33fae247",
   "formalPlayableThrough": {
     "defense": "4-2",
-    "swallow": "14-1"
+    "swallow": "14-2"
   },
   "coordination": {
     "activeImplementation": [
       {
         "owner": "阿冬",
-        "scope": "14-2 葭萌迎援",
-        "status": "候選已真戰、手機觸控及斷網測試；發布另核正式站。"
+        "scope": "14-3 雒城雁信",
+        "status": "原生雙分支已過線上／離線，正在核正式候選手冊和手機升級。"
       },
       {
         "owner": "阿冬",
-        "scope": "14-3 雒城前哨",
-        "status": "已對照原案、備妥獨立底圖；只在正式 14-2 基底確立後整合。"
+        "scope": "14-4 雒城會報",
+        "status": "已對照原案，候選備妥獨立底圖；兩信送出不等於收到回報。"
       }
     ],
     "messageDelivery": "原 Work 收得到阿冬交接；原 Work 發回來源聊天時工具回報 thread not found。此共用表作為不依賴私訊的交接入口。",
@@ -28,9 +28,9 @@
     ],
     "lastCompleted": {
       "owner": "阿冬",
-      "commit": "88f004bf76f0b8b51b238afb08982a372f99817a",
-      "scope": "吞食 14-1 涪城接印：江口迎使亭可選陸路到涪城會館，依序四談，劉備只收守門戍書，不收成都印。",
-      "deployment": "https://da171d5f.sgk-pgame.pages.dev",
+      "commit": "6e84870a330afa890d7d417182cadc9d33fae247",
+      "scope": "吞食 14-2 葭萌迎援：關道查車、迎敵、勝後問糧民並分流空滿車，龐統末句才完成。可原路返涪城，不發藥、不開雒城。",
+      "deployment": "https://c73a185c.sgk-pgame.pages.dev",
       "verifiedLive": true
     },
     "handoffReady": {
@@ -825,6 +825,19 @@
         "舊存檔婚盟另冊後可往返、可暫緩；無成都、戰、獎或 14-2。未更動走防、大地圖或封存。"
       ],
       "next": "葭萌須另自選前往；問訊、查車、迎援與戰後分流各自記錄。"
+    },
+    {
+      "id": "published-swallow-stage142",
+      "owner": "阿冬",
+      "status": "已發布及驗收",
+      "commit": "6e84870a330afa890d7d417182cadc9d33fae247",
+      "deployment": "https://c73a185c.sgk-pgame.pages.dev",
+      "scope": "吞食 14-2 葭萌迎援：關道查車、迎敵、勝後問糧民並分流空滿車，龐統末句才完成。可原路返涪城，不發藥、不開雒城。",
+      "verification": [
+        "正式手機尺寸真退敗與真勝、舊檔 14-1 跨版、手冊點擊和新快取全斷網已驗，PWA 257ad5a7e45f。",
+        "岩地原生結算 194 金、855 經驗；旗號未驗。封存原版與走防大地圖未改。"
+      ],
+      "next": "另選赴雒城山徑，真戰後可救援，或依目擊與軍籍核實戰報。"
     }
   ]
 }

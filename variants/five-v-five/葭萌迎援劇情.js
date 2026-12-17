@@ -61,6 +61,7 @@ window.JiamengReliefUI=(()=>{
   if(!ownsScene(name))return null;
   const p=progress(),points=[
    ['回涪城',50,91,()=>api.go(landing)],
+   ...[window.LuochengSignalUI?.departurePoint()].filter(Boolean),
    ['看山路',57,25,()=>say('旁白','山路遠端只供查看，這裡不通雒城。')]
   ];
   if(!p.briefed)points.push(['關吏',19,37,()=>talk([
@@ -84,6 +85,11 @@ window.JiamengReliefUI=(()=>{
    ['關吏','空車先返城，滿車能過關。'],
    ['關吏','從這裡入蜀已跟來作客時不同，再不宜說是原來的援防。']
   ],'crossingReported')]);
+  else if(p.closed&&window.LuochengSignal?.progress().arrived){
+   const fate=window.LuochengSignal.fate();
+   points.push(fate==='recovering'?['軍醫',19,37,()=>say('軍醫','龐統已活著接回休養。葭萌的糧車先前已分流。')]:
+    ['軍吏',19,37,()=>say('軍吏',fate==='deadConfirmed'?'雒城軍籍已核，龐統的陣亡有證；葭萌的糧車已分流。':'前哨消息應在雒城核實；葭萌的糧車早已分流。')]);
+  }
   else points.push(['龐統',19,37,()=>p.closed?say('龐統','糧車已分流。雒城另議；此處可原路回涪城。'):talk([
    ['龐統','雒城才是下一關。'],
    ['龐統','我的小隊不用重賞，把軍中多出的藥留給前哨。']

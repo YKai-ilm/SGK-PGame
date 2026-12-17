@@ -129,9 +129,9 @@ async function run(browser,offline){
  await speak('問糧民');await page.locator('#nextLine').tap();assert.match(await page.locator('#line').textContent(),/不知.*旗/);await page.reload();await stage(valley);await no('關吏');await finish();assert.equal((await progress()).folkChecked,true);await no('龐統');
  await speak('關吏');assert.match(await page.locator('#line').textContent(),/空車先返城，滿車能過關/);await finish();assert.equal((await progress()).crossingReported,true);
  await travel('回涪城',hall);await depart();assert.equal((await progress()).crossingReported,true);
- await speak('龐統');await page.locator('#nextLine').tap();assert.match(await page.locator('#line').textContent(),/藥留給前哨/);await page.reload();await stage(valley);assert.equal(await page.evaluate(()=>JiamengReliefUI.completed()),false);
- await finish();await dismiss();assert.equal(await page.evaluate(()=>JiamengReliefUI.completed()),true);await shot('葭萌關道-完成手機驗證.png');
- for(const n of ['領藥','領糧','赴雒城','進城','迎敵','領獎'])await no(n);await travel('回涪城',hall);await depart();await speak('龐統');await finish();assert.equal(await page.evaluate(()=>JiamengReliefUI.completed()),true);
+ await speak('龐統');await page.locator('#nextLine').tap();assert.match(await page.locator('#line').textContent(),/藥留給前哨/);await page.reload();await stage(valley);assert.equal(await page.evaluate(()=>JiamengReliefUI.completed()),false);await no('赴雒城');
+ await finish();await dismiss();assert.equal(await page.evaluate(()=>JiamengReliefUI.completed()),true);await speak('赴雒城');await pick('稍後再去');await stage(valley);assert.equal((await profile()).storyEvents.luochengSignal,undefined);await shot('葭萌關道-完成手機驗證.png');
+ for(const n of ['領藥','領糧','進城','迎敵','領獎'])await no(n);await travel('回涪城',hall);await depart();await speak('龐統');await finish();assert.equal(await page.evaluate(()=>JiamengReliefUI.completed()),true);
  await travel('回涪城',hall);await travel('回使亭','江口迎使亭');await travel('回桂陽','桂陽郡署');
  const after=await profile();assert.deepEqual(after.storyEvents,{...before.storyEvents,jiamengRelief:await progress()});
  for(const k of ['unlocks','chests','storyFaction'])assert.deepEqual(after[k],before[k]);
