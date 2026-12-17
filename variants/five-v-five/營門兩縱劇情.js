@@ -71,6 +71,7 @@ window.OldPostParoleUI=(()=>{
    ['孟獲','我帶俘兵回家，不帶你替我擬的降表。下一回過寨，先看看地裡能不能收糧。']
   ],'closed')]);
   else if(completed())points.push(['管驛人',25,47,()=>say('管驛人','兩次放行各有一冊，孟獲未降。此地仍可原路回瀘水，不另開山寨。')]);
+  points.push(...[window.NanzhongReunionUI?.departurePoint()].filter(Boolean));
   return {image:'南中舊驛-v1.webp',points};
  }
  function finish(flag){
