@@ -59,6 +59,7 @@ window.ChengduAccessionUI=(()=>{
   if(!progress())points.push(['行即位禮',50,37,offerCeremony]);
   else if(completed())points.push(['典禮已畢',50,37,()=>{if(here(altar)&&completed())say('尚書','禮已登簿。東行另議，此壇不出發，也不重行一禮。');}]);
   else points.push(['核禮簿',50,37,()=>{if(here(altar))say('尚書','舊禮簿尚不能和這次軍報合冊，先保留，不能改寫。');}]);
+  const watch=window.LangzhongWatchUI?.departurePoint();if(watch)points.push(watch);
   return {image:'成都郊壇-v1.webp',points};
  }
  function finish(flag){
