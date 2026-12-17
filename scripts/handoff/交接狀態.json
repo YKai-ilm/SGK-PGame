@@ -3,17 +3,17 @@
   "updatedAt": "2026-12-17",
   "timezone": "Asia/Taipei",
   "repository": "https://github.com/YKai-ilm/SGK-PGame",
-  "verifiedRemoteMain": "aebd50c6eb8ff9a64bce706c404fc8cb640bea88",
+  "verifiedRemoteMain": "2b67ecdf8edd189d247acd71659164aa034f8c4e",
   "formalPlayableThrough": {
     "defense": "4-2",
-    "swallow": "9-2"
+    "swallow": "9-3"
   },
   "coordination": {
     "activeImplementation": [
       {
         "owner": "阿冬",
-        "scope": "9-3 汝南再結援",
-        "status": "候選已測；仍以正式站驗收確認開放"
+        "scope": "10-1 新野安民",
+        "status": "整合行旅手冊與手機驗收，未以本表宣告正式開放"
       }
     ],
     "messageDelivery": "原 Work 收得到阿冬交接；原 Work 發回來源聊天時工具回報 thread not found。此共用表作為不依賴私訊的交接入口。",
@@ -23,9 +23,9 @@
     ],
     "lastCompleted": {
       "owner": "阿冬",
-      "commit": "aebd50c6eb8ff9a64bce706c404fc8cb640bea88",
-      "scope": "吞食 9-2 城門三聲：西門外核舊約與關羽到場，先擂兩聲再迎蔡陽。勝留外門、第三聲後由玩家另行入西門前庭，認張飛與關羽後再登簿。敗退保留兩聲，不強加收藏或編隊。",
-      "deployment": "https://3d20fc40.sgk-pgame.pages.dev",
+      "commit": "2b67ecdf8edd189d247acd71659164aa034f8c4e",
+      "scope": "吞食第 9 章完成。古城前庭登簿後可自行赴汝南營地，清點後由趙雲本人答允，僅新增可自行編輯的劇情候補。新野邀約另問，本版不開新野。",
+      "deployment": "https://cf51edee.sgk-pgame.pages.dev",
       "verifiedLive": true
     },
     "handoffReady": {
@@ -585,6 +585,20 @@
       ],
       "missing": [],
       "next": "9-3 從前庭自選赴汝南，劉備點名、趙雲本人答允才取得故事配置資格、驛卒邀約另計，仍不開新野。"
+    },
+    {
+      "id": "published-swallow-stage93",
+      "owner": "阿冬",
+      "status": "已發布及驗收",
+      "commit": "2b67ecdf8edd189d247acd71659164aa034f8c4e",
+      "deployment": "https://cf51edee.sgk-pgame.pages.dev",
+      "scope": "吞食第 9 章完成。古城前庭登簿後可自行赴汝南營地，清點後由趙雲本人答允，僅新增可自行編輯的劇情候補。新野邀約另問，本版不開新野。",
+      "verification": [
+        "正式網頁與手機離線版本 83e4177adb9c，汝南原圖 WebP 檔案相符。",
+        "用 390×844 觸控瀏覽器從正式入口讀舊檔，保留原收藏、候補與編隊。實際編輯與成就結算不把趙雲誤轉成收藏武將。",
+        "獨立手冊路線不寫遊戲存檔；走防與封存頁未改。"
+      ],
+      "next": "10-1 確認赴新野鄉路後，先問劉表、劉備再找徐庶辨車印，可回汝南。"
     }
   ]
 }

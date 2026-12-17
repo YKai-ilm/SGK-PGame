@@ -97,7 +97,8 @@ async function run(browser,offline){
   await speak('驛卒');assert.match(await page.locator('#line').textContent(),/劉荊州.*新野/);await finish();await dismiss();await page.reload();await stage(camp);
   assert.equal(await page.evaluate(()=>RunanSupportUI.completed()),true);
   await speak('趙雲');assert.match(await page.locator('#line').textContent(),/已答應留下/);await finish();
-  for(const n of ['赴新野','新野','張飛','迎敵','10-1'])await no(n);
+  for(const n of ['新野','張飛','迎敵','10-1'])await no(n);
+  await speak('赴新野');await pick('稍後再去');await stage(camp);
   p=await profile();assert.deepEqual(p.unlocks,originals);assert.deepEqual(p.storyEvents.guchengDrums,drums);
   await travel('回古城',court);
   if(legacy||offline)return;

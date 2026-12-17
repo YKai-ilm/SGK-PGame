@@ -42,7 +42,8 @@ window.RunanSupportUI=(()=>{
   if(['joined','heard'].includes(p.phase))points.push(['驛卒',76,24,()=>p.phase==='joined'?talk([
    ['驛卒','劉荊州遣書來，新野尚有田野可用，但願合作的是人，不是空頭兵額。'],
    ['劉備','新野的邀約先記下。汝南的人手已清點，何時啟程往後再議。']
-  ],'heard'):say('驛卒','劉荊州的新野邀約已傳達。此時尚未開往新野的路。')]);
+  ],'heard'):say('驛卒','劉荊州的新野邀約已傳達。可自行確認往新野鄉路，或沿來路回古城。')]);
+  const xinye=window.XinyeReliefUI?.departurePoint();if(xinye)points.push(xinye);
   return {image:'汝南營地-v1.webp',points};
  }
  function finish(action){
@@ -59,7 +60,7 @@ window.RunanSupportUI=(()=>{
   }
   p.phase=next;localStorage.setItem(key,JSON.stringify(s));api.end();api.render();
   if(next==='joined')api.notice('趙雲已答應留下。可到編輯所自行配置；目前上陣人員不變。');
-  if(next==='heard')api.notice('已記下新野邀約，汝南再結援完成。尚未開放新野，可原路回古城。');
+  if(next==='heard')api.notice('已記下新野邀約，汝南再結援完成。可自行確認往新野鄉路，也可原路回古城。');
   return true;
  }
  return {install:c=>api=c,ownsScene,departurePoint,scene,finish,completed};
