@@ -101,8 +101,9 @@ async function run(browser,offline){
  assert.deepEqual(await progress(),{phase:'listed'});await speak('看名冊');assert.match(await page.locator('#line').textContent(),/失聯/);await finish();
  await travel('回後隊',rear);await depart();assert.deepEqual(await progress(),{phase:'listed'});
  await speak('驛使');assert.match(await page.locator('#line').textContent(),/江夏可收容/);await page.locator('#nextLine').tap();assert.match(await page.locator('#line').textContent(),/魯子敬.*過江/);
- await page.reload();await stage(bridge);assert.equal(await page.evaluate(()=>ChangbanRollCallUI.completed()),false);
+ await page.reload();await stage(bridge);await no('赴柴桑');assert.equal(await page.evaluate(()=>ChangbanRollCallUI.completed()),false);
  await finish();await dismiss();assert.equal(await page.evaluate(()=>ChangbanRollCallUI.completed()),true);
+ await speak('赴柴桑');await pick('稍後再去');await stage(bridge);assert.equal((await profile()).storyEvents.chaisangCouncil,undefined);
  await shot('長坂橋頭-完成後手機驗證.png');
  for(const n of ['過橋','渡江','赴江夏','江夏','柴桑','張飛','糜夫人','迎敵','領獎'])await no(n);
  await travel('回後隊',rear);await depart();assert.deepEqual(await progress(),{phase:'heard'});await speak('驛使');await finish();

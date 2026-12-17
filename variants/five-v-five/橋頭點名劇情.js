@@ -23,7 +23,7 @@ window.ChangbanRollCallUI=(()=>{
  }
  function scene(name){
   if(!ownsScene(name))return null;
-  const now=phase(),points=[['回後隊',50,91,()=>api.go(rear)]];
+  const now=phase(),points=[['回後隊',50,91,()=>api.go(rear)], ...[window.ChaisangCouncilUI?.departurePoint()].filter(Boolean)];
   if(now==='arrived')points.push(['橋頭軍士',45,35,()=>talk([
    ['橋頭軍士','留下旗的人不多，但前面的鄉民已出了橋。'],
    ['橋頭軍士','木板鬆了，不要再讓車掉頭。']
