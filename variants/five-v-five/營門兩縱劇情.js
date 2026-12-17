@@ -7,8 +7,8 @@ window.OldPostParoleUI=(()=>{
  const read=()=>JSON.parse(localStorage.getItem(key)||'{}'),city=()=>JSON.parse(localStorage.getItem(cityKey)||'{}');
  const progress=(s=read())=>s.storyEvents?.oldPostParole||{};
  function previous(s=read()){
-  if(window.SWALLOW_CAMPAIGN!==true||s.mode==='battle'||[s.storyFaction,s.faction].some(v=>v&&v!=='蜀')||window.LushuiTriageUI?.completed()!==true)return null;
-  const r=window.LushuiTriageUI.result?.(),p=s.storyEvents?.lushuiTriage;
+  if(window.SWALLOW_CAMPAIGN!==true||s.mode==='battle'||[s.storyFaction,s.faction].some(v=>v&&v!=='蜀'))return null;
+  const r=window.LushuiTriageUI?.result?.(),p=s.storyEvents?.lushuiTriage;
   return typeof r?.runId==='string'&&r.runId&&r.runId===p?.wonRun&&p.closed===r.runId&&r.patientBoatDone===true&&r.waterGuidesReturned===2&&r.mengHuoTalkPending===true?r.runId:null;
  }
  function eligible(s=read()){const run=previous(s),p=progress(s);return !!run&&(Object.keys(p).length===0||p.lushuiRun===run);}

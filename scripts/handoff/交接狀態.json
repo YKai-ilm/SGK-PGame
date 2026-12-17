@@ -1,24 +1,24 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-17T13:06:09+08:00",
+  "updatedAt": "2026-12-17T13:15:39+08:00",
   "timezone": "Asia/Taipei",
   "repository": "https://github.com/YKai-ilm/SGK-PGame",
-  "verifiedRemoteMain": "a333556844fbee4ed75dbf17143fa57142d6b036",
+  "verifiedRemoteMain": "e5806255d5c35fc7d927f9d5313487facae00d2d",
   "formalPlayableThrough": {
     "defense": "4-2",
-    "swallow": "19-4"
+    "swallow": "19-5"
   },
   "coordination": {
     "activeImplementation": [
       {
         "owner": "阿冬",
-        "scope": "19-5 七縱定盟",
-        "status": "真19-4銜接、森林戰、退線三證、雙方末句與手機離線候選通過；正式待核。"
+        "scope": "20-1 出師與祁山",
+        "status": "三份南中盟契已入簿才顯示另赴祁山；舊前情核驗避免重複，候選驗證真戰、撤返與本人核登。"
       },
       {
         "owner": "阿冬",
-        "scope": "第20章出師至五丈原燈",
-        "status": "原案流程和手冊接入工具備妥，等待正式南中末句接續。"
+        "scope": "20-2 街亭兩策至 20-5 五丈原燈",
+        "status": "原案底圖、參軍對話與條件已備候選，待分節原生及正式驗收。"
       }
     ],
     "messageDelivery": "原 Work 收得到阿冬交接；原 Work 發回來源聊天時工具回報 thread not found。此共用表作為不依賴私訊的交接入口。",
@@ -28,9 +28,9 @@
     ],
     "lastCompleted": {
       "owner": "阿冬",
-      "commit": "a333556844fbee4ed75dbf17143fa57142d6b036",
-      "scope": "赴南中山寨真森林戰，兩軍傷者、撤軍、嚮導與木牌依同場憑據各記；並未結盟。",
-      "deployment": "https://b16505b3.sgk-pgame.pages.dev",
+      "commit": "e5806255d5c35fc7d927f9d5313487facae00d2d",
+      "scope": "自主開始第七回，真勝後回撤，分開簽渡口自治、不徵糧與兩地同冊，孟獲及諸葛亮末句後才記盟。",
+      "deployment": "https://f919ccc8.sgk-pgame.pages.dev",
       "verifiedLive": true
     },
     "handoffReady": {

@@ -4,7 +4,7 @@ const key='sgk-swallow-interface-preview-v1',city='sgk-swallow-xuzhou-story-v1',
 const data=new Map(),writes=[];
 const set=(k,v)=>data.set(k,JSON.stringify(v)),get=k=>JSON.parse(data.get(k)||'null');
 let closed=false,approval=null;
-const ctx={SWALLOW_CAMPAIGN:true,BaidiTestamentUI:{completed:()=>closed,result:()=>approval},localStorage:{getItem:k=>data.get(k)||null,setItem:(k,v)=>{data.set(k,v);writes.push(k);}}};
+const ctx={SWALLOW_CAMPAIGN:true,BaidiTestamentUI:{completed:()=>closed,result:()=>closed?approval:null},localStorage:{getItem:k=>data.get(k)||null,setItem:(k,v)=>{data.set(k,v);writes.push(k);}}};
 ctx.window=ctx;vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../variants/five-v-five/兩道詔書劇情.js'),'utf8'),ctx);
 const ui=ctx.SouthernDecreesUI;
 const api={state:{scene:origin,active:null},go(scene){this.state={scene,active:null};set(city,this.state);},talk(lines,action=null){this.state.active={lines,action,index:0};set(city,this.state);},menu(title,description,choices){this.choices=choices;},end(){this.state.active=null;set(city,this.state);},render(){},notice(){}};

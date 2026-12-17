@@ -28,13 +28,14 @@ window.SwallowGrowth=(()=>{
   return luochengConferenceRecorded(p)&&!!d&&['arrived','briefed','heard','signed','horsesLogged','agreed'].every(k=>d[k]===true);
  }
  function storyOnly(name,s,p=profile()){
+  const jiang=name==='姜維'&&window.QishanExpeditionUI?.recruitAvailable()===true;
   const zhao=name==='趙雲'&&runanAvailable(p)&&!p.storyEvents.runanSupport.alreadyRostered;
   const changsha=changshaRecruitsAvailable(p).includes(name)&&!p.storyEvents.changshaNegotiation.alreadyRostered?.[name];
   const bajun=name==='嚴顏'&&bajunAvailable(p)&&p.storyEvents.bajunParley.alreadyRostered!==true;
   const machao=name==='馬超'&&machaoAvailable(p)&&p.storyEvents.machaoLetter.alreadyRostered!==true;
-  return (zhao||changsha||bajun||machao)&&!(s.shop?.heroes||[]).includes(name)&&!['story','battle'].some(mode=>(p.unlocks?.[mode]?.heroes||[]).includes(name));
+  return (zhao||changsha||bajun||machao||jiang)&&!(s.shop?.heroes||[]).includes(name)&&!['story','battle'].some(mode=>(p.unlocks?.[mode]?.heroes||[]).includes(name));
  }
- function names(s){return [...new Set([...s.party.map(u=>u.name),...Object.keys(s.reserves||{}),...(s.shop?.heroes||[]),...(runanAvailable()?['趙雲']:[]),...changshaRecruitsAvailable(),...(bajunAvailable()?['嚴顏']:[]),...(machaoAvailable()?['馬超']:[])])];}
+ function names(s){return [...new Set([...s.party.map(u=>u.name),...Object.keys(s.reserves||{}),...(s.shop?.heroes||[]),...(runanAvailable()?['趙雲']:[]),...changshaRecruitsAvailable(),...(bajunAvailable()?['嚴顏']:[]),...(machaoAvailable()?['馬超']:[]),...(window.QishanExpeditionUI?.completed()===true?['姜維']:[])])];}
  function person(name){return OFFICER_PROPOSAL.entries.find(p=>p.name===name);}
  function record(s,name){s.officers??={};return s.officers[name]??={level:1,stars:1,xp:0};}
  function equipmentState(s){return {equipment:s.equipment||{},unlocks:{story:{heroes:names(s)}}};}

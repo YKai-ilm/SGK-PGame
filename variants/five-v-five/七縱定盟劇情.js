@@ -5,8 +5,8 @@ window.SouthernAccord=(()=>{
  const progress=(s=read())=>s.storyEvents?.southernAccord||{};
  const accordProofs=Object.freeze({ferry:'local-ferry-self-governed',passage:'no-requisition-by-emblem',ledgers:'dual-ledgers-south-and-chengdu'});
  function handoff(s=read()){
-  if(window.SWALLOW_CAMPAIGN!==true||s.mode==='battle'||[s.storyFaction,s.faction].some(v=>v&&v!=='蜀')||window.NanzhongReunionUI?.completed()!==true)return null;
-  const r=window.NanzhongReunionUI.result?.();
+  if(window.SWALLOW_CAMPAIGN!==true||s.mode==='battle'||[s.storyFaction,s.faction].some(v=>v&&v!=='蜀'))return null;
+  const r=window.NanzhongReunionUI?.result?.();
   return typeof r?.runId==='string'&&r.runId&&r.bothCasualtyGroupsReceived===true&&r.guideExchangeVerified===true&&r.sixthReleaseVerified===true&&r.allianceAgreed===false?r.runId:null;
  }
  const eligible=(s=read())=>{const h=handoff(s),p=progress(s);return !!h&&(Object.keys(p).length===0||p.previousReunionRun===h);};
@@ -121,7 +121,10 @@ window.SouthernAccordUI=(()=>{
    ],'closed')]:['孟獲',53,69,()=>talk([
     ['孟獲','我願盟，但寨裡選出來管渡口的仍由寨裡選。可借路，不可只憑兵符取糧。']
    ],'mengConsent')]);
-  }else if(completed())points.push(['軍記官',75,52,()=>say('軍記官','三欄盟款已各自存簿。南路有借路條件；北伐另議，不在山寨自動出發。')]);
+  }else if(completed()){
+   points.push(['軍記官',75,52,()=>say('軍記官','三欄盟款已各自存簿。南路有借路條件；北伐另議，不在山寨自動出發。')]);
+   const north=window.QishanExpeditionUI?.departurePoint();if(north)points.push(north);
+  }
   return {image:'南中山寨-v1.webp',points};
  }
  function finish(flag){

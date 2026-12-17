@@ -6,8 +6,8 @@ window.SouthernDecreesUI=(()=>{
  const read=()=>JSON.parse(localStorage.getItem(key)||'{}'),city=()=>JSON.parse(localStorage.getItem(cityKey)||'{}');
  const progress=(s=read())=>s.storyEvents?.southernDecrees||{};
  function succession(s=read()){
-  if(window.SWALLOW_CAMPAIGN!==true||s.mode==='battle'||[s.storyFaction,s.faction].some(v=>v&&v!=='蜀')||window.BaidiTestamentUI?.completed()!==true)return null;
-  const p=window.BaidiTestamentUI.result?.();
+  if(window.SWALLOW_CAMPAIGN!==true||s.mode==='battle'||[s.storyFaction,s.faction].some(v=>v&&v!=='蜀'))return null;
+  const p=window.BaidiTestamentUI?.result?.();
   return p?.succession==='劉禪'&&typeof p.caseRun==='string'&&p.caseRun&&typeof p.yilingRun==='string'&&p.yilingRun?{caseRun:p.caseRun,yilingRun:p.yilingRun}:null;
  }
  const same=(a,b)=>a&&b&&a.caseRun===b.caseRun&&a.yilingRun===b.yilingRun;

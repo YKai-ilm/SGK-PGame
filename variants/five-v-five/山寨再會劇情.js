@@ -4,8 +4,8 @@ window.NanzhongReunion=(()=>{
  const read=()=>JSON.parse(localStorage.getItem(key)||'{}'),city=()=>JSON.parse(localStorage.getItem(cityKey)||'{}');
  const progress=(s=read())=>s.storyEvents?.nanzhongReunion||{};
  function handoff(s=read()){
-  if(window.SWALLOW_CAMPAIGN!==true||s.mode==='battle'||[s.storyFaction,s.faction].some(v=>v&&v!=='蜀')||window.OldPostParoleUI?.completed()!==true)return null;
-  const r=window.OldPostParoleUI.result?.();
+  if(window.SWALLOW_CAMPAIGN!==true||s.mode==='battle'||[s.storyFaction,s.faction].some(v=>v&&v!=='蜀'))return null;
+  const r=window.OldPostParoleUI?.result?.();
   return typeof r?.lushuiRun==='string'&&r.lushuiRun&&r.firstReleased===true&&r.secondReleased===true&&r.mengHuoSurrendered===false?r.lushuiRun:null;
  }
  const eligible=(s=read())=>{const h=handoff(s),p=progress(s);return !!h&&(Object.keys(p).length===0||p.previousLushuiRun===h);};
