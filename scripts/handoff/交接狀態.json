@@ -3,17 +3,17 @@
   "updatedAt": "2026-12-17",
   "timezone": "Asia/Taipei",
   "repository": "https://github.com/YKai-ilm/SGK-PGame",
-  "verifiedRemoteMain": "22c04bc710c879b94d31bb9983bf7fe546a55b95",
+  "verifiedRemoteMain": "e9d14881ea57d707162b799219eaabdb5f83f651",
   "formalPlayableThrough": {
     "defense": "4-2",
-    "swallow": "11-1"
+    "swallow": "11-2"
   },
   "coordination": {
     "activeImplementation": [
       {
         "owner": "阿冬",
-        "scope": "11-2 坡下找車",
-        "status": "專用兩張圖與原生救援流程已接候選，仍須驗臨時編隊及正式手機同步"
+        "scope": "11-3 橋頭點名",
+        "status": "橋頭專圖與舊檔流程已過候選，仍以正式站確認發布"
       }
     ],
     "messageDelivery": "原 Work 收得到阿冬交接；原 Work 發回來源聊天時工具回報 thread not found。此共用表作為不依賴私訊的交接入口。",
@@ -23,9 +23,9 @@
     ],
     "lastCompleted": {
       "owner": "阿冬",
-      "commit": "22c04bc710c879b94d31bb9983bf7fe546a55b95",
-      "scope": "吞食 11-1 樊城改旗：從南道外收隊處自行赴樊城南門，依次問斥候易旗、劉備分冊、軍士缺車。可以原路返回，不進城、不過河、不直接進長坂。",
-      "deployment": "https://12b66916.sgk-pgame.pages.dev",
+      "commit": "e9d14881ea57d707162b799219eaabdb5f83f651",
+      "scope": "吞食 11-2 坡下找車：查斷輪、繞竹籬，一場曹純、張郃戰按原案趙雲出陣，戰後還原編隊。勝後自行把孩子送到坡下後隊完成交接；糜夫人仍待名冊。",
+      "deployment": "https://2fb03d59.sgk-pgame.pages.dev",
       "verifiedLive": true
     },
     "handoffReady": {
@@ -655,6 +655,20 @@
         "只記糜夫人的車輛失聯與坡旗，不寫生死、不調原隊、無新增戰鬥。"
       ],
       "next": "11-2 另行赴坡下，暫時讓趙雲上陣，勝後須實際送孩子到後隊再完成交接。"
+    },
+    {
+      "id": "published-swallow-stage112",
+      "owner": "阿冬",
+      "status": "已發布及驗收",
+      "commit": "e9d14881ea57d707162b799219eaabdb5f83f651",
+      "deployment": "https://2fb03d59.sgk-pgame.pages.dev",
+      "scope": "吞食 11-2 坡下找車：查斷輪、繞竹籬，一場曹純、張郃戰按原案趙雲出陣，戰後還原編隊。勝後自行把孩子送到坡下後隊完成交接；糜夫人仍待名冊。",
+      "verification": [
+        "手機網頁 2d1557dba929；正常曹純張郃原生數值、候補及原在隊趙雲、真退敗與恢復陣位和後勤皆驗。",
+        "已花的 SP 不退款，傷勢不洗，不發永久武將卡；勝利後仍需後隊交接。",
+        "正式站手機大小真入口／手冊試走／斷網兩圖相符；仍未開橋頭。"
+      ],
+      "next": "11-3 交接後再自主赴近岸橋頭，依次軍士、劉備名簿、驛使口信，不過橋或開江夏。"
     }
   ]
 }

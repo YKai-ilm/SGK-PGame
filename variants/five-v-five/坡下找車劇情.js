@@ -65,6 +65,7 @@ window.ChangbanRescueUI=(()=>{
   const p=progress();
   if(name===rear)return {image:'坡下後隊接應處-v1.webp',points:[
    ['回坡下',50,91,()=>api.go(path)],
+   ...[window.ChangbanRollCallUI?.departurePoint()].filter(Boolean),
    ['查看名冊',42,42,()=>say('軍士','這是後隊暫記之冊。人的下落不能憑這一眼定案。')],
    ['趙雲',24,36,()=>say('趙雲',p.childDelivered?'孩子已在後隊。糜夫人的下落仍待名冊。':'接應的人在右側，請將孩子交給他們。')],
    ['交接孩子',76,33,()=>p.childDelivered?say('軍士','孩子已在後隊，不會重複登記。'):talk([

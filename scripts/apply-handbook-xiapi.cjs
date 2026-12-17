@@ -66,6 +66,8 @@ for(const edition of ['defense','swallow']){
  if(edition==='swallow'&&scope.window.GuideChapterRows.some(r=>r[0]==='11-2'&&r[3]==='已實裝'))entries.push(
   {id:'changban-footpath-live',group:'長坂',name:'長坂坡下',image:'shu-scenes/changban-footpath.webp',desc:'先問趙雲、鄉民，查斷輪與竹籬；迎曹純、張郃，勝利後仍要另送孩子。',npc:'趙雲、鄉民',status:'正式場景／11-2',guide:'不是長坂橋；可回樊城。',preview:'副章節劇情.html?id=11-2',previewOnly:false},
   {id:'changban-rearguard-live',group:'長坂',name:'坡下後隊接應處',image:'shu-scenes/changban-rearguard.webp',desc:'勝後自主前往，再確認孩子交接；仍可返回坡下。',npc:'趙雲、接應人員',status:'正式場景／11-2',guide:'糜夫人下落留給後續名冊；不提前開橋頭。',preview:'副章節劇情.html?id=11-2',previewOnly:false});
+ if(edition==='swallow'&&scope.window.GuideChapterRows.some(r=>r[0]==='11-3'&&r[3]==='已實裝'))entries.push(
+  {id:'changban-bridgehead-live',group:'長坂',name:'長坂橋頭',image:'shu-scenes/changban-bridgehead.webp',desc:'橋頭軍士說明鬆木板與先行者，劉備核名簿後，再問驛使江夏口信。',npc:'橋頭軍士、劉備、驛使',status:'正式場景／11-3',guide:'只在近岸活動，可原路回後隊，不過橋、不到江夏。',preview:'副章節劇情.html?id=11-3',previewOnly:false});
  write('劇情場景圖鑑資料.js',read('劇情場景圖鑑資料.js')+'\nStorySceneGuide.places.push(...'+JSON.stringify(entries)+');\n');
  const caption=towerLive?'吞食第 7 章已開放；水門戰與白門樓交接分開。':live?'吞食 7-2 水門與清點後入城已開放；白門樓仍為規劃':'共用場景美術；正式第7章尚未接入';
  const catalog=read('劇情場景圖鑑.js');assert(catalog.includes("captions={"));write('劇情場景圖鑑.js',catalog.replace('captions={',"captions={'下邳':'"+caption+"',"));

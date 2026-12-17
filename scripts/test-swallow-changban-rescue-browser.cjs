@@ -162,11 +162,12 @@ async function run(browser,offline){
  await back(slope);sameArmy(await combat(),before);assert.equal((await progress()).childDelivered,undefined);await no('交接孩子');
  await travel('回樊城南門',gate);await depart();assert.equal(await page.evaluate(()=>ChangbanRescue.won()),true);
  await speak('護送孩子');await pick('稍候再走');await stage(slope);assert.equal((await progress()).reached,undefined);
- await speak('護送孩子');await pick('送孩子到後隊');await stage(rear);await asset('坡下後隊接應處-v1.webp');await shot('坡下後隊接應處-手機驗證.png');
+ await speak('護送孩子');await pick('送孩子到後隊');await stage(rear);await no('赴長坂橋頭');await asset('坡下後隊接應處-v1.webp');await shot('坡下後隊接應處-手機驗證.png');
  await speak('查看名冊');await finish();assert.equal((await progress()).childDelivered,undefined);
  await speak('交接孩子');await page.locator('#nextLine').tap();assert.match(await page.locator('#line').textContent(),/還要等坡下名冊/);await page.reload();await stage(rear);
  assert.equal(await page.evaluate(()=>ChangbanRescueUI.completed()),false);
  await finish();await dismiss();assert.equal(await page.evaluate(()=>ChangbanRescueUI.completed()),true);
+ await speak('赴長坂橋頭');await pick('稍後再去');await stage(rear);assert.equal((await profile()).storyEvents.changbanRollCall,undefined);
  for(const n of ['長坂橋','張飛','江夏','糜夫人','迎敵','上陣'])await no(n);
  await travel('回坡下',slope);await travel('回坡下後隊',rear);await travel('回坡下',slope);await travel('回樊城南門',gate);
  const result=await profile();assert.deepEqual(result.unlocks,beforeProfile.unlocks);assert.deepEqual(result.chests,beforeProfile.chests);assert.deepEqual(result.rewards,{...beforeProfile.rewards,wallet:{...beforeProfile.rewards.wallet,coins:victory.coins}});assert.deepEqual(result.storyEvents.fanchengEvacuation,{phase:'missing'});assert.equal((await combat()).shop.heroes.includes('趙雲'),false);assert.deepEqual(bad,[]);

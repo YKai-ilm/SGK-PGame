@@ -1,0 +1,56 @@
+'use strict';
+window.ChangbanRollCallUI=(()=>{
+ let api;
+ const key='sgk-swallow-interface-preview-v1',rear='坡下後隊',bridge='長坂橋頭',prefix='changban-roll-call:';
+ const phases=['arrived','warned','listed','heard'];
+ const read=()=>JSON.parse(localStorage.getItem(key)||'{}');
+ const phase=(s=read())=>s.storyEvents?.changbanRollCall?.phase;
+ const eligible=()=>window.SWALLOW_CAMPAIGN===true&&window.ChangbanRescueUI?.completed()===true&&window.ChangbanRescue?.progress().reached===true;
+ const ownsScene=name=>name===bridge&&eligible()&&phases.includes(phase());
+ const completed=()=>ownsScene(bridge)&&phase()==='heard';
+ const say=(who,line)=>api.talk([[who,line]]);
+ const talk=(lines,next)=>api.talk(lines,prefix+next);
+ function save(s,next){s.storyEvents.changbanRollCall={...s.storyEvents.changbanRollCall,phase:next};localStorage.setItem(key,JSON.stringify(s));}
+ function departurePoint(){
+  if(!eligible())return null;
+  return ['赴長坂橋頭',60,18,()=>{
+   if(!eligible()||api.state.scene!==rear)return;
+   api.menu('赴長坂橋頭','到橋頭近岸核對未返者；橋上木板鬆動，不可過橋或讓車掉頭。也可暫留後隊。',[
+    ['確認赴長坂橋頭',()=>{if(!eligible()||api.state.scene!==rear)return;const s=read();if(!phases.includes(phase(s)))save(s,'arrived');api.go(bridge);}],
+    ['稍後再去',()=>{}]
+   ]);
+  }];
+ }
+ function scene(name){
+  if(!ownsScene(name))return null;
+  const now=phase(),points=[['回後隊',50,91,()=>api.go(rear)]];
+  if(now==='arrived')points.push(['橋頭軍士',45,35,()=>talk([
+   ['橋頭軍士','留下旗的人不多，但前面的鄉民已出了橋。'],
+   ['橋頭軍士','木板鬆了，不要再讓車掉頭。']
+  ],'warned')]);
+  else{
+   points.push(['看木板',56,32,()=>say('旁白','近岸能見橋板鬆動。這裡只查看，不上橋，不讓車掉頭。')]);
+   points.push(['劉備',37,47,()=>now==='warned'?talk([
+    ['劉備','我們接到的是活口，先把已到的人逐一點過。'],
+    ['劉備','對沒有回來的人，先按失聯記，不能寫成沒救。']
+   ],'listed'):say('劉備','名冊分開記下已到和失聯；失聯的人仍要查明。')]);
+  }
+  if(now==='listed'||now==='heard'){
+   points.push(['看名冊',17,39,()=>say('橋頭軍士','未返者暫列失聯，名冊並未記為死亡或已救回。')]);
+   points.push(['驛使',78,43,()=>now==='listed'?talk([
+    ['驛使','江夏可收容一部分人。'],
+    ['驛使','魯子敬也要過江議事；此後守的不只我們一營。']
+   ],'heard'):say('驛使','江夏與魯子敬的口信已記下，橋頭沒有啟程的路。')]);
+  }
+  return {image:'長坂橋頭-v1.webp',points};
+ }
+ function finish(action){
+  if(!action?.startsWith(prefix))return false;
+  const a=api.state.active,s=read(),next=action.slice(prefix.length),i=phases.indexOf(phase(s));
+  if(!ownsScene(api.state.scene)||a?.action!==action||a.index!==a.lines.length-1||i<0||phases[i+1]!==next)throw Error('請先完成橋頭當前的交代。');
+  save(s,next);api.end();api.render();
+  if(next==='heard')api.notice('橋頭點名完成；失聯名冊和江夏口信已記下。可原路回後隊。');
+  return true;
+ }
+ return {install:c=>api=c,ownsScene,departurePoint,scene,finish,completed};
+})();
