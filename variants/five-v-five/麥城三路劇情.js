@@ -138,7 +138,7 @@ window.MaichengRoutesUI=(()=>{
  }
  function scene(name){
   if(!ownsScene(name))return null;
-  const p=progress(),points=[['回荒渡',50,91,()=>{if(!here(front))return;m.discard();api.go(origin);}]];
+  const p=progress(),points=[['回荒渡',50,91,()=>{if(!here(front))return;m.discard();api.go(origin);}],...[window.ChengduAccessionUI?.departurePoint()].filter(Boolean)];
   if(!p.ferrymanHeard)points.push(['渡夫',22,40,()=>talk([
    ['渡夫','水邊有路，但不夠全隊都過。'],
    ['渡夫','南驛送回兩張關防，一張說有囚車，一張說殘隊走散。']
