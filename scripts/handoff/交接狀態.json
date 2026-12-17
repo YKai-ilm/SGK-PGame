@@ -1,24 +1,19 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-17T13:35:40+08:00",
+  "updatedAt": "2026-12-17T13:41:31+08:00",
   "timezone": "Asia/Taipei",
   "repository": "https://github.com/YKai-ilm/SGK-PGame",
-  "verifiedRemoteMain": "c7ff3e96e01c9d960a4eab6024c073c36b1bda28",
+  "verifiedRemoteMain": "c4184b06f6b991bd163bdd6ca069df79d7fbdd5a",
   "formalPlayableThrough": {
     "defense": "4-2",
-    "swallow": "20-4"
+    "swallow": "20-5"
   },
   "coordination": {
     "activeImplementation": [
       {
         "owner": "阿冬",
-        "scope": "20-5 五丈原燈",
-        "status": "在武都雙冊結案後另行前往；原稿兩個交班結尾、本地原生戰、手機手冊及全斷網已驗，正式待核。"
-      },
-      {
-        "owner": "阿冬",
-        "scope": "第5、7章成就補發入口",
-        "status": "原獎勵相同，真勝及覆命後手領，不再重發；另版候選待驗。"
+        "scope": "北地結援、徐州易主成就補領",
+        "status": "本提交納入變更；手機尺寸、舊檔、防重領、走防隔離及離線升級均預驗通過，發布後再以正式站確認。"
       }
     ],
     "messageDelivery": "原 Work 收得到阿冬交接；原 Work 發回來源聊天時工具回報 thread not found。此共用表作為不依賴私訊的交接入口。",
@@ -28,9 +23,9 @@
     ],
     "lastCompleted": {
       "owner": "阿冬",
-      "commit": "c7ff3e96e01c9d960a4eab6024c073c36b1bda28",
-      "scope": "武都山道真戰後可按任意順序核武都、陰平民冊，兩冊不互代、郡吏末句封存。",
-      "deployment": "https://ee3c854a.sgk-pgame.pages.dev",
+      "commit": "c4184b06f6b991bd163bdd6ca069df79d7fbdd5a",
+      "scope": "吞食蜀線正式到五丈原燈；守住秋營後可選撤線或協守，兩份交班與姜維末句才封存。不另開第21章。",
+      "deployment": "https://dc0eeff4.sgk-pgame.pages.dev",
       "verifiedLive": true
     },
     "handoffReady": {
@@ -968,6 +963,15 @@
         "沒有真正戰鬥、過河或麥城入口，不修改原隊、收藏和人物生死。"
       ],
       "next": "另赴麥城，勝利只開查證，三人須同場有證並聽完軍吏結案。"
+    },
+    {
+      "id": "published-swallow-stage205",
+      "owner": "阿冬",
+      "status": "已發布並正式站驗收",
+      "commit": "c4184b06f6b991bd163bdd6ca069df79d7fbdd5a",
+      "deployment": "https://dc0eeff4.sgk-pgame.pages.dev",
+      "scope": "三哥吞食蜀國主線桃園到五丈原；20-5 正式新場景、秋營實戰與撤線／協守結尾各有流程。攻略模擬不寫正式存檔。",
+      "verification": "兩種正式結尾、同版雜湊、手冊模擬、390×844觸控與新版離線均通過。走防仍至4-2。"
     }
   ]
 }

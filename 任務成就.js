@@ -55,6 +55,21 @@ window.ProgressRewards=(()=>{
    e.xuzhouSeal?.phase==='news';
   return [['6','徐州救難','main',done,'泗水勝後向船家完成末船清點，再回徐州城主府交印並聽完糜竺的小沛來報；只打贏或只交印均不算。']];
  }
+ // First shipped 5-2/7-2 saves already recorded the victory receipt. Older saves
+ // without a faction still qualify via formalSwallowShu, but a wonRun alone is not proof.
+ function chapterVictory(p){
+  return typeof p?.wonRun==='string'&&!!p.wonRun.trim()&&p.last?.runId===p.wonRun&&p.last.outcome==='victory'&&!p.pending;
+ }
+ function swallowNorthernAndXiapiRows(s){
+  if(!formalSwallowShu(s))return [];
+  const e=s.storyEvents||{},north=e.northEscort,water=e.xiapiWatergate;
+  const northDone=e.northLetter?.phase==='routed'&&north?.scouted===true&&north.checked===true&&north.reported===true&&chapterVictory(north)&&e.pingyuanFarewell?.phase==='heard';
+  const xiapiDone=e.xiaopeiStay?.phase==='routed'&&water?.lantern===true&&water.prepared===true&&water.checked===true&&chapterVictory(water)&&e.xiapiHandover?.phase==='closed';
+  return [
+   ['5','北地結援','main',northDone,'白狼坡勝後清點末車、回北平覆命，再於平原驛道聽完徐州口信；不用先離開平原。'],
+   ['7','徐州易主','main',xiapiDone,'小沛整備後在下邳水門勝出並核對民船，再到白門樓聽完議事與徐州交接；只打贏或只聽議事均不算。']
+  ];
+ }
  function chapterRows(s){
   if(!window.PlayerOfficer?.get(s))return [];
   let party=[];try{party=JSON.parse(localStorage.getItem('three-kingdoms-taoyuan-dialogue-v1')||'{}').party||[];}catch{}
@@ -76,7 +91,8 @@ window.ProgressRewards=(()=>{
 ['han-campaign','漢軍會師','sub',!!s.storyEvents?.hanCampaign?.completed,'奉盧植之命前往長社，完成接應與解圍，送別盧植後隨朱儁南下聽取軍情。'],
 ['3-1','初戰黃巾','sub',!!s.storyEvents?.yellowOpening?.completed,'擊退鄧茂、程遠志，向前線軍吏交代，再回徐州向陶謙完成回報。'],
    ...swallowDongRows(s),
-   ...swallowXuzhouReliefRows(s)
+   ...swallowXuzhouReliefRows(s),
+   ...swallowNorthernAndXiapiRows(s)
   ];
   return entries.map(([chapter,name,type,done,desc])=>({id:'chapter-'+chapter,kind:'achievement',name:(type==='main'?'主章節':'副章節')+'・'+name,desc:desc+' 首次獎勵，可補領，原有獎勵不變。',value:+done,goal:1,coins:0,diamonds:0,playerFragments:chapterAmounts[type],chestCount:type==='main'?1:0,chestRewardKey:type==='main'?'chapter:'+chapter+':tier2-chest-v1':null,targetMode:'story',global:true,rewardKey:'chapter:'+chapter+':player-fragments-v1'}));
  }
