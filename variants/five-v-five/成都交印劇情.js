@@ -61,7 +61,7 @@ window.ChengduSealUI=(()=>{
  }
  function scene(name){
   if(!ownsScene(name))return null;
-  const p=progress(),points=[['回軍帳',48,92,()=>api.go(origin)]];
+  const p=progress(),points=[['回軍帳',48,92,()=>api.go(origin)],...[window.YangpingFreightUI?.departurePoint()].filter(Boolean)];
   if(p.heard!==true)points.push(['劉璋',53,58,()=>talk([
    ['劉璋','城裡還有兵，也有老弱。'],
    ['劉璋','我若扛起最後一面旗，第一個挨餓的不是我。']
@@ -103,7 +103,7 @@ window.ChengduSealUI=(()=>{
   const a=api.state.active,flag=action.slice(prefix.length);
   if(a?.action!==action||a.index!==a.lines.length-1||!m.advance(flag))throw Error('請先完成成都城郊當前的公簿交代。');
   api.end();api.render();
-  if(flag==='closed')api.notice('成都交印完成：民市照舊，不加新賦；漢中是後續，未開放出發。');
+  if(flag==='closed')api.notice('成都交印完成：民市照舊，不加新賦；可留在城郊，或另行前往陽平。');
   return true;
  }
  return {install:c=>api=c,ownsScene,departurePoint,scene,finish,completed};

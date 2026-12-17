@@ -94,6 +94,8 @@ for(const edition of ['defense','swallow']){
   {id:'jiameng-north-gate-live',group:'西川',name:'葭萌北口',image:'shu-scenes/jiameng-north-gate.webp',desc:'守卒核來書，馬超親署，軍馬另冊，最後本人答願北守。',npc:'守卒、馬超、使者',status:'正式場景／15-2',guide:'從雒城軍帳可先走北路，回軍帳另覆核北路。',preview:'副章節劇情.html?id=15-2',previewOnly:false});
  if(edition==='swallow'&&scope.window.GuideChapterRows.some(r=>r[0]==='15-3'&&r[3]==='已實裝'))entries.push(
   {id:'chengdu-outskirts-live',group:'西川',name:'成都城郊',image:'shu-scenes/chengdu-outskirts.webp',desc:'城郊官倉與民市各查，勝後公開交印、維持開市。',npc:'劉璋、府吏、劉循、劉備',status:'正式場景／15-3',guide:'兩路回報後才自行赴城郊；不開城內或漢中。',preview:'副章節劇情.html?id=15-3',previewOnly:false});
+ if(edition==='swallow'&&scope.window.GuideChapterRows.some(r=>r[0]==='16-1'&&r[3]==='已實裝'))entries.push(
+  {id:'yangping-valley-live',group:'漢中',name:'漢中陽平谷口',image:'shu-scenes/yangping-valley.webp',desc:'先問糧路並選岩地守糧，勝後核末車、梁燈及參軍正式放行。',npc:'軍糧官、斥候、押車人、守燈卒、參軍',status:'正式場景／16-1',guide:'可從成都城郊往返；定軍山尚為下節消息。',preview:'副章節劇情.html?id=16-1',previewOnly:false});
  if(edition==='swallow'&&scope.window.GuideChapterRows.some(r=>r[0]==='15-1'&&r[3]==='已實裝'))entries.push(
   {id:'bajun-river-camp-live',group:'西川',name:'巴郡江營',image:'shu-scenes/bajun-river-camp.webp',desc:'東路接引與退敗整備處，打勝後另回營記錄。',npc:'軍吏',status:'正式場景／15-1',guide:'可回雒城軍帳，也可步行至江岸。',preview:'副章節劇情.html?id=15-1',previewOnly:false},
   {id:'bajun-riverbank-live',group:'西川',name:'巴郡江岸',image:'shu-scenes/bajun-riverbank.webp',desc:'問守情後迎戰；勝後解繩、安置原守軍、由嚴顏親自答允。',npc:'蜀軍前鋒、嚴顏、軍吏',status:'正式場景／15-1',guide:'北岸渡口是線索，不開乘舟或巴郡城。',preview:'副章節劇情.html?id=15-1',previewOnly:false});

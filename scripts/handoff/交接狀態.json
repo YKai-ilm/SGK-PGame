@@ -1,24 +1,24 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-17T11:51:16+08:00",
+  "updatedAt": "2026-12-17T11:56:11+08:00",
   "timezone": "Asia/Taipei",
   "repository": "https://github.com/YKai-ilm/SGK-PGame",
-  "verifiedRemoteMain": "d686c301bf27d99d4f4be1620cab2f5ae9a0b3ef",
+  "verifiedRemoteMain": "911f2f1df1b6d23b08d62331fb91fe99b5d05e5e",
   "formalPlayableThrough": {
     "defense": "4-2",
-    "swallow": "15-2"
+    "swallow": "15-3"
   },
   "coordination": {
     "activeImplementation": [
       {
         "owner": "阿冬",
-        "scope": "15-3 成都交印",
-        "status": "兩路先後、原生平地戰與公開交印已完成候選試驗；驗收現行手冊與手機快取中。"
+        "scope": "16-1 陽平守糧",
+        "status": "舊檔真戰、末車與梁燈已驗；正在核手冊／手機候選。"
       },
       {
         "owner": "阿冬",
-        "scope": "16-1 陽平守糧",
-        "status": "已畫漢中各獨立場景及比對原案；陽平真戰與末車覆命來源候選已備。"
+        "scope": "16-2 定軍山令與 16-3 漢水迴營",
+        "status": "原案已對照，三張場景各自畫好，後兩段尚未接正式。"
       }
     ],
     "messageDelivery": "原 Work 收得到阿冬交接；原 Work 發回來源聊天時工具回報 thread not found。此共用表作為不依賴私訊的交接入口。",
@@ -28,9 +28,9 @@
     ],
     "lastCompleted": {
       "owner": "阿冬",
-      "commit": "d686c301bf27d99d4f4be1620cab2f5ae9a0b3ef",
-      "scope": "吞食 15-2 馬超來書：軍帳獨立北路赴葭萌北口，馬超親署、軍馬另冊、本人願北守，實返軍帳核北冊末句。",
-      "deployment": "https://e55289d4.sgk-pgame.pages.dev",
+      "commit": "911f2f1df1b6d23b08d62331fb91fe99b5d05e5e",
+      "scope": "吞食第15章已完成至成都交印：兩路實際回報後赴城郊，民市與官倉分開，勝後庫簿與城民見證，劉璋置印、劉備末句成章。",
+      "deployment": "https://a0b78371.sgk-pgame.pages.dev",
       "verifiedLive": true
     },
     "handoffReady": {
@@ -890,6 +890,19 @@
         "不改舊馬超裝/編隊；人馬分冊不給物，不戰，不開成都；走防與封存不改。"
       ],
       "next": "成都城郊需兩路真回報，非已送信。民市官倉分列，勝後另交印及公開末句。"
+    },
+    {
+      "id": "published-swallow-stage153",
+      "owner": "阿冬",
+      "status": "已發布及驗收",
+      "commit": "911f2f1df1b6d23b08d62331fb91fe99b5d05e5e",
+      "deployment": "https://a0b78371.sgk-pgame.pages.dev",
+      "scope": "吞食第15章已完成至成都交印：兩路實際回報後赴城郊，民市與官倉分開，勝後庫簿與城民見證，劉璋置印、劉備末句成章。",
+      "verification": [
+        "真兩路先後皆可完成，退敗回軍帳，平地戰普通167金735XP；正式手冊與全斷網通過，PWA f758fa90cea2。",
+        "交印不發印物、不判劉璋死、不開成都城內或漢中。留走防、大地圖與封存。"
+      ],
+      "next": "劉備末句結章後，另自選沿路赴陽平谷口，守糧勝利、末車、梁燈及參軍末句分開。"
     }
   ]
 }
