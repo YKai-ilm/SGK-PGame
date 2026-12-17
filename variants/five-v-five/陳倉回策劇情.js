@@ -35,7 +35,7 @@
   result:p=>({jietingRun:p.prior.runId,runId:p.wonRun,field:'withdrawn-no-seal',supplyRecord:p.supply}),
   points(phase,_p,{talk,choice,battle,note}){
    const gate=['看城門',52,26,()=>note('旁白','遠處城門仍閉；此處只走城外。')];
-   return [gate,...({
+   return [gate,...(phase==='closed'?[...[window.WuduRegistersUI?.departurePoint()].filter(Boolean)]:[]),...({
     messenger:[['守門信使',20,48,()=>talk('messenger')]],
     jiang:[['姜維（軍務）',77,49,()=>talk('jiang')]],
     supply:[['核後勤簿',54,57,()=>talk('supply')]],
