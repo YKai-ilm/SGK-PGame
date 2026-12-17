@@ -37,10 +37,11 @@ window.XuduPassageUI=(()=>{
   ]};
   if(name===road)return {image:'平原驛道-v1.webp',points:[
    ['回許都',50,90,move(post)],
+   ...(window.XuzhouSplitUI?.roadPoints()||[]),
    ['問驛卒',69,45,()=>index()===3?talk([
     ['驛卒','車冑已封徐州城門。去城下只為引出受困的同伴，不必滯留。'],
     ['劉備','先記下消息。這文書只許過驛，不能憑它帶兵入城。']
-   ],'warned'):say('驛卒','先前已說明：徐州城門仍封著。這段只到驛道口信，請由原路返回。')]
+   ],'warned'):say('驛卒','先前已說明：徐州城門仍封著。可自己赴外驛查看，也可從原路回許都。')]
   ]};
   const p=index(),points=[
    ['回庭院',49,91,move(court)],
@@ -66,7 +67,7 @@ window.XuduPassageUI=(()=>{
   if(!route||!ownsScene(route[0])||api.state.scene!==route[0]||phase(s)!==route[1]||active?.action!==action||active.index!==active.lines.length-1)
    throw Error('請先完成當前外驛交代。');
   save(s,next);api.end();api.render();
-  if(next==='warned')api.notice('已記下徐州封門消息，衣帶出關完成。徐州外驛尚未開放，可循原路回許都。');
+  if(next==='warned')api.notice('已記下徐州封門消息，衣帶出關完成。可自行赴徐州外驛，也可循原路回許都。');
   return true;
  }
  return {install:c=>api=c,ownsScene,courtPoint,scene,finish,completed};

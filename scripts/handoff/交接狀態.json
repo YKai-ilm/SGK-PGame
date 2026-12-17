@@ -3,17 +3,17 @@
   "updatedAt": "2026-12-17",
   "timezone": "Asia/Taipei",
   "repository": "https://github.com/YKai-ilm/SGK-PGame",
-  "verifiedRemoteMain": "7fb81cc521a4fdf2a6e12435b3b83013c489bd02",
+  "verifiedRemoteMain": "f27cc3ee2a502cf49d5c76fab583a6bf48960b4e",
   "formalPlayableThrough": {
     "defense": "4-2",
-    "swallow": "8-1"
+    "swallow": "8-2"
   },
   "coordination": {
     "activeImplementation": [
       {
         "owner": "阿冬",
-        "scope": "8-2 衣帶出關",
-        "status": "獨立候選驗收；以正式站結果為準"
+        "scope": "8-3 徐州分道",
+        "status": "候選已測，是否正式開放以正式站驗收為準"
       }
     ],
     "messageDelivery": "原 Work 收得到阿冬交接；原 Work 發回來源聊天時工具回報 thread not found。此共用表作為不依賴私訊的交接入口。",
@@ -23,9 +23,9 @@
     ],
     "lastCompleted": {
       "owner": "阿冬",
-      "commit": "7fb81cc521a4fdf2a6e12435b3b83013c489bd02",
-      "scope": "吞食 8-1 青梅聞雷：白門樓交接後自行赴許都，經驛路、許昌城內、官署門前、專圖青梅庭；先聽曹操與劉備，再問內侍東廊方向。每一處可原路返；不開外驛、無戰、無物品或固定獎。",
-      "deployment": "https://08801404.sgk-pgame.pages.dev",
+      "commit": "f27cc3ee2a502cf49d5c76fab583a6bf48960b4e",
+      "scope": "吞食 8-2 衣帶出關：由青梅庭東廊到許都外驛，驛舍私下聽密信、外院另驗原赴徐州文書；驗後自主出關，需另聽驛卒報徐州封城才完成。可原路返回；不開徐州外驛、無戰、沒有固定章獎或武將入隊。",
+      "deployment": "https://d44bb4a9.sgk-pgame.pages.dev",
       "verifiedLive": true
     },
     "handoffReady": {
@@ -521,6 +521,22 @@
       ],
       "missing": [],
       "next": "8-2 自選東廊赴新許都外驛，驛舍聽信與外院驗文分開。出關後先問徐州封城，徐州外驛留 8-3。"
+    },
+    {
+      "id": "adong-20261217-swallow-xudu-passage",
+      "owner": "阿冬",
+      "status": "已發布並正式站驗收",
+      "commit": "f27cc3ee2a502cf49d5c76fab583a6bf48960b4e",
+      "scope": "吞食 8-2 衣帶出關：由青梅庭東廊到許都外驛，驛舍私下聽密信、外院另驗原赴徐州文書；驗後自主出關，需另聽驛卒報徐州封城才完成。可原路返回；不開徐州外驛、無戰、沒有固定章獎或武將入隊。",
+      "deployment": "https://d44bb4a9.sgk-pgame.pages.dev",
+      "mobileVersion": "9335b596a60d",
+      "verification": [
+        "正式站資產與手冊逐位一致；390×844 觸控舊存檔，兩段對話中斷、重載、獨立驗文及回程通過。",
+        "正式站新裝、許都外驛場景離線及同源從 8-1 更新留檔。未用實體 iPhone。",
+        "圖鑑和章節詳解可點；手冊不讀寫正式存檔，兩款大地圖與分版前封存不變。"
+      ],
+      "missing": [],
+      "next": "8-3 自選赴徐州外驛，與車冑交涉、守軍撤退後，須從集結岔路正式撤離才算分道。"
     }
   ]
 }

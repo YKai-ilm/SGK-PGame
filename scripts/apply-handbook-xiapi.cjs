@@ -43,6 +43,8 @@ for(const edition of ['defense','swallow']){
   const out=scope.window.GuideChapterRows.some(r=>r[0]==='8-2'&&r[3]==='已實裝');
   if(out)eight.push({id:'xudu-outer-post-live',name:'許都外驛',image:'shu-scenes/xudu-outer-post.webp',desc:'8-2 正式場景；驛舍私下聽密信，外院另外驗原有赴徐州文書。驗文與玩家自行出關分開。',npc:'內侍、驛卒',stage:'8-2'});
   entries.push(...eight.map(c=>({...c,group:'許都',status:'正式場景／'+(c.stage||'8-1'),guide:'本節無戰鬥、新固定獎或武將入隊。',preview:'副章節劇情.html?id='+(c.stage||'8-1'),previewOnly:false})));
+  if(scope.window.GuideChapterRows.some(r=>r[0]==='8-3'&&r[3]==='已實裝'))entries.push({id:'xuzhou-outer-post-live',group:'徐州',name:'徐州外驛（封城）',image:'shu-scenes/xuzhou-outer-post.webp',desc:'車冑封城後的外驛；驛棚、原路與部隊撤離的集結岔路分開。無入城口，勝後要走集結岔路才記分道。',npc:'車冑、外驛守軍',status:'正式場景／8-3',guide:'可回徐州方向驛道；古城會合屬第9章。',preview:'副章節劇情.html?id=8-3',previewOnly:false});
+
  }
  write('劇情場景圖鑑資料.js',read('劇情場景圖鑑資料.js')+'\nStorySceneGuide.places.push(...'+JSON.stringify(entries)+');\n');
  const caption=towerLive?'吞食第 7 章已開放；水門戰與白門樓交接分開。':live?'吞食 7-2 水門與清點後入城已開放；白門樓仍為規劃':'共用場景美術；正式第7章尚未接入';

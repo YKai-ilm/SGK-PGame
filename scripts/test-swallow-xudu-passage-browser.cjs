@@ -15,7 +15,7 @@ function verifyPack(){
   const data=fs.readFileSync(path.join(game,name)),entry=assets.find(a=>a.file===name);
   assert.equal(entry.bytes,data.length);assert.equal(entry.hash,hash(data));if(expected)assert.equal(entry.hash,expected);
  }
- assert(assets.every(a=>!/^(許都外驛.*\.png|徐州外驛-v1\.)/.test(a.file)));
+ assert(assets.every(a=>!/^許都外驛.*\.png/.test(a.file)));
  const defense=JSON.parse(fs.readFileSync(path.join(dist,'offline-manifest.json'))).assets;
  assert(defense.every(a=>!['許都外驛-v1.webp','衣帶出關劇情.js'].includes(a.file)));
 }
@@ -98,7 +98,7 @@ async function run(browser,offline){
  await travel('往東廊',post);await no('走驛道');await speak('驗文書');await finish();await phase('checked');
  await stage(post);await assertNoNewBattle();await shot('外驛驗文後-手機驗證.png');
  await travel('回庭院',court);await travel('往東廊',post);await phase('checked');await travel('走驛道',road);await phase('passed');
- await asset('平原驛道-v1.webp');await shot('徐州方向驛道-手機驗證.png');await no('徐州外驛');
+ await asset('平原驛道-v1.webp');await shot('徐州方向驛道-手機驗證.png');await no('往外驛');
  await travel('回許都',post);await travel('走驛道',road);await speak('問驛卒');assert.match(await page.locator('#line').textContent(),/車冑.*封徐州城門/);
  await page.locator('#nextLine').tap();await page.reload();await stage(road);await phase('passed');await finish();await dismiss();
  await phase('warned');await speak('問驛卒');assert.match(await page.locator('#line').textContent(),/先前已說明/);await finish();
