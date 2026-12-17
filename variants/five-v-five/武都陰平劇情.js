@@ -45,7 +45,7 @@
     return points;
    }
    if(phase==='report')return [['郡吏覆報',51,55,()=>talk('report')]];
-   return [['重讀兩地冊',51,55,()=>note('郡吏','兩冊各自保留。山口夜燈不等於同一郡署。')]];
+   return [...[window.WuzhangHandoverUI?.departurePoint()].filter(Boolean),['重讀兩地冊',51,55,()=>note('郡吏','兩冊各自保留。山口夜燈不等於同一郡署。')]];
   }
  });
 }
