@@ -137,12 +137,12 @@ async function run(browser,offline){
  if(!offline){assert.equal((await status()).黃忠.available,false);assert.equal((await status()).魏延.available,false);}
  const first=offline?'魏延':'黃忠',second=offline?'黃忠':'魏延',firstFlag=offline?'weiAgreed':'huangAgreed',secondFlag=offline?'huangAgreed':'weiAgreed';
  await speak(first);assert.match(await page.locator('#line').textContent(),offline?/倉匙/:/三日一清點/);await page.locator('#nextLine').tap();await page.reload();await stage(front);
- assert.equal((await progress())[firstFlag],undefined);await finish();await dismiss();assert.equal((await progress())[firstFlag],true);assert.equal((await progress())[secondFlag],undefined);assert.equal(await page.evaluate(()=>ChangshaNegotiationUI.completed()),false);
+ assert.equal((await progress())[firstFlag],undefined);await finish();await dismiss();assert.equal((await progress())[firstFlag],true);assert.equal((await progress())[secondFlag],undefined);assert.equal(await page.evaluate(()=>ChangshaNegotiationUI.completed()),false);await no('赴桂陽');
  if(!offline){const v=await status();assert.deepEqual(v.黃忠,{available:true,story:true});assert.deepEqual(v.魏延,{available:false,story:false});}
  await travel('回河谷',valley);await depart();assert.equal((await progress())[firstFlag],true);
- await speak(second);await finish();await dismiss();assert.equal(await page.evaluate(()=>ChangshaNegotiationUI.completed()),true);await shot('長沙城外-兩將同意手機驗證.png');
+ await speak(second);await finish();await dismiss();assert.equal(await page.evaluate(()=>ChangshaNegotiationUI.completed()),true);await speak('赴桂陽');await pick('稍後再去');await stage(front);assert.equal((await profile()).storyEvents.guiyangSettlement,undefined);await shot('長沙城外-兩將同意手機驗證.png');
  const v=await status();assert.deepEqual(v.黃忠,{available:true,story:!offline});assert.deepEqual(v.魏延,{available:true,story:!offline});assert.deepEqual(v.趙雲,{available:true,story:true});
- for(const n of ['迎敵','入城','桂陽郡署','赴桂陽','領倉匙','處決','領獎'])await no(n);
+ for(const n of ['迎敵','入城','桂陽郡署','領倉匙','處決','領獎'])await no(n);
  await speak(first);await finish();
  const afterTalk=await roster();
  for(const k of ['party','support','formation','order','slots','battle','items','shop','world','equipment'])assert.deepEqual(afterTalk[k],afterBattle[k],k);

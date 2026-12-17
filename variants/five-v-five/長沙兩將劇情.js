@@ -68,7 +68,8 @@ window.ChangshaNegotiationUI=(()=>{
   if(!ownsScene(name))return null;
   const p=progress(),points=[
    ['回河谷',50,91,()=>api.go(valley)],
-   ['看閉門',29,26,()=>say('旁白','城門仍閉。這是城外，沒有入城通路。')]
+   ['看閉門',29,26,()=>say('旁白','城門仍閉。這是城外，沒有入城通路。')],
+   ...[window.GuiyangSettlementUI?.departurePoint()].filter(Boolean)
   ];
   if(!p.briefed)points.push(['黃忠',30,35,()=>talk([
    ['黃忠','老夫守城，是受百姓所託。'],

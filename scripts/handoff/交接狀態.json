@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-17T10:56:37+08:00",
+  "updatedAt": "2026-12-17T11:03:59+08:00",
   "timezone": "Asia/Taipei",
   "repository": "https://github.com/YKai-ilm/SGK-PGame",
-  "verifiedRemoteMain": "354d612e3c1b2a856bbe9910077b135b33f6761f",
+  "verifiedRemoteMain": "bc62d5d342aabb893c96384060445589a541ac54",
   "formalPlayableThrough": {
     "defense": "4-2",
     "swallow": "13-3"
@@ -12,8 +12,8 @@
     "activeImplementation": [
       {
         "owner": "阿冬",
-        "scope": "續作既有章節的三項補強",
-        "status": "許昌三店與柴桑一次醫糧、第六章手領主章成就的定向手機測試已過，等待完整預檢、正式站核對；13-4 不併此批"
+        "scope": "13-4 桂陽安民",
+        "status": "郡署專圖、可返回與交印流程、正式手冊已完成候選整合驗收，等待上線同步；13-5 另段"
       }
     ],
     "messageDelivery": "原 Work 收得到阿冬交接；原 Work 發回來源聊天時工具回報 thread not found。此共用表作為不依賴私訊的交接入口。",
@@ -23,9 +23,9 @@
     ],
     "lastCompleted": {
       "owner": "阿冬",
-      "commit": "354d612e3c1b2a856bbe9910077b135b33f6761f",
-      "scope": "吞食 13-3 長沙兩將：原生一場黃忠比兵，勝後黃忠與魏延各自答允才開劇情候補，不強配、不重發卡。",
-      "deployment": "https://829de9bd.sgk-pgame.pages.dev",
+      "commit": "bc62d5d342aabb893c96384060445589a541ac54",
+      "scope": "吞食既有章節補強：許昌三店共用買賣、柴桑軍需一次醫糧、徐州救難正式主章手領；不另外開關。",
+      "deployment": "https://18efd1aa.sgk-pgame.pages.dev",
       "verifiedLive": true
     },
     "handoffReady": {
@@ -766,6 +766,20 @@
         "共用地圖與分版前封存保留，走防仍到4-2。"
       ],
       "next": "獨立補強許昌三店、柴桑一次醫糧、徐州救難主章成就；桂陽在另候選。"
+    },
+    {
+      "id": "published-swallow-polish-133",
+      "owner": "阿冬",
+      "status": "已發布及驗收",
+      "commit": "bc62d5d342aabb893c96384060445589a541ac54",
+      "deployment": "https://18efd1aa.sgk-pgame.pages.dev",
+      "scope": "吞食既有章節補強：許昌三店共用買賣、柴桑軍需一次醫糧、徐州救難正式主章手領；不另外開關。",
+      "verification": [
+        "正式手機網頁 427fbd1c06d1，三項真入口觸控，舊合格存檔可用，未成就不可領、舊獎勵保留、重讀/離線不重領。",
+        "許昌只變市集服務、不變野外掉落，軍需滿值不耗次數、上限25% HP/20% SP且不復活；第六章20片和1個二級寶箱。",
+        "攻略/手機離線同步；走防程式共用檔中的吞食條件不改走防行為，地圖及分版前封存不動。"
+      ],
+      "next": "13-4 桂陽郡署交印獨立於使船和婚盟；13-5 後續。"
     }
   ]
 }
