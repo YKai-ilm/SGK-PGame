@@ -97,17 +97,17 @@ async function run(browser,offline){
  await travel('去官署',office);await asset('許都官署門前-v1.webp');await shot('許都官署-手機驗證.png');
  await travel('回城內',town);await travel('去官署',office);
  await travel('入青梅庭',court);await asset('許都青梅庭-v1.webp');await shot('許都青梅庭-手機驗證.png');
- assert.equal(await point('內侍').count(),0);assert.equal(await point('看東廊').count(),0);
+ assert.equal(await point('內侍').count(),0);assert.equal(await point('往東廊').count(),0);
  await speak('點名廊');await finish();assert.deepEqual(await progress(),{phase:'departed'});
  await speak('曹操');await page.locator('#nextLine').tap();await page.reload();await stage(court);
  assert.deepEqual(await progress(),{phase:'departed'});await finish();assert.deepEqual(await progress(),{phase:'heard'});
  await travel('回官署',office);await travel('入青梅庭',court);
- assert.equal(await point('看東廊').count(),0);await shot('青梅庭內侍-手機驗證.png');
+ assert.equal(await point('往東廊').count(),0);await shot('青梅庭內侍-手機驗證.png');
  await speak('內侍');await page.locator('#nextLine').tap();await page.reload();await stage(court);
  assert.deepEqual(await progress(),{phase:'heard'});await finish();await dismiss();
  assert.deepEqual(await progress(),{phase:'routed'});assert.equal(await page.evaluate(()=>XuduPlumUI.completed()),true);
  assert.equal(await point('內侍').count(),0);await shot('東廊-手機驗證.png');
- await speak('看東廊');assert.match(await page.locator('#line').textContent(),/尚未開放/);await finish();await stage(court);
+ assert.equal(await point('往東廊').count(),1);await stage(court);
  await speak('曹操');assert.match(await page.locator('#line').textContent(),/不再重問/);await finish();
  await travel('回官署',office);await travel('回城內',town);await travel('回驛路',road);await travel('回下邳',outer);
  await speak('赴許都');await pick('確認赴許都');await stage(road);assert.deepEqual(await progress(),{phase:'routed'});
@@ -118,6 +118,6 @@ async function run(browser,offline){
  assert.equal(await page.evaluate(k=>localStorage.getItem(k),defense),'{"sentinel":"other edition"}');
  assert.equal(await page.evaluate(()=>FiveVFiveGame.worldCurrent()),'徐州');assert.equal(await page.evaluate(()=>FiveVFiveGame.read().battle),null);
  assert.equal(await page.evaluate(()=>WorldTravel.unlocked('許昌')),false);assert.deepEqual(bad,[]);
- await context.close();console.log('PASS '+(offline?'完全斷網':'真首頁 390×844 觸控 舊7-3存檔、暫緩／未交接或直接落點皆拒絕')+' 下邳城外→驛路→許昌城內→官署→青梅庭兩段→可查看東廊／返原路；無衣帶信、商店、戰、獎或共享直連');
+ await context.close();console.log('PASS '+(offline?'完全斷網':'真首頁 390×844 觸控 舊7-3存檔、暫緩／未交接或直接落點皆拒絕')+' 下邳城外→驛路→許昌城內→官署→青梅庭兩段→可自行走東廊／返原路；無衣帶信、商店、戰、獎或共享直連');
 }
 (async()=>{let b;try{verifyPack();b=await playwright.chromium.launch(bin?{executablePath:bin,args:['--no-sandbox']}:{channel:'msedge'});await run(b,false);await run(b,true);}finally{await b?.close();server.close();}})().catch(e=>{console.error(e);process.exitCode=1;});

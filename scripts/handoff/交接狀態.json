@@ -3,17 +3,17 @@
   "updatedAt": "2026-12-17",
   "timezone": "Asia/Taipei",
   "repository": "https://github.com/YKai-ilm/SGK-PGame",
-  "verifiedRemoteMain": "f12acbbc400e753e6d89e19e006505008314efd1",
+  "verifiedRemoteMain": "7fb81cc521a4fdf2a6e12435b3b83013c489bd02",
   "formalPlayableThrough": {
     "defense": "4-2",
-    "swallow": "7-3"
+    "swallow": "8-1"
   },
   "coordination": {
     "activeImplementation": [
       {
         "owner": "阿冬",
-        "scope": "8-1 青梅聞雷",
-        "status": "正式候選驗收中；以正式站通過後狀態為準"
+        "scope": "8-2 衣帶出關",
+        "status": "獨立候選驗收；以正式站結果為準"
       }
     ],
     "messageDelivery": "原 Work 收得到阿冬交接；原 Work 發回來源聊天時工具回報 thread not found。此共用表作為不依賴私訊的交接入口。",
@@ -23,9 +23,9 @@
     ],
     "lastCompleted": {
       "owner": "阿冬",
-      "commit": "f12acbbc400e753e6d89e19e006505008314efd1",
-      "scope": "吞食 7-3 白門樓議後：水門清點後從下邳城內走側路赴白門樓，先聽曹操、劉備，再向糜竺一次性交接。可原路回城，不自動去許都、不演新戰、不新增固定獎。",
-      "deployment": "https://d57e1412.sgk-pgame.pages.dev",
+      "commit": "7fb81cc521a4fdf2a6e12435b3b83013c489bd02",
+      "scope": "吞食 8-1 青梅聞雷：白門樓交接後自行赴許都，經驛路、許昌城內、官署門前、專圖青梅庭；先聽曹操與劉備，再問內侍東廊方向。每一處可原路返；不開外驛、無戰、無物品或固定獎。",
+      "deployment": "https://08801404.sgk-pgame.pages.dev",
       "verifiedLive": true
     },
     "handoffReady": {
@@ -505,6 +505,22 @@
       ],
       "missing": [],
       "next": "8-1 主動從下邳城外走驛路赴許昌（許都）；城鎮、官署與青梅庭分開，僅開東廊線索。"
+    },
+    {
+      "id": "adong-20261217-swallow-xudu-plum",
+      "owner": "阿冬",
+      "status": "已發布並正式站驗收",
+      "commit": "7fb81cc521a4fdf2a6e12435b3b83013c489bd02",
+      "scope": "吞食 8-1 青梅聞雷：白門樓交接後自行赴許都，經驛路、許昌城內、官署門前、專圖青梅庭；先聽曹操與劉備，再問內侍東廊方向。每一處可原路返；不開外驛、無戰、無物品或固定獎。",
+      "deployment": "https://08801404.sgk-pgame.pages.dev",
+      "mobileVersion": "132a66a748e4",
+      "verification": [
+        "正式站遊戲、兩張獨立場景與手冊產物核對逐位一致；真入口 390×844 舊檔拒絕未交接，保留暫緩、重載、兩段對話與原路返回。",
+        "新裝正式站、青梅庭圖離線及安裝升級留檔通過；未實體操作 iPhone。",
+        "主線、圖鑑、試走可點且不讀寫正式存檔，8-2/8-3 未開；兩款大地圖及分版前封存內容不變。"
+      ],
+      "missing": [],
+      "next": "8-2 自選東廊赴新許都外驛，驛舍聽信與外院驗文分開。出關後先問徐州封城，徐州外驛留 8-3。"
     }
   ]
 }

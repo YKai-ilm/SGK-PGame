@@ -38,9 +38,11 @@ for(const edition of ['defense','swallow']){
   const eight=[
    {id:'xuchang-town-live',name:'許昌城內（許都）',image:'shu-scenes/xuchang-town.webp',desc:'青梅聞雷正式城鎮場景。可往官署門前，或原路回赴許都驛路；街巷不代表店家已開。',npc:'市井居民'},
    {id:'xudu-office-live',name:'許都官署門前',image:'shu-scenes/xudu.webp',desc:'沿用原官署前庭圖作轉點；城內和青梅庭各有底圖。',npc:'官署'},
-   {id:'xudu-plum-live',name:'許都青梅庭',image:'shu-scenes/xudu-plum-court.webp',desc:'先聽青梅問答，雷起收杯後再向內侍問東廊；東廊只提示，不開外驛。',npc:'曹操、劉備、內侍'}
+   {id:'xudu-plum-live',name:'許都青梅庭',image:'shu-scenes/xudu-plum-court.webp',desc:'先聽青梅問答，雷起收杯後再向內侍問東廊；東廊只提示，聽完後再由玩家從東廊前往外驛。',npc:'曹操、劉備、內侍'}
   ];
-  entries.push(...eight.map(c=>({...c,group:'許都',status:'正式場景／8-1',guide:'本節無戰鬥、新固定獎或武將入隊。',preview:'副章節劇情.html?id=8-1',previewOnly:false})));
+  const out=scope.window.GuideChapterRows.some(r=>r[0]==='8-2'&&r[3]==='已實裝');
+  if(out)eight.push({id:'xudu-outer-post-live',name:'許都外驛',image:'shu-scenes/xudu-outer-post.webp',desc:'8-2 正式場景；驛舍私下聽密信，外院另外驗原有赴徐州文書。驗文與玩家自行出關分開。',npc:'內侍、驛卒',stage:'8-2'});
+  entries.push(...eight.map(c=>({...c,group:'許都',status:'正式場景／'+(c.stage||'8-1'),guide:'本節無戰鬥、新固定獎或武將入隊。',preview:'副章節劇情.html?id='+(c.stage||'8-1'),previewOnly:false})));
  }
  write('劇情場景圖鑑資料.js',read('劇情場景圖鑑資料.js')+'\nStorySceneGuide.places.push(...'+JSON.stringify(entries)+');\n');
  const caption=towerLive?'吞食第 7 章已開放；水門戰與白門樓交接分開。':live?'吞食 7-2 水門與清點後入城已開放；白門樓仍為規劃':'共用場景美術；正式第7章尚未接入';

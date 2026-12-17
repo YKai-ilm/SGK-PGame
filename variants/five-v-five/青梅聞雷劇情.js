@@ -46,7 +46,7 @@ window.XuduPlumUI=(()=>{
    ['內侍','出庭往東，別走近侍點名的廊道。有人有話，要在驛舍當面說。'],
    ['劉備','東廊的方向記下了。我們先在庭外等候，不擾了通報。']
   ],'routed')]);
-  if(now==='routed')points.push(['看東廊',89,49,()=>say('旁白','辨出往東的廊道。通往外驛的後續尚未開放，請由原路離庭。')]);
+  if(now==='routed')points.push(window.XuduPassageUI?.courtPoint()||['看東廊',89,49,()=>say('旁白','已辨出往東的廊道。')]);
   return {image:'許都青梅庭-v1.webp',points};
  }
  function finish(action){
@@ -56,7 +56,7 @@ window.XuduPlumUI=(()=>{
   if(!ownsScene(court)||api.state.scene!==court||!before||phase(s)!==before||active?.action!==action||active.index!==active.lines.length-1)
    throw Error('請先完成青梅庭當前的交代。');
   s.storyEvents.xuduPlum={phase:next};localStorage.setItem(key,JSON.stringify(s));api.end();api.render();
-  if(next==='routed')api.notice('已辨明東廊方向，青梅聞雷完成。外驛後續尚未開放。');
+  if(next==='routed')api.notice('已辨明東廊方向，青梅聞雷完成。可自行從東廊去許都外驛，也可由原路離庭。');
   return true;
  }
  return {install:c=>api=c,ownsScene,departurePoint,scene,finish,completed};
