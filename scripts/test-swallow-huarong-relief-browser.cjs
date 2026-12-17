@@ -98,8 +98,8 @@ async function run(browser,offline){
  assert.deepEqual(await progress(),{phase:'cleared'});
  await speak('確認留路');await pick('稍後確認');await stage(road);assert.equal(await page.evaluate(()=>HuarongReliefUI.completed()),false);
  await speak('確認留路');await pick('確認留路');await page.locator('#nextLine').tap();assert.match(await page.locator('#line').textContent(),/不由先前戰鬥/);await page.reload();await stage(road);
- assert.equal(await page.evaluate(()=>HuarongReliefUI.completed()),false);
- await finish();await dismiss();assert.equal(await page.evaluate(()=>HuarongReliefUI.completed()),true);await shot('華容道-完成手機驗證.png');
+ await no('赴南渡');assert.equal(await page.evaluate(()=>HuarongReliefUI.completed()),false);
+ await finish();await dismiss();assert.equal(await page.evaluate(()=>HuarongReliefUI.completed()),true);await speak('赴南渡');await pick('稍後再去');await stage(road);assert.equal((await profile()).storyEvents.jianglingCouncil,undefined);await shot('華容道-完成手機驗證.png');
  for(const n of ['迎敵','截車','追曹操','釋放曹操','俘虜','關羽','赴江陵','江陵南渡','領獎'])await no(n);
  await speak('看退路');await finish();await stage(road);
  await travel('回水寨',front);await depart();await speak('看退路');await finish();assert.deepEqual(await progress(),{phase:'closed'});

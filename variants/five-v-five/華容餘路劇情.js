@@ -35,7 +35,7 @@ window.HuarongReliefUI=(()=>{
  }
  function scene(name){
   if(!ownsScene(name))return null;
-  const now=phase(),points=[['回水寨',50,91,()=>api.go(camp)]];
+  const now=phase(),points=[['回水寨',50,91,()=>api.go(camp)],...[window.JianglingCouncilUI?.departurePoint()].filter(Boolean)];
   switch(now){
    case 'arrived':points.push(['前哨',20,34,()=>talk([
     ['前哨','淤路上遺了軍盔，前行難辨身分。'],

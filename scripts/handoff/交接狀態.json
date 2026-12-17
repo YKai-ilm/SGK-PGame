@@ -1,19 +1,19 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-17T10:30:53+08:00",
+  "updatedAt": "2026-12-17T10:37:01+08:00",
   "timezone": "Asia/Taipei",
   "repository": "https://github.com/YKai-ilm/SGK-PGame",
-  "verifiedRemoteMain": "20e2a6b4fc7b8061ac96b54bb5a60b32853e1a4f",
+  "verifiedRemoteMain": "542762cad81ac863fc59a7b4fcec27096f707843",
   "formalPlayableThrough": {
     "defense": "4-2",
-    "swallow": "12-2"
+    "swallow": "12-3"
   },
   "coordination": {
     "activeImplementation": [
       {
         "owner": "阿冬",
-        "scope": "12-3 華容餘路",
-        "status": "章末路線、專圖及行旅手冊已接候選，正在核發布版；13-1 江陵南渡專圖已備"
+        "scope": "13-1 江陵議盟",
+        "status": "江陵南渡正式候選與手機端/手冊已過專項驗收，等待廣泛預檢與正式站復驗；13-2 荊南河谷專圖已備"
       }
     ],
     "messageDelivery": "原 Work 收得到阿冬交接；原 Work 發回來源聊天時工具回報 thread not found。此共用表作為不依賴私訊的交接入口。",
@@ -23,9 +23,9 @@
     ],
     "lastCompleted": {
       "owner": "阿冬",
-      "commit": "20e2a6b4fc7b8061ac96b54bb5a60b32853e1a4f",
-      "scope": "吞食 12-2 赤壁應火：於柴桑自選赴水寨，依黃蓋、周瑜交代後打一場。勝留水寨，另清點接應舟及讀完魯肅回報；可退回柴桑，未提前開華容。",
-      "deployment": "https://41a433b1.sgk-pgame.pages.dev",
+      "commit": "542762cad81ac863fc59a7b4fcec27096f707843",
+      "scope": "吞食第 12 章完：水寨清點與聽完魯肅後自選赴華容。查遺盔、辨民車、與劉備商議留路，再向前哨讀完末句才結章。",
+      "deployment": "https://9ac4b7a1.sgk-pgame.pages.dev",
       "verifiedLive": true
     },
     "handoffReady": {
@@ -710,6 +710,20 @@
         "走防仍到 4-2，共用地圖及分版前封存不動。"
       ],
       "next": "12-3 華容餘路：水寨結束後自選沿岸往返，遺盔、逃難民車、留路結章，不判人物生死或開江陵。"
+    },
+    {
+      "id": "published-swallow-stage123",
+      "owner": "阿冬",
+      "status": "已發布及驗收",
+      "commit": "542762cad81ac863fc59a7b4fcec27096f707843",
+      "deployment": "https://9ac4b7a1.sgk-pgame.pages.dev",
+      "scope": "吞食第 12 章完：水寨清點與聽完魯肅後自選赴華容。查遺盔、辨民車、與劉備商議留路，再向前哨讀完末句才結章。",
+      "verification": [
+        "正式手機網頁 f3c622c9d4ed；舊檔、可延後與原路返回、離開後補完進度、完全離線皆驗。",
+        "有獨立華容底圖及分段手冊，不改遊戲存檔；無新戰、判定人物去向、發獎或開江陵。",
+        "走防仍至 4-2，共用地圖及分版前封存未動。"
+      ],
+      "next": "13-1 由華容自選赴江陵南渡，議盟與四郡回函分冊登記，不開船、不預先決定婚盟或其他郡縣。"
     }
   ]
 }
