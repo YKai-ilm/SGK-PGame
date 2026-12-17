@@ -19,7 +19,7 @@
 <h3>分支與前置條件</h3><p id="flags">在軍營可以先觀察，也能回城。白狼坡的勝敗為候選測試，不代表已實際進入吞食回合制戰鬥。趙雲在坡上是協助者，並未加入正式隊伍。</p>
 <details><summary>保留原對白草案</summary><ul><li>公孫瓚：虎牢一散，還有三十戶邊民沒回來。先找人，再查誰在山口攔路。</li><li>劉備：留下名冊。我去找他們，回營前再逐戶核對。</li><li>軍吏：斷車陷在白狼坡，入夜前還看得見烽旗。</li></ul></details>
 <h3>獎勵與解鎖</h3><p>當地清點完成後回北平軍營交冊，一次就好。候選只標記平原驛道交接可續，不實裝跨城交通、不發獎、不招募武將。</p>
-<h3>與原有內容的對照</h3><table><tbody><tr><th scope="row">已有</th><td>北平城與軍營各有一張新圖，城門、客棧、役所、軍吏與營地出口各自可點。</td></tr><tr><th scope="row">需補</th><td>白狼坡已補獨立底圖。跨城正式交通、實際商店和戰鬥尚未接。</td></tr><tr><th scope="row">保留</th><td>原白馬軍書插畫與後續城鎮不改；共用室內離開回來源城，正式商店沿用徐州操作，不為候選加購買介面。</td></tr></tbody></table>
+<h3>與原有內容的對照</h3><table><tbody><tr><th scope="row">已有</th><td>北平城內、城門、軍營各有專用圖；客棧、役所、軍吏與營地出口仍可各自互動。</td></tr><tr><th scope="row">需補</th><td>白狼坡已補獨立底圖。跨城正式交通、實際商店和戰鬥尚未接。</td></tr><tr><th scope="row">保留</th><td>原白馬軍書插畫與後續城鎮不改；共用室內離開回來源城，正式商店沿用徐州操作，不為候選加購買介面。</td></tr></tbody></table>
 </article>
 <article class="stage" id="detail52"><h2>5-2 白狼護民｜副章節解析</h2><h3>場所與人物</h3><p>北平軍營 → 白狼坡，坡上找趙雲與邊民車隊。公孫瓚留在軍營收冊。</p><h3>劇情順序</h3><ol><li>軍營領邊民名冊，向軍吏問路才走得到坡上。</li><li>坡上找趙雲確認待援隊伍，再模擬護送；撤退回同一軍營，不記勝。</li><li>成功仍在坡上，先找趙雲清點最後一車。</li><li>從坡下路口原路回北平軍營，向公孫瓚交冊。</li><li>可再回坡上，已清點成果保留，不重領或重招趙雲。</li></ol><h3>分支、獎勵與解鎖</h3><p>未清點即回營，不能交冊。覆命後可使用本頁專用的「驗收換區」。這份沒有大地圖跨城直連、正式獎勵或武將入隊。平原若只看底圖，不算抵達。</p></article><article class="stage" id="detail53">
 <h2>5-3 平原話別｜副章節解析</h2>
@@ -51,6 +51,7 @@
 <script>
 'use strict';
 const art={town:'sishui-walkthrough/beiping.webp',camp:'sishui-walkthrough/camp.webp',slope:'sishui-walkthrough/slope.webp',pingyuan:'sishui-walkthrough/pingyuan.webp',road:'sishui-walkthrough/road.webp'};
+art.gate='sishui-walkthrough/beiping-gate.webp';
 art.peek=art.pingyuan;
 art.xuzhou='sishui-walkthrough/xuzhou.webp';
 art.north='sishui-walkthrough/north.webp';
@@ -68,7 +69,7 @@ const scenes={
  peiEast:['小沛至下邳・交界','沿用下邳外圍水岸作去向示意。尚未抵達下邳水門，沒有新路線或戰果；可以回小沛。'],
  palace:['徐州城主府','沿用城主府一大堂。先向陶謙回報，再由劉備登簿；下方正門可隨時回徐州內城。'],
  town:['北平城內','先在北平落腳，城內場景與軍營分開。役所和客棧均可返回本城。'],
- gate:['北平城門','北平城與軍營之間的步行轉點。此段不代表跨城大地圖或驛站直連。'],
+ gate:['北平城門','從門洞出城可赴軍營，下方石路可回城內。此段不代表跨城大地圖或驛站直連。'],
  camp:['北平軍營','大帳是公孫瓚，右側為軍吏。可回城整備；白狼坡要領差、問路後才出現。'],
  office:['北平役所','共用室內候選，只驗離開時回北平城，不是城主場所。'],
  inn:['北平客棧','共用室內候選，只驗離開回北平城；未開店、不購買，不影響價格與商店流程。'],
@@ -98,7 +99,7 @@ function allowed(){
  b('town-gate','北平城門',()=>move('gate'),84,16),
  b('office','役所',()=>{s.origin='town';return move('office');},74,52),
  b('inn','客棧',()=>{s.origin='town';return move('inn');},27,66)];
- case 'gate':return [b('gate-town','回北平城內',()=>move('town')),b('gate-camp','前往北平軍營',()=>move('camp'))];
+ case 'gate':return [b('gate-town','回城內',()=>move('town'),50,89),b('gate-camp','赴軍營',()=>move('camp'),53,38)];
  case 'office':case 'inn':return [b('room-return','離開，回北平城',()=>{const place=s.origin;s.origin=null;return move(place);})];
  case 'camp':return [
  b('camp-gate','回北平城門',()=>move('gate'),50,89),
