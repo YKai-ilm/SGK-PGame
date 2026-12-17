@@ -1,0 +1,16 @@
+{
+  "name": "徐州至小沛驛路",
+  "path": "assets/xiaopei-approach.webp",
+  "location": "既有 7-1 行旅手冊互動測試，非正式遊戲",
+  "styleReference": "既有小沛城內圖（沿水城牆、灰瓦、暖色日光）",
+  "design": "用田渠、河柳和窄幅農田延續小沛城圖的水岸，不改原城圖。不顯示事件、招牌或字卡；城門點在 60%,29%，循路返徐州 50%,89%。此為補作場景設計，並非確認的舊 Work 定案。",
+  "original": {
+    "filename": "徐州至小沛驛路-v1.png",
+    "resolution": "1024×1536",
+    "sha256": "cb757edcf11fbd0b50fb04f72eb09333e7baa125ac2580d4d223c2a8b842b944"
+  },
+  "webp": {
+    "bytes": 691010,
+    "sha256": "805958eb4b69c9aea861add665847e98097565a9d04acd440d427946862bdfbd"
+  }
+}

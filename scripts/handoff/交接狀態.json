@@ -972,6 +972,20 @@
       "deployment": "https://dc0eeff4.sgk-pgame.pages.dev",
       "scope": "三哥吞食蜀國主線桃園到五丈原；20-5 正式新場景、秋營實戰與撤線／協守結尾各有流程。攻略模擬不寫正式存檔。",
       "verification": "兩種正式結尾、同版雜湊、手冊模擬、390×844觸控與新版離線均通過。走防仍至4-2。"
+    },
+    {
+      "id": "adong-20261218-xiaopei-handbook-route",
+      "owner": "阿冬",
+      "status": "已驗未發布待交付",
+      "base": "1661127a24f266665b276f9093eee0e8f14a9d5f",
+      "scope": "只改吞食行旅手冊既有 7-1 互動：徐州至小沛驛路換專用圖，保留小沛原城圖，日常客棧分開呂布館舍，補役所、驛站及三種示範商鋪。正式遊戲、走防與封存不動。",
+      "files": [
+        "scripts/sishui-walkthrough/小沛驛路素材來源.json",
+        "scripts/sishui-walkthrough/assets/xiaopei-approach.webp",
+        "scripts/test-xiaopei-walkthrough-browser.cjs"
+      ],
+      "verification": "本地 390×844 原手冊入口、專用圖解碼、城內與六設施往返、住宿與買賣、下邳門檻及兩款存檔隔離通過；北平、商店規則、正式遊戲、走防手冊與封存回歸通過。",
+      "next": "部署後以正式網站重跑；正式上架小沛商店須另查原案、各城貨架與九類供貨檢查。"
     }
   ]
 }
