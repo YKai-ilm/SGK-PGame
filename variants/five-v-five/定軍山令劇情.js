@@ -100,6 +100,7 @@ window.DingjunOrdersUI=(()=>{
    ['糧官','把舊的留給車隊，讓他們一路平安。']
   ],'closed')]);
   else points.push(['糧官',65,61,()=>say('糧官','定軍山戰報與車隊的交代已記，不重發。可原路回陽平。')]);
+  const hanshui=window.HanshuiCampUI?.departurePoint();if(hanshui)points.push(hanshui);
   return {image:'定軍山麓-v1.webp',points};
  }
  function finish(action){

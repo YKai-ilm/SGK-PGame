@@ -149,14 +149,14 @@ async function run(browser,offline){
  await speak('讀戰報');await page.locator('#nextLine').tap();assert.match(await page.locator('#line').textContent(),/正式記夏侯淵於定軍山陣亡/);await shot('定軍山麓-戰報末句手機驗證.png');
  await page.reload();await stage(dingjun);assert.equal(await confirmedDeath(),false);await finish();assert.equal(await confirmedDeath(),true);assert.deepEqual((await progress()).casualty,{name:'夏侯淵',status:'deadConfirmed',runId:id});assert.equal(await finished(),false);
  const afterBattle=await army();
- await speak('糧官');await page.locator('#nextLine').tap();await page.reload();await stage(dingjun);assert.equal(await finished(),false);await finish();await dismiss();assert.equal(await finished(),true);
- for(const n of ['赴漢水','往漢中','領號角','領獎','迎敵'])await no(n);
+ await speak('糧官');await page.locator('#nextLine').tap();await page.reload();await stage(dingjun);assert.equal(await finished(),false);await no('赴漢水');await finish();await dismiss();assert.equal(await finished(),true);assert.equal(await point('赴漢水').count(),1);
+ for(const n of ['往漢中','領號角','領獎','迎敵'])await no(n);
  await shot('定軍山麓-明核戰報後手機驗證.png');
  await travel('回陽平',valley);await depart();await no('讀戰報');await speak('糧官');assert.match(await page.locator('#line').textContent(),/不重發/);await finish();
  const after=await profile();assert.deepEqual(after.storyEvents,{...before.storyEvents,dingjunOrders:await progress()});assert.deepEqual(after.unlocks,before.unlocks);assert.deepEqual(after.chests,before.chests);assert.deepEqual(after.rewards,{...before.rewards,wallet:{...before.rewards.wallet,coins:result.coins}});
  assert.deepEqual(await army(),afterBattle);for(const k of ['party','reserve','collection','priorOfficers','formation','order','slots','gear','world'])assert.deepEqual(beforeArmy[k],afterBattle[k],k);
  for(const [n,count] of Object.entries(afterBattle.inventory))assert(count<=(beforeArmy.inventory[n]||0),'no added item '+n);
  assert.deepEqual(bad,[]);assert.equal(await page.evaluate(k=>localStorage.getItem(k),defense),'{"sentinel":"other edition"}');
- console.log('PASS '+(offline?'SW全斷網右先／滿隊':'真首頁390×844左先／敗退重試')+'；原敵HP '+hp.join('/')+'、'+result.round+'回合；同場雙證據及末句，不發號角、不開漢水。');await context.close();
+ console.log('PASS '+(offline?'SW全斷網右先／滿隊':'真首頁390×844左先／敗退重試')+'；原敵HP '+hp.join('/')+'、'+result.round+'回合；同場雙證據及末句，不發號角；糧官末句以前沒有自願赴漢水。');await context.close();
 }
 (async()=>{try{verifyPack();for(const offline of [false,true]){const b=await playwright.chromium.launch(bin?{executablePath:bin,args:['--no-sandbox']}:{channel:'msedge'});try{await run(b,offline);}finally{await b.close();}}}finally{server.close();}})().catch(e=>{console.error(e);process.exitCode=1;});

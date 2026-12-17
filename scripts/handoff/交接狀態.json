@@ -1,24 +1,24 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-17T12:00:45+08:00",
+  "updatedAt": "2026-12-17T12:05:21+08:00",
   "timezone": "Asia/Taipei",
   "repository": "https://github.com/YKai-ilm/SGK-PGame",
-  "verifiedRemoteMain": "3c3874475fe6a5db60ff26d5f8871dc22dc0a90c",
+  "verifiedRemoteMain": "6dbdd60d5ab21ae335f35e1805365473f67d1cb2",
   "formalPlayableThrough": {
     "defense": "4-2",
-    "swallow": "16-1"
+    "swallow": "16-2"
   },
   "coordination": {
     "activeImplementation": [
       {
         "owner": "阿冬",
-        "scope": "16-2 定軍山令",
-        "status": "兩翼真收令、同場雙戰報與糧官回報皆已驗候選；待核正式四項。"
+        "scope": "16-3 漢水迴營",
+        "status": "兩種整備順序皆過候選真戰；保留水戰特性、舊陣且本戰能撤。正式版另驗。"
       },
       {
         "owner": "阿冬",
-        "scope": "16-3 漢水迴營",
-        "status": "候選來源備好；守營不渡河、推薦非受封，荊州口信另結。"
+        "scope": "17-1、17-2 及可選補強",
+        "status": "襄樊、荒渡、麥城各有獨立底圖；葭萌前哨用藥與華容歇腳另做正式驗收。"
       }
     ],
     "messageDelivery": "原 Work 收得到阿冬交接；原 Work 發回來源聊天時工具回報 thread not found。此共用表作為不依賴私訊的交接入口。",
@@ -28,9 +28,9 @@
     ],
     "lastCompleted": {
       "owner": "阿冬",
-      "commit": "3c3874475fe6a5db60ff26d5f8871dc22dc0a90c",
-      "scope": "吞食 16-1 陽平守糧：成都交印後於城郊自選陽平，岩地守糧後查末車、梁燈，向參軍末句覆命才放行。",
-      "deployment": "https://409f046d.sgk-pgame.pages.dev",
+      "commit": "6dbdd60d5ab21ae335f35e1805365473f67d1cb2",
+      "scope": "吞食 16-2 定軍山令：左右翼各收軍令，勝後兩路同場證據另核、戰報末句才記，糧官最後一句收尾。",
+      "deployment": "https://78644b1f.sgk-pgame.pages.dev",
       "verifiedLive": true
     },
     "handoffReady": {
@@ -916,6 +916,19 @@
         "未改隊伍、不發固定物，定軍山只口信；走防及封存比對保留。"
       ],
       "next": "另擇上定軍山，兩翼分別收等同軍令，真戰後同場兩證才讀正式戰報。"
+    },
+    {
+      "id": "published-swallow-stage162",
+      "owner": "阿冬",
+      "status": "已發布及驗收",
+      "commit": "6dbdd60d5ab21ae335f35e1805365473f67d1cb2",
+      "deployment": "https://78644b1f.sgk-pgame.pages.dev",
+      "scope": "吞食 16-2 定軍山令：左右翼各收軍令，勝後兩路同場證據另核、戰報末句才記，糧官最後一句收尾。",
+      "verification": [
+        "390×844 真首頁、兩翼與兩位驛騎獨立、原生218金981XP、舊卡不變；正式手冊與全斷網都驗。PWA 2907f1188b3e。",
+        "只改本段命運紀錄，不改正式隊形、道具或地圖；沒有漢水入口。"
+      ],
+      "next": "糧官正式閉段後可另赴漢水蜀營；前軍與屯糧各查，漢中王只推薦，荊州口信才結章。"
     }
   ]
 }
