@@ -58,6 +58,9 @@ for(const edition of ['defense','swallow']){
  if(edition==='swallow'&&scope.window.GuideChapterRows.some(r=>r[0]==='10-2'&&r[3]==='已實裝'))entries.push(
   {id:'longzhong-cottage-live',group:'隆中',name:'隆中茅廬外',image:'shu-scenes/longzhong-cottage.webp',desc:'前兩次只拜訪童子；各自回到新野鄉路再來。第三訪才聽說先生在屋內。',npc:'童子',status:'正式場景／10-2',guide:'可走下方原路回新野鄉路。',preview:'副章節劇情.html?id=10-2',previewOnly:false},
   {id:'longzhong-hall-live',group:'隆中',name:'隆中草堂',image:'shu-scenes/longzhong-hall.webp',desc:'第三訪自主入屋，聽完諸葛亮本人答覆；可以原路回茅廬外。',npc:'諸葛亮、劉備',status:'正式場景／10-2',guide:'聽了承諾不會自動改編隊、發卡或開南道。',preview:'副章節劇情.html?id=10-2',previewOnly:false});
+ if(edition==='swallow'&&scope.window.GuideChapterRows.some(r=>r[0]==='10-3'&&r[3]==='已實裝'))entries.push(
+  {id:'xinye-south-road-live',group:'新野',name:'新野南道',image:'shu-scenes/xinye-south-road.webp',desc:'聽徐庶、劉備布置南撤，打一場守路；普通回鄉路不算護送。',npc:'徐庶、劉備',status:'正式場景／10-3',guide:'勝後可另走南路到收隊處。',preview:'副章節劇情.html?id=10-3',previewOnly:false},
+  {id:'xinye-south-rally-live',group:'新野',name:'南道外・收隊處',image:'shu-scenes/xinye-south-rally.webp',desc:'實際護送至此再問斥候，才算章末完成，可原路返回。',npc:'斥候',status:'正式場景／10-3',guide:'不通襄陽、樊城或長坂。',preview:'副章節劇情.html?id=10-3',previewOnly:false});
  write('劇情場景圖鑑資料.js',read('劇情場景圖鑑資料.js')+'\nStorySceneGuide.places.push(...'+JSON.stringify(entries)+');\n');
  const caption=towerLive?'吞食第 7 章已開放；水門戰與白門樓交接分開。':live?'吞食 7-2 水門與清點後入城已開放；白門樓仍為規劃':'共用場景美術；正式第7章尚未接入';
  const catalog=read('劇情場景圖鑑.js');assert(catalog.includes("captions={"));write('劇情場景圖鑑.js',catalog.replace('captions={',"captions={'下邳':'"+caption+"',"));

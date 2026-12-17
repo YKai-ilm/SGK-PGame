@@ -35,8 +35,9 @@ window.XinyeReliefUI=(()=>{
   if(now!=='departed')points.push(['徐庶',67,45,()=>now==='agreed'?talk([
    ['徐庶','看穀倉外的車印。有一隊是鄉車不是軍車，請別將他們當敵。'],
    ['劉備','只記下鄉車走的方向，不擾百姓。此處先看清，不另進城。']
-  ],'heard'):say('徐庶','穀倉外是鄉車走過的痕跡。新野城內和南道還沒開放；妥當後可自選去隆中。')]);
+  ],'heard'):say('徐庶','穀倉外是鄉車走過的痕跡。妥當後可自選去隆中；南道須等隆中的事談完。')]);
   const visit=window.LongzhongVisitsUI?.departurePoint();if(visit)points.push(visit);
+  const south=window.XinyeRetreatUI?.departurePoint();if(south)points.push(south);
   return {image:'新野鄉路-v1.webp',points};
  }
  function finish(action){

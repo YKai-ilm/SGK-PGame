@@ -3,17 +3,17 @@
   "updatedAt": "2026-12-17",
   "timezone": "Asia/Taipei",
   "repository": "https://github.com/YKai-ilm/SGK-PGame",
-  "verifiedRemoteMain": "b19adeecccb711fbb34882d30a7305c977065484",
+  "verifiedRemoteMain": "b7b95c1ca8583126d26b033c623a8a2a1fdc0dc0",
   "formalPlayableThrough": {
     "defense": "4-2",
-    "swallow": "10-1"
+    "swallow": "10-2"
   },
   "coordination": {
     "activeImplementation": [
       {
         "owner": "阿冬",
-        "scope": "10-2 茅廬三訪",
-        "status": "外景內景與順序均過候選，仍以正式站驗收確認開放"
+        "scope": "10-3 新野退路",
+        "status": "南道與收隊處候選已測，正式開放仍以驗收為準"
       }
     ],
     "messageDelivery": "原 Work 收得到阿冬交接；原 Work 發回來源聊天時工具回報 thread not found。此共用表作為不依賴私訊的交接入口。",
@@ -23,9 +23,9 @@
     ],
     "lastCompleted": {
       "owner": "阿冬",
-      "commit": "b19adeecccb711fbb34882d30a7305c977065484",
-      "scope": "吞食 10-1 新野安民：汝南聽邀後自主赴新野鄉路；先聽劉表、劉備，再找穀倉外徐庶辨鄉車才結。可原路返回，不招募、無獎或戰鬥。",
-      "deployment": "https://b796893f.sgk-pgame.pages.dev",
+      "commit": "b7b95c1ca8583126d26b033c623a8a2a1fdc0dc0",
+      "scope": "吞食 10-2 茅廬三訪：先兩次走回鄉路，二訪須另看留圖，三訪自選進草堂，聽完諸葛亮承諾才結，不發卡、不改編隊。",
+      "deployment": "https://23215529.sgk-pgame.pages.dev",
       "verifiedLive": true
     },
     "handoffReady": {
@@ -613,6 +613,20 @@
         "正式手冊獨立試走不寫存檔；10-2、10-3 仍標後續規劃。走防玩法及分版前封存未更動。"
       ],
       "next": "10-2 隆中三訪必須兩次真正回鄉路；二訪看留圖，三訪入草堂聽完承諾。"
+    },
+    {
+      "id": "published-swallow-stage102",
+      "owner": "阿冬",
+      "status": "已發布及驗收",
+      "commit": "b7b95c1ca8583126d26b033c623a8a2a1fdc0dc0",
+      "deployment": "https://23215529.sgk-pgame.pages.dev",
+      "scope": "吞食 10-2 茅廬三訪：先兩次走回鄉路，二訪須另看留圖，三訪自選進草堂，聽完諸葛亮承諾才結，不發卡、不改編隊。",
+      "verification": [
+        "手機網頁 fa24771d57f2；正式站真入口舊 10-1，手機尺寸可觸控、暫離、重載、重訪。",
+        "第一訪及二訪實際回鄉路才累計、二訪看圖不收物，草堂末句完成；已有諸葛亮的使用與養成未更動。",
+        "正式手冊可點、試走獨立；隆中茅廬外及草堂專圖可在離線安裝載入。"
+      ],
+      "next": "10-3 自行走南道，一場曹仁李典；勝後實際護送再聽斥候才結。"
     }
   ]
 }
