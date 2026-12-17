@@ -70,6 +70,19 @@ window.ProgressRewards=(()=>{
    ['7','徐州易主','main',xiapiDone,'小沛整備後在下邳水門勝出並核對民船，再到白門樓聽完議事與徐州交接；只打贏或只聽議事均不算。']
   ];
  }
+ function swallowXuduAndGuchengRows(s){
+  if(!formalSwallowShu(s))return [];
+  const e=s.storyEvents||{},split=e.xuzhouSplit,drum=e.guchengDrums;
+  const xudu=e.xuduPlum?.phase==='routed'&&e.xuduPassage?.phase==='warned'&&
+   split?.arrived===true&&split.briefed===true&&split.routed===true&&chapterVictory(split);
+  const gucheng=xudu&&e.guchengLead?.phase==='warned'&&drum?.clerk===true&&drum.guanSeen===true&&
+   drum.drums===3&&drum.zhangSeen===true&&drum.reunited===true&&drum.listed===true&&
+   chapterVictory(drum)&&e.runanSupport?.phase==='heard';
+  return [
+   ['8','許都暗流','main',xudu,'走完青梅庭和衣帶出關；徐州外驛勝後，從「集結岔路」確認離散。一般返回許都不算。'],
+   ['9','千里重聚','main',gucheng,'古城勝後敲第三聲、在前庭相認並點名；到汝南聽完趙雲與驛卒的新野邀約。已有趙雲武將卡不代替劇情。']
+  ];
+ }
  function chapterRows(s){
   if(!window.PlayerOfficer?.get(s))return [];
   let party=[];try{party=JSON.parse(localStorage.getItem('three-kingdoms-taoyuan-dialogue-v1')||'{}').party||[];}catch{}
@@ -92,7 +105,8 @@ window.ProgressRewards=(()=>{
 ['3-1','初戰黃巾','sub',!!s.storyEvents?.yellowOpening?.completed,'擊退鄧茂、程遠志，向前線軍吏交代，再回徐州向陶謙完成回報。'],
    ...swallowDongRows(s),
    ...swallowXuzhouReliefRows(s),
-   ...swallowNorthernAndXiapiRows(s)
+   ...swallowNorthernAndXiapiRows(s),
+   ...swallowXuduAndGuchengRows(s)
   ];
   return entries.map(([chapter,name,type,done,desc])=>({id:'chapter-'+chapter,kind:'achievement',name:(type==='main'?'主章節':'副章節')+'・'+name,desc:desc+' 首次獎勵，可補領，原有獎勵不變。',value:+done,goal:1,coins:0,diamonds:0,playerFragments:chapterAmounts[type],chestCount:type==='main'?1:0,chestRewardKey:type==='main'?'chapter:'+chapter+':tier2-chest-v1':null,targetMode:'story',global:true,rewardKey:'chapter:'+chapter+':player-fragments-v1'}));
  }
