@@ -303,6 +303,28 @@ window.FiveVFiveGame=(()=>{
    s.sp+=q.sp;s.mineRestSupply??={};s.mineRestSupply[slot]=true;
    return {totalHP:q.totalHP,sp:q.sp};
  });}
+ function chaisangSupplyQuote(s=read()){
+   const city=JSON.parse(localStorage.getItem('sgk-swallow-xuzhou-story-v1')||'{}');
+   if(!campaign||city.scene!=='柴桑江營'||window.ChaisangCouncilUI?.completed()!==true)return {ok:false,reason:'notHere'};
+   const taoyuan=JSON.parse(localStorage.getItem('sgk-swallow-taoyuan-dialogue-v1')||'{}');
+   if(s.battle||s.journey||s.mineArrival||s.active||city.active||taoyuan.active)return {ok:false,reason:'busy'};
+   if(s.chaisangMedicalUsed===true)return {ok:false,reason:'spent'};
+   if(!s.party.some(u=>u.hp>0))return {ok:false,reason:'empty'};
+   const roster=supplyUnits(s).filter(u=>u.hp>0&&u.hp<u.max).map(u=>({u,amount:Math.min(u.max-u.hp,Math.max(1,Math.floor(u.max*.25)))}));
+   const totalHP=roster.reduce((sum,row)=>sum+row.amount,0);
+   const sp=Math.max(0,Math.min(s.spMax-s.sp,Math.max(1,Math.floor(s.spMax*.20))));
+   if(!totalHP&&!sp)return {ok:false,reason:'full'};
+   return {ok:true,roster,totalHP,sp};
+ }
+ function useChaisangSupply(){return change(s=>{
+   const q=chaisangSupplyQuote(s);
+   if(!q.ok)throw Error('目前無法領用江營醫糧。');
+   for(const {u,amount}of q.roster)u.hp+=amount;
+   s.sp+=q.sp;
+   // Keep the receipt together with HP/SP in the same serialized party save.
+   s.chaisangMedicalUsed=true;
+   return {totalHP:q.totalHP,sp:q.sp};
+ });}
  function canUseItem(s,id,index,inBattle=false){const d=items[id],u=s.party[index];if(!d||d.fieldOnly&&inBattle||d.battleOnly&&!inBattle)return false;if(d.team){if(d.tent)return supplyUnits(s).some(u=>u.hp>0)&&(s.sp<s.spMax||supplyUnits(s).some(u=>u.hp>0&&u.hp<u.max));return s.party.some(u=>u.hp>0)&&s.sp<s.spMax;}return !!u&&(d.revive?u.hp<=0:u.hp>0&&(d.cure||u.hp<u.max));}
  function applyItem(s,id,index){const d=items[id],u=s.party[index];if(!d||!(s.items[id]>0))throw Error('道具不足');if(!canUseItem(s,id,index,!!(s.battle&&!s.battle.outcome)))throw Error(d.fieldOnly&&s.battle?'帳篷只能在非戰鬥時使用':d.team?'隊伍已恢復全滿，或目前無法恢復':'此道具不適用於該武將');if(d.team){if(d.tent){for(const unit of supplyUnits(s))if(unit.hp>0)unit.hp=unit.max;s.sp=s.spMax;}else s.sp=Math.min(s.spMax,s.sp+(d.spRestore||Math.max(1,Math.floor(s.spMax*d.spRate))));}else if(d.revive)u.hp=Math.ceil(u.max*.5);else if(d.cure){if(s.battle?.poisonDamage)delete s.battle.poisonDamage['ally:'+index];}else u.hp=Math.min(u.max,u.hp+pillHealing(d,u));s.items[id]--;}
 
@@ -563,5 +585,5 @@ window.FiveVFiveGame=(()=>{
  function showRescue(){return change(s=>{if(s.progress.rescueWon&&!s.progress.rescueShown)advance(s,'rescueShown');});}
  function retreat(){return change(s=>{if(!s.battle||s.battle.outcome)throw Error('目前沒有進行中的戰鬥');if(retreatBlocked(s))throw Error('本場劇情或背水陣禁止撤退');finish(s,'retreat');});}
  function rest(){return change(s=>{if(s.scene!=='客棧'||s.battle&&!s.battle.outcome)throw Error('請先回客棧休息');if(!s.party.some(u=>u.hp>0))throw Error('全隊已死亡，請先使用復活丹');if(s.coins<20)throw Error('住宿需要20金幣');if(s.party.every(u=>u.hp<=0||u.hp===u.max)&&s.sp===s.spMax)throw Error('存活武將已恢復健康');s.coins-=20;for(const u of s.party)if(u.hp>0)u.hp=u.max;s.sp=s.spMax;});}
- return {canUseItem,supplyUnits,mineRestQuote,useMineRestSupply,beginMineMove,ackMineArrival,log,tacticStatus,martialList:(s,u)=>martial()?.list(s,u)||[],martialSkill:(s,u,id)=>martial()?.skill(s,u,id),martialCan:(s,u,id,index)=>martial()?.can(s,u,id,index)||false,equipmentStrategies,strategyData,qingnangDescription,qingnangStatus,castQingnang,regionalCoins,regionalReward,regionalCoinAnchors,experienceScale,regionBlocks,regionEnemyLabel,regionLevels,regionEncounter,sweepGoldRates,useFieldRecovery,criticalChance,retreatBlocked,campaign,terrains,terrainFor,terrainBonus,formationModifiers,supportAvailable,battleReward,enemyFormationFor,canContinueSweep,continueSweep,actionSpeed,strategyReference,interferenceFailureChance,cityFailureChance,worldNetwork,worldCurrent,markReturn,useFieldStrategy,beginWorldMove,cancelWorldMove,finishWorldMove,fieldPoisonDamage,strategyUsable,canTargetStrategy,strategyAllowed,travelSupply,beginDong,beginDongSishui,beginDongHulao,beginWhiteWolf,beginSishuiEvac,beginXiapiGate,beginXuzhouSplit,beginGuchengDrums,beginXinyeRetreat,beginRedCliffsEscort,beginSouthernValley,beginChangshaNegotiation,beginChangbanRescue,changbanPlan,beginLords,beginQuyang,beginGuang,beginWan,beginHan,beginYellow,beginGrain,beginVillage,beginYunlong,demo232,key,basicTroops,troopAbilities,troopLevels,sweep,formations,strategies,items,read,talk,next,go,begin,act,available,previous,nextPlanner,executeRound,attack:index=>act('attack',null,index),setMode,cancelAutomatic,step,setFormation,useItem,retreat,returnFromBattle,showRescue,rest};
+ return {canUseItem,supplyUnits,chaisangSupplyQuote:()=>{const {roster,...quote}=chaisangSupplyQuote();return quote;},useChaisangSupply,mineRestQuote,useMineRestSupply,beginMineMove,ackMineArrival,log,tacticStatus,martialList:(s,u)=>martial()?.list(s,u)||[],martialSkill:(s,u,id)=>martial()?.skill(s,u,id),martialCan:(s,u,id,index)=>martial()?.can(s,u,id,index)||false,equipmentStrategies,strategyData,qingnangDescription,qingnangStatus,castQingnang,regionalCoins,regionalReward,regionalCoinAnchors,experienceScale,regionBlocks,regionEnemyLabel,regionLevels,regionEncounter,sweepGoldRates,useFieldRecovery,criticalChance,retreatBlocked,campaign,terrains,terrainFor,terrainBonus,formationModifiers,supportAvailable,battleReward,enemyFormationFor,canContinueSweep,continueSweep,actionSpeed,strategyReference,interferenceFailureChance,cityFailureChance,worldNetwork,worldCurrent,markReturn,useFieldStrategy,beginWorldMove,cancelWorldMove,finishWorldMove,fieldPoisonDamage,strategyUsable,canTargetStrategy,strategyAllowed,travelSupply,beginDong,beginDongSishui,beginDongHulao,beginWhiteWolf,beginSishuiEvac,beginXiapiGate,beginXuzhouSplit,beginGuchengDrums,beginXinyeRetreat,beginRedCliffsEscort,beginSouthernValley,beginChangshaNegotiation,beginChangbanRescue,changbanPlan,beginLords,beginQuyang,beginGuang,beginWan,beginHan,beginYellow,beginGrain,beginVillage,beginYunlong,demo232,key,basicTroops,troopAbilities,troopLevels,sweep,formations,strategies,items,read,talk,next,go,begin,act,available,previous,nextPlanner,executeRound,attack:index=>act('attack',null,index),setMode,cancelAutomatic,step,setFormation,useItem,retreat,returnFromBattle,showRescue,rest};
 })();

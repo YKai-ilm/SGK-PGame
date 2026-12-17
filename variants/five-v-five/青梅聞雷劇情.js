@@ -2,11 +2,14 @@
 window.XuduPlumUI=(()=>{
  let api;
  const key='sgk-swallow-interface-preview-v1',prefix='xudu-plum:',outer='下邳城外',road='赴許都驛路',town='許昌城內',office='許都官署門前',court='許都青梅庭';
+ const shops=[['武器店',25,64],['防具店',51,66],['道具店',78,68]];
+ const shopScene=id=>'許昌・'+id;
+ const shopIds=new Map(shops.map(([id])=>[shopScene(id),id]));
  const phases=['departed','heard','routed'];
  const read=()=>JSON.parse(localStorage.getItem(key)||'{}');
  const phase=(s=read())=>s.storyEvents?.xuduPlum?.phase;
  const available=()=>window.SWALLOW_CAMPAIGN===true&&window.XiapiGateUI?.chapterCompleted()===true;
- const ownsScene=n=>available()&&phases.includes(phase())&&[road,town,office,court].includes(n);
+ const ownsScene=n=>available()&&phases.includes(phase())&&([road,town,office,court].includes(n)||shopIds.has(n));
  const completed=()=>available()&&phase()==='routed';
  const say=(who,line)=>api.talk([[who,line]]);
  const talk=(lines,next)=>api.talk(lines,prefix+next);
@@ -30,8 +33,15 @@ window.XuduPlumUI=(()=>{
   if(name===road)return {image:'平原驛道-v1.webp',points:[['入許昌',51,38,move(town)],['回下邳',50,90,move(outer)]]};
   if(name===town)return {image:'許昌城內-v1.webp',points:[
    ['去官署',32,29,move(office)],['市井',69,48,()=>say('城中居民','此地是許昌，也有人稱許都。官署在前面的西側街口。')],
-   ['回驛路',50,91,move(road)]
+   ...shops.map(([id,x,y])=>[id,x,y,move(shopScene(id))]),['回驛路',50,91,move(road)]
   ]};
+  if(shopIds.has(name)){
+   const id=shopIds.get(name),base=window.SharedInteriorScenes.find(s=>s.id===id);
+   return {image:base.image,points:[
+    [base.npc,base.npcX,base.npcY,()=>api.shopTalk(id,'xuchang',base.npc,'許昌市集有尋常貨品，閣下可慢慢挑。')],
+    ['回許昌城內',base.exitX,base.exitY,move(town)]
+   ]};
+  }
   if(name===office)return {image:'許都官署門前-v1.webp',points:[['入青梅庭',60,39,move(court)],['回城內',50,91,move(town)]]};
   const now=phase(),points=[
    ['回官署',50,91,move(office)],

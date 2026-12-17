@@ -127,3 +127,50 @@ console.log('PASS swallow-only SP supplies, chapter stock, purchase prices and s
  assert.equal(mins.size,0,JSON.stringify([...mins]));
  console.log('PASS 吞食六城全部價階：所有常規上架品的回收價為最低正常買價的一半（向下取整）');
 }
+{
+ const saves=new Map(),key='swallow-xuchang-shop-test',profileKey='sgk-swallow-interface-preview-v1';
+ saves.set(key,JSON.stringify({coins:1000,items:{questLetter:1},equipment:{story:{items:[],loadouts:{}}},progress:{keep:true}}));
+ const profile={storyFaction:'蜀',storyEvents:{dongCoalition:{registered:true},xuduPlum:{phase:'departed'}}};
+ saves.set(profileKey,JSON.stringify(profile));
+ const c={SWALLOW_CAMPAIGN:true,crypto:require('node:crypto').webcrypto,localStorage:{getItem:k=>saves.get(k)||null,setItem:(k,v)=>saves.set(k,v)},FiveVFiveGame:{key,read:()=>JSON.parse(saves.get(key))}};
+ c.window=c;vm.createContext(c);
+ for(const f of ['共用錢包.js','武將裝備.js','城鎮道具店.js','variants/five-v-five/青梅聞雷劇情.js'])vm.runInContext(fs.readFileSync(f,'utf8'),c);
+ const shop=c.TownItemShop,read=()=>JSON.parse(saves.get(key));
+ assert.equal(shop.supplyState().chapter,4);
+ const types=Array.from(shop.equipmentCatalogue('許昌','weapon'),d=>d.weaponType);
+ assert.deepEqual(types,['sword','lance','halberd','bow','fan','staff']);
+ assert.equal(new Set(types).size,6);
+ assert.equal(new Set([...types,...shop.equipmentCatalogue('徐州','weapon').map(d=>d.weaponType)]).size,9);
+ assert(shop.equipmentCatalogue('許都','weapon').every(d=>d.price===420));
+ assert.deepEqual(Array.from(shop.equipmentCatalogue('xuchang','armor'),d=>[d.name,d.price]),[['硬皮甲',400],['鐵甲',400],['雲紋袍',400]]);
+ assert.equal(shop.stock('許昌').items.find(d=>d.id==='redHeartPill').price,30);
+ assert(!shop.catalogue('徐州').some(d=>d.id==='redHeartPill'));
+ assert.equal(shop.shopTier('徐州'),2);assert.equal(shop.shopTier('陳留'),2);
+ assert.equal(shop.dropStock('許昌',20).city,null);
+ assert.equal(shop.dropStock('許昌',20).equipment.length,0);
+ assert(!shop.dropStock('許昌',20).items.some(d=>d.id==='redHeartPill'));
+ shop.buy('xuchang','redHeartPill',1);assert.equal(read().coins,970);assert.equal(read().items.redHeartPill,1);
+ const pill=shop.resaleStock(null).items.find(d=>d.id==='redHeartPill');
+ assert.equal(shop.sell(null,'redHeartPill',1,pill).earnings,5);assert.equal(read().coins,975);
+ assert.equal(read().items.questLetter,1);assert.equal(saves.get(profileKey),JSON.stringify(profile));
+
+ let eligible=true,opened=null,to=null;
+ c.XiapiGateUI={chapterCompleted:()=>eligible};
+ c.SharedInteriorScenes=[['武器店','鐵匠'],['防具店','甲匠'],['道具店','雜貨掌櫃']].map(([id,npc])=>({id,npc,image:id+'.webp',npcX:51,npcY:25,exitX:50,exitY:91}));
+ c.XuduPlumUI.install({go:n=>{to=n;},shopTalk:(id,city,npc)=>{opened=[id,city,npc];}});
+ const town=c.XuduPlumUI.scene('許昌城內').points;
+ for(const [id,npc] of [['武器店','鐵匠'],['防具店','甲匠'],['道具店','雜貨掌櫃']]){
+  const scene='許昌・'+id;
+  town.find(([n])=>n===id)[3]();assert.equal(to,scene);
+  const points=c.XuduPlumUI.scene(scene).points;
+  points.find(([n])=>n===npc)[3]();assert.deepEqual(opened,[id,'xuchang',npc]);
+  points.find(([n])=>n==='回許昌城內')[3]();assert.equal(to,'許昌城內');
+  assert(!c.XuduPlumUI.scene('赴許都驛路').points.some(([n])=>n===id));
+  assert(!c.XuduPlumUI.scene('許都官署門前').points.some(([n])=>n===id));
+ }
+ eligible=false;assert.equal(c.XuduPlumUI.scene('許昌・武器店'),null);
+ c.SWALLOW_CAMPAIGN=false;assert.equal(shop.shopTier('許昌'),null);
+ assert(!shop.catalogue('許昌').some(d=>d.id==='redHeartPill'));
+ assert.equal(c.XuduPlumUI.scene('許昌城內'),null);
+ console.log('PASS 許昌三間零售店：原場景來回與對話代理、地方價格與實買賣；其餘城池、掉落、道路及走防保持不變');
+}

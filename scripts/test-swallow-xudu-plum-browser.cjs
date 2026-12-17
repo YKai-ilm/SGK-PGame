@@ -9,14 +9,14 @@ const bin=process.env.BROWSER_EXECUTABLE;
 const hash=b=>crypto.createHash('sha256').update(b).digest('hex');
 function verifyPack(){
  const game=path.resolve(__dirname,'../dist/swallow'),m=JSON.parse(fs.readFileSync(path.join(game,'offline-manifest.json'))).assets;
- const scenes={'許昌城內-v1.webp':'42672ec2d6b83aa742ce9cc1fbe57046a0f772b5bd05bc169796ae0dce2ef238','許都青梅庭-v1.webp':'b03bd368dfcd7cf36ca6489478999735887e33ddfab3ee320f0478365a230716','許都官署門前-v1.webp':'5bd03bf1fd0ef99b9835d17491e7e9615d8b0f805b0d3269cdfe44da7989b714','青梅聞雷劇情.js':null};
+ const scenes={'許昌城內-v1.webp':'42672ec2d6b83aa742ce9cc1fbe57046a0f772b5bd05bc169796ae0dce2ef238','許都青梅庭-v1.webp':'b03bd368dfcd7cf36ca6489478999735887e33ddfab3ee320f0478365a230716','許都官署門前-v1.webp':'5bd03bf1fd0ef99b9835d17491e7e9615d8b0f805b0d3269cdfe44da7989b714','青梅聞雷劇情.js':null,'共用室內場景/武器店-v1.webp':null,'共用室內場景/防具店-v1.webp':null,'共用室內場景/道具店-v1.webp':null};
  for(const [name,expected] of Object.entries(scenes)){
   const data=fs.readFileSync(path.join(game,name)),entry=m.find(a=>a.file===name);
   assert.equal(entry.bytes,data.length);assert.equal(entry.hash,hash(data));if(expected)assert.equal(entry.hash,expected);
  }
  assert(m.every(a=>!/(許都|許昌).*\.png$/.test(a.file)));
  const defense=JSON.parse(fs.readFileSync(path.resolve(__dirname,'../dist/offline-manifest.json'))).assets;
- assert(defense.every(a=>!Object.hasOwn(scenes,a.file)));
+ assert(defense.every(a=>a.file.startsWith('共用室內場景/')||!Object.hasOwn(scenes,a.file)));
 }
 async function run(browser,offline){
  const context=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,serviceWorkers:offline?'allow':'block'});
@@ -93,7 +93,46 @@ async function run(browser,offline){
  await travel('回下邳',outer);await speak('赴許都');await pick('確認赴許都');await stage(road);
  await travel('入許昌',town);await asset('許昌城內-v1.webp');await shot('許昌城內-手機驗證.png');
  await speak('市井');assert.match(await page.locator('#line').textContent(),/許昌.*許都/);await finish();
- for(const n of ['武器店','防具店','道具店','驛站','許都外驛','赴徐州'])assert.equal(await point(n).count(),0);
+ for(const n of ['驛站','許都外驛','赴徐州'])assert.equal(await point(n).count(),0);
+ const walletBefore=await page.evaluate(()=>FiveVFiveGame.read().coins);
+ await page.evaluate(()=>{
+  const g=FiveVFiveGame,s=g.read();s.equipmentImported=true;
+  s.items.xuduTestQuestItem=1;s.equipment??={};s.equipment.story??={items:[],loadouts:{}};
+  s.equipment.story.items.push({id:'town-shop-kept-xudu',name:'鐵劍',slot:'weapon',weaponType:'sword'});
+  s.equipment.story.loadouts.劉備={...s.equipment.story.loadouts.劉備,weapon:'town-shop-kept-xudu'};
+  localStorage.setItem(g.key,JSON.stringify(s));
+ });
+ for(const [shop,npc] of [['武器店','鐵匠'],['防具店','甲匠'],['道具店','雜貨掌櫃']]){
+  const exact=n=>page.locator('#menu[open] #menuButtons').getByRole('button',{name:n,exact:true});
+  await travel(shop,'許昌・'+shop);await asset('共用室內場景/'+shop+'-v1.webp');
+  await speak(npc);assert.equal(await page.locator('#dialogue').isVisible(),true);
+  assert.equal(await page.locator('#menu[open]').count(),0);await finish();
+  assert.equal(await page.locator('#menuTitle').textContent(),shop);await absent('查看服務');
+  if(shop==='武器店'){
+   await pick('出售物品');await absent('鐵劍');await pick('返回武器店');
+   await exact('劍').tap();await pick('鐵劍');await pick('購買1件');
+   await pick('返回武器分類');await pick('出售物品');await pick('鐵劍');
+   await pick('確認出售 1 件');assert.match(await page.locator('#menuText').textContent(),/收到 210 金幣/);
+   await pick('返回武器店');
+  }else if(shop==='防具店'){
+   await pick('硬皮甲');await pick('購買1件');
+   await pick('出售物品');await pick('硬皮甲');await pick('確認出售 1 件');
+   assert.match(await page.locator('#menuText').textContent(),/收到 200 金幣/);await pick('返回防具店');
+  }else{
+   await pick('赤心丹');assert.match(await page.locator('#menuText').textContent(),/100點.*15%/);
+   await pick('購買1個');await pick('出售物品');await absent('xuduTestQuestItem');
+   await pick('赤心丹');await pick('確認出售 1 件');
+   assert.match(await page.locator('#menuText').textContent(),/收到 5 金幣/);await pick('返回道具店');
+  }
+  await exact('離開').tap();await travel('回許昌城內',town);
+ }
+ await page.reload();await stage(town);assert.deepEqual(await progress(),{phase:'departed'});
+ const traded=await page.evaluate(()=>{
+  const s=FiveVFiveGame.read(),b=s.equipment.story;
+  return [s.coins,s.items.xuduTestQuestItem,b.loadouts.劉備.weapon,b.items.filter(i=>i.name==='鐵劍').map(i=>i.id),b.items.some(i=>i.name==='硬皮甲')];
+ });
+ assert.deepEqual(traded,[walletBefore-435,1,'town-shop-kept-xudu',['town-shop-kept-xudu'],false]);
+
  await travel('去官署',office);await asset('許都官署門前-v1.webp');await shot('許都官署-手機驗證.png');
  await travel('回城內',town);await travel('去官署',office);
  await travel('入青梅庭',court);await asset('許都青梅庭-v1.webp');await shot('許都青梅庭-手機驗證.png');
@@ -118,6 +157,6 @@ async function run(browser,offline){
  assert.equal(await page.evaluate(k=>localStorage.getItem(k),defense),'{"sentinel":"other edition"}');
  assert.equal(await page.evaluate(()=>FiveVFiveGame.worldCurrent()),'徐州');assert.equal(await page.evaluate(()=>FiveVFiveGame.read().battle),null);
  assert.equal(await page.evaluate(()=>WorldTravel.unlocked('許昌')),false);assert.deepEqual(bad,[]);
- await context.close();console.log('PASS '+(offline?'完全斷網':'真首頁 390×844 觸控 舊7-3存檔、暫緩／未交接或直接落點皆拒絕')+' 下邳城外→驛路→許昌城內→官署→青梅庭兩段→可自行走東廊／返原路；無衣帶信、商店、戰、獎或共享直連');
+ await context.close();console.log('PASS '+(offline?'完全斷網':'真首頁 390×844 觸控 舊7-3存檔、暫緩／未交接或直接落點皆拒絕')+' 下邳城外→驛路→許昌城內→官署→青梅庭兩段→可自行走東廊／返原路；許昌三店共用買賣、原城返回且舊進度不改；無衣帶信、戰、獎或共享直連');
 }
 (async()=>{let b;try{verifyPack();b=await playwright.chromium.launch(bin?{executablePath:bin,args:['--no-sandbox']}:{channel:'msedge'});await run(b,false);await run(b,true);}finally{await b?.close();server.close();}})().catch(e=>{console.error(e);process.exitCode=1;});

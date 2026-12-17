@@ -95,7 +95,7 @@ window.RedCliffsEscortUI=(()=>{
   if(!action?.startsWith(prefix))return false;
   const a=api.state.active,flag=action.slice(prefix.length);
   if(a?.action!==action||a.index!==a.lines.length-1||!m.advance(flag))throw Error('請先完成水寨當前的交代。');
-  api.end();api.render();if(flag==='reported')api.notice('接應舟與傷者已清點，赤壁應火完成。可原路回柴桑；沒有接續前往其他地方。');
+  api.end();api.render();if(flag==='reported')api.notice('接應舟與傷者已清點，赤壁應火完成。可回柴桑，或另行確認赴華容道。');
   return true;
  }
  return {install:c=>api=c,ownsScene,departurePoint,scene,finish,completed};

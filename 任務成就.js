@@ -32,10 +32,11 @@ window.ProgressRewards=(()=>{
  return '依軍令收復失地、安置百姓，完成軍前回報。';
  }
  function miObjective(s){let f={};try{f=JSON.parse(localStorage.getItem('three-kingdoms-xuzhou-story-v1')||'{}').flags||{};}catch{}if(f.miMatchmakingDiscussed&&!f.miFamilyVisited)return '任務：再訪糜家。到徐州城西與糜太公交談。';if(f.miFamilyVisited&&!f.miZhenPromised)return '目前：與糜貞確認心意。';if(f.miZhenPromised&&!f.miFamilyReturned)return '目前：回城主府找糜竺，告知親事已定。';return s.storyEvents?.grainRoute?.miRecruited?'已取得糜竺相助；親事已定，婚期另議。':'完成義勇成軍、糜貞待嫁後，找糜竺說媒。';}
+ // 攻略重測雖可配置同名旗標，只有正式蜀線（含沒有陣營欄的舊存檔）可領。
+ const formalSwallowShu=s=>window.SWALLOW_CAMPAIGN===true&&!window.GUIDE_EDITION&&
+  !window.SceneTest?.active()&&s.mode==='story'&&(!s.storyFaction||s.storyFaction==='蜀');
  function swallowDongRows(s){
-  // 攻略重測雖可配置同名旗標，只有正式蜀線（含沒有陣營欄的舊存檔）可領。
-  if(window.SWALLOW_CAMPAIGN!==true||window.GUIDE_EDITION||window.SceneTest?.active()||
-   s.mode!=='story'||(s.storyFaction&&s.storyFaction!=='蜀'))return [];
+  if(!formalSwallowShu(s))return [];
   const e=s.storyEvents||{},sishui=e.dongRelief?.completed===true&&e.dongSishui?.reported===true;
   const hulao=sishui&&e.dongHulao?.reported===true;
   const finale=hulao&&e.dongCoalition?.completed===true&&e.dongHulao?.checked===true&&
@@ -45,6 +46,14 @@ window.ProgressRewards=(()=>{
    ['4-4','虎牢鏖戰','sub',hulao,'戰後向虎牢斥候確認關道，再回聯軍營地向袁紹完整覆命。'],
    ['4','討董會盟','main',finale,'虎牢覆命後交接聯軍軍務，從營門「整隊離營」完成本章；一般返回陳留不算。']
   ];
+ }
+ function swallowXuzhouReliefRows(s){
+  if(!formalSwallowShu(s))return [];
+  const e=s.storyEvents||{},p=e.xuzhouEvacuation||{};
+  const done=p.handed===true&&p.placed===true&&p.scouted===true&&p.checked===true&&
+   typeof p.wonRun==='string'&&!!p.wonRun&&p.last?.runId===p.wonRun&&p.last.outcome==='victory'&&
+   e.xuzhouSeal?.phase==='news';
+  return [['6','徐州救難','main',done,'泗水勝後向船家完成末船清點，再回徐州城主府交印並聽完糜竺的小沛來報；只打贏或只交印均不算。']];
  }
  function chapterRows(s){
   if(!window.PlayerOfficer?.get(s))return [];
@@ -66,7 +75,8 @@ window.ProgressRewards=(()=>{
 ['3-2','宛城討伐','sub',!!s.storyEvents?.wancheng?.completed,'韓忠投降或攻城獲勝後安置百姓，再向朱儁完整覆命。'],
 ['han-campaign','漢軍會師','sub',!!s.storyEvents?.hanCampaign?.completed,'奉盧植之命前往長社，完成接應與解圍，送別盧植後隨朱儁南下聽取軍情。'],
 ['3-1','初戰黃巾','sub',!!s.storyEvents?.yellowOpening?.completed,'擊退鄧茂、程遠志，向前線軍吏交代，再回徐州向陶謙完成回報。'],
-   ...swallowDongRows(s)
+   ...swallowDongRows(s),
+   ...swallowXuzhouReliefRows(s)
   ];
   return entries.map(([chapter,name,type,done,desc])=>({id:'chapter-'+chapter,kind:'achievement',name:(type==='main'?'主章節':'副章節')+'・'+name,desc:desc+' 首次獎勵，可補領，原有獎勵不變。',value:+done,goal:1,coins:0,diamonds:0,playerFragments:chapterAmounts[type],chestCount:type==='main'?1:0,chestRewardKey:type==='main'?'chapter:'+chapter+':tier2-chest-v1':null,targetMode:'story',global:true,rewardKey:'chapter:'+chapter+':player-fragments-v1'}));
  }

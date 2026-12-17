@@ -7,6 +7,12 @@ window.TownItemShop=(()=>{
  ];
  // 城鎮追加商品置於此處；共通商品不必逐城複製。
  const townExtras={};
+ // 吞食 8-1 許昌的零售貨架，與全局供貨階段與野外掉落分開。
+ const xuchangRetail={
+  tier:3,
+  weapons:['sword','lance','halberd','bow','fan','staff'],
+  goods:[{id:'redHeartPill',name:'赤心丹',price:30}]
+ };
  const swallowPrices={revivalPill:60,antidotePowder:10,protectionSmoke:30};
  const strategyProducts=[
   {id:'spiritPill',name:'回神丹',price:40,chapter:1},
@@ -14,10 +20,11 @@ window.TownItemShop=(()=>{
   {id:'focusPill',name:'凝神丹',price:150,chapter:3},
   {id:'greaterSpiritPill',name:'還神丹',price:400,chapter:4}
  ];
- const catalogue=city=>[...basic.map(d=>({...d,price:swallow()?swallowPrices[d.id]:d.price})),...(swallow()?strategyStock():[]),...(townExtras[city]||[]),...horseStock(city)];
+ const catalogue=(city,retail=true)=>[...basic.map(d=>({...d,price:swallow()?swallowPrices[d.id]:d.price})),...(swallow()?strategyStock():[]),...(townExtras[city]||[]),...(retail?localRetail(city)?.goods||[]:[]),...horseStock(city)];
  const swallow=()=>!!window.SWALLOW_CAMPAIGN;
  const cityNames={徐州:'xuzhou',長社:'changshe',宛城:'wancheng',廣宗:'guangzong',下曲陽:'xiaquyang',陳留:'chenliu'};
  const cityId=city=>cityNames[city]||city;
+ const localRetail=city=>swallow()&&['許昌','許都','xuchang'].includes(city)?xuchangRetail:null;
  const profile=()=>JSON.parse(localStorage.getItem((swallow()?'sgk-swallow-':'three-kingdoms-')+'interface-preview-v1')||'{}');
  const story=()=>profile().storyEvents||{};
  const faction=()=>profile().storyFaction||profile().faction||'蜀';
@@ -53,17 +60,18 @@ window.TownItemShop=(()=>{
   const distributed=campaignChapter>=4||!!(h.dispatched||h.completed||e.wancheng&&f==='蜀'&&(e.wancheng.ordered||e.wancheng.completed)||z.ordered||z.chapterCompleted)||Array.isArray(authored.openCities)&&authored.openCities.includes('changshe');
   return {faction:f,chapter:campaignChapter,formed,distributed};
  }
- function shopTier(city){if(!cityWeapons[cityId(city)])return null;const state=supplyState();return state.chapter>=7?3:state.chapter>=4?2:state.formed?1:0;}
+ function shopTier(city){const retail=localRetail(city);if(retail)return retail.tier;if(!cityWeapons[cityId(city)])return null;const state=supplyState();return state.chapter>=7?3:state.chapter>=4?2:state.formed?1:0;}
  function equipmentCatalogue(city,slot){if(!['weapon','armor'].includes(slot))throw Error('商店類別無效。');const E=window.EquipmentSystem;if(!E)throw Error('裝備資料尚未載入。');city=cityId(city);const tier=shopTier(city);if(tier===null)return [];
-  const state=supplyState(),types=city==='xuzhou'&&!state.distributed?weaponTypes:cityWeapons[city],names=slot==='weapon'?weaponRows[tier].filter((_,i)=>types.includes(weaponTypes[i])):armorRows[tier],catalog=slot==='weapon'?E.weaponCatalog:E.armorCatalog;
+  const state=supplyState(),types=localRetail(city)?.weapons||(city==='xuzhou'&&!state.distributed?weaponTypes:cityWeapons[city]),names=slot==='weapon'?weaponRows[tier].filter((_,i)=>types.includes(weaponTypes[i])):armorRows[tier],catalog=slot==='weapon'?E.weaponCatalog:E.armorCatalog;
   return names.map(name=>{const d=catalog.find(d=>d.name===name);if(!d)throw Error('缺少裝備資料：'+name);return {id:slot+':'+name,name,slot,price:(slot==='weapon'?weaponPrices:armorPrices)[tier],...(slot==='weapon'?{weaponType:d.type}:{})};});
  }
  // Drop candidates share the actual current shop catalogue; no independent equipment list.
- function dropStock(place,level=1){const city=cityId(place),known=!!cityWeapons[city],goods=catalogue(city),tier=known?shopTier(city):null,minimum=[1,3,8,12];return {city:known?city:null,items:goods.filter(d=>!d.slot).map(d=>({...d})),equipment:known&&level>=minimum[tier]?[...equipmentCatalogue(city,'weapon'),...equipmentCatalogue(city,'armor')]:[],mounts:known&&level>=4?goods.filter(d=>d.slot==='mount'):[]};}
+ function dropStock(place,level=1){const city=cityId(place),known=!!cityWeapons[city],goods=catalogue(city,false),tier=known?shopTier(city):null,minimum=[1,3,8,12];return {city:known?city:null,items:goods.filter(d=>!d.slot).map(d=>({...d})),equipment:known&&level>=minimum[tier]?[...equipmentCatalogue(city,'weapon'),...equipmentCatalogue(city,'armor')]:[],mounts:known&&level>=4?goods.filter(d=>d.slot==='mount'):[]};}
  function inventory(a){a.state.equipment??={};a.state.equipment.story??={items:[],loadouts:{}};return a.state.equipment.story.items??=[];}
  const productCount=(a,d)=>d.slot?inventory(a).filter(i=>i.name===d.name&&i.slot===d.slot).length:a.items[d.id]||0;
  function productDescription(d){if(!d.slot)return description(d.id);return EquipmentSystem.typeText(d)+'；'+EquipmentSystem.effectText(d)+(d.slot==='mount'?(swallow()?'。吞食為出手速度加成，不縮短大地圖移動時間。':'。攻速加成，不縮短大地圖移動時間。'):'')+'。購買後收入背包，可選擇武將裝備。';}
  function description(id){
+  if(swallow()&&id==='redHeartPill')return FiveVFiveGame.items[id].description;
   if(swallow()&&['spiritPill','focusPill','greaterSpiritPill'].includes(id))return '恢復隊伍'+({spiritPill:8,focusPill:20,greaterSpiritPill:50}[id])+'點計策值；戰鬥中占用一次行動，最多恢復至上限。';
   if(swallow()&&id==='fieldTent')return '非戰鬥時補滿上陣與軍師、糧官中存活武將的生命及隊伍計策值；不復活。';
   if(id==='protectionSmoke')return swallow()?'戰鬥中使用，100%撤退、不扣生命；劇情或背水陣禁止撤退時不可用。':'戰鬥中使當時場上的存活友軍免受傷害3秒；不保護城門。';
