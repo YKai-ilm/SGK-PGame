@@ -104,6 +104,8 @@ for(const edition of ['defense','swallow']){
   {id:'jingzhou-abandoned-ferry-live',group:'荊州',name:'江口荒渡',image:'shu-scenes/jingzhou-abandoned-ferry.webp',desc:'前渡已換人，三冊關羽、關平、周倉各查，仍待位置查證。',npc:'守渡人、聯絡官',status:'正式場景／17-2',guide:'從襄樊沿陸路進出；不乘船，不開麥城。',preview:'副章節劇情.html?id=17-2',previewOnly:false});
  if(edition==='swallow'&&scope.window.GuideChapterRows.some(r=>r[0]==='17-3'&&r[3]==='已實裝'))entries.push(
   {id:'maicheng-night-ford-live',group:'荊州',name:'麥城外・夜渡',image:'shu-scenes/maicheng-night-ford.webp',desc:'原路抵夜渡；一場真戰後另選三條查證之一，三人各有自己的佐證。',npc:'渡夫、聯絡官、戰後各路證人、軍吏',status:'正式場景／17-3',guide:'退回江口荒渡，不開船；末句後只立軍籍，不直接起行成都。',preview:'副章節劇情.html?id=17-3',previewOnly:false});
+ if(edition==='swallow'&&scope.window.GuideChapterRows.some(r=>r[0]==='12-3'&&r[3]==='已實裝'))entries.push(
+  {id:'huarong-refuge-shelter-live',group:'赤壁',name:'華容避難歇腳處',image:'shu-scenes/huarong-refuge-shelter.webp',desc:'華容留路後可訪同批逃難者與前哨，原路回，不改主線。',npc:'逃難者、前哨',status:'正式可選探訪／12-3',guide:'近側木棚在正式留路後可見，不開後段捷徑。',preview:'副章節劇情.html?id=12-3',previewOnly:false});
  if(edition==='swallow'&&scope.window.GuideChapterRows.some(r=>r[0]==='16-1'&&r[3]==='已實裝'))entries.push(
   {id:'yangping-valley-live',group:'漢中',name:'漢中陽平谷口',image:'shu-scenes/yangping-valley.webp',desc:'先問糧路並選岩地守糧，勝後核末車、梁燈及參軍正式放行。',npc:'軍糧官、斥候、押車人、守燈卒、參軍',status:'正式場景／16-1',guide:'可從成都城郊往返；定軍山尚為下節消息。',preview:'副章節劇情.html?id=16-1',previewOnly:false});
  if(edition==='swallow'&&scope.window.GuideChapterRows.some(r=>r[0]==='15-1'&&r[3]==='已實裝'))entries.push(

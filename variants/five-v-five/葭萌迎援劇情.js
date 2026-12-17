@@ -57,6 +57,19 @@ window.JiamengReliefUI=(()=>{
    run=m.begin();g.beginJiamengRelief(run);api.end();busy=true;location.href='index.html?campaign=1';
   }catch(e){busy=false;if(run&&!g.read().battle?.jiamengRelief)m.cancel(run);api.notice('尚未進入戰鬥：'+e.message);}
  }
+ function medicalSupply(){
+  if(api.state.scene!==valley||!completed())return;
+  const q=window.FiveVFiveGame?.jiamengSupplyQuote();
+  if(!q?.ok){
+   const text={spent:'前哨這份留藥已經用過。',full:'眼下沒有適合用藥的傷，先把藥留著。',empty:'留藥不能救醒倒下的武將，請先復活一名上陣武將。',busy:'請先結束目前的行動。'};
+   return say('關吏',text[q?.reason]||'目前不能領用前哨的留藥。');
+  }
+  let open=true;
+  api.menu('關吏・前哨留藥','這份藥只可領用一次。存活的上陣武將、軍師和糧官各最多補回生命上限的25%，不復活、不補計策值。目前可補 '+q.totalHP+' 點生命。',[
+   ['確認用藥',()=>{if(!open||api.state.scene!==valley)return;open=false;try{const r=q.confirm();api.notice('已用前哨留藥，恢復 '+r.totalHP+' 點生命。');}catch(e){api.notice(e.message);}}],
+   ['先留著',()=>{open=false;}]
+  ]);
+ }
  function scene(name){
   if(!ownsScene(name))return null;
   const p=progress(),points=[
@@ -64,6 +77,7 @@ window.JiamengReliefUI=(()=>{
    ...[window.LuochengSignalUI?.departurePoint()].filter(Boolean),
    ['看山路',57,25,()=>say('旁白','山路遠端只供查看，這裡不通雒城。')]
   ];
+  if(completed())points.push(['前哨留藥',80,35,medicalSupply]);
   if(!p.briefed)points.push(['關吏',19,37,()=>talk([
    ['關吏','蜀中有急報，援糧折在關外。'],
    ['關吏','前面旗號還未驗明，有人說是成都的追兵。']

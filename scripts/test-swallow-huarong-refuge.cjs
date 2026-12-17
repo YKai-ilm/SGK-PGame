@@ -1,0 +1,32 @@
+'use strict';
+const assert=require('node:assert/strict'),vm=require('node:vm'),fs=require('node:fs'),path=require('node:path');
+const main='sgk-swallow-interface-preview-v1',city='sgk-swallow-xuzhou-story-v1',party='sgk-swallow-party-v1',road='華容道',shelter='華容避難歇腳處',front='赤壁水寨';
+const db=new Map(),writes=[];
+const set=(k,v)=>db.set(k,JSON.stringify(v)),get=k=>JSON.parse(db.get(k)||'null');
+const ctx={SWALLOW_CAMPAIGN:true,ChaisangCouncilUI:{completed:()=>true},JianglingCouncilUI:{departurePoint:()=>['赴南渡',75,63,()=>{}]},localStorage:{getItem:k=>db.get(k),setItem:(k,v)=>{writes.push(k);db.set(k,v);}}};
+ctx.window=ctx;vm.createContext(ctx);
+for(const file of ['赤壁應火劇情.js','華容餘路劇情.js'])vm.runInContext(fs.readFileSync(path.join(__dirname,'../variants/five-v-five',file),'utf8'),ctx);
+const ui=ctx.HuarongReliefUI;
+const won={arrived:true,briefed:true,prepared:true,wonRun:'legit',last:{runId:'legit',outcome:'victory'},checked:true,reported:true};
+const old={storyEvents:{redCliffsEscort:won,huarongRelief:{phase:'closed'},elsewhere:{keep:'old'}},rewards:{unchanged:true}};
+const persist=()=>set(city,api.state);
+const api={state:{scene:road,active:null,history:['old']},go(scene){this.state.scene=scene;this.state.active=null;persist();},menu(title,message,choices){this.choices=choices;},talk(lines,action=null){this.state.active={lines,action,index:0};persist();},end(){this.state.active=null;persist();},render(){}};
+ui.install(api);persist();set(main,old);set(party,{coins:43210,hp:['unchanged']});
+const points=()=>ui.scene(api.state.scene)?.points||[];
+const click=n=>points().find(r=>r[0]===n)[3]();
+const names=()=>points().map(r=>r[0]).join('/');
+const enter=()=>{click('往歇腳棚');api.choices[0][1]();assert.equal(api.state.scene,shelter);};
+const finish=()=>{const a=api.state.active;a.index=a.lines.length-1;persist();return ui.finish(a.action);};
+for(const profile of [{...old,storyFaction:'魏'},{...old,faction:'吳'},{...old,mode:'battle'},{...old,storyEvents:{...old.storyEvents,huarongRelief:{phase:'cleared'}}},{...old,storyEvents:{...old.storyEvents,redCliffsEscort:{...won,last:{runId:'stale',outcome:'victory'}}}}]){
+ set(main,profile);assert(!names().includes('往歇腳棚'));assert.equal(ui.ownsScene(shelter),false);
+}
+set(main,old);ctx.SWALLOW_CAMPAIGN=false;assert(!names().includes('往歇腳棚'));assert.equal(ui.ownsScene(shelter),false);ctx.SWALLOW_CAMPAIGN=true;
+click('往歇腳棚');const canceled=api.choices[0][1];api.choices[1][1]();canceled();assert.equal(api.state.scene,road);
+click('往歇腳棚');const stale=api.choices[0][1];set(city,{...api.state,scene:front});stale();assert.equal(api.state.scene,road);persist();
+enter();assert.equal(names(),'逃難者/前哨/回華容道');click('逃難者');assert.throws(()=>ui.finish(api.state.active.action));assert.deepEqual(get(main),old);assert(finish());
+click('回華容道');assert.equal(api.state.scene,road);assert.match(names(),/回水寨\/赴南渡\/往歇腳棚\/看退路/);
+enter();click('逃難者');assert.equal(api.state.active.action,null);api.end();
+click('前哨');const id=api.state.active.action;click('回華容道');assert.throws(()=>ui.finish(id));
+enter();click('前哨');assert(finish());click('回華容道');assert.equal(api.state.scene,road);
+assert.deepEqual(get(main),{...old,storyEvents:{...old.storyEvents,huarongRefuge:{civilians:true,scout:true}}});assert.deepEqual(writes,[main,main]);assert.deepEqual(get(party),{coins:43210,hp:['unchanged']});assert.deepEqual(get(city),{scene:road,active:null,history:['old']});
+console.log('PASS Huarong refuge: real Red Cliffs winning proof + closed Huarong; wrong shard denied, stale/cancelled action safe, optional separate read receipts, two returns restore main route without reward.');

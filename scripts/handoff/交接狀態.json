@@ -1,24 +1,24 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-17T12:20:23+08:00",
+  "updatedAt": "2026-12-17T12:25:07+08:00",
   "timezone": "Asia/Taipei",
   "repository": "https://github.com/YKai-ilm/SGK-PGame",
-  "verifiedRemoteMain": "a9246f7e56b7aa645275bea23e62cae4f5209b92",
+  "verifiedRemoteMain": "f054c0ceeaf42cbbb8eb179117d80b3b618656d3",
   "formalPlayableThrough": {
     "defense": "4-2",
-    "swallow": "17-2"
+    "swallow": "17-3"
   },
   "coordination": {
     "activeImplementation": [
       {
         "owner": "阿冬",
-        "scope": "17-3 麥城三路",
-        "status": "三條路真戰及各人證明、舊檔／離線及手冊已在候選驗；正式站待核。"
+        "scope": "十二章華容民居支線及十四章葭萌前哨有限補給",
+        "status": "保持正式進度 17-3，本次只補支線和手冊；候選重新驗收中。"
       },
       {
         "owner": "阿冬",
-        "scope": "18-1 成都即位與場景",
-        "status": "三路各自信證；第18至20章原案的專用底圖備妥，仍未開正式玩法。"
+        "scope": "18-1 成都即位至 18-4 白帝夜燈",
+        "status": "按原案延續麥城三個互斥結果；底圖全備，目前未開正式遊戲。"
       }
     ],
     "messageDelivery": "原 Work 收得到阿冬交接；原 Work 發回來源聊天時工具回報 thread not found。此共用表作為不依賴私訊的交接入口。",
@@ -28,9 +28,9 @@
     ],
     "lastCompleted": {
       "owner": "阿冬",
-      "commit": "a9246f7e56b7aa645275bea23e62cae4f5209b92",
-      "scope": "吞食 17-2 江口失守：由襄樊走陸路往返荒渡；關羽、關平與周倉分別待查，須聽完聯絡官正式回報。",
-      "deployment": "https://1ac217e3.sgk-pgame.pages.dev",
+      "commit": "f054c0ceeaf42cbbb8eb179117d80b3b618656d3",
+      "scope": "吞食 17-3 麥城三路：江口後真戰及三條查證，三人各自核證後記軍籍，不改收藏與編隊。",
+      "deployment": "https://d4933708.sgk-pgame.pages.dev",
       "verifiedLive": true
     },
     "handoffReady": {

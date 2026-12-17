@@ -325,6 +325,44 @@ window.FiveVFiveGame=(()=>{
    s.chaisangMedicalUsed=true;
    return {totalHP:q.totalHP,sp:q.sp};
  });}
+ const jiamengStoryKey='sgk-swallow-interface-preview-v1',jiamengCityKey='sgk-swallow-xuzhou-story-v1';
+ // This optional treatment doesn't run unrelated party migrations or create missing profiles.
+ function jiamengMedical(){
+   const seal=[key,jiamengStoryKey,jiamengCityKey].map(k=>localStorage.getItem(k));
+   const [partyRaw,storyRaw,cityRaw]=seal;
+   const s=JSON.parse(partyRaw||'null'),profile=JSON.parse(storyRaw||'null'),city=JSON.parse(cityRaw||'null');
+   const shu=obj=>obj&&[obj.storyFaction,obj.faction].every(v=>!v||v==='蜀');
+   const storyProof=profile?.storyEvents?.jiamengRelief;
+   if(!campaign||!shu(profile)||profile.mode==='battle'||!shu(s)||s.version!==1||!Array.isArray(s.party)||s.party.length<1||s.party.length>5||
+      city?.scene!=='葭萌關道'||window.JiamengReliefUI?.completed()!==true||
+      !['arrived','briefed','warned'].every(k=>storyProof?.[k]===true))return {ok:false,reason:'notHere'};
+   const taoyuan=JSON.parse(localStorage.getItem('sgk-swallow-taoyuan-dialogue-v1')||'null');
+   if(s.battle||s.journey||s.mineArrival||s.active||city.active||taoyuan?.active)return {ok:false,reason:'busy'};
+   if(s.jiamengMedicalUsed===true)return {ok:false,reason:'spent'};
+   const living=u=>u&&typeof u.name==='string'&&u.name.trim()&&Number.isSafeInteger(u.hp)&&u.hp>0&&Number.isSafeInteger(u.max)&&u.max>0;
+   if(!s.party.some(living))return {ok:false,reason:'empty'};
+   const names=new Set(),roster=[];
+   for(const u of supplyUnits(s)){
+    if(!living(u)||names.has(u.name))continue;
+    names.add(u.name);
+    const amount=Math.min(u.max-u.hp,Math.floor(u.max/4));
+    if(amount>0)roster.push({u,amount});
+   }
+   const totalHP=roster.reduce((sum,row)=>sum+row.amount,0);
+   return totalHP?{ok:true,s,roster,totalHP,seal}:{ok:false,reason:'full'};
+ }
+ function jiamengSupplyQuote(){
+   const q=jiamengMedical();
+   return q.ok?{ok:true,totalHP:q.totalHP,confirm:()=>useJiamengSupply(q.seal)}:q;
+ }
+ function useJiamengSupply(seal){
+   const q=jiamengMedical();
+   if(!q.ok||!seal.every((raw,i)=>raw===q.seal[i]))throw Error('目前無法領用葭萌前哨的留藥。');
+   for(const {u,amount}of q.roster)u.hp+=amount;
+   q.s.jiamengMedicalUsed=true;
+   localStorage.setItem(key,JSON.stringify(q.s));
+   return {totalHP:q.totalHP};
+ }
  function canUseItem(s,id,index,inBattle=false){const d=items[id],u=s.party[index];if(!d||d.fieldOnly&&inBattle||d.battleOnly&&!inBattle)return false;if(d.team){if(d.tent)return supplyUnits(s).some(u=>u.hp>0)&&(s.sp<s.spMax||supplyUnits(s).some(u=>u.hp>0&&u.hp<u.max));return s.party.some(u=>u.hp>0)&&s.sp<s.spMax;}return !!u&&(d.revive?u.hp<=0:u.hp>0&&(d.cure||u.hp<u.max));}
  function applyItem(s,id,index){const d=items[id],u=s.party[index];if(!d||!(s.items[id]>0))throw Error('道具不足');if(!canUseItem(s,id,index,!!(s.battle&&!s.battle.outcome)))throw Error(d.fieldOnly&&s.battle?'帳篷只能在非戰鬥時使用':d.team?'隊伍已恢復全滿，或目前無法恢復':'此道具不適用於該武將');if(d.team){if(d.tent){for(const unit of supplyUnits(s))if(unit.hp>0)unit.hp=unit.max;s.sp=s.spMax;}else s.sp=Math.min(s.spMax,s.sp+(d.spRestore||Math.max(1,Math.floor(s.spMax*d.spRate))));}else if(d.revive)u.hp=Math.ceil(u.max*.5);else if(d.cure){if(s.battle?.poisonDamage)delete s.battle.poisonDamage['ally:'+index];}else u.hp=Math.min(u.max,u.hp+pillHealing(d,u));s.items[id]--;}
 
@@ -699,5 +737,5 @@ window.FiveVFiveGame=(()=>{
  function showRescue(){return change(s=>{if(s.progress.rescueWon&&!s.progress.rescueShown)advance(s,'rescueShown');});}
  function retreat(){return change(s=>{if(!s.battle||s.battle.outcome)throw Error('目前沒有進行中的戰鬥');if(retreatBlocked(s))throw Error('本場劇情或背水陣禁止撤退');finish(s,'retreat');});}
  function rest(){return change(s=>{if(s.scene!=='客棧'||s.battle&&!s.battle.outcome)throw Error('請先回客棧休息');if(!s.party.some(u=>u.hp>0))throw Error('全隊已死亡，請先使用復活丹');if(s.coins<20)throw Error('住宿需要20金幣');if(s.party.every(u=>u.hp<=0||u.hp===u.max)&&s.sp===s.spMax)throw Error('存活武將已恢復健康');s.coins-=20;for(const u of s.party)if(u.hp>0)u.hp=u.max;s.sp=s.spMax;});}
- return {canUseItem,supplyUnits,chaisangSupplyQuote:()=>{const {roster,...quote}=chaisangSupplyQuote();return quote;},useChaisangSupply,mineRestQuote,useMineRestSupply,beginMineMove,ackMineArrival,log,tacticStatus,martialList:(s,u)=>martial()?.list(s,u)||[],martialSkill:(s,u,id)=>martial()?.skill(s,u,id),martialCan:(s,u,id,index)=>martial()?.can(s,u,id,index)||false,equipmentStrategies,strategyData,qingnangDescription,qingnangStatus,castQingnang,regionalCoins,regionalReward,regionalCoinAnchors,experienceScale,regionBlocks,regionEnemyLabel,regionLevels,regionEncounter,sweepGoldRates,useFieldRecovery,criticalChance,retreatBlocked,campaign,terrains,terrainFor,terrainBonus,formationModifiers,supportAvailable,battleReward,enemyFormationFor,canContinueSweep,continueSweep,actionSpeed,strategyReference,interferenceFailureChance,cityFailureChance,worldNetwork,worldCurrent,markReturn,useFieldStrategy,beginWorldMove,cancelWorldMove,finishWorldMove,fieldPoisonDamage,strategyUsable,canTargetStrategy,strategyAllowed,travelSupply,beginDong,beginDongSishui,beginDongHulao,beginWhiteWolf,beginSishuiEvac,beginXiapiGate,beginXuzhouSplit,beginGuchengDrums,beginXinyeRetreat,beginRedCliffsEscort,beginSouthernValley,beginChangshaNegotiation,beginJiamengRelief,beginLuochengSignal,beginBajunParley,beginChengduSeal,beginYangpingFreight,beginDingjunOrders,beginHanshuiCamp,beginXiangfanLetters,beginMaichengRoutes,beginChangbanRescue,changbanPlan,beginLords,beginQuyang,beginGuang,beginWan,beginHan,beginYellow,beginGrain,beginVillage,beginYunlong,demo232,key,basicTroops,troopAbilities,troopLevels,sweep,formations,strategies,items,read,talk,next,go,begin,act,available,previous,nextPlanner,executeRound,attack:index=>act('attack',null,index),setMode,cancelAutomatic,step,setFormation,useItem,retreat,returnFromBattle,showRescue,rest};
+ return {canUseItem,supplyUnits,jiamengSupplyQuote,chaisangSupplyQuote:()=>{const {roster,...quote}=chaisangSupplyQuote();return quote;},useChaisangSupply,mineRestQuote,useMineRestSupply,beginMineMove,ackMineArrival,log,tacticStatus,martialList:(s,u)=>martial()?.list(s,u)||[],martialSkill:(s,u,id)=>martial()?.skill(s,u,id),martialCan:(s,u,id,index)=>martial()?.can(s,u,id,index)||false,equipmentStrategies,strategyData,qingnangDescription,qingnangStatus,castQingnang,regionalCoins,regionalReward,regionalCoinAnchors,experienceScale,regionBlocks,regionEnemyLabel,regionLevels,regionEncounter,sweepGoldRates,useFieldRecovery,criticalChance,retreatBlocked,campaign,terrains,terrainFor,terrainBonus,formationModifiers,supportAvailable,battleReward,enemyFormationFor,canContinueSweep,continueSweep,actionSpeed,strategyReference,interferenceFailureChance,cityFailureChance,worldNetwork,worldCurrent,markReturn,useFieldStrategy,beginWorldMove,cancelWorldMove,finishWorldMove,fieldPoisonDamage,strategyUsable,canTargetStrategy,strategyAllowed,travelSupply,beginDong,beginDongSishui,beginDongHulao,beginWhiteWolf,beginSishuiEvac,beginXiapiGate,beginXuzhouSplit,beginGuchengDrums,beginXinyeRetreat,beginRedCliffsEscort,beginSouthernValley,beginChangshaNegotiation,beginJiamengRelief,beginLuochengSignal,beginBajunParley,beginChengduSeal,beginYangpingFreight,beginDingjunOrders,beginHanshuiCamp,beginXiangfanLetters,beginMaichengRoutes,beginChangbanRescue,changbanPlan,beginLords,beginQuyang,beginGuang,beginWan,beginHan,beginYellow,beginGrain,beginVillage,beginYunlong,demo232,key,basicTroops,troopAbilities,troopLevels,sweep,formations,strategies,items,read,talk,next,go,begin,act,available,previous,nextPlanner,executeRound,attack:index=>act('attack',null,index),setMode,cancelAutomatic,step,setFormation,useItem,retreat,returnFromBattle,showRescue,rest};
 })();
