@@ -1,24 +1,24 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-17T12:15:22+08:00",
+  "updatedAt": "2026-12-17T12:20:23+08:00",
   "timezone": "Asia/Taipei",
   "repository": "https://github.com/YKai-ilm/SGK-PGame",
-  "verifiedRemoteMain": "7403ce8595a182713a161c1fb5b816b70ea1bfb8",
+  "verifiedRemoteMain": "a9246f7e56b7aa645275bea23e62cae4f5209b92",
   "formalPlayableThrough": {
     "defense": "4-2",
-    "swallow": "17-1"
+    "swallow": "17-2"
   },
   "coordination": {
     "activeImplementation": [
       {
         "owner": "阿冬",
-        "scope": "17-2 江口失守",
-        "status": "荒渡與三人各冊已通過真假舊檔候選測試，合併手冊已驗；正式站待核。"
+        "scope": "17-3 麥城三路",
+        "status": "三條路真戰及各人證明、舊檔／離線及手冊已在候選驗；正式站待核。"
       },
       {
         "owner": "阿冬",
-        "scope": "17-3 麥城三路",
-        "status": "依原案三線及各本人證據，來源暫存與底圖已備，須用正式 17-2 前置。"
+        "scope": "18-1 成都即位與場景",
+        "status": "三路各自信證；第18至20章原案的專用底圖備妥，仍未開正式玩法。"
       }
     ],
     "messageDelivery": "原 Work 收得到阿冬交接；原 Work 發回來源聊天時工具回報 thread not found。此共用表作為不依賴私訊的交接入口。",
@@ -28,9 +28,9 @@
     ],
     "lastCompleted": {
       "owner": "阿冬",
-      "commit": "7403ce8595a182713a161c1fb5b816b70ea1bfb8",
-      "scope": "吞食 17-1 襄樊軍報：城防與渡口各核，水地戰後另查歸路，由驛卒末句才結，不等於攻下樊城。",
-      "deployment": "https://9ee0332c.sgk-pgame.pages.dev",
+      "commit": "a9246f7e56b7aa645275bea23e62cae4f5209b92",
+      "scope": "吞食 17-2 江口失守：由襄樊走陸路往返荒渡；關羽、關平與周倉分別待查，須聽完聯絡官正式回報。",
+      "deployment": "https://1ac217e3.sgk-pgame.pages.dev",
       "verifiedLive": true
     },
     "handoffReady": {
@@ -955,6 +955,19 @@
         "不寫人物生死、未開江口或麥城。原圖與走防玩法不動。"
       ],
       "next": "驛卒末句後，可另走陸路赴江口荒渡，關羽、關平、周倉分列待查。"
+    },
+    {
+      "id": "published-swallow-stage172",
+      "owner": "阿冬",
+      "status": "已發布及驗收",
+      "commit": "a9246f7e56b7aa645275bea23e62cae4f5209b92",
+      "deployment": "https://1ac217e3.sgk-pgame.pages.dev",
+      "scope": "吞食 17-2 江口失守：由襄樊走陸路往返荒渡；關羽、關平與周倉分別待查，須聽完聯絡官正式回報。",
+      "verification": [
+        "真 390×844、空白與帶錯舊檔、名冊待查不致錯判、可撤回；手冊與全斷網。PWA fcb3bccce7be。",
+        "沒有真正戰鬥、過河或麥城入口，不修改原隊、收藏和人物生死。"
+      ],
+      "next": "另赴麥城，勝利只開查證，三人須同場有證並聽完軍吏結案。"
     }
   ]
 }

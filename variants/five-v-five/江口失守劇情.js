@@ -55,7 +55,7 @@ window.JiangkouRollCallUI=(()=>{
  }
  function scene(name){
   if(!ownsScene(name))return null;
-  const p=progress(),points=[['回襄樊',48,91,()=>api.go(origin)]];
+  const p=progress(),points=[['回襄樊',48,91,()=>api.go(origin)],...[window.MaichengRoutesUI?.departurePoint()].filter(Boolean)];
   if(!p.ferrymanHeard)points.push(['守渡人',27,49,()=>talk([
    ['守渡人','昨夜渡船換了人。'],
    ['守渡人','丟的是荊州重鎮，不是一隊斷後兵能換回來的。']
@@ -81,7 +81,7 @@ window.JiangkouRollCallUI=(()=>{
    flag==='closed'?checkedAll(p)&&p.closed!==closure:names.includes(flag)&&ready(p)&&!checked(p,flag);
   if(!ownsScene(api.state.scene)||a?.action!==action||a.index!==a.lines.length-1||!valid)throw Error('請完成江口荒渡目前的分冊或覆問。');
   save(s,flag);api.end();api.render();
-  if(flag==='closed')api.notice('江口失守完成：三人各列待查，消息未合；未開放夜渡。');
+  if(flag==='closed')api.notice('江口失守完成：三人各列待查，消息未合；可詢麥城外消息，不在此登船。');
   return true;
  }
  return {install:c=>api=c,ownsScene,departurePoint,scene,finish,completed};
