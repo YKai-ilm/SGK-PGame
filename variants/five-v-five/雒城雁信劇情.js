@@ -103,6 +103,7 @@ window.LuochengSignalUI=(()=>{
   else if(!won(p))points.push(['迎敵',46,46,challenge]);
   else if(outcome){
    points.push(outcome==='recovering'?['軍醫',82,37,()=>say('軍醫','龐統已活著接回，在休養；本段不再帶傷出行。')]:['軍吏',82,37,()=>say('軍吏','人證和軍籍已核對，龐統於雒城陣亡。記錄不會重寫。')]);
+   const conference=window.LuochengConferenceUI?.departurePoint();if(conference)points.push(conference);
   }else if(!p.medicBriefed)points.push(['軍醫',82,37,()=>talk([
    ['軍醫','雒城油燈已亮，我留一間屋給前哨。'],
    ['軍醫','死傷只憑人證與軍籍。失聯的人，不能寫成已死。']

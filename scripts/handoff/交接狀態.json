@@ -1,24 +1,24 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-17T11:28:39+08:00",
+  "updatedAt": "2026-12-17T11:34:53+08:00",
   "timezone": "Asia/Taipei",
   "repository": "https://github.com/YKai-ilm/SGK-PGame",
-  "verifiedRemoteMain": "6e84870a330afa890d7d417182cadc9d33fae247",
+  "verifiedRemoteMain": "bbea9c4d0ae978e31768e6a594f63b9e26293f0a",
   "formalPlayableThrough": {
     "defense": "4-2",
-    "swallow": "14-2"
+    "swallow": "14-3"
   },
   "coordination": {
     "activeImplementation": [
       {
         "owner": "阿冬",
-        "scope": "14-3 雒城雁信",
-        "status": "原生雙分支已過線上／離線，正在核正式候選手冊和手機升級。"
+        "scope": "14-4 雒城會報",
+        "status": "兩種舊存檔已實測分別送信及返回；正在驗手冊及手機更新。"
       },
       {
         "owner": "阿冬",
-        "scope": "14-4 雒城會報",
-        "status": "已對照原案，候選備妥獨立底圖；兩信送出不等於收到回報。"
+        "scope": "第 15 章 成都歸心",
+        "status": "原案已對讀；三處獨立場景美術與原事件圖分層，先做巴郡。"
       }
     ],
     "messageDelivery": "原 Work 收得到阿冬交接；原 Work 發回來源聊天時工具回報 thread not found。此共用表作為不依賴私訊的交接入口。",
@@ -28,9 +28,9 @@
     ],
     "lastCompleted": {
       "owner": "阿冬",
-      "commit": "6e84870a330afa890d7d417182cadc9d33fae247",
-      "scope": "吞食 14-2 葭萌迎援：關道查車、迎敵、勝後問糧民並分流空滿車，龐統末句才完成。可原路返涪城，不發藥、不開雒城。",
-      "deployment": "https://c73a185c.sgk-pgame.pages.dev",
+      "commit": "bbea9c4d0ae978e31768e6a594f63b9e26293f0a",
+      "scope": "吞食 14-3 雒城雁信：葭萌至獨立山徑，岩地真戰後另查前哨；救回傷兵或雙證及傳令末句各自確認，不以戰鬥倒下判命。",
+      "deployment": "https://2d844128.sgk-pgame.pages.dev",
       "verifiedLive": true
     },
     "handoffReady": {
@@ -838,6 +838,19 @@
         "岩地原生結算 194 金、855 經驗；旗號未驗。封存原版與走防大地圖未改。"
       ],
       "next": "另選赴雒城山徑，真戰後可救援，或依目擊與軍籍核實戰報。"
+    },
+    {
+      "id": "published-swallow-stage143",
+      "owner": "阿冬",
+      "status": "已發布及驗收",
+      "commit": "bbea9c4d0ae978e31768e6a594f63b9e26293f0a",
+      "deployment": "https://2d844128.sgk-pgame.pages.dev",
+      "scope": "吞食 14-3 雒城雁信：葭萌至獨立山徑，岩地真戰後另查前哨；救回傷兵或雙證及傳令末句各自確認，不以戰鬥倒下判命。",
+      "verification": [
+        "正式站真舊檔、手機尺寸、分支、手冊獨立試走和完全斷網已驗，PWA 8ff99fd36f1a。",
+        "完成後回葭萌只由軍醫或軍吏回報；武將收藏及編隊保留，不開雒城軍帳。"
+      ],
+      "next": "兩種結局都能另赴雒城軍帳，東、北各送文書，送出不是已收到回報。"
     }
   ]
 }

@@ -88,6 +88,8 @@ for(const edition of ['defense','swallow']){
   {id:'fucheng-guest-hall-live',group:'西川',name:'涪城會館',image:'shu-scenes/fucheng-guest-hall.webp',desc:'劉璋邀守、法正渡簿、龐統議糧界，由劉備只收戍書。',npc:'劉璋、法正、龐統、劉備',status:'正式場景／14-1',guide:'原路回迎使亭。不收成都印、不開成都或葭萌。',preview:'副章節劇情.html?id=14-1',previewOnly:false});
  if(edition==='swallow'&&scope.window.GuideChapterRows.some(r=>r[0]==='14-3'&&r[3]==='已實裝'))entries.push(
   {id:'luocheng-mountain-path-live',group:'西川',name:'雒城山徑',image:'shu-scenes/luocheng-mountain-path.webp',desc:'從葭萌另赴，原路可回。勝後查前哨並另選救援或查軍報。',npc:'斥候、龐統、軍醫、目擊者、軍吏、傳令',status:'正式場景／14-3',guide:'可回葭萌，戰報末句才定案。',preview:'副章節劇情.html?id=14-3',previewOnly:false});
+ if(edition==='swallow'&&scope.window.GuideChapterRows.some(r=>r[0]==='14-4'&&r[3]==='已實裝'))entries.push(
+  {id:'luocheng-field-hq-live',group:'西川',name:'雒城軍帳',image:'shu-scenes/luocheng-field-hq.webp',desc:'北路守葭萌，東路往巴郡；各送一份文書，回報須另等。',npc:'軍吏、劉備、傳令兵',status:'正式場景／14-4',guide:'可原路回雒城山徑，不開成都。',preview:'副章節劇情.html?id=14-4',previewOnly:false});
  if(edition==='swallow'&&scope.window.GuideChapterRows.some(r=>r[0]==='14-2'&&r[3]==='已實裝'))entries.push(
   {id:'jiameng-road-live',group:'西川',name:'葭萌關道',image:'shu-scenes/jiameng-road.webp',desc:'先問關吏、法正與查糧車，岩地一戰後再分流空滿車。',npc:'關吏、法正、糧民、龐統',status:'正式場景／14-2',guide:'原路回涪城；結案後另選赴雒城山徑，不能進城。',preview:'副章節劇情.html?id=14-2',previewOnly:false});
  write('劇情場景圖鑑資料.js',read('劇情場景圖鑑資料.js')+'\nStorySceneGuide.places.push(...'+JSON.stringify(entries)+');\n');
