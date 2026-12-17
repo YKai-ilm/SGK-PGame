@@ -145,6 +145,7 @@ window.YilingRetreatUI=(()=>{
    ['參軍','白帝養傷留待另行；依麥城三人紀錄與這次實際接應，另立查俘案。']
   ],'closed')]);
   else points.push(['參軍',36,42,()=>say('參軍','退報已記。查俘另案，白帝還不在這一段開路。')]);
+  const baidi=window.BaidiTestamentUI?.departurePoint();if(baidi)points.push(baidi);
   return {image:'夷陵山林-v1.webp',points};
  }
  function finish(action){

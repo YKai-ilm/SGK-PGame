@@ -1,0 +1,31 @@
+'use strict';
+const assert=require('node:assert/strict'),vm=require('node:vm'),fs=require('node:fs'),path=require('node:path');
+const src=fs.readFileSync(path.join(__dirname,'../variants/five-v-five/白帝夜燈劇情.js'),'utf8');
+for(const [branch,inCare] of [['rescue',['關平']],['captives',['關羽','關平']],['loss',[]]]){
+ let next,opened,notices=0;
+ const origin='夷陵山林',hall='白帝城・託孤',board={scene:origin,active:null},r={caseRun:'old-173',yilingRun:'old-183',branch};
+ const fates=Object.fromEntries(['關羽','關平','周倉'].map(n=>[n,branch==='loss'?'dead':'rescued']));
+ const original={storyFaction:'蜀',storyEvents:{yilingRetreat:{caseRun:r.caseRun,wonRun:r.yilingRun,branch,closed:r.yilingRun},older:{same:true}},wallet:{coins:120},party:['劉備','關平'],items:{pills:2}};
+ let saved=JSON.stringify(original);
+ const env={SWALLOW_CAMPAIGN:true,YilingRetreatUI:{result:()=>next},localStorage:{getItem:k=>k==='sgk-swallow-xuzhou-story-v1'?JSON.stringify(board):saved,setItem:(_,v)=>saved=v}};
+ env.window=env;
+ const api={state:board,talk:(lines,action)=>board.active={lines,action,index:0},menu:(a,b,choices)=>opened=Object.fromEntries(choices),go:place=>{board.scene=place;api.end();},end:()=>board.active=null,render:()=>{},notice:()=>notices++};
+ vm.runInNewContext(src,env);const ui=env.BaidiTestamentUI;ui.install(api);
+ const p=()=>JSON.parse(saved).storyEvents.baidiTestament;
+ const click=n=>{const q=ui.scene(board.scene).points.find(([name])=>name===n);assert(q,n);q[3]();};
+ const no=n=>assert(!ui.scene(board.scene).points.some(([name])=>name===n),n);
+ const last=()=>{const a=board.active;a.index=a.lines.length-1;return ui.finish(a.action);};
+ assert.equal(ui.departurePoint(),null);next={...r,wonRun:'wrong',fates,inCare};assert.equal(ui.departurePoint(),null);
+ next={...r,wonRun:r.yilingRun,fates,inCare};
+ ui.departurePoint()[3]();opened['稍後再去']();assert.equal(p(),undefined);
+ ui.departurePoint()[3]();opened['確認赴白帝']();no('劉備');
+ click('醫官');assert.throws(()=>ui.finish(board.active.action));last();assert.equal(p().careHeard,r.yilingRun);assert.equal(p().mandateSpoken,undefined);
+ click('劉備');last();click('諸葛亮');last();assert.equal(p().mandateReceived,r.yilingRun);assert.equal(p().sealChecked,undefined);
+ click('核遺命');opened['稍後核封']();assert.equal(p().sealChecked,undefined);
+ click('回夷陵');ui.departurePoint()[3]();opened['確認赴白帝']();no('尚書');click('核遺命');opened['確認核封']();last();
+ assert.equal(p().succession,undefined);assert.equal(ui.result(),null);click('尚書');assert.throws(()=>ui.finish(board.active.action));last();
+ assert(ui.completed());assert.equal(notices,1);assert.deepEqual(JSON.parse(JSON.stringify(ui.result())),{...r,succession:'劉禪'});
+ click('看禮簿');assert.equal(board.active.action,undefined);assert.equal(notices,1);no('劉備');
+ assert.deepEqual(JSON.parse(saved),{...original,storyEvents:{...original.storyEvents,baidiTestament:p()}});
+}
+console.log('PASS three actual Yiling case signatures, physically separate care/mandate/acceptance/seal/last register; no older fate, goods, or roster changes.');
