@@ -36,7 +36,7 @@ for(const edition of ['defense','swallow']){
  const entries=cards.map(c=>({...c,group:'下邳',status:towerLive&&c.id==='baimen-tower'?'正式場景／7-3':live&&c.id==='xiapi-watergate'?'正式場景／7-2':live&&c.id==='xiapi-town'?'正式場景／7-2 清點後可入城':live&&c.id==='xiapi-waterfront'?'正式轉點／非水門專用圖':c.id==='xiapi-waterfront'?'沿用候選／非水門專用圖':'已繪場景／正式劇情未接入',npc:towerLive&&c.id==='baimen-tower'?'曹操、劉備、糜竺':live&&c.id==='xiapi-watergate'?'陳登、高順、張遼':c.id==='baimen-tower'?'曹操、劉備、糜竺（規劃）':c.id==='xiapi-waterfront'?'陳登、船人（規劃）':'城中居民與店家（待配置）',guide:live?(c.id==='baimen-tower'?(towerLive?'7-3 正式場景；非新戰鬥。':'7-3 規劃；尚未開放。'):'正式 7-2 可達；手冊不發獎、不讀寫正式存檔。'):edition==='swallow'?'攻略路線可試走；下邳尚未接入正式遊戲，不發獎、不寫入正式存檔。':'共用美術預覽；走防正式主線仍到 4-2，後段劇情另行接入。',preview:preview+'#'+c.id,previewOnly:!live||c.id==='baimen-tower'&&!towerLive}));
  if(edition==='swallow'&&scope.window.GuideChapterRows.some(r=>r[0]==='8-1'&&r[3]==='已實裝')){
   const eight=[
-   {id:'xuchang-town-live',name:'許昌城內（許都）',image:'shu-scenes/xuchang-town.webp',desc:'青梅聞雷正式城鎮場景。可往官署門前，或原路回赴許都驛路；街巷不代表店家已開。',npc:'市井居民'},
+   {id:'xuchang-town-live',name:'許昌城內（許都）',image:'shu-scenes/xuchang-town.webp',desc:'青梅聞雷的正式城鎮。可往官署門前或原路回驛路；正式版武器、防具與道具店正常買賣，這個章節試走不模擬交易。',npc:'市井居民'},
    {id:'xudu-office-live',name:'許都官署門前',image:'shu-scenes/xudu.webp',desc:'沿用原官署前庭圖作轉點；城內和青梅庭各有底圖。',npc:'官署'},
    {id:'xudu-plum-live',name:'許都青梅庭',image:'shu-scenes/xudu-plum-court.webp',desc:'先聽青梅問答，雷起收杯後再向內侍問東廊；東廊只提示，聽完後再由玩家從東廊前往外驛。',npc:'曹操、劉備、內侍'}
   ];

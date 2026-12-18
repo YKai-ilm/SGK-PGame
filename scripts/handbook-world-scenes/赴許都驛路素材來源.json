@@ -1,0 +1,16 @@
+{
+  "name": "赴許都驛路",
+  "scope": "8-1 手冊互動專用，不取代正式遊戲或 8-2 徐州方向驛道",
+  "reference": "既有許昌城內圖 xuchang-town.webp／城鎮場景風格規範",
+  "design": "延續許昌石路、灰瓦、紅棕門柱，入城貨運區設繫馬石、貨棚、排水渠，不擋雙向主路。為補作新圖，非原 Work 已定稿。入城點 59%,25%；回下邳 50%,89%。",
+  "originalPNG": {
+    "file": "赴許都驛路-v1.png",
+    "size": "1024×1536",
+    "sha256": "f7aec86e463b37465eb0897adc6552d48cdf15a846992f1694b632792500bcf6"
+  },
+  "webp": {
+    "file": "xudu-approach.webp",
+    "bytes": 616400,
+    "sha256": "dd3391f504a16386eeb4a795ecd3297afbfe5fe9cfeac80d1f2f863ca6312554"
+  }
+}
