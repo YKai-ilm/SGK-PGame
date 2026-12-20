@@ -3,20 +3,13 @@
   "updatedAt": "2026-12-20",
   "timezone": "Asia/Taipei",
   "repository": "https://github.com/YKai-ilm/SGK-PGame",
-  "verifiedRemoteMain": "4107facb90497a580cbf6c7b60dc956699521362",
+  "verifiedRemoteMain": "14c8f5938500426cc87e858bddad7a5b9c70beff",
   "formalPlayableThrough": {
     "defense": "4-2",
     "swallow": "20-5"
   },
   "coordination": {
-    "activeImplementation": [
-      {
-        "owner": "原 Work",
-        "status": "本機驗證通過、發布中",
-        "baseCommit": "4107fac",
-        "scope": "第四章起圖鑑分類、缺漏字卡及互動入口核對；保留原圖、既有場景及各版實裝狀態"
-      }
-    ],
+    "activeImplementation": [],
     "messageDelivery": "原 Work 收得到阿冬交接；原 Work 發回來源聊天時工具回報 thread not found。此共用表作為不依賴私訊的交接入口。",
     "requestedFromAdong": [
       "如有其他未提交修改，在本表登記分支、檔案及範圍",
@@ -24,18 +17,18 @@
     ],
     "lastCompleted": {
       "owner": "原 Work",
-      "commit": "5a6ef359a156e4927057fd8d29d6368ec898f780",
-      "scope": "兩版圖鑑取消副章節篩選，主章節旁並排實裝狀態；補齊徐州點兵既有場景字卡、說明、放大圖及後段驛道互動標記。",
-      "deployment": "https://51af67b6.sgk-pgame.pages.dev",
+      "commit": "14c8f5938500426cc87e858bddad7a5b9c70beff",
+      "scope": "第四至二十章圖鑑分類與字卡；原圖、正式遊戲及存檔不變",
+      "deployment": "https://3951165a.sgk-pgame.pages.dev",
       "verifiedLive": true
     },
     "handoffReady": {
       "date": "2026-12-20",
       "from": "原 Work",
       "to": "阿冬",
-      "status": "本批處理中，請勿並行改同一範圍",
-      "releaseCommit": "5a6ef359a156e4927057fd8d29d6368ec898f780",
-      "next": "圖鑑只保留主章節篩選，副章節關聯留在圖說。沿用原圖及既有遊戲座標；後段徐州驛道新手冊圖歇腳棚在左，與正式遊戲舊底圖不同。"
+      "status": "本批完成，接手前核對最新main",
+      "releaseCommit": "14c8f5938500426cc87e858bddad7a5b9c70beff",
+      "next": "繼續沿主章節篩選：城市、關卡、洞窟及特殊地點獨立；普通外景歸本章。新增場景同步字卡及往返，事件插畫不作遊戲底圖。修改座標時同步later-atlas-markers來源錨點。"
     },
     "handoffAccepted": {
       "date": "2026-12-20",
@@ -1159,9 +1152,9 @@
     {
       "id": "later-atlas-markers-chapters-20261220",
       "owner": "原 Work",
-      "status": "本機驗證通過、待發布",
+      "status": "已發布並完成正式站點驗",
       "baseCommit": "4107facb90497a580cbf6c7b60dc956699521362",
-      "commit": null,
+      "commit": "14c8f5938500426cc87e858bddad7a5b9c70beff",
       "scope": "第四至二十章圖鑑分類與字卡；原圖、正式遊戲及存檔不變",
       "files": [
         "scripts/later-atlas-markers.json",
@@ -1175,7 +1168,8 @@
         "完整 npm run build、原素材尺寸與離線容量檢查通過",
         "兩版手冊架構與全部靜態相依檢查通過",
         "Edge 1280及390寬，走防11圖、吞食84圖之字卡、內容、邊界、放大及章節/狀態分類通過；非手機真機",
-        "既有徐州字卡、主章節篩選、19區礦洞、汜水關內入口、第8章問訊/撤離/不重打回歸通過"
+        "既有徐州字卡、主章節篩選、19區礦洞、汜水關內入口、第8章問訊/撤離/不重打回歸通過",
+        "release 全部檢查及建置通過；Cloudflare Pages success；正式站兩版1280/390寬章節、字卡、放大及狀態全項重驗通過。兩款正式遊戲版本保持不變。"
       ],
       "missing": [],
       "knownDifferences": [
@@ -1183,7 +1177,8 @@
         "小沛連續試走六設施為攻略配置；圖鑑採試走門口位置51/24與52/90。正式小沛仍為館舍35/57、回驛路32/90，且尚未接六設施。本批只校正圖鑑，不暗改正式遊戲；後續整合需另驗通行與商店。",
         "走防僅補現有第四章11圖，不把吞食後段標成走防實裝。後段下邳素材保留。"
       ],
-      "next": "繼續沿主章節篩選：城市、關卡、洞窟及特殊地點獨立；普通外景歸本章。新增場景同步字卡及往返，事件插畫不作遊戲底圖。修改座標時同步later-atlas-markers來源錨點。"
+      "next": "繼續沿主章節篩選：城市、關卡、洞窟及特殊地點獨立；普通外景歸本章。新增場景同步字卡及往返，事件插畫不作遊戲底圖。修改座標時同步later-atlas-markers來源錨點。",
+      "deployment": "https://3951165a.sgk-pgame.pages.dev"
     }
   ],
   "designDirectionCorrection": {

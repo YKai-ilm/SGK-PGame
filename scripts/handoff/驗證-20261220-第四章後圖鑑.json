@@ -57,6 +57,119 @@
     "illustrations": "20張舊事件圖納入章節與素材篩選，不再獨立掛於底部或假冒可行走場所"
   },
   "publication": {
-    "status": "待發布"
-  }
+    "status": "已發布並通過正式站點驗",
+    "commit": "14c8f5938500426cc87e858bddad7a5b9c70beff",
+    "deployment": "https://3951165a.sgk-pgame.pages.dev",
+    "versions": {
+      "swallow/offline-manifest.json": "8c37ab6d01f4",
+      "offline-manifest.json": "5787e2b60cd6",
+      "swallow/guide/version.json": "9e095c92be171512",
+      "guide/version.json": "b1769674e7f435ee"
+    },
+    "browser": {
+      "base": "https://sgk-pgame.pages.dev/",
+      "results": [
+        {
+          "edition": "guide/",
+          "width": 1280,
+          "scenes": 11,
+          "chapters": "4",
+          "status": "PASS"
+        },
+        {
+          "edition": "guide/",
+          "width": 390,
+          "scenes": 11,
+          "chapters": "4",
+          "status": "PASS"
+        },
+        {
+          "edition": "swallow/guide/",
+          "width": 1280,
+          "scenes": 84,
+          "chapters": "4–20",
+          "status": "PASS"
+        },
+        {
+          "edition": "swallow/guide/",
+          "width": 390,
+          "scenes": 84,
+          "chapters": "4–20",
+          "status": "PASS"
+        }
+      ]
+    },
+    "chapterNavigation": {
+      "base": "https://sgk-pgame.pages.dev/",
+      "checks": [
+        {
+          "edition": "guide/",
+          "width": 1280,
+          "assets": 31,
+          "result": "PASS",
+          "chapter3ControlsHeight": 376
+        },
+        {
+          "edition": "guide/",
+          "width": 390,
+          "assets": 31,
+          "result": "PASS",
+          "chapter3ControlsHeight": 535
+        },
+        {
+          "edition": "swallow/guide/",
+          "width": 1280,
+          "assets": 49,
+          "result": "PASS",
+          "chapter3ControlsHeight": 376
+        },
+        {
+          "edition": "swallow/guide/",
+          "width": 390,
+          "assets": 49,
+          "result": "PASS",
+          "chapter3ControlsHeight": 535
+        }
+      ]
+    },
+    "note": "章節回歸首次與全圖點驗並行時，吞食首頁載入超過測試的12秒限制；單獨原樣重跑四組全部通過，未降低斷言。"
+  },
+  "newLinks": [
+    {
+      "id": "xuzhou-northgate-atlas",
+      "url": "http://127.0.0.1:43483/swallow/guide/%E6%B3%97%E6%B0%B4%E6%92%A4%E6%B0%91%E4%BA%92%E5%8B%95%E6%A8%A1%E6%93%AC.html?start=6-2",
+      "place": [],
+      "episode": [],
+      "status": "本機入口實點通過"
+    },
+    {
+      "id": "xiaopei-lodge-atlas",
+      "url": "http://127.0.0.1:43483/swallow/guide/%E6%B3%97%E6%B0%B4%E6%92%A4%E6%B0%91%E4%BA%92%E5%8B%95%E6%A8%A1%E6%93%AC.html?start=7-1",
+      "place": [],
+      "episode": [],
+      "status": "本機入口實點通過"
+    },
+    {
+      "id": "xiapi-border-atlas",
+      "url": "http://127.0.0.1:43483/swallow/guide/%E8%9C%80%E5%9C%8B%E7%BA%8C%E7%AF%87.html",
+      "place": [
+        "下邳水門"
+      ],
+      "episode": [
+        "第 7 章・徐州易主（呂布）"
+      ],
+      "status": "本機入口實點通過"
+    },
+    {
+      "id": "xudu-post-room-atlas",
+      "url": "http://127.0.0.1:43483/swallow/guide/%E8%9C%80%E5%9C%8B%E7%BA%8C%E7%AF%87.html",
+      "place": [
+        "許都外驛"
+      ],
+      "episode": [
+        "第 8 章・許都暗流"
+      ],
+      "status": "本機入口實點通過"
+    }
+  ]
 }
