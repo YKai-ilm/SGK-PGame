@@ -9,7 +9,8 @@ window.YangpingFreight=(()=>{
  function edit(fn){if(!eligible())return false;const s=read(),p=s.storyEvents.yangpingFreight??={},r=fn(s,p);if(r!==false)localStorage.setItem(key,JSON.stringify(s));return r;}
  const arrive=()=>edit((_,p)=>{if(locationState().scene!==origin||p.arrived)return false;p.arrived=true;return true;});
  function advance(flag){return edit((_,p)=>{
-  if(locationState().scene!==front)return false;
+  const loc=locationState();
+  if(flag==='closed'?loc.scene!=='陽平關守備署'&&!(loc.scene===front&&loc.active?.action==='yangping-freight:closed'):loc.scene!==front)return false;
   const allowed={heard:p.arrived===true,scouted:p.arrived===true&&p.heard===true,convoyChecked:won(p),lampChecked:won(p)&&p.convoyChecked===true,closed:won(p)&&p.convoyChecked===true&&p.lampChecked===true};
   if(!Object.hasOwn(allowed,flag)||!allowed[flag]||p[flag])return false;p[flag]=true;return true;
  });}
@@ -29,7 +30,8 @@ window.YangpingFreight=(()=>{
 window.YangpingFreightUI=(()=>{
  let api,busy=false;
  const m=YangpingFreight,{origin,front,eligible,progress,prepared,won}=m,prefix='yangping-freight:';
- const ownsScene=name=>name===front&&eligible()&&progress().arrived===true;
+ const inner='陽平關關內',office='陽平關守備署';
+ const ownsScene=name=>eligible()&&progress().arrived===true&&(name===front||[inner,office].includes(name)&&won());
  const completed=()=>{const p=progress();return ownsScene(front)&&won(p)&&p.convoyChecked===true&&p.lampChecked===true&&p.closed===true;};
  const say=(who,line)=>api.talk([[who,line]]);
  const talk=(lines,flag)=>api.talk(lines,prefix+flag);
@@ -62,6 +64,7 @@ window.YangpingFreightUI=(()=>{
  }
  function scene(name){
   if(!ownsScene(name))return null;
+  if(name!==front)return PassInteriorScenes.render('yangping',name,api,{front,officer:'參軍',onOfficer:report});
   const p=progress(),points=[['回城郊',49,91,()=>api.go(origin)]];
   if(!p.heard)points.push(['軍糧官',25,43,()=>talk([
    ['軍糧官','前線樣樣催快，過陽平的車一慢，黃忠那營兩天後就沒粟。'],
@@ -80,13 +83,18 @@ window.YangpingFreightUI=(()=>{
    ['守燈卒','梁上那盞燈亮了，燈號對得上。'],
    ['軍糧官','車數與燈號各自記清。請回報參軍，由他下令放行。']
   ],'lampChecked')]);
-  else if(!p.closed)points.push(['參軍',25,43,()=>talk([
-   ['參軍','末車已齊，梁燈無誤。只放行這批輜重，主軍仍可在谷口歇息。'],
-   ['參軍','下一仗在定軍山，到時另候軍令。']
-  ],'closed')]);
+  else if(!p.closed)points.push(['入關覆核',52,24,()=>api.go(inner)]);
   else points.push(['軍糧官',25,43,()=>say('軍糧官','這批輜重已放行，沒有第二份軍糧要點。要返成都，仍走原路。')]);
   const dingjun=window.DingjunOrdersUI?.departurePoint();if(dingjun)points.push(dingjun);
+  if(won(p)&&!points.some(r=>r[0]==='入關覆核'))points.push(['進入陽平關',52,24,()=>api.go(inner)]);
   return {image:'漢中陽平谷口-v1.webp',points};
+ }
+ function report(){
+  if(api.state.scene!==office)return;
+  const p=progress();
+  if(!p.convoyChecked||!p.lampChecked)return say('參軍','請先在谷口核清末車與梁燈，再將兩項結果送進守備署。');
+  if(p.closed)return say('參軍','這批輜重已核准放行，不必重辦。出關後可回谷口或循原路返成都。');
+  talk([['參軍','末車已齊，梁燈無誤，兩份核報都已送進守備署。放行這批輜重入關，分送各庫。'],['參軍','下一仗在定軍山，到時另候軍令。']],'closed');
  }
  function finish(action){
   if(!action?.startsWith(prefix))return false;

@@ -1,4 +1,28 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+// New city shops use exactly the Swallow build adapter; no other edition gains this stock.
+{
+ const {towns}=require('./city-interior-catalog.cjs'),pk='sgk-swallow-interface-preview-v1',gk='city-shop-test',db=new Map();
+ const profile={storyFaction:'蜀',storyEvents:{dongCoalition:{ordered:true},legacy:{keep:true}},unlocks:{story:{heroes:['劉備','關羽']}}};
+ db.set(pk,JSON.stringify(profile));db.set(gk,JSON.stringify({coins:100000,items:{questLetter:1},equipment:{story:{items:[],loadouts:{}}},progress:{keep:true}}));
+ const c={SWALLOW_CAMPAIGN:true,crypto:require('crypto').webcrypto,CityInteriorData:towns,localStorage:{getItem:k=>db.get(k)||null,setItem:(k,v)=>db.set(k,v)},FiveVFiveGame:{key:gk,read:()=>JSON.parse(db.get(gk))}};c.window=c;vm.createContext(c);
+ for(const f of ['共用錢包.js','武將裝備.js','variants/five-v-five/城內增補.js'])vm.runInContext(fs.readFileSync(f,'utf8'),c);
+ vm.runInContext(require('./city-interior-supply.cjs')(fs.readFileSync('城鎮道具店.js','utf8')),c);
+ const shop=c.TownItemShop,E=c.EquipmentSystem,read=()=>JSON.parse(db.get(gk));let priorTypes=new Set(shop.equipmentCatalogue('許昌','weapon').map(d=>d.weaponType));
+ for(const d of towns){
+  const stock=shop.equipmentCatalogue(d.cityId,'weapon'),types=new Set(stock.map(w=>w.weaponType));assert(types.size>=4,d.name);assert.equal(types.size,stock.length,d.name+' lower tier duplicate');
+  assert.equal(new Set([...priorTypes,...types]).size,9,d.name+' reachable prior towns coverage');for(const t of types)priorTypes.add(t);
+  for(const w of stock)assert.equal(E.weaponCatalog.find(x=>x.name===w.name).quality,'藍');
+  const armor=shop.equipmentCatalogue(d.cityId,'armor');assert.equal(armor.length,3);
+  for(const id of ['revivalPill','antidotePowder','protectionSmoke','redHeartPill','spiritPill'])assert(shop.stock(d.cityId).items.some(x=>x.id===id),d.name+' '+id);
+  const horses=shop.horseStock(d.cityId);assert.equal(horses.length,1);assert.equal(horses[0].name,d.horse);assert(['驛馬','良馬'].includes(d.horse));
+  const coins=read().coins;shop.buyEquipment(d.cityId,'weapon',stock[0].id);shop.buyEquipment(d.cityId,'armor',armor[0].id);shop.buy(d.cityId,'redHeartPill',1);shop.buy(d.cityId,horses[0].id,1);
+  assert.equal(read().coins,coins-stock[0].price-armor[0].price-30-horses[0].price);assert.equal(read().items.questLetter,1);
+  let state=read();state.unlocks=profile.unlocks;const item=state.equipment.story.items.find(x=>x.name===stock[0].name);const wearer=item.weaponType==='blade'?'關羽':'劉備';E.equip(state,'story',wearer,'weapon',item.id);db.set(gk,JSON.stringify(state));assert.equal(E.equipped(read(),'story',wearer,'weapon').id,item.id);
+ }
+ assert.equal(db.get(pk),JSON.stringify(profile));assert.equal(read().progress.keep,true);
+ c.SWALLOW_CAMPAIGN=false;assert.equal(shop.equipmentCatalogue('gucheng','weapon').length,0);
+ console.log('PASS 17 new city stores: chapter route coverage, >=4 types, current blue tier only, basic supplies/one horse, purchases/equipment persistence, Defense isolation');
+}
 for(const swallow of [false,true]){
  const saves=new Map(),key=swallow?'swallow-test':'three-kingdoms-interface-preview-v1';let fail=false;
  const initial=swallow?{coins:1000,items:{antidotePowder:2},progress:{keep:true}}:{rewards:{wallet:{coins:1000,diamonds:7}},storyItems:{antidotePowder:2},storyEvents:{keep:true}};

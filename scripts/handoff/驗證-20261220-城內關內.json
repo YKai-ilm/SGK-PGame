@@ -1,0 +1,227 @@
+{
+  "date": "2026-12-20",
+  "baseCommit": "b12e8658f8dbc03c5401ad7210c5c802cacbf05c",
+  "status": "本機驗證完成；待發布",
+  "scope": "只修改三哥吞食，保留走防與封存",
+  "gameVersion": "1475916747dc",
+  "defenseVersion": "44476c719b01",
+  "guideVersion": "68ab212f8c382ac0",
+  "offlineBytes": 117859344,
+  "scenes": [
+    {
+      "id": "sishui-inner",
+      "name": "汜水關關內",
+      "chapter": 4,
+      "formal": true,
+      "source": "汜水關關內-v1.png"
+    },
+    {
+      "id": "hulao-inner",
+      "name": "虎牢關關內",
+      "chapter": 4,
+      "formal": true,
+      "source": "虎牢關關內-v1.png"
+    },
+    {
+      "id": "jiameng-inner",
+      "name": "葭萌關關內",
+      "chapter": 14,
+      "formal": true,
+      "source": "葭萌關關內-v1.png"
+    },
+    {
+      "id": "yangping-inner",
+      "name": "陽平關關內",
+      "chapter": 16,
+      "formal": true,
+      "source": "陽平關關內-v1.png"
+    },
+    {
+      "id": "xuchang-ward",
+      "name": "許昌市坊",
+      "chapter": 8,
+      "formal": true,
+      "source": "許昌市坊-v1.png"
+    },
+    {
+      "id": "xuchang-home",
+      "name": "許昌市坊民居",
+      "chapter": 8,
+      "formal": true,
+      "source": "許昌市坊民居-v1.png"
+    },
+    {
+      "id": "gucheng-town",
+      "name": "古城城內",
+      "chapter": 9,
+      "formal": true,
+      "source": "古城城內-v1.png"
+    },
+    {
+      "id": "runan-town",
+      "name": "汝南城內",
+      "chapter": 9,
+      "formal": true,
+      "source": "汝南城內-v1.png"
+    },
+    {
+      "id": "xinye-town",
+      "name": "新野城內",
+      "chapter": 10,
+      "formal": true,
+      "source": "新野城內-v1.png"
+    },
+    {
+      "id": "chaisang-town",
+      "name": "柴桑城內",
+      "chapter": 12,
+      "formal": true,
+      "source": "柴桑城內-v1.png"
+    },
+    {
+      "id": "jiangling-town",
+      "name": "江陵城內",
+      "chapter": 13,
+      "formal": true,
+      "source": "江陵城內-v1.png"
+    },
+    {
+      "id": "changsha-town",
+      "name": "長沙城內",
+      "chapter": 13,
+      "formal": true,
+      "source": "長沙城內-v1.png"
+    },
+    {
+      "id": "guiyang-town",
+      "name": "桂陽城內",
+      "chapter": 13,
+      "formal": true,
+      "source": "桂陽城內-v1.png"
+    },
+    {
+      "id": "fucheng-town",
+      "name": "涪城城內",
+      "chapter": 14,
+      "formal": true,
+      "source": "涪城城內-v1.png"
+    },
+    {
+      "id": "luocheng-town",
+      "name": "雒城城內",
+      "chapter": 14,
+      "formal": true,
+      "source": "雒城城內-v1.png"
+    },
+    {
+      "id": "bajun-town",
+      "name": "巴郡城內",
+      "chapter": 15,
+      "formal": true,
+      "source": "巴郡城內-v1.png"
+    },
+    {
+      "id": "chengdu-town",
+      "name": "成都城內",
+      "chapter": 15,
+      "formal": true,
+      "source": "成都城內-v1.png"
+    },
+    {
+      "id": "hanzhong-town",
+      "name": "漢中城內",
+      "chapter": 16,
+      "formal": true,
+      "source": "漢中城內-v1.png"
+    },
+    {
+      "id": "langzhong-town",
+      "name": "閬中城內",
+      "chapter": 18,
+      "formal": true,
+      "source": "閬中城內-v1.png"
+    },
+    {
+      "id": "maicheng-town",
+      "name": "麥城城內",
+      "chapter": 17,
+      "formal": true,
+      "source": "麥城城內-v1.png"
+    },
+    {
+      "id": "baidi-town",
+      "name": "白帝城內",
+      "chapter": 18,
+      "formal": true,
+      "source": "白帝城內-v1.png"
+    },
+    {
+      "id": "wudu-town",
+      "name": "武都城內",
+      "chapter": 20,
+      "formal": true,
+      "source": "武都城內-v1.png"
+    },
+    {
+      "id": "yinping-town",
+      "name": "陰平城內",
+      "chapter": 20,
+      "formal": true,
+      "source": "陰平城內-v1.png"
+    }
+  ],
+  "tests": [
+    {
+      "name": "npm run build",
+      "result": "通過；原PNG保留、q88同尺寸WebP、兩版手冊獨立"
+    },
+    {
+      "name": "test-city-interiors-browser.cjs",
+      "result": "15城實際原生進度的390×844觸控／完全斷網往返、室內重開、字卡無重疊、劇情不變；許昌市坊／民居往返；23處原攻略模擬圖片及房間開啟"
+    },
+    {
+      "name": "test-city-interiors.cjs",
+      "result": "武都／陰平採實際當節模組及前一節結果邊界資料，核兩冊與末句門檻、分城往返及陣營；23份遊戲／攻略WebP相等、離線雜湊與原圖保留"
+    },
+    {
+      "name": "test-city-services-browser.cjs",
+      "result": "古城／許昌真實道具購買保存、住宿扣款一次、編輯所進入與返回"
+    },
+    {
+      "name": "test-town-item-shop.cjs",
+      "result": "17店每店至少四類、當期藍裝、沿原路可補九類、基本消耗品及單一基本馬、實買／穿戴／舊資料／走防隔離"
+    },
+    {
+      "name": "test-swallow-sishui-pass-browser.cjs",
+      "result": "390×844實戰及完全斷網通過；關外戰鬥、關內署內交接、舊檔／中途重開／原路返回與不重領"
+    },
+    {
+      "name": "test-swallow-hulao-browser.cjs",
+      "result": "390×844實戰及完全斷網通過；關外戰鬥、關內署內交接、舊檔／中途重開／原路返回與不重領"
+    },
+    {
+      "name": "test-swallow-jiameng-relief-browser.cjs",
+      "result": "390×844實戰及完全斷網通過；關外戰鬥、關內署內交接、舊檔／中途重開／原路返回與不重領"
+    },
+    {
+      "name": "test-swallow-yangping-freight-browser.cjs",
+      "result": "390×844實戰及完全斷網通過；關外戰鬥、關內署內交接、舊檔／中途重開／原路返回與不重領"
+    },
+    {
+      "name": "test-handbook-architecture.cjs / test-guide-pages.cjs",
+      "result": "通過；兩版、封存與獨立模擬鍵保留"
+    }
+  ],
+  "limits": [
+    "手機為 Edge 390×844 觸控模擬，非 iPhone 真機。",
+    "武都／陰平的前站採結果邊界資料；未重新從第1章逐戰跑到20-4。",
+    "本批未增加正式章節，仍20-5；敵方控制的樊城／陳倉未開放入城。"
+  ],
+  "fixes": [
+    "江陵店鋪字卡重疊已修正。",
+    "古城與成都字卡對準鍛造、馬廄等實際建物。",
+    "切場景先等待新底圖解碼，再一起顯示字卡；不是原圖被替換。"
+  ],
+  "sources": "scripts/handbook-world-scenes/城內關內素材索引.json",
+  "deployment": null
+}

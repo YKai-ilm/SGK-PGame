@@ -1,0 +1,34 @@
+[
+  {
+    "id": "chaisang-town",
+    "name": "柴桑城內",
+    "prompt": "Use case: stylized-concept. NEW portrait 1024x1536 Three Kingdoms RPG INNER CITY exploration background. Reference is STYLE ONLY: high oblique overhead miniature town, realistic tactile gray roof tiles and timber with soft painterly 3D shading, warm daylight, lush yet orderly vegetation. Show permanent civilian city streets with visible connected doorways and room for clickable labels, not an outdoor encampment. Include distinguishable main official courtyard and separate small civic office, inn, stable/post station, forge, armor workshop, general shop and residential lane. Different layout from reference, credible scale. No people, text, plaques with writing, UI, watermarks, tents, campfires or battle. Chaisang riverport inner city: bright southern riverside city with narrow paved lanes and canals, one small stone footbridge over a drainage channel; riverport visible only at upper right edge beyond a low wall. Customs and guest-reception official courtyard upper left, small postal stable near foreground left. Two-story inn in the middle right, civilian shops and laundry in the lower neighborhoods, distinct water-town feel, no huge river dividing the whole map.",
+    "refs": [
+      "C:/ai-gpt/三國走圖塔防/徐州城內城-v3-王宮役所對調.png"
+    ]
+  },
+  {
+    "id": "jiangling-town",
+    "name": "江陵城內",
+    "prompt": "Use case: stylized-concept. NEW portrait 1024x1536 Three Kingdoms RPG INNER CITY exploration background. Reference is STYLE ONLY: high oblique overhead miniature town, realistic tactile gray roof tiles and timber with soft painterly 3D shading, warm daylight, lush yet orderly vegetation. Show permanent civilian city streets with visible connected doorways and room for clickable labels, not an outdoor encampment. Include distinguishable main official courtyard and separate small civic office, inn, stable/post station, forge, armor workshop, general shop and residential lane. Different layout from reference, credible scale. No people, text, plaques with writing, UI, watermarks, tents, campfires or battle. Jiangling fortified inner city: broad stone avenues within stout old walls, willow-lined narrow canal along left edge, upper right county administrative courtyard, active market quarter middle left, small separate registration office on the right, inn and stable at bottom right, orderly civic town center. Clear cross street and gates at top and bottom, river geography implied but no flooded streets.",
+    "refs": [
+      "C:/ai-gpt/三國走圖塔防/徐州城內城-v3-王宮役所對調.png"
+    ]
+  },
+  {
+    "id": "changsha-town",
+    "name": "長沙城內",
+    "prompt": "Use case: stylized-concept. NEW portrait 1024x1536 Three Kingdoms RPG INNER CITY exploration background. Reference is STYLE ONLY: high oblique overhead miniature town, realistic tactile gray roof tiles and timber with soft painterly 3D shading, warm daylight, lush yet orderly vegetation. Show permanent civilian city streets with visible connected doorways and room for clickable labels, not an outdoor encampment. Include distinguishable main official courtyard and separate small civic office, inn, stable/post station, forge, armor workshop, general shop and residential lane. Different layout from reference, credible scale. No people, text, plaques with writing, UI, watermarks, tents, campfires or battle. Changsha inner city with gentle rising stone streets, green low hills beyond upper wall, timber-and-ochre plaster houses, large gnarled camphor shade tree beside middle square. Official compound upper left, civilian administration rightmiddle, innleftmiddle and busy-looking goods stalls but no people. Well, residential courtyard and distinct forge and armor shops lower quarter. Southern warm verdant town, no enormous palace.",
+    "refs": [
+      "C:/ai-gpt/三國走圖塔防/徐州城內城-v3-王宮役所對調.png"
+    ]
+  },
+  {
+    "id": "guiyang-town",
+    "name": "桂陽城內",
+    "prompt": "Use case: stylized-concept. NEW portrait 1024x1536 Three Kingdoms RPG INNER CITY exploration background. Reference is STYLE ONLY: high oblique overhead miniature town, realistic tactile gray roof tiles and timber with soft painterly 3D shading, warm daylight, lush yet orderly vegetation. Show permanent civilian city streets with visible connected doorways and room for clickable labels, not an outdoor encampment. Include distinguishable main official courtyard and separate small civic office, inn, stable/post station, forge, armor workshop, general shop and residential lane. Different layout from reference, credible scale. No people, text, plaques with writing, UI, watermarks, tents, campfires or battle. Guiyang inner county city, quiet low-rise subtropical settlement: central open paved square and covered public well, official county hall upper right, separate ordinary civic office upper left, tiled inns and shops along asymmetrical curved street, stable rearleft, modest porch house and fruit trees foreground right. Warm ochre walls, carved wooden shutters and flowering bushes, distinct intimate county scale with traversable lanes.",
+    "refs": [
+      "C:/ai-gpt/三國走圖塔防/徐州城內城-v3-王宮役所對調.png"
+    ]
+  }
+]

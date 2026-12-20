@@ -1,0 +1,20 @@
+[
+  {
+    "id": "sishui-inner",
+    "name": "汜水關關內",
+    "prompt": "Use case: stylized-concept. NEW portrait 1024x1536 exploration map for a Three Kingdoms RPG. Reference 1 defines the exact existing XuZhou miniature town illustration style: high oblique overhead view, finely textured gray ceramic roof tiles, stone and warm timber, soft painterly 3D depth, warm natural daylight. Reference 2 only informs the geography outside. Show a real PERMANENT FORTIFIED INNER TOWN, inside the walls, not a camp or battlefield. Large legible open connected stone streets, visible doors and believable stairs. No humans, NPCs, text, labels, signs, UI, tents, bonfires or palisades. Do not alter either reference; create a new separate location. 汜水關關內: a low riverside pass fortress with weathered stone-faced earthen ramparts and a tiled gatehouse at upper left; a short glimpse of river through the gate, no large river crossing inside the map. Inside, modest guard administration compound upper right, two long masonry-and-timber barracks left, dry grain warehouse right, small armor repair room lower left, a roofed permanent stable lower right and a stone well. A slightly curved cobbled main street joins gate and foreground. Distinct lowland fortress town layout, willow near drainage edge, buildings readable at mobile size. Practical fortified architecture, not an imperial palace.",
+    "refs": [
+      "C:/ai-gpt/三國走圖塔防/徐州城內城-v3-王宮役所對調.png",
+      "C:/ai-gpt/三國走圖塔防/scripts/handbook-overlay/shu-scenes/sishui-approach.webp"
+    ]
+  },
+  {
+    "id": "hulao-inner",
+    "name": "虎牢關關內",
+    "prompt": "Use case: stylized-concept. NEW portrait 1024x1536 exploration map for a Three Kingdoms RPG. Reference 1 defines the exact existing XuZhou miniature town illustration style: high oblique overhead view, finely textured gray ceramic roof tiles, stone and warm timber, soft painterly 3D depth, warm natural daylight. Reference 2 only informs the geography outside. Show a real PERMANENT FORTIFIED INNER TOWN, inside the walls, not a camp or battlefield. Large legible open connected stone streets, visible doors and believable stairs. No humans, NPCs, text, labels, signs, UI, tents, bonfires or palisades. Do not alter either reference; create a new separate location. 虎牢關關內: formidable mountain gateway INNER precinct with massive masonry wall and large tiled stone gatehouse across upper right, cliff faces both sides, a broad ascending stone street connecting terraces and ramps. Permanent guard command courtyard upper left, stout tiled barracks middle left, vaulted granary and arsenal middle right, enclosed stone-base horse stable lower left, simple roofed gate registry lower right. Credible battlement stairs physically connect wall walk. More imposing and steep than a riverside pass; a developed inner fortified settlement, not empty courtyard. Maintain original style, daylight, comfortable readable scale.",
+    "refs": [
+      "C:/ai-gpt/三國走圖塔防/徐州城內城-v3-王宮役所對調.png",
+      "C:/ai-gpt/三國走圖塔防/scripts/handbook-overlay/shu-scenes/hulao-approach.webp"
+    ]
+  }
+]

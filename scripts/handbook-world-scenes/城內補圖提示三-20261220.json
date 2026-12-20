@@ -1,0 +1,34 @@
+[
+  {
+    "id": "fucheng-town",
+    "name": "涪城城內",
+    "prompt": "Use case: stylized-concept. New portrait 1024x1536 INNER CITY exploration map for Three Kingdoms RPG. Attached XuZhou is only STYLE reference: high oblique overhead miniature Chinese architecture, tactile grey tiles, timber and stone, warm daylight and soft detailed painterly 3D shading. Different believable connected layout. Clear main street and side lanes, doorways unobscured, main government compound separate from ordinary civic office, modest inn/postal stable, several visible shops and one lived-in residential courtyard. Do not jam everything together; open public spaces. No people, writing, UI, labels, tents or campfires, not an outside gate illustration. Fucheng, Sichuan river-valley city, broad terraces with gentle ramps, bamboo and gingko, cobbled street bending past a modest guest-reception compound upper right; main hall upper left, public well in middle, inn middle left and stores/stable lower blocks. A distant forested ridge and modest wall only at top border. Warm local sandstone bases, civilian hospitality town.",
+    "refs": [
+      "C:/ai-gpt/三國走圖塔防/徐州城內城-v3-王宮役所對調.png"
+    ]
+  },
+  {
+    "id": "luocheng-town",
+    "name": "雒城城內",
+    "prompt": "Use case: stylized-concept. New portrait 1024x1536 INNER CITY exploration map for Three Kingdoms RPG. Attached XuZhou is only STYLE reference: high oblique overhead miniature Chinese architecture, tactile grey tiles, timber and stone, warm daylight and soft detailed painterly 3D shading. Different believable connected layout. Clear main street and side lanes, doorways unobscured, main government compound separate from ordinary civic office, modest inn/postal stable, several visible shops and one lived-in residential courtyard. Do not jam everything together; open public spaces. No people, writing, UI, labels, tents or campfires, not an outside gate illustration. Luocheng, Sichuan fortified county inner town, compact stepped stone streets on slight hillside. An inner gate and wall upper left, restrained official compound upper right; small civic office midleft, rows of weathered tile houses, grain market midright, forge and armorer lower left, inn and horse station right lower. New spring foliage, repaired yet intact architecture; no battlefield ruins, no casualty imagery.",
+    "refs": [
+      "C:/ai-gpt/三國走圖塔防/徐州城內城-v3-王宮役所對調.png"
+    ]
+  },
+  {
+    "id": "bajun-town",
+    "name": "巴郡城內",
+    "prompt": "Use case: stylized-concept. New portrait 1024x1536 INNER CITY exploration map for Three Kingdoms RPG. Attached XuZhou is only STYLE reference: high oblique overhead miniature Chinese architecture, tactile grey tiles, timber and stone, warm daylight and soft detailed painterly 3D shading. Different believable connected layout. Clear main street and side lanes, doorways unobscured, main government compound separate from ordinary civic office, modest inn/postal stable, several visible shops and one lived-in residential courtyard. Do not jam everything together; open public spaces. No people, writing, UI, labels, tents or campfires, not an outside gate illustration. Ba commandery inner city on river bluffs: asymmetrical stone terraces and practical wide stepped lanes, river visible beyond upper right wall only, dense timber grey-tiled civilian neighborhoods, official hall overlooking square upper left, separate small civic office right middle, inn on a slightly elevated side court, stables and market goods on lower level. Distinct dramatic but traversable Sichuan hill-town topography, no impractical cliffs splitting street.",
+    "refs": [
+      "C:/ai-gpt/三國走圖塔防/徐州城內城-v3-王宮役所對調.png"
+    ]
+  },
+  {
+    "id": "chengdu-town",
+    "name": "成都城內",
+    "prompt": "Use case: stylized-concept. New portrait 1024x1536 INNER CITY exploration map for Three Kingdoms RPG. Attached XuZhou is only STYLE reference: high oblique overhead miniature Chinese architecture, tactile grey tiles, timber and stone, warm daylight and soft detailed painterly 3D shading. Different believable connected layout. Clear main street and side lanes, doorways unobscured, main government compound separate from ordinary civic office, modest inn/postal stable, several visible shops and one lived-in residential courtyard. Do not jam everything together; open public spaces. No people, writing, UI, labels, tents or campfires, not an outside gate illustration. Chengdu prosperous regional capital inner neighborhood: broad elegant stone main street with a stream-side lane and old gingko trees; distinguished government compound upper center but not an imperial fantasy palace, separate daily civic office side court, lively-looking tea and silk shops without people, spacious two-story inn, postal horse stable, forge and armor store, residential bamboo courtyard. Richer and denser than a small county, fine warm timber details, gardens and open plaza. Only one small stone bridge across a narrow canal if necessary.",
+    "refs": [
+      "C:/ai-gpt/三國走圖塔防/徐州城內城-v3-王宮役所對調.png"
+    ]
+  }
+]

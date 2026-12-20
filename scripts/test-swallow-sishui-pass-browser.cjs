@@ -108,7 +108,8 @@ async function run(browser,offline){
    return DongSishui.settle(p.storyEvents.dongSishui.wonRun,'victory',123456)&&was===localStorage.getItem(k);
  },main),true,'duplicate report keeps same wallet');
  await speak('返回聯軍營地');await speak('袁紹');await finish();assert(!(await read()).reported);
- await speak('離開');await pick('前往汜水關前陣');await speak('軍吏');await finish();await hide();assert((await read()).checked);
+ await speak('離開');await pick('前往汜水關前陣');await speak('進入汜水關');await speak('守備署');await page.reload();await speak('軍吏');await finish();await hide();assert((await read()).checked);
+ await speak('回關內');await speak('返回關外');
  if(!offline&&process.env.DONG43_SCREENSHOT)await page.screenshot({path:process.env.DONG43_SCREENSHOT,fullPage:false});
  await speak('返回聯軍營地');await speak('袁紹');await finish();await hide();
  await page.reload();assert((await read()).reported);await speak('離開');await absent('虎牢');await pick('留下');

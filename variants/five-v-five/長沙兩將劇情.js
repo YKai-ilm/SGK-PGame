@@ -68,7 +68,7 @@ window.ChangshaNegotiationUI=(()=>{
   if(!ownsScene(name))return null;
   const p=progress(),points=[
    ['回河谷',50,91,()=>api.go(valley)],
-   ['看閉門',29,26,()=>say('旁白','城門仍閉。這是城外，沒有入城通路。')],
+   [completed()?'看城門':'看閉門',29,26,()=>say('旁白',completed()?'兩方已議定往來，城門開放百姓與行旅出入。':'城門仍閉。先到城外交涉，尚不能入城。')],
    ...[window.GuiyangSettlementUI?.departurePoint()].filter(Boolean)
   ];
   if(!p.briefed)points.push(['黃忠',30,35,()=>talk([
@@ -103,7 +103,7 @@ window.ChangshaNegotiationUI=(()=>{
   if(a?.action!==action||a.index!==a.lines.length-1||!m.advance(flag))throw Error('請先完成城外目前的交代。');
   api.end();api.render();
   if(flag==='huangAgreed'||flag==='weiAgreed'){
-   const name=flag==='huangAgreed'?'黃忠':'魏延';api.notice(completed()?'兩人都已同意，可在編輯所自行配置。現有上陣人員不變；長沙城門仍閉。':name+'已同意同行，可在編輯所自行配置，現有上陣人員不變。');
+   const name=flag==='huangAgreed'?'黃忠':'魏延';api.notice(completed()?'兩人都已同意，可在編輯所自行配置。現有上陣人員不變；長沙城門已開，可自行進城整備。':name+'已同意同行，可在編輯所自行配置，現有上陣人員不變。');
   }
   return true;
  }

@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-17T13:41:31+08:00",
+  "updatedAt": "2026-12-20",
   "timezone": "Asia/Taipei",
   "repository": "https://github.com/YKai-ilm/SGK-PGame",
-  "verifiedRemoteMain": "c4184b06f6b991bd163bdd6ca069df79d7fbdd5a",
+  "verifiedRemoteMain": "b12e8658f8dbc03c5401ad7210c5c802cacbf05c",
   "formalPlayableThrough": {
     "defense": "4-2",
     "swallow": "20-5"
@@ -11,9 +11,10 @@
   "coordination": {
     "activeImplementation": [
       {
-        "owner": "阿冬",
-        "scope": "北地結援、徐州易主成就補領",
-        "status": "本提交納入變更；手機尺寸、舊檔、防重領、走防隔離及離線升級均預驗通過，發布後再以正式站確認。"
+        "owner": "原 Work",
+        "status": "本機已驗，準備發布",
+        "baseCommit": "b12e8658f8dbc03c5401ad7210c5c802cacbf05c",
+        "scope": "補齊目前欠缺的城內與關內、字卡和往返；依2026-12-20新授權微調合理的劇情場所，同步正式接入、攻略圖鑑與模擬，保留阿冬進度和舊存檔"
       }
     ],
     "messageDelivery": "原 Work 收得到阿冬交接；原 Work 發回來源聊天時工具回報 thread not found。此共用表作為不依賴私訊的交接入口。",
@@ -37,12 +38,21 @@
       "next": "沿既有6-3交印後的規劃接續7-1小沛求宿；此項仍待阿凱交代，不自動推進正式遊戲。"
     },
     "handoffAccepted": {
-      "date": "2026-12-17",
-      "time": "02:25",
-      "owner": "阿冬",
-      "baseCommit": "fe3e88c784d387b4907026c8fe940f6b79875385",
-      "scope": "三哥吞食後續；按區塊驗收並發布；正式劇情及攻略模擬分開，分版前封存不動。"
-    }
+      "date": "2026-12-20",
+      "owner": "原 Work",
+      "from": "阿冬",
+      "baseCommit": "b12e8658f8dbc03c5401ad7210c5c802cacbf05c",
+      "package": "C:/Users/user/sgk-handoff-20261217/east-road-transfer-20261220/SGK-Xuchang-Work-Handoff-20261220.zip",
+      "sha256": "0eec8cc9d8f369cb4b1c58bc62f1489625e3028ee5fe77bcab9986d5547cbd3b",
+      "status": "已收件；兩張原PNG及草稿保留於.handoff-originals/xuchang-20261220，草稿未直接套用"
+    },
+    "previousActiveImplementation": [
+      {
+        "owner": "阿冬",
+        "scope": "北地結援、徐州易主成就補領",
+        "status": "本提交納入變更；手機尺寸、舊檔、防重領、走防隔離及離線升級均預驗通過，發布後再以正式站確認。"
+      }
+    ]
   },
   "items": [
     {
@@ -1006,6 +1016,76 @@
         "scripts/test-xudu-guide-browser.cjs"
       ],
       "next": "8-2 徐州方向驛道仍缺獨立圖，與許都外驛、徐州外驛分開。許昌役所或一般設施須另查原案，不把現有官署當役所。"
+    },
+    {
+      "id": "city-pass-interiors-20261220",
+      "owner": "原 Work",
+      "status": "本機已驗，待發布",
+      "baseCommit": "b12e8658f8dbc03c5401ad7210c5c802cacbf05c",
+      "commit": null,
+      "scope": "17城、4關及許昌市坊民居；正式／圖鑑／原互動模擬同步",
+      "files": [
+        "scripts/handoff/城內關內設計交接-20261220.txt",
+        "scripts/handoff/驗證-20261220-城內關內.json",
+        "scripts/handbook-world-scenes/城內關內素材索引.json"
+      ],
+      "verification": [
+        {
+          "name": "npm run build",
+          "result": "通過；原PNG保留、q88同尺寸WebP、兩版手冊獨立"
+        },
+        {
+          "name": "test-city-interiors-browser.cjs",
+          "result": "15城實際原生進度的390×844觸控／完全斷網往返、室內重開、字卡無重疊、劇情不變；許昌市坊／民居往返；23處原攻略模擬圖片及房間開啟"
+        },
+        {
+          "name": "test-city-interiors.cjs",
+          "result": "武都／陰平採實際當節模組及前一節結果邊界資料，核兩冊與末句門檻、分城往返及陣營；23份遊戲／攻略WebP相等、離線雜湊與原圖保留"
+        },
+        {
+          "name": "test-city-services-browser.cjs",
+          "result": "古城／許昌真實道具購買保存、住宿扣款一次、編輯所進入與返回"
+        },
+        {
+          "name": "test-town-item-shop.cjs",
+          "result": "17店每店至少四類、當期藍裝、沿原路可補九類、基本消耗品及單一基本馬、實買／穿戴／舊資料／走防隔離"
+        },
+        {
+          "name": "test-swallow-sishui-pass-browser.cjs",
+          "result": "390×844實戰及完全斷網通過；關外戰鬥、關內署內交接、舊檔／中途重開／原路返回與不重領"
+        },
+        {
+          "name": "test-swallow-hulao-browser.cjs",
+          "result": "390×844實戰及完全斷網通過；關外戰鬥、關內署內交接、舊檔／中途重開／原路返回與不重領"
+        },
+        {
+          "name": "test-swallow-jiameng-relief-browser.cjs",
+          "result": "390×844實戰及完全斷網通過；關外戰鬥、關內署內交接、舊檔／中途重開／原路返回與不重領"
+        },
+        {
+          "name": "test-swallow-yangping-freight-browser.cjs",
+          "result": "390×844實戰及完全斷網通過；關外戰鬥、關內署內交接、舊檔／中途重開／原路返回與不重領"
+        },
+        {
+          "name": "test-handbook-architecture.cjs / test-guide-pages.cjs",
+          "result": "通過；兩版、封存與獨立模擬鍵保留"
+        }
+      ],
+      "missing": [],
+      "next": "發布後核對正式站及補上提交、部署網址；交接時提醒阿冬先補場所與往返再推劇情。"
     }
-  ]
+  ],
+  "designDirectionCorrection": {
+    "rules": [
+      "城內與關內須有獨立可探索場景，不以外景對話或事件插畫替代。",
+      "關內是永久關城，不是野外營地；汜水關、虎牢關各補獨立場景。",
+      "後續劇情同步處理字卡、設施、出入往返及適合的對話場所，不只推章節。",
+      "已授權合理微調劇情位置；保留原任務前置、戰果、獎勵與舊存檔。",
+      "交接前核對圖鑑、互動模擬、正式接入與待補項，不混用完成狀態。"
+    ],
+    "recipient": "原 Work 與阿冬",
+    "date": "2026-12-20",
+    "requestedBy": "阿凱",
+    "status": "已實作並完成本機驗證，待發布；下次交接請阿冬先讀城內關內設計交接-20261220.txt"
+  }
 }

@@ -8,7 +8,9 @@ window.JiamengRelief=(()=>{
  function edit(fn){if(!eligible())return false;const s=read(),p=s.storyEvents.jiamengRelief??={},r=fn(s,p);if(r!==false)localStorage.setItem(key,JSON.stringify(s));return r;}
  const arrive=()=>edit((_,p)=>{if(locationState().scene!==landing||p.arrived)return false;p.arrived=true;return true;});
  function advance(flag){return edit((_,p)=>{
-  if(locationState().scene!==valley)return false;
+  const loc=locationState();
+  const moved=['crossingReported','closed'].includes(flag);
+  if(moved?loc.scene!=='葭萌關守備署'&&!(loc.scene===valley&&loc.active?.action==='jiameng-relief:'+flag):loc.scene!==valley)return false;
   const allowed={briefed:p.arrived===true,warned:p.briefed===true,guardChecked:p.warned===true,folkChecked:won(p),crossingReported:won(p)&&p.folkChecked===true,closed:won(p)&&p.crossingReported===true};
   if(!Object.hasOwn(allowed,flag)||!allowed[flag]||p[flag])return false;p[flag]=true;return true;
  });}
@@ -26,7 +28,8 @@ window.JiamengRelief=(()=>{
 window.JiamengReliefUI=(()=>{
  let api,busy=false;
  const m=JiamengRelief,{landing,valley,eligible,progress,won}=m,prefix='jiameng-relief:';
- const ownsScene=name=>name===valley&&eligible()&&progress().arrived===true;
+ const inner='葭萌關關內',office='葭萌關守備署';
+ const ownsScene=name=>eligible()&&progress().arrived===true&&(name===valley||[inner,office].includes(name)&&won());
  const completed=()=>{const p=progress();return eligible()&&won(p)&&p.folkChecked===true&&p.crossingReported===true&&p.closed===true;};
  const say=(who,line)=>api.talk([[who,line]]);
  const talk=(lines,flag)=>api.talk(lines,prefix+flag);
@@ -72,6 +75,7 @@ window.JiamengReliefUI=(()=>{
  }
  function scene(name){
   if(!ownsScene(name))return null;
+  if(name!==valley)return PassInteriorScenes.render('jiameng',name,api,{front:valley,officer:progress().crossingReported?'龐統':'關吏',onOfficer:report});
   const p=progress(),points=[
    ['回涪城',50,91,()=>api.go(landing)],
    ...[window.LuochengSignalUI?.departurePoint()].filter(Boolean),
@@ -95,20 +99,23 @@ window.JiamengReliefUI=(()=>{
    ['糧民','有車已空，餘糧還得分開查清才能過關。'],
    ['糧民','我們只知道哪些車損了糧，不知前頭那些旗究竟是誰的。']
   ],'folkChecked')]);
-  else if(!p.crossingReported)points.push(['關吏',19,37,()=>talk([
-   ['關吏','空車先返城，滿車能過關。'],
-   ['關吏','從這裡入蜀已跟來作客時不同，再不宜說是原來的援防。']
-  ],'crossingReported')]);
+  else if(!p.crossingReported)points.push(['守備署交接',57,25,()=>api.go(inner)]);
   else if(p.closed&&window.LuochengSignal?.progress().arrived){
    const fate=window.LuochengSignal.fate();
    points.push(fate==='recovering'?['軍醫',19,37,()=>say('軍醫','龐統已活著接回休養。葭萌的糧車先前已分流。')]:
     ['軍吏',19,37,()=>say('軍吏',fate==='deadConfirmed'?'雒城軍籍已核，龐統的陣亡有證；葭萌的糧車已分流。':'前哨消息應在雒城核實；葭萌的糧車早已分流。')]);
   }
-  else points.push(['龐統',19,37,()=>p.closed?say('龐統','糧車已分流。雒城另議；此處可原路回涪城。'):talk([
-   ['龐統','雒城才是下一關。'],
-   ['龐統','我的小隊不用重賞，把軍中多出的藥留給前哨。']
-  ],'closed')]);
+  else if(!p.closed)points.push(['守備署議事',57,25,()=>api.go(inner)]);
+  if(won(p)&&!points.some(r=>r[0].startsWith('守備署')))points.push(['進入葭萌關',57,25,()=>api.go(inner)]);
   return {image:'葭萌關道-v1.webp',points};
+ }
+ function report(){
+  if(api.state.scene!==office)return;
+  const p=progress();
+  if(!p.folkChecked)return say('關吏','先在關道問清糧民的空滿車，再入署交接。');
+  if(!p.crossingReported)return talk([['關吏','糧車清冊送進守備署了。空車先返城，滿車過關入庫，兩冊分記。'],['關吏','從這裡入蜀已跟來作客時不同，再不宜說是原來的援防。']],'crossingReported');
+  if(!p.closed)return talk([['龐統','關內糧務已交清，雒城才是下一關。'],['龐統','我的小隊不用重賞，把軍中多出的藥留給前哨。']],'closed');
+  say('關吏','關內交接已記妥，不必重辦。雒城另議，出關仍可循原路回涪城。');
  }
  function finish(action){
   if(!action?.startsWith(prefix))return false;

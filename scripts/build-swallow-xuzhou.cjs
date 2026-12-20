@@ -1,12 +1,15 @@
 const fs=require('fs'),path=require('path'),sharp=require('sharp');
 module.exports=async function(out){
  const root=path.resolve(__dirname,'..'),variant=path.join(root,'variants/five-v-five');
+ const interiors=require('./city-interior-catalog.cjs');
  const source=fs.readFileSync(path.join(root,'徐州劇情.html'),'utf8');
  const excluded=new Set(['行旅等待.js','行旅等待介面.js','場景測試設定.js','場景重測.js','背景音樂.js','各城掃蕩.js','大地圖通行.js','劇情士氣.js']);
  const originals=[...source.matchAll(/<script\b[^>]*src="([^"?]+)(?:[^"]*)"[^>]*><\/script>/g)].map(m=>m[1]).filter(n=>!excluded.has(n)&&n!=='徐州劇情.js');originals.unshift('接應先鋒進度.js','接應先鋒劇情.js');
  const transform=text=>text.replaceAll('three-kingdoms-','sgk-swallow-').replaceAll('.png','.webp');
  for(const name of [...originals,'任務成就.js','徐州劇情.js']){
   let text=transform(fs.readFileSync(path.join(root,name),'utf8'));
+  if(name==='城鎮住宿.js')text=text.replace('const prices=Object.freeze({','const prices=Object.freeze({'+['xuchang',...interiors.towns.map(d=>d.cityId)].map(id=>JSON.stringify(id)+':Object.freeze({base:28,perMember:3}),').join(''));
+  if(name==='城鎮道具店.js')text=require('./city-interior-supply.cjs')(text);
   if(name==='黃巾前線劇情.js')text=text.replace('守住固定據點，擊退六波敵軍。','指揮五名武將，擊退敵將與黃巾守軍。').replace("if(window.SceneTest?.holdNavigation('黃巾六波戰鬥：'+kind))return;",'').replace("location.href='戰場直版.html?yellowBattle='+kind+'&run='+encodeURIComponent(run)+'&returnTo='+encodeURIComponent('黃巾前線.html');","const url='戰場直版.html?yellowBattle='+kind+'&run='+encodeURIComponent(run);if(!window.SceneTest?.holdNavigation(url))location.href=url;").replace('初戰黃巾完成：副章節玩家碎片10片可至成就領取。黃巾主章尚未結束。','初戰黃巾完成，已向陶謙報捷。黃巾主章尚未結束。');
   if(name==='黃巾前線進度.js')text=text.replace('字卡經驗書（120）','武將訓練經驗（120）').replace('打開前哨寶箱，獲得字卡經驗書（120）一本，已收入背包。','打開前哨寶箱，獲得可分配武將訓練經驗120。').replace('出戰前選入隊伍丹藥配置即可生效，不會消耗。','可從背包或戰鬥道具使用，恢復單名存活武將40生命，使用後消耗。').replace('if(d.item){s.storyItems',"if(d.item==='letterXPBook120'){s.chests??={};s.chests.story??={};s.chests.story.trainingXP=(s.chests.story.trainingXP||0)+120;}else if(d.item){s.storyItems");
   if(name==='漢軍會師劇情.js')text=text.replace("if(busy||window.SceneTest?.holdNavigation('漢軍會師戰鬥：'+kind))return;","if(busy)return;").replace('守住接應口，共四波。盧植於第二波前抵達。','擊退截路黃巾，護送車隊安全入營。').replace('守住側翼，共六波。朱儁先行支援，皇甫嵩於第四波前抵達。','擊退黃巾前隊，確保大軍出擊的側路暢通。').replace("location.href='戰場直版.html?hanBattle='+kind+'&run='+encodeURIComponent(run)+'&returnTo='+encodeURIComponent('漢軍會師.html');","const url='戰場直版.html?hanBattle='+kind+'&run='+encodeURIComponent(run);if(!window.SceneTest?.holdNavigation(url))location.href=url;").replace('漢軍會師完成：副章節成就可領玩家碎片10片。再與朱儁交談可接宛城委任，黃巾主章未結束。','漢軍會師完成。請再與朱儁交談，領取宛城查訪委任。');
@@ -20,6 +23,9 @@ module.exports=async function(out){
   if(name==='接應先鋒劇情.js')text=text.replace("if(busy||window.SceneTest?.holdNavigation('接應先鋒戰鬥'))return;","if(busy||window.SceneTest?.active()&&window.SceneTest.holdNavigation('接應先鋒戰鬥'))return;").replace("location.href='戰場直版.html?dongBattle=relief&run='+encodeURIComponent(run)+'&returnTo='+encodeURIComponent('討董會盟.html');","const url='戰場直版.html?dongBattle=relief&run='+encodeURIComponent(run);if(!window.SceneTest?.holdNavigation(url))location.href=url;").replaceAll('一本字卡經驗書','可分配武將訓練經驗一百二十').replaceAll('字卡經驗書（120經驗）1本','可分配武將訓練經驗120');
   if(name==='徐州劇情.js')text=text.replace('住宿後士氣恢復至 100。','住宿後恢復存活武將生命與計策值；死亡武將仍需復活丹。').replace("location.href='雲龍山場景預覽.html';","if(!SceneTest.holdNavigation('雲龍山場景預覽.html'))location.href='雲龍山場景預覽.html';");
   if(name==='徐州劇情.js'){
+   // Keep a new scene's labels hidden until its own background is decoded.
+   // Otherwise a fast tap/screenshot can pair the new city labels with the preceding gate.
+   text=text.replace("if(backdrop.getAttribute('src')!==image)backdrop.src=image;", "if(backdrop.getAttribute('src')!==image){const layer=$('hotspots');layer.style.visibility='hidden';backdrop.style.visibility='hidden';backdrop.src=image;const reveal=()=>{if(backdrop.getAttribute('src')===image){layer.style.visibility='';backdrop.style.visibility='';}};backdrop.decode().then(reveal,reveal);}");
    // Install the late story hooks only in Swallow; the Defense source stays byte-for-byte intact.
    for(const [from,to] of [
     ['const grainScene=window.DongQuestUI?.scene(state.scene)', 'const grainScene=window.XuzhouReliefUI?.scene(state.scene)||window.DongQuestUI?.scene(state.scene)'],
@@ -35,6 +41,8 @@ module.exports=async function(out){
   fs.mkdirSync(path.dirname(path.join(out,name)),{recursive:true});fs.writeFileSync(path.join(out,name),text);
  }
  const passScripts=['汜水交鋒進度.js','汜水交鋒劇情.js','虎牢鏖戰進度.js','虎牢鏖戰劇情.js','討董章末劇情.js','白馬軍書劇情.js','白狼護民劇情.js','平原話別劇情.js','故城新難劇情.js','泗水撤民劇情.js','徐州交印劇情.js','小沛求宿劇情.js','下邳水門劇情.js','青梅聞雷劇情.js','衣帶出關劇情.js','徐州分道劇情.js','前路有故人劇情.js','城門三聲劇情.js','汝南再結援劇情.js','新野安民劇情.js','茅廬三訪劇情.js','新野退路劇情.js','樊城改旗劇情.js','坡下找車劇情.js','橋頭點名劇情.js','江上會議劇情.js','赤壁應火劇情.js','華容餘路劇情.js','江陵議盟劇情.js','武陵零陵劇情.js','長沙兩將劇情.js','桂陽安民劇情.js','江上婚盟劇情.js','涪城接印劇情.js','葭萌迎援劇情.js','雒城雁信劇情.js','雒城會報劇情.js','巴郡釋嚴顏劇情.js','馬超來書劇情.js','成都交印劇情.js','陽平守糧劇情.js','定軍山令劇情.js','漢水迴營劇情.js','襄樊軍報劇情.js','江口失守劇情.js','麥城三路劇情.js','成都即位劇情.js','閬中更鼓劇情.js','夷陵退路劇情.js','白帝夜燈劇情.js','兩道詔書劇情.js','瀘水採診劇情.js','營門兩縱劇情.js','山寨再會劇情.js','七縱定盟劇情.js','出師與祁山劇情.js','北伐關卡共用.js','街亭兩策劇情.js','陳倉回策劇情.js','武都陰平劇情.js','五丈原燈劇情.js'];for(const name of passScripts)fs.copyFileSync(path.join(variant,name),path.join(out,name));
+ passScripts.unshift('關城內景.js','城內增補資料.js','城內增補.js');for(const name of ['關城內景.js','城內增補.js'])fs.copyFileSync(path.join(variant,name),path.join(out,name));
+ fs.writeFileSync(path.join(out,'城內增補資料.js'),'window.CityInteriorData='+JSON.stringify(interiors.towns.filter(d=>d.formal))+';\n');
  const deps=['人物評定草案.js','武將品質草案.js','測試角色.js','武將戰鬥能力資料.js','武將戰鬥換算.js','武將裝備.js','裝備戰鬥.js','武將升星需求資料.js','軍師計策值.js','吞食養成.js','吞食驛路資料.js','game.js','吞食行旅計策.js'];
  const tag=n=>'<script src="'+n+'"></script>';
  let html=source.replace(/<script\b[^>]*src="[^"]*"[^>]*><\/script>/g,'');
@@ -52,6 +60,13 @@ module.exports=async function(out){
  fs.copyFileSync(path.join(__dirname,'handbook-world-scenes','xiaopei-town.webp'),path.join(out,'小沛城內-v1.webp'));
  fs.copyFileSync(path.join(__dirname,'handbook-overlay','shu-scenes','xiapi.webp'),path.join(out,'小沛至下邳交界-v1.webp'));
  const worldScenes=path.join(__dirname,'handbook-world-scenes');
+ await require('./prepare-city-interior-assets.cjs')();
+ for(const d of interiors.all.filter(d=>d.formal)){
+  const name=d.name,original=path.join(worldScenes,'originals',d.original);
+  const meta=await sharp(original).metadata();
+  if(meta.width!==1024||meta.height!==1536)throw Error(name+' 原圖尺寸不符');
+  fs.copyFileSync(path.join(worldScenes,d.image),path.join(out,d.image));
+ }
  fs.copyFileSync(path.join(worldScenes,"wuzhang-autumn-camp.webp"),path.join(out,"五丈原・秋營-v1.webp"));
  fs.copyFileSync(path.join(worldScenes,"wudu-yinping-path.webp"),path.join(out,"武都山道-v1.webp"));
  fs.copyFileSync(path.join(worldScenes,"chencang-outer-town.webp"),path.join(out,"陳倉城外-v1.webp"));

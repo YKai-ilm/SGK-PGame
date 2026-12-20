@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-20",
+  "source": "built-in image_gen",
+  "status": "已補畫，待接入攻略圖鑑與互動配置；正式探索未開放",
+  "assets": [
+    {
+      "id": "jiameng-inner",
+      "name": "葭萌關關內",
+      "original": "originals/葭萌關關內-v1.png",
+      "published": "jiameng-inner.webp",
+      "prompt": "Use case: stylized-concept. Create a NEW vertical 1024x1536 game exploration background: 葭萌關關內, the INNER TOWN of a permanent ancient Chinese mountain pass fortress. Reference image 1 is ONLY the visual style reference (XuZhou town); reference image 2 is ONLY the surrounding mountain-pass geography reference. Match image 1's high oblique overhead miniature 3D illustration, warm natural daylight, detailed tactile gray roof tiles, wood and stone, soft painterly shading. View INSIDE a substantial stone-walled fortified settlement wedged between tall rocky mountains: crenellated masonry walls and tiled gatehouse enclose paved streets and permanent buildings, a modest guard administration courtyard at upper left, long tiled military barracks at middle left, a raised stone-base granary and armor workshop at right, a walled horse stable near lower right. CLEAR LARGE CONNECTED OPEN PAVED WALKWAYS, believable stairs joining battlement, a single main inner gate near upper center connecting to outside pass road; foreground open paved road continues toward inner quarter. Sparse trees and a well, stored goods against walls. This is a small fortified TOWN with real roofed permanent buildings, NOT an outdoor camp, NOT tents, NOT a palisade, NOT huts around bonfires. Distinct mountain architecture and sensible scale; leave doorways visible for later clickable labels. No people, text, signs, UI, symbols, banners with writing, waterfalls, fantasy castles or low camera horizon. Do not redraw or overwrite references, create a separate new location.",
+      "reference": [
+        "徐州城內城-v3-王宮役所對調.png",
+        "scripts/handbook-overlay/shu-scenes/jiameng-pass.webp"
+      ]
+    }
+  ],
+  "notes": [
+    "原PNG永久保存；WebP品質88，原尺寸。",
+    "關卡採固定城牆、關樓、街道與建築，不以野外營地代替。"
+  ]
+}

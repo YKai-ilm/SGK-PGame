@@ -2,14 +2,17 @@
 window.XuduPlumUI=(()=>{
  let api;
  const key='sgk-swallow-interface-preview-v1',prefix='xudu-plum:',outer='下邳城外',road='赴許都驛路',town='許昌城內',office='許都官署門前',court='許都青梅庭';
- const shops=[['武器店',25,64],['防具店',51,66],['道具店',78,68]];
+ const shops=[['武器店',83,30],['防具店',92,38],['道具店',85,66]];
+ const ward='許昌市坊',home='許昌市坊民居';
+ const services=[['役所',32,28],['驛站',69,37],['客棧',26,54],['編輯所',11,66]];
  const shopScene=id=>'許昌・'+id;
+ const serviceIds=new Map(services.map(([id])=>[shopScene(id),id]));
  const shopIds=new Map(shops.map(([id])=>[shopScene(id),id]));
  const phases=['departed','heard','routed'];
  const read=()=>JSON.parse(localStorage.getItem(key)||'{}');
  const phase=(s=read())=>s.storyEvents?.xuduPlum?.phase;
  const available=()=>window.SWALLOW_CAMPAIGN===true&&window.XiapiGateUI?.chapterCompleted()===true;
- const ownsScene=n=>available()&&phases.includes(phase())&&([road,town,office,court].includes(n)||shopIds.has(n));
+ const ownsScene=n=>available()&&phases.includes(phase())&&([road,town,office,court,ward,home].includes(n)||shopIds.has(n)||serviceIds.has(n));
  const completed=()=>available()&&phase()==='routed';
  const say=(who,line)=>api.talk([[who,line]]);
  const talk=(lines,next)=>api.talk(lines,prefix+next);
@@ -32,9 +35,22 @@ window.XuduPlumUI=(()=>{
   if(!ownsScene(name))return null;
   if(name===road)return {image:'平原驛道-v1.webp',points:[['入許昌',51,38,move(town)],['回下邳',50,90,move(outer)]]};
   if(name===town)return {image:'許昌城內-v1.webp',points:[
-   ['去官署',32,29,move(office)],['市井',69,48,()=>say('城中居民','此地是許昌，也有人稱許都。官署在前面的西側街口。')],
+   ['去官署',32,29,move(office)],['往市坊',67,20,move(ward)],['市井',69,48,()=>say('城中居民','此地是許昌，也有人稱許都。官署在西側街口；日常役所與客棧要沿街往市坊。')],
    ...shops.map(([id,x,y])=>[id,x,y,move(shopScene(id))]),['回驛路',50,91,move(road)]
   ]};
+  if(name===ward)return {image:'許昌市坊-v1.webp',points:[
+   ...services.map(([id,x,y])=>[id,x,y,move(shopScene(id))]),['民居',66,69,move(home)],['回內城',50,91,move(town)]
+  ]};
+  if(name===home)return {image:'許昌市坊民居-v1.webp',points:[
+   ['居民',29,34,()=>say('城中居民',phase()==='routed'?'聽說官署議事已散。市坊照常開門，出城還是要循驛路走。':'家中靠織布過活。辦戶籍去市坊役所，官署與青梅庭不管這些日常事。')],['回市坊',50,91,move(ward)]
+  ]};
+  if(serviceIds.has(name)){
+   const id=serviceIds.get(name),base=window.SharedInteriorScenes.find(s=>s.id===id);
+   return {image:base.image,points:[
+    [base.npc,base.npcX,base.npcY,()=>id==='役所'?say('書吏','此處辦理城內戶籍與旅人登記。主線官署在內城，這裡不重辦軍令。'):id==='驛站'?api.menu('許昌驛丞','城內驛站辦理日常行旅；城外的劇情驛舍另循官署東廊前往。',[['循原路到驛路',move(road)],['留下',()=>{}]]):api.service(id,'xuchang')],
+    ['回市坊',base.exitX,base.exitY,move(ward)]
+   ]};
+  }
   if(shopIds.has(name)){
    const id=shopIds.get(name),base=window.SharedInteriorScenes.find(s=>s.id===id);
    return {image:base.image,points:[

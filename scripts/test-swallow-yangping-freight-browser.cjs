@@ -140,7 +140,7 @@ async function run(browser,offline){
  await page.reload();assert.equal(await page.evaluate(()=>FiveVFiveGame.read().coins),result.coins,'partial settlement reload must not pay twice');
  await back(valley);assert.equal(await close(),false);await no('核梁燈');await no('參軍');
  await speak('核後車');await finish();assert.equal((await progress()).convoyChecked,true);await no('參軍');
- await speak('核梁燈');await finish();assert.equal(await close(),false);await speak('參軍');await page.locator('#nextLine').tap();await page.reload();await stage(valley);assert.equal(await close(),false);await no('上定軍山');await finish();await dismiss();assert.equal(await close(),true);assert.equal(await point('上定軍山').count(),1);await shot('陽平谷口-正式覆命.png');
+ await speak('核梁燈');await finish();assert.equal(await close(),false);await travel('入關覆核','陽平關關內');await travel('守備署','陽平關守備署');await speak('參軍');await page.locator('#nextLine').tap();await page.reload();await stage('陽平關守備署');assert.equal(await close(),false);await no('上定軍山');await finish();await dismiss();assert.equal(await close(),true);await travel('回關內','陽平關關內');await travel('返回關外',valley);assert.equal(await point('上定軍山').count(),1);await shot('陽平谷口-正式覆命.png');
  for(const label of ['迎敵','核後車','核梁燈','赴定軍山','領獎'])await no(label);
  await travel('回城郊',front);await travelValley();await speak('軍糧官');await finish();assert.equal(await close(),true);
  const after=await profile();assert.deepEqual(after.storyEvents,{...before.storyEvents,yangpingFreight:await progress()});assert.deepEqual(after.unlocks,before.unlocks);assert.deepEqual(after.chests,before.chests);assert.deepEqual(after.rewards,{...before.rewards,wallet:{...before.rewards.wallet,coins:result.coins}});

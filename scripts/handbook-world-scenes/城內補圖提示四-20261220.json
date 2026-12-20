@@ -1,0 +1,29 @@
+[
+  {
+    "id": "hanzhong-town",
+    "name": "漢中城內",
+    "detail": "Hanzhong basin city, gentle low stone walls and broad central avenue, thick timber storage houses and mulberry trees. Main administrative compound upper left, civic office upper right, inn middleleft, post stable lowerright, workshops lowerleft, modest homes in side lanes. Distant mountains only beyond rear wall. Warm late afternoon.",
+    "prompt": "Use case: stylized-concept. Create a NEW portrait 1024x1536 Three Kingdoms RPG permanent INNER CITY map. Reference image is STYLE ONLY: high oblique overhead miniature streets, warm natural light, realistic gray tiles, timber, stone, soft painterly depth, trees and everyday objects, clean doorways with room for later clickable labels. Distinguishable official courtyard, separate small civic office, inn, postal stable, forge, armor and goods shop, modest home. Prioritize coherent streets over packing buildings. No text, UI, people, tents, battlefield or outdoor military camp. Hanzhong basin city, gentle low stone walls and broad central avenue, thick timber storage houses and mulberry trees. Main administrative compound upper left, civic office upper right, inn middleleft, post stable lowerright, workshops lowerleft, modest homes in side lanes. Distant mountains only beyond rear wall. Warm late afternoon.",
+    "refs": [
+      "C:/ai-gpt/三國走圖塔防/徐州城內城-v3-王宮役所對調.png"
+    ]
+  },
+  {
+    "id": "langzhong-town",
+    "name": "閬中城內",
+    "detail": "Langzhong civilian city within walls, curved river visible beyond far right wall, curved stone streets with old wells and cypress trees. Upper right civic compound, distinct small civil office left center, large inn at middle right, shops and stables lower quarter. Bright warm morning. The military expedition camp is outside this city, do not draw camp tents.",
+    "prompt": "Use case: stylized-concept. Create a NEW portrait 1024x1536 Three Kingdoms RPG permanent INNER CITY map. Reference image is STYLE ONLY: high oblique overhead miniature streets, warm natural light, realistic gray tiles, timber, stone, soft painterly depth, trees and everyday objects, clean doorways with room for later clickable labels. Distinguishable official courtyard, separate small civic office, inn, postal stable, forge, armor and goods shop, modest home. Prioritize coherent streets over packing buildings. No text, UI, people, tents, battlefield or outdoor military camp. Langzhong civilian city within walls, curved river visible beyond far right wall, curved stone streets with old wells and cypress trees. Upper right civic compound, distinct small civil office left center, large inn at middle right, shops and stables lower quarter. Bright warm morning. The military expedition camp is outside this city, do not draw camp tents.",
+    "refs": [
+      "C:/ai-gpt/三國走圖塔防/徐州城內城-v3-王宮役所對調.png"
+    ]
+  },
+  {
+    "id": "maicheng-town",
+    "name": "麥城城內",
+    "detail": "Maicheng small old fortified refuge town at blue evening, muted warm lanterns at doorways, repaired modest brick houses and worn stone lanes, small administrative courtyard upper left, civic office right middle, quiet inn left middle, stable and necessary shops lower quarter. No extravagant palace, no ruin piles blocking routes, no battle or bodies. A small resilient town interior.",
+    "prompt": "Use case: stylized-concept. Create a NEW portrait 1024x1536 Three Kingdoms RPG permanent INNER CITY map. Reference image is STYLE ONLY: high oblique overhead miniature streets, warm natural light, realistic gray tiles, timber, stone, soft painterly depth, trees and everyday objects, clean doorways with room for later clickable labels. Distinguishable official courtyard, separate small civic office, inn, postal stable, forge, armor and goods shop, modest home. Prioritize coherent streets over packing buildings. No text, UI, people, tents, battlefield or outdoor military camp. Maicheng small old fortified refuge town at blue evening, muted warm lanterns at doorways, repaired modest brick houses and worn stone lanes, small administrative courtyard upper left, civic office right middle, quiet inn left middle, stable and necessary shops lower quarter. No extravagant palace, no ruin piles blocking routes, no battle or bodies. A small resilient town interior.",
+    "refs": [
+      "C:/ai-gpt/三國走圖塔防/徐州城內城-v3-王宮役所對調.png"
+    ]
+  }
+]

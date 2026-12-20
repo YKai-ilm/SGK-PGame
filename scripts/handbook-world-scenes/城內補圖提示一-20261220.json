@@ -1,0 +1,35 @@
+[
+  {
+    "id": "yangping-inner",
+    "name": "陽平關關內",
+    "prompt": "Use case: stylized-concept. NEW portrait 1024x1536 Chinese Three Kingdoms RPG exploration background. The attached XuZhou image is style only: high oblique overhead, richly detailed gray tile and timber miniature architecture, warm sunlight, soft painterly 3D stone textures, trees and small believable daily props, visible reachable entrances and clear connected open streets. No people, text, lettered signs, UI, watermark, tents or campfires. Do not copy exact street layout. Show INSIDE a permanent mountain pass fortress in Hanzhong: broad fortified gate at upper left, long sturdy stone ramparts between forested ridges; a small enclosed guard command hall upper right, grain inspection courtyard with permanent grain warehouses middle right, barracks middle left, roofed stable lower right, stone well and smith repair room lower left. Stone road winds through level courtyards with modest ramps. Autumn trees at wall edges reference the Yangping valley. Gate, wall and buildings form a real fortified town, not a camp or battlefield; massive masonry, modest Chinese tiled roofs, no tall fantasy towers.",
+    "refs": [
+      "C:/ai-gpt/三國走圖塔防/徐州城內城-v3-王宮役所對調.png",
+      "C:/ai-gpt/三國走圖塔防/scripts/handbook-world-scenes/yangping-valley.webp"
+    ]
+  },
+  {
+    "id": "gucheng-town",
+    "name": "古城城內",
+    "prompt": "Use case: stylized-concept. NEW portrait 1024x1536 Chinese Three Kingdoms RPG exploration background. The attached XuZhou image is style only: high oblique overhead, richly detailed gray tile and timber miniature architecture, warm sunlight, soft painterly 3D stone textures, trees and small believable daily props, visible reachable entrances and clear connected open streets. No people, text, lettered signs, UI, watermark, tents or campfires. Do not copy exact street layout. Ancient small fortified county town of Gucheng, interior neighborhood beyond west gate. Plain rebuilt stone walls along upper left, humble one-story county administrative courtyard upper center; central tree-and-well square, two-story inn left with door and open terrace, small general store right with jars, forge lower left, armorer lower right, small postal horse yard upper right and distinct low civic office by a side lane. Worn stone street to bottom west-gate exit. Modest lived-in recovering town, not a grand capital, no destroyed buildings.",
+    "refs": [
+      "C:/ai-gpt/三國走圖塔防/徐州城內城-v3-王宮役所對調.png"
+    ]
+  },
+  {
+    "id": "runan-town",
+    "name": "汝南城內",
+    "prompt": "Use case: stylized-concept. NEW portrait 1024x1536 Chinese Three Kingdoms RPG exploration background. The attached XuZhou image is style only: high oblique overhead, richly detailed gray tile and timber miniature architecture, warm sunlight, soft painterly 3D stone textures, trees and small believable daily props, visible reachable entrances and clear connected open streets. No people, text, lettered signs, UI, watermark, tents or campfires. Do not copy exact street layout. Runan inner county city with wide sunlit stone-and-earth street curving around old shade trees. Timber magistrate compound upper right, separate small civic administration yard left middle, inn with brown canopy upper left, horse post/stable near rear wall, market shops with jars and grain right middle, forge lower left and armor workshop lower right. A small residential courtyard with pots and cloth racks toward lower left edge. Lowland agriculture town, slightly weathered warm ochre plaster, lively props but zero people, not a military camp. Foreground gateward street clearly exits.",
+    "refs": [
+      "C:/ai-gpt/三國走圖塔防/徐州城內城-v3-王宮役所對調.png"
+    ]
+  },
+  {
+    "id": "xinye-town",
+    "name": "新野城內",
+    "prompt": "Use case: stylized-concept. NEW portrait 1024x1536 Chinese Three Kingdoms RPG exploration background. The attached XuZhou image is style only: high oblique overhead, richly detailed gray tile and timber miniature architecture, warm sunlight, soft painterly 3D stone textures, trees and small believable daily props, visible reachable entrances and clear connected open streets. No people, text, lettered signs, UI, watermark, tents or campfires. Do not copy exact street layout. Xinye inner town, modest Han Chinese county settlement in a verdant agricultural region. A central modest magistrate residence with courtyard at upper left, neighboring civic office visibly separate, two-story tiled inn right middle, horse station upper right, general store and baskets lower right, forge and armor shops near lower left, simple residential garden with bamboo by left side lane. A slim stone drainage channel beside curved open paved street, a tiny practical bridge only if needed; central public well. Gentle intimate town scale, no palace opulence. Foreground street leads back to countryside gate.",
+    "refs": [
+      "C:/ai-gpt/三國走圖塔防/徐州城內城-v3-王宮役所對調.png"
+    ]
+  }
+]

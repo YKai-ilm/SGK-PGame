@@ -108,7 +108,8 @@ async function run(browser,offline){
    return DongHulao.settle(p.storyEvents.dongHulao.wonRun,'victory',123456)&&was===localStorage.getItem(k);
  },main),true,'duplicate report keeps same wallet');
  await speak('返回聯軍營地');await speak('袁紹');await finish();assert(!(await read()).reported);
- await speak('離開');await pick('前往虎牢關前陣');await speak('斥候');await finish();await hide();assert((await read()).checked);
+ await speak('離開');await pick('前往虎牢關前陣');await speak('進入虎牢關');await speak('守備署');await page.reload();await speak('斥候');await finish();await hide();assert((await read()).checked);
+ await speak('回關內');await speak('返回關外');
 
  await speak('返回聯軍營地');await speak('袁紹');await finish();await hide();
  await page.reload();assert((await read()).reported);await speak('離開');await absent(/北平|北地/);await pick('留下');assert.equal(await point('公孫瓚').count(),1);

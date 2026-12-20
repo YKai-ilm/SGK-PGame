@@ -1,7 +1,7 @@
 'use strict';
 window.DongHulaoUI=(()=>{
  let api,busy=false;
- const place='虎牢關前陣',camp='聯軍營地',prefix='dong-hulao:';
+ const place='虎牢關前陣',inner='虎牢關關內',office='虎牢關守備署',camp='聯軍營地',prefix='dong-hulao:';
  const q=()=>DongHulao.progress(),eligible=()=>DongHulao.eligible()&&!window.SceneTest?.active();
  const say=(who,line)=>api.talk([[who,line]]);
  const talk=(lines,flag)=>api.talk(lines,prefix+flag);
@@ -11,16 +11,16 @@ window.DongHulaoUI=(()=>{
  function yuan(){
   if(!eligible())return false;
   const p=q();
-  if(p.reported){say('袁紹','虎牢關前的回報已收妥。關門仍閉，各部先安置人馬，不得擅進。');return true;}
-  if(p.checked){talk([['劉備','呂布已撤回虎牢關內。斥候勘過關道，我軍接應陣地仍可通行。'],['袁紹','軍情已記下。先安置傷者，關門未開，不可把逼退騎兵說成攻下虎牢。']],'reported');return true;}
-  if(p.ordered){say('袁紹',p.wonRun?'再到虎牢關前找斥候確認關道，才算交差。':'由營地出口往虎牢關前陣，先向斥候查明地勢；可回陳留整備。');return true;}
+  if(p.reported){say('袁紹','虎牢關的回報已收妥。先安置關內人馬，西面的後關仍待軍令，不得擅追。');return true;}
+  if(p.checked){talk([['劉備','呂布退往西道，前關守軍也已撤離。斥候在關內守備署核明了回程與接應路線。'],['袁紹','軍情已記下。先守好接管的關城、安置傷者；西面的深關尚未查清，不可擅進。']],'reported');return true;}
+  if(p.ordered){say('袁紹',p.wonRun?'請到虎牢關內守備署找斥候核對關道，再回營覆命。':'由營地出口往虎牢關前陣，先向斥候查明地勢；可回陳留整備。');return true;}
   api.menu('虎牢鏖戰','汜水覆命已畢，聯軍另有虎牢關前軍令。',[['聽取虎牢軍令',()=>talk([['袁紹','虎牢關門緊閉，呂布騎隊在山道口往來。我軍需守住接應陣地，不是強攻關城。'],['劉備','備領命。先向斥候問清可走的路，再決定何時接戰。']],'ordered')],['稍作休整',()=>{}]]);return true;
  }
  function scout(){
   if(!eligible()||!q().ordered)return;
   const p=q();
-  if(p.checked){say('斥候','關道已查清。門未開，請從原路回聯軍營地。');return;}
-  if(p.wonRun){talk([['斥候','呂布已收兵退入關內。關門仍閉，我查過兩側山壁，接應隊可從南側原路回營。'],['劉備','不追關門。先護本隊回營，把關道虛實報給袁紹。']],'checked');return;}
+  if(p.checked){say('斥候','關道與接應路線已記在守備署。出關後可從原路回聯軍營地，西道仍不可追。');return;}
+  if(p.wonRun){talk([['斥候','呂布已退往西道，前關守軍撤離，我們沿開放的前門進入關城。兩側山壁與回程都查過了，接應隊可以通行。'],['劉備','在守備署記清關內守備，先護本隊回營，把關道虛實報給袁紹。']],'checked');return;}
   if(p.briefed){say('斥候','守住關前接應陣地即可。不想現在接戰，可以回營整備。');return;}
   talk([['斥候','關前那支騎隊進退極快，為首之人便是呂布。兩壁逼近，勿讓騎兵截斷回營的山道。'],['劉備','不可逐騎追遠，先守住接應的陣地。']],'briefed');
  }
@@ -50,9 +50,10 @@ window.DongHulaoUI=(()=>{
   }catch(e){busy=false;if(run&&!FiveVFiveGame.read().battle?.dongHulao)DongHulao.cancel(run);api.notice('尚未進入戰鬥：'+e.message);}
  }
  function scene(name){
+  if([inner,office].includes(name))return eligible()&&q().ordered&&q().wonRun?PassInteriorScenes.render('hulao',name,api,{front:place,officer:'斥候',onOfficer:scout}):null;
   if(name!==place)return null;
   if(!eligible()||!q().ordered)return null;
-  const points=[['斥候',20,43,scout],['返回聯軍營地',50,91,()=>api.go(camp)]];
+  const points=[q().wonRun?['進入虎牢關',52,24,()=>api.go(inner)]:['斥候',20,43,scout],['返回聯軍營地',50,91,()=>api.go(camp)]];
   if(!q().wonRun)points.splice(1,0,['呂布',76,45,face]);
   return {image:'虎牢關前陣-v1.webp',points};
  }
@@ -68,5 +69,5 @@ window.DongHulaoUI=(()=>{
   if(flag==='reported')api.notice('虎牢鏖戰已覆命。各部暫在聯軍營地整備。');
   return true;
  }
- return {install:c=>api=c,ownsScene:name=>name===place,scene,campOption,yuan,finish};
+ return {install:c=>api=c,ownsScene:name=>name===place||[inner,office].includes(name)&&eligible()&&!!q().wonRun,scene,campOption,yuan,finish};
 })();

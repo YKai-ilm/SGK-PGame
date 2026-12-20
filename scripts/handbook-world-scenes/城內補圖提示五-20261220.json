@@ -1,0 +1,29 @@
+[
+  {
+    "id": "baidi-town",
+    "name": "白帝城內",
+    "detail": "Baidi hill fortress CITY interior, stepped stone streets and terraces within permanent masonry walls above a distant river gorge seen only at far upper edge. Distinct administrative courtyard upper right, modest separate civil office upper left, warm quiet civilian inn middle left, postal stable middle right, forge/armor/general shops on lower terrace, tiny homes and cypress trees. Peaceful morning, lived-in city; do NOT use a deathbed hall as the city map. Traversable ramps alongside steps.",
+    "prompt": "Use case: stylized-concept. Create a NEW portrait 1024x1536 Three Kingdoms RPG permanent INNER CITY map. Reference image is STYLE ONLY: high oblique overhead miniature streets, warm natural light, realistic gray tiles, timber, stone, soft painterly depth, trees and everyday objects, clean doorways with room for later clickable labels. Distinguishable official courtyard, separate small civic office, inn, postal stable, forge, armor and goods shop, modest home. Prioritize coherent streets over packing buildings. No text, UI, people, tents, battlefield or outdoor military camp. Baidi hill fortress CITY interior, stepped stone streets and terraces within permanent masonry walls above a distant river gorge seen only at far upper edge. Distinct administrative courtyard upper right, modest separate civil office upper left, warm quiet civilian inn middle left, postal stable middle right, forge/armor/general shops on lower terrace, tiny homes and cypress trees. Peaceful morning, lived-in city; do NOT use a deathbed hall as the city map. Traversable ramps alongside steps.",
+    "refs": [
+      "C:/ai-gpt/三國走圖塔防/徐州城內城-v3-王宮役所對調.png"
+    ]
+  },
+  {
+    "id": "wudu-town",
+    "name": "武都城內",
+    "detail": "Wudu northwestern mountain county town inside thick earthen-and-stone walls, compact gray roof houses, gentle stone slopes, pine trees and a public well. County office upper left and small civic registry upper right, inn middleleft, postal stable middleright, workshops and provisions shops lower part. Keep central and side lanes open. Warm sunlight against cool distant rugged mountains. NOT a mountain trail or encampment.",
+    "prompt": "Use case: stylized-concept. Create a NEW portrait 1024x1536 Three Kingdoms RPG permanent INNER CITY map. Reference image is STYLE ONLY: high oblique overhead miniature streets, warm natural light, realistic gray tiles, timber, stone, soft painterly depth, trees and everyday objects, clean doorways with room for later clickable labels. Distinguishable official courtyard, separate small civic office, inn, postal stable, forge, armor and goods shop, modest home. Prioritize coherent streets over packing buildings. No text, UI, people, tents, battlefield or outdoor military camp. Wudu northwestern mountain county town inside thick earthen-and-stone walls, compact gray roof houses, gentle stone slopes, pine trees and a public well. County office upper left and small civic registry upper right, inn middleleft, postal stable middleright, workshops and provisions shops lower part. Keep central and side lanes open. Warm sunlight against cool distant rugged mountains. NOT a mountain trail or encampment.",
+    "refs": [
+      "C:/ai-gpt/三國走圖塔防/徐州城內城-v3-王宮役所對調.png"
+    ]
+  },
+  {
+    "id": "yinping-town",
+    "name": "陰平城內",
+    "detail": "Yinping separate southwestern mountain county town, narrow river beyond right outer wall and terraced curved streets, stone foundations with weathered wooden homes, lush fir trees and damp rock moss. Small administrative courtyard upper right, separate civil office middleleft, inn middle right, postal stable lower left, three little trade workshops lower right. An intimate civilian mountain town, different layout from Wudu, no tents or camp.",
+    "prompt": "Use case: stylized-concept. Create a NEW portrait 1024x1536 Three Kingdoms RPG permanent INNER CITY map. Reference image is STYLE ONLY: high oblique overhead miniature streets, warm natural light, realistic gray tiles, timber, stone, soft painterly depth, trees and everyday objects, clean doorways with room for later clickable labels. Distinguishable official courtyard, separate small civic office, inn, postal stable, forge, armor and goods shop, modest home. Prioritize coherent streets over packing buildings. No text, UI, people, tents, battlefield or outdoor military camp. Yinping separate southwestern mountain county town, narrow river beyond right outer wall and terraced curved streets, stone foundations with weathered wooden homes, lush fir trees and damp rock moss. Small administrative courtyard upper right, separate civil office middleleft, inn middle right, postal stable lower left, three little trade workshops lower right. An intimate civilian mountain town, different layout from Wudu, no tents or camp.",
+    "refs": [
+      "C:/ai-gpt/三國走圖塔防/徐州城內城-v3-王宮役所對調.png"
+    ]
+  }
+]
