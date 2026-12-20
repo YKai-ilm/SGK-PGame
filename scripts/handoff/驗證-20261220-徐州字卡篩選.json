@@ -2,8 +2,8 @@
   "date": "2026-12-20",
   "scope": "兩版圖鑑取消副章節篩選，主章節旁並排實裝狀態；補齊徐州點兵既有場景字卡、說明、放大圖及後段驛道互動標記。",
   "baseCommit": "63815ffc661b1b8d0001d39b2c170674d1cb9ac9",
-  "releaseCommit": null,
-  "deployment": null,
+  "releaseCommit": "5a6ef359a156e4927057fd8d29d6368ec898f780",
+  "deployment": "https://51af67b6.sgk-pgame.pages.dev",
   "local": {
     "atlas": {
       "base": "http://127.0.0.1:43479/",
@@ -84,5 +84,82 @@
   "preserveFormalVersions": {
     "defense": "5787e2b60cd6",
     "swallow": "8c37ab6d01f4"
-  }
+  },
+  "liveVerification": {
+    "atlas": {
+      "base": "https://sgk-pgame.pages.dev/",
+      "checks": [
+        {
+          "edition": "guide/",
+          "width": 1280,
+          "assets": 42,
+          "result": "PASS",
+          "chapter3ControlsHeight": 376
+        },
+        {
+          "edition": "guide/",
+          "width": 390,
+          "assets": 42,
+          "result": "PASS",
+          "chapter3ControlsHeight": 535
+        },
+        {
+          "edition": "swallow/guide/",
+          "width": 1280,
+          "assets": 109,
+          "result": "PASS",
+          "chapter3ControlsHeight": 376
+        },
+        {
+          "edition": "swallow/guide/",
+          "width": 390,
+          "assets": 109,
+          "result": "PASS",
+          "chapter3ControlsHeight": 535
+        }
+      ]
+    },
+    "markers": {
+      "base": "https://sgk-pgame.pages.dev/",
+      "checks": [
+        {
+          "edition": "guide/",
+          "width": 1280,
+          "scenes": 4,
+          "status": "PASS"
+        },
+        {
+          "edition": "guide/",
+          "width": 390,
+          "scenes": 4,
+          "status": "PASS"
+        },
+        {
+          "edition": "swallow/guide/",
+          "width": 1280,
+          "scenes": 6,
+          "status": "PASS"
+        },
+        {
+          "edition": "swallow/guide/",
+          "width": 390,
+          "scenes": 6,
+          "status": "PASS"
+        },
+        {
+          "edition": "swallow",
+          "route": "8-2/8-3",
+          "status": "PASS",
+          "checks": "問訊前不開外驛；戰後回訪不重打；普通返回不結算；集結岔路正式撤離"
+        }
+      ]
+    },
+    "versions": {
+      "swallow/offline-manifest.json": "8c37ab6d01f4",
+      "offline-manifest.json": "5787e2b60cd6",
+      "swallow/guide/version.json": "8b3529072e539d43",
+      "guide/version.json": "1a17aef33ec7960d"
+    }
+  },
+  "releaseChecks": "npm run release完整檢查及建置通過，Cloudflare Pages success；正式站兩版1280/390寬重驗與第8章字卡路線通過。正式遊戲版本未變。"
 }
