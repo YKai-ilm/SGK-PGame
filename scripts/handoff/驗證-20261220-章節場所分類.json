@@ -2,9 +2,9 @@
   "date": "2026-12-20",
   "baseCommit": "dcba5eb3e083ce949182fd2f051f533b14f67453",
   "scope": "兩版圖鑑主副章節篩選、獨立城關洞窟、桃園聚義及徐州點兵非城場景；保留後段徐州事件原副章節關聯。",
-  "status": "本機已驗待發布",
-  "releaseCommit": null,
-  "deployment": null,
+  "status": "已發布並正式站點驗",
+  "releaseCommit": "1c95195a4ece31613ee951162f9cad8d4f15e097",
+  "deployment": "https://5f1cca2a.sgk-pgame.pages.dev",
   "localBrowser": {
     "base": "http://127.0.0.1:43479/",
     "checks": [
@@ -57,5 +57,44 @@
   "limits": [
     "Edge模擬手機尺寸，非手機真機",
     "分類只整理攻略；未將走防未開放章節升格實裝"
-  ]
+  ],
+  "liveBrowser": {
+    "base": "https://sgk-pgame.pages.dev/",
+    "checks": [
+      {
+        "edition": "guide/",
+        "width": 1280,
+        "assets": 45,
+        "result": "PASS",
+        "chapter3ControlsHeight": 450
+      },
+      {
+        "edition": "guide/",
+        "width": 390,
+        "assets": 45,
+        "result": "PASS",
+        "chapter3ControlsHeight": 607
+      },
+      {
+        "edition": "swallow/guide/",
+        "width": 1280,
+        "assets": 114,
+        "result": "PASS",
+        "chapter3ControlsHeight": 450
+      },
+      {
+        "edition": "swallow/guide/",
+        "width": 390,
+        "assets": 114,
+        "result": "PASS",
+        "chapter3ControlsHeight": 607
+      }
+    ]
+  },
+  "liveVersions": {
+    "swallow/offline-manifest.json": "8c37ab6d01f4",
+    "offline-manifest.json": "5787e2b60cd6",
+    "swallow/guide/version.json": "9bbb55c6a99144f2",
+    "guide/version.json": "f751cf337dbd7c67"
+  }
 }

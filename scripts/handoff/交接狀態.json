@@ -3,20 +3,13 @@
   "updatedAt": "2026-12-20",
   "timezone": "Asia/Taipei",
   "repository": "https://github.com/YKai-ilm/SGK-PGame",
-  "verifiedRemoteMain": "dcba5eb3e083ce949182fd2f051f533b14f67453",
+  "verifiedRemoteMain": "1c95195a4ece31613ee951162f9cad8d4f15e097",
   "formalPlayableThrough": {
     "defense": "4-2",
     "swallow": "20-5"
   },
   "coordination": {
-    "activeImplementation": [
-      {
-        "owner": "原 Work",
-        "status": "本機建置與桌面／手機點驗通過，準備發布",
-        "baseCommit": "dcba5eb3e083ce949182fd2f051f533b14f67453",
-        "scope": "兩版圖鑑主副章節篩選、獨立城關洞窟、桃園聚義及徐州點兵非城場景；保留後段徐州事件原副章節關聯。"
-      }
-    ],
+    "activeImplementation": [],
     "messageDelivery": "原 Work 收得到阿冬交接；原 Work 發回來源聊天時工具回報 thread not found。此共用表作為不依賴私訊的交接入口。",
     "requestedFromAdong": [
       "如有其他未提交修改，在本表登記分支、檔案及範圍",
@@ -24,18 +17,18 @@
     ],
     "lastCompleted": {
       "owner": "原 Work",
-      "commit": "181c4c86190e02a6110382732135369c56356d8b",
-      "scope": "兩款現行圖鑑篩選版面；吞食23處城內關內歸回原分類；遊戲與封存未改",
-      "deployment": "https://03336003.sgk-pgame.pages.dev",
+      "commit": "1c95195a4ece31613ee951162f9cad8d4f15e097",
+      "scope": "兩版圖鑑主副章節篩選、獨立城關洞窟、桃園聚義及徐州點兵非城場景；保留後段徐州事件原副章節關聯。",
+      "deployment": "https://5f1cca2a.sgk-pgame.pages.dev",
       "verifiedLive": true
     },
     "handoffReady": {
       "date": "2026-12-20",
       "from": "原 Work",
       "to": "阿冬",
-      "status": "本批完成；依阿凱後續指示接手，不自動追加劇情。先讀設計方向與最新main。",
-      "releaseCommit": "181c4c86190e02a6110382732135369c56356d8b",
-      "next": "接續先讀城內關內設計交接-20261220.txt及AGENTS.md首兩條：場所功能與往返完成；圖鑑沿既有地區分類及分層篩選，不另開新增批次分類。"
+      "status": "本批完成，依阿凱後續指示接手；先讀最新分類定案。",
+      "releaseCommit": "1c95195a4ece31613ee951162f9cad8d4f15e097",
+      "next": "讀AGENTS.md首條與城內關內設計交接最新澄清；不得把各關城併成討董會盟場所，徐州非城圖歸徐州點兵但保留實際副章節關聯。"
     },
     "handoffAccepted": {
       "date": "2026-12-20",
@@ -1116,8 +1109,8 @@
     {
       "id": "atlas-chapter-place-classification-20261220",
       "owner": "原 Work",
-      "status": "本機已驗待發布",
-      "commit": null,
+      "status": "已發布",
+      "commit": "1c95195a4ece31613ee951162f9cad8d4f15e097",
       "scope": "兩版圖鑑主副章節篩選、獨立城關洞窟、桃園聚義及徐州點兵非城場景；保留後段徐州事件原副章節關聯。",
       "files": [
         "scripts/apply-handbook-atlas-navigation.cjs",
@@ -1125,9 +1118,10 @@
         "scripts/atlas-navigation.js",
         "scripts/test-atlas-chapters-browser.cjs"
       ],
-      "verification": "完整建置、原圖／離線容量、兩版手冊架構與靜態相依檢查通過；Edge 1280及390寬實點主副章節、19區礦洞、汜水關關內連結、徐州分類與原章節標示均通過。不是手機真機測試。",
+      "verification": "完整建置、原圖／離線容量、兩版手冊架構與靜態相依檢查通過；Edge 1280及390寬實點主副章節、19區礦洞、汜水關關內連結、徐州分類與原章節標示均通過。不是手機真機測試。 正式站兩版1280／390寬同項目點驗通過；兩款遊戲版本與修改前相同。",
       "missing": [],
-      "next": "發布後核對正式站並更新提交及部署。"
+      "next": "沿本次主副章節＋場所／非城場景兩維分類接續；新場所補對應資料，不用製作批次分類。",
+      "deployment": "https://5f1cca2a.sgk-pgame.pages.dev"
     }
   ],
   "designDirectionCorrection": {
