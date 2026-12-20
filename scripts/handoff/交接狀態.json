@@ -3,20 +3,13 @@
   "updatedAt": "2026-12-20",
   "timezone": "Asia/Taipei",
   "repository": "https://github.com/YKai-ilm/SGK-PGame",
-  "verifiedRemoteMain": "a0f937c3ebf651a39bd4809a28f3b1b8bc0dbad0",
+  "verifiedRemoteMain": "181c4c86190e02a6110382732135369c56356d8b",
   "formalPlayableThrough": {
     "defense": "4-2",
     "swallow": "20-5"
   },
   "coordination": {
-    "activeImplementation": [
-      {
-        "owner": "原 Work",
-        "status": "本機已驗，準備發布",
-        "baseCommit": "f5f6f5f",
-        "scope": "恢復23處城內關內的既有區域分類，整理圖鑑搜尋／狀態／分類版面；不改遊戲玩法或原圖。"
-      }
-    ],
+    "activeImplementation": [],
     "messageDelivery": "原 Work 收得到阿冬交接；原 Work 發回來源聊天時工具回報 thread not found。此共用表作為不依賴私訊的交接入口。",
     "requestedFromAdong": [
       "如有其他未提交修改，在本表登記分支、檔案及範圍",
@@ -24,9 +17,9 @@
     ],
     "lastCompleted": {
       "owner": "原 Work",
-      "commit": "a0f937c3ebf651a39bd4809a28f3b1b8bc0dbad0",
-      "scope": "17城、4關及許昌市坊民居正式接入；同步攻略／圖鑑／原互動模擬，完成設計方向修正與驗收紀錄。",
-      "deployment": "https://ef6cf8e9.sgk-pgame.pages.dev",
+      "commit": "181c4c86190e02a6110382732135369c56356d8b",
+      "scope": "兩款現行圖鑑篩選版面；吞食23處城內關內歸回原分類；遊戲與封存未改",
+      "deployment": "https://03336003.sgk-pgame.pages.dev",
       "verifiedLive": true
     },
     "handoffReady": {
@@ -34,8 +27,8 @@
       "from": "原 Work",
       "to": "阿冬",
       "status": "本批完成；依阿凱後續指示接手，不自動追加劇情。先讀設計方向與最新main。",
-      "releaseCommit": "a0f937c3ebf651a39bd4809a28f3b1b8bc0dbad0",
-      "next": "先讀城內關內設計交接-20261220.txt。後續每段先核場所、設施、字卡、往返與劇情位置，完成圖鑑／互動／遊戲驗收；不能只推主線文字。"
+      "releaseCommit": "181c4c86190e02a6110382732135369c56356d8b",
+      "next": "接續先讀城內關內設計交接-20261220.txt及AGENTS.md首兩條：場所功能與往返完成；圖鑑沿既有地區分類及分層篩選，不另開新增批次分類。"
     },
     "handoffAccepted": {
       "date": "2026-12-20",
@@ -50,8 +43,8 @@
       {
         "owner": "原 Work",
         "status": "本機已驗，準備發布",
-        "baseCommit": "b12e8658f8dbc03c5401ad7210c5c802cacbf05c",
-        "scope": "補齊目前欠缺的城內與關內、字卡和往返；依2026-12-20新授權微調合理的劇情場所，同步正式接入、攻略圖鑑與模擬，保留阿冬進度和舊存檔"
+        "baseCommit": "f5f6f5f",
+        "scope": "恢復23處城內關內的既有區域分類，整理圖鑑搜尋／狀態／分類版面；不改遊戲玩法或原圖。"
       }
     ],
     "previousCompleted": {
@@ -1091,10 +1084,10 @@
     {
       "id": "atlas-groups-layout-20261220",
       "owner": "原 Work",
-      "status": "本機已驗，待發布",
+      "status": "已發布並完成正式站點驗",
       "scope": "兩款現行圖鑑篩選版面；吞食23處城內關內歸回原分類；遊戲與封存未改",
       "baseCommit": "f5f6f5f0bbeed49f0d2c86aed1ad89286c7cef05",
-      "commit": null,
+      "commit": "181c4c86190e02a6110382732135369c56356d8b",
       "files": [
         "scripts/apply-handbook-atlas-navigation.cjs",
         "scripts/apply-handbook-city-interiors.cjs",
@@ -1105,10 +1098,13 @@
         "test-handbook-architecture.cjs 通過",
         "test-guide-pages.cjs 通過",
         "Edge 1280×900與390×900：上下三層、等寬分類、無橫向溢出、狀態選取、搜尋及汜水關內入口通過",
-        "23處沿用相連外景的分類；不再列新增城內或關城內部"
+        "23處沿用相連外景的分類；不再列新增城內或關城內部",
+        "npm run release 完整檢查通過；Cloudflare Pages success。",
+        "正式站兩版1280與390寬：三層排列、等寬按鈕、無橫溢、狀態與搜尋、汜水關內互動入口通過；兩款遊戲版本未變。"
       ],
       "missing": [],
-      "next": "發布後核正式站與補版本；阿冬接續須沿用既有分類及分層篩選。"
+      "next": "接續先讀城內關內設計交接-20261220.txt及AGENTS.md首兩條：場所功能與往返完成；圖鑑沿既有地區分類及分層篩選，不另開新增批次分類。",
+      "deployment": "https://03336003.sgk-pgame.pages.dev"
     }
   ],
   "designDirectionCorrection": {
