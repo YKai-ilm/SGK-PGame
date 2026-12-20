@@ -78,7 +78,7 @@ office:['許都官署門前','官署轉點',[['回許昌城內','xuchang'],['入
 plum:['許都青梅庭','庭院與杯案',[['回官署門前','office'],['由東廊往許都外驛','xuduOut','routed']],false,'shu-scenes/xudu-plum-court.webp'],
 xuduOut:['許都外驛','驛舍與驗文關口分開',[['回青梅庭','plum'],['入驛舍','house'],['出關走徐州方向驛道','eastRoad','checked']],false,'shu-scenes/xudu-outer-post.webp'],
 house:['許都外驛驛舍','聽密信，不開付費驛站服務',[['回許都外驛','xuduOut']],false,'共用室內場景/驛站-v1.webp'],
-eastRoad:['徐州方向驛道','出關後的任務驛道，不是徐州外驛',[['回許都外驛','xuduOut'],['赴徐州外驛','xuOut','warned']],false],
+eastRoad:['徐州方向驛道','出關後的任務驛道，不是徐州外驛',[['回許都外驛','xuduOut'],['赴徐州外驛','xuOut','warned']],false,'shu-scenes/xuzhou-direction-post-road.webp'],
 xuOut:['徐州外驛','車冑封城，不可由此進徐州城',[['原路回徐州方向驛道','eastRoad']],false,'shu-scenes/xuzhou-outer-post.webp']},
 actions:[
 ['plum','heard',null,'聽曹操與劉備','雷響後侍者收杯，不把這番話記在名冊上。可先離開；須另外向內侍問路。'],
@@ -92,7 +92,7 @@ actions:[
  ]},
 9:{name:'千里重聚',home:'fromXu',loc:'古城驛道與古城西門外分開。9-1 只問路與安排傷者；9-2 才按鼓號迎蔡陽、進門相認；9-3 可另行去汝南營地。',
 nodes:{
-fromXu:['徐州方向驛道','已從外驛正式撤離的手冊起點',[['赴古城驛道','guRoad']],false],
+fromXu:['徐州方向驛道','已從外驛正式撤離的手冊起點',[['赴古城驛道','guRoad']],false,'shu-scenes/xuzhou-direction-post-road.webp'],
 guRoad:['古城驛道','獨立驛棚、往西門及回程',[['回徐州方向驛道','fromXu'],['赴古城西門外','guGate','heard']],false,'shu-scenes/gucheng-approach.webp'],
 guGate:['古城西門外','守卒、鼓台與蔡陽來路；第三聲前不開門',[['回古城驛道','guRoad'],['進古城西門內','guInner','drum3']],false,'shu-scenes/gucheng-westgate.webp'],
 guInner:['古城西門內','城門內側與名簿，不是城鎮商店',[['回古城西門外','guGate'],['赴汝南營地','runan','roster']],false,'shu-scenes/gucheng-westgate-inner.webp'],
@@ -629,5 +629,7 @@ for(const n of [5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20]){
 write(detail,replace(pages,/<p id="story-unknown"/,()=>articles+'<p id="story-unknown"'));write(plan,outline);
 fs.copyFileSync(path.join(__dirname,'handbook-world-scenes','xudu-approach.webp'),path.join(target,'shu-scenes','xudu-approach.webp'));
 const inboundCard={id:'xudu-road-guide',name:'赴許都驛路',group:'許都',image:'shu-scenes/xudu-approach.webp',status:'攻略互動模擬',desc:'下邳往許昌的任務驛路。專用圖只接入手冊重測，正式地圖未改。',guide:'沿城外石道可進許昌，也可原路返回下邳。',preview:'蜀線第8章攻略.html#world-route'};
-write('劇情場景圖鑑資料.js',read('劇情場景圖鑑資料.js')+'\nStorySceneGuide.places.push('+JSON.stringify(inboundCard)+');\n');
+fs.copyFileSync(path.join(__dirname,'handbook-world-scenes','xuzhou-direction-post-road.webp'),path.join(target,'shu-scenes','xuzhou-direction-post-road.webp'));
+const eastRoadCard={id:'xuzhou-direction-post-road-guide',name:'徐州方向驛道',group:'徐州',image:'shu-scenes/xuzhou-direction-post-road.webp',status:'攻略互動模擬',desc:'許都外驛與徐州外驛之間的田間驛道，不是入徐州城的道路入口。新圖只接手冊，正式遊戲不變。',guide:'第 8 章出關後問驛卒才可往徐州外驛；第 9 章以已確認撤離的獨立狀態重訪，同圖不共用旗標。',preview:'蜀線第8章攻略.html#world-route'};
+write('劇情場景圖鑑資料.js',read('劇情場景圖鑑資料.js')+'\nStorySceneGuide.places.push('+JSON.stringify(inboundCard)+','+JSON.stringify(eastRoadCard)+');\n');
 console.log('Swallow handbook only: structured stage details and independent chapter routes through chapter 10; state assertions passed.');

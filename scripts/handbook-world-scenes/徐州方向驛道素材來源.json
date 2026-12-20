@@ -1,0 +1,21 @@
+{
+  "name": "徐州方向驛道",
+  "scope": "吞食行旅手冊第8章 eastRoad、第9章 fromXu 的同一地點；圖檔共用，進度獨立。正式地圖、走防、分版前封存不動。",
+  "reference": [
+    "原城鎮場景風格規範",
+    "8-1 赴許都驛路 xudu-approach.webp（畫風）",
+    "徐州外驛底圖 xuzhou-outer-post.webp（畫風，不複製城門）",
+    "8-2、8-3 與 9-1 的原路點"
+  ],
+  "design": "新繪田間驛道、右側灌渠與柳、左側歇腳棚及田間小岔，中央車轍保持通行。下方朝許都外驛、上方朝徐州外驛；無可進城門。歇腳棚對應驛卒問訊。保留既有文字操作及各章門檻，不增加新的場景出口。",
+  "originalPNG": {
+    "file": "徐州方向驛道-v1.png",
+    "size": "1024×1536",
+    "sha256": "32fb0589d7eeba3260f279b5766371120ba56338a8ceab1fef1720dc39fafecd"
+  },
+  "webp": {
+    "file": "xuzhou-direction-post-road.webp",
+    "bytes": 650488,
+    "sha256": "c12203b837d41ab4dfd3f371d8f5c2ded6e6f2e7cc9b0bf0b5976d903ca1297c"
+  }
+}

@@ -976,7 +976,10 @@
     {
       "id": "adong-20261218-xiaopei-handbook-route",
       "owner": "阿冬",
-      "status": "已驗未發布待交付",
+      "status": "行旅手冊已發布、正式站已驗",
+      "commit": "21847cd9352c0b74b5679619c8bf905526b33b24",
+      "deployment": "https://sgk-pgame.pages.dev/swallow/guide/場景重測?scene=shu-7-1",
+      "verifiedLive": "12/18 06:43 台北：手機尺寸正式站入口、城內與六設施往返；金額與庫存只驗示範道具店。",
       "base": "1661127a24f266665b276f9093eee0e8f14a9d5f",
       "scope": "只改吞食行旅手冊既有 7-1 互動：徐州至小沛驛路換專用圖，保留小沛原城圖，日常客棧分開呂布館舍，補役所、驛站及三種示範商鋪。正式遊戲、走防與封存不動。",
       "files": [
@@ -990,7 +993,10 @@
     {
       "id": "adong-20261218-xudu-inbound-guide",
       "owner": "阿冬",
-      "status": "已驗未發布待交付",
+      "status": "行旅手冊已發布、正式站已驗",
+      "commit": "11d14fb1858006c815288600f8ae5feb485126bb",
+      "deployment": "https://sgk-pgame.pages.dev/swallow/guide/蜀線第8章攻略#world-route",
+      "verifiedLive": "12/18 09:42 台北：桌面與手機尺寸正式站、雙向驛路往返；只改吞食手冊。",
       "verification": "手機尺寸、桌面原手冊入口通過；兩側往返、專圖解碼、8-2／8-3 原條件與存檔隔離對齊，走防、封存及正式遊戲逐位相同。",
       "base": "21847cd9352c0b74b5679619c8bf905526b33b24",
       "scope": "吞食原手冊 8-1 下邳至許都專用驛路、雙向點位及場景圖鑑。保留許昌城內與正式三店、官署、青梅庭、外驛及正式玩法。",
