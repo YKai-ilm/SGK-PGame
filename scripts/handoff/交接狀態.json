@@ -3,39 +3,32 @@
   "updatedAt": "2026-12-20",
   "timezone": "Asia/Taipei",
   "repository": "https://github.com/YKai-ilm/SGK-PGame",
-  "verifiedRemoteMain": "b12e8658f8dbc03c5401ad7210c5c802cacbf05c",
+  "verifiedRemoteMain": "a0f937c3ebf651a39bd4809a28f3b1b8bc0dbad0",
   "formalPlayableThrough": {
     "defense": "4-2",
     "swallow": "20-5"
   },
   "coordination": {
-    "activeImplementation": [
-      {
-        "owner": "原 Work",
-        "status": "本機已驗，準備發布",
-        "baseCommit": "b12e8658f8dbc03c5401ad7210c5c802cacbf05c",
-        "scope": "補齊目前欠缺的城內與關內、字卡和往返；依2026-12-20新授權微調合理的劇情場所，同步正式接入、攻略圖鑑與模擬，保留阿冬進度和舊存檔"
-      }
-    ],
+    "activeImplementation": [],
     "messageDelivery": "原 Work 收得到阿冬交接；原 Work 發回來源聊天時工具回報 thread not found。此共用表作為不依賴私訊的交接入口。",
     "requestedFromAdong": [
       "如有其他未提交修改，在本表登記分支、檔案及範圍",
       "如保留第5章北平城、北平軍營、白狼坡、平原城、平原驛道原始PNG，請交共用位置並記SHA-256；現有WebP已可用，不需重畫。"
     ],
     "lastCompleted": {
-      "owner": "阿冬",
-      "commit": "c4184b06f6b991bd163bdd6ca069df79d7fbdd5a",
-      "scope": "吞食蜀線正式到五丈原燈；守住秋營後可選撤線或協守，兩份交班與姜維末句才封存。不另開第21章。",
-      "deployment": "https://dc0eeff4.sgk-pgame.pages.dev",
+      "owner": "原 Work",
+      "commit": "a0f937c3ebf651a39bd4809a28f3b1b8bc0dbad0",
+      "scope": "17城、4關及許昌市坊民居正式接入；同步攻略／圖鑑／原互動模擬，完成設計方向修正與驗收紀錄。",
+      "deployment": "https://ef6cf8e9.sgk-pgame.pages.dev",
       "verifiedLive": true
     },
     "handoffReady": {
-      "date": "2026-12-17",
+      "date": "2026-12-20",
       "from": "原 Work",
       "to": "阿冬",
-      "status": "本批已收尾，可依阿凱指示接續；先fetch main核對本機差異",
-      "releaseCommit": "979d72e",
-      "next": "沿既有6-3交印後的規劃接續7-1小沛求宿；此項仍待阿凱交代，不自動推進正式遊戲。"
+      "status": "本批完成；依阿凱後續指示接手，不自動追加劇情。先讀設計方向與最新main。",
+      "releaseCommit": "a0f937c3ebf651a39bd4809a28f3b1b8bc0dbad0",
+      "next": "先讀城內關內設計交接-20261220.txt。後續每段先核場所、設施、字卡、往返與劇情位置，完成圖鑑／互動／遊戲驗收；不能只推主線文字。"
     },
     "handoffAccepted": {
       "date": "2026-12-20",
@@ -48,11 +41,19 @@
     },
     "previousActiveImplementation": [
       {
-        "owner": "阿冬",
-        "scope": "北地結援、徐州易主成就補領",
-        "status": "本提交納入變更；手機尺寸、舊檔、防重領、走防隔離及離線升級均預驗通過，發布後再以正式站確認。"
+        "owner": "原 Work",
+        "status": "本機已驗，準備發布",
+        "baseCommit": "b12e8658f8dbc03c5401ad7210c5c802cacbf05c",
+        "scope": "補齊目前欠缺的城內與關內、字卡和往返；依2026-12-20新授權微調合理的劇情場所，同步正式接入、攻略圖鑑與模擬，保留阿冬進度和舊存檔"
       }
-    ]
+    ],
+    "previousCompleted": {
+      "owner": "阿冬",
+      "commit": "c4184b06f6b991bd163bdd6ca069df79d7fbdd5a",
+      "scope": "吞食蜀線正式到五丈原燈；守住秋營後可選撤線或協守，兩份交班與姜維末句才封存。不另開第21章。",
+      "deployment": "https://dc0eeff4.sgk-pgame.pages.dev",
+      "verifiedLive": true
+    }
   },
   "items": [
     {
@@ -1020,9 +1021,9 @@
     {
       "id": "city-pass-interiors-20261220",
       "owner": "原 Work",
-      "status": "本機已驗，待發布",
+      "status": "已發布並完成正式站點驗",
       "baseCommit": "b12e8658f8dbc03c5401ad7210c5c802cacbf05c",
-      "commit": null,
+      "commit": "a0f937c3ebf651a39bd4809a28f3b1b8bc0dbad0",
       "scope": "17城、4關及許昌市坊民居；正式／圖鑑／原互動模擬同步",
       "files": [
         "scripts/handoff/城內關內設計交接-20261220.txt",
@@ -1069,10 +1070,16 @@
         {
           "name": "test-handbook-architecture.cjs / test-guide-pages.cjs",
           "result": "通過；兩版、封存與獨立模擬鍵保留"
+        },
+        {
+          "name": "npm run release",
+          "result": "完整檢查、建置、提交與推送成功；Cloudflare Pages success。"
         }
       ],
       "missing": [],
-      "next": "發布後核對正式站及補上提交、部署網址；交接時提醒阿冬先補場所與往返再推劇情。"
+      "next": "先讀城內關內設計交接-20261220.txt。後續每段先核場所、設施、字卡、往返與劇情位置，完成圖鑑／互動／遊戲驗收；不能只推主線文字。",
+      "deployment": "https://ef6cf8e9.sgk-pgame.pages.dev",
+      "liveVerification": "驗證-20261220-城內關內.json 的 liveVerification；23張圖、23處攻略、4組正式往返通過。"
     }
   ],
   "designDirectionCorrection": {
@@ -1086,6 +1093,7 @@
     "recipient": "原 Work 與阿冬",
     "date": "2026-12-20",
     "requestedBy": "阿凱",
-    "status": "已實作並完成本機驗證，待發布；下次交接請阿冬先讀城內關內設計交接-20261220.txt"
+    "status": "已實裝、發布並完成本機與正式站分層驗證；列入AGENTS.md永久規則，下次交接阿冬先讀。",
+    "record": "scripts/handoff/城內關內設計交接-20261220.txt"
   }
 }

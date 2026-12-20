@@ -1,11 +1,11 @@
 {
   "date": "2026-12-20",
   "baseCommit": "b12e8658f8dbc03c5401ad7210c5c802cacbf05c",
-  "status": "本機驗證完成；待發布",
+  "status": "已發布並完成正式站點驗",
   "scope": "只修改三哥吞食，保留走防與封存",
-  "gameVersion": "1475916747dc",
-  "defenseVersion": "44476c719b01",
-  "guideVersion": "68ab212f8c382ac0",
+  "gameVersion": "8c37ab6d01f4",
+  "defenseVersion": "5787e2b60cd6",
+  "guideVersion": "8b68465a2a68ea42",
   "offlineBytes": 117859344,
   "scenes": [
     {
@@ -210,6 +210,10 @@
     {
       "name": "test-handbook-architecture.cjs / test-guide-pages.cjs",
       "result": "通過；兩版、封存與獨立模擬鍵保留"
+    },
+    {
+      "name": "npm run release",
+      "result": "完整檢查、建置、提交與推送成功；Cloudflare Pages success。"
     }
   ],
   "limits": [
@@ -223,5 +227,88 @@
     "切場景先等待新底圖解碼，再一起顯示字卡；不是原圖被替換。"
   ],
   "sources": "scripts/handbook-world-scenes/城內關內素材索引.json",
-  "deployment": null
+  "deployment": "https://ef6cf8e9.sgk-pgame.pages.dev",
+  "commit": "a0f937c3ebf651a39bd4809a28f3b1b8bc0dbad0",
+  "localBuildVersions": {
+    "game": "1475916747dc",
+    "defense": "44476c719b01",
+    "guide": "abf9fbf2d06a3407"
+  },
+  "liveVerification": {
+    "date": "2026-12-20T05:28:51.242Z",
+    "commit": "a0f937c3ebf651a39bd4809a28f3b1b8bc0dbad0",
+    "versions": {
+      "swallow/offline-manifest.json": "8c37ab6d01f4",
+      "swallow/guide/version.json": "8b68465a2a68ea42",
+      "offline-manifest.json": "5787e2b60cd6",
+      "guide/version.json": "a4fa776178cc42c2"
+    },
+    "assets": [
+      "swallow/城內增補.js",
+      "swallow/關城內景.js",
+      "swallow/徐州劇情.js",
+      "swallow/汜水交鋒劇情.js",
+      "swallow/虎牢鏖戰劇情.js",
+      "swallow/葭萌迎援劇情.js",
+      "swallow/陽平守糧劇情.js",
+      "汜水關關內-v1.webp",
+      "虎牢關關內-v1.webp",
+      "葭萌關關內-v1.webp",
+      "陽平關關內-v1.webp",
+      "許昌市坊-v1.webp",
+      "許昌市坊民居-v1.webp",
+      "古城城內-v1.webp",
+      "汝南城內-v1.webp",
+      "新野城內-v1.webp",
+      "柴桑城內-v1.webp",
+      "江陵城內-v1.webp",
+      "長沙城內-v1.webp",
+      "桂陽城內-v1.webp",
+      "涪城城內-v1.webp",
+      "雒城城內-v1.webp",
+      "巴郡城內-v1.webp",
+      "成都城內-v1.webp",
+      "漢中城內-v1.webp",
+      "閬中城內-v1.webp",
+      "麥城城內-v1.webp",
+      "白帝城內-v1.webp",
+      "武都城內-v1.webp",
+      "陰平城內-v1.webp"
+    ],
+    "guide": [
+      "sishui-inner",
+      "hulao-inner",
+      "jiameng-inner",
+      "yangping-inner",
+      "xuchang-ward",
+      "xuchang-home",
+      "gucheng-town",
+      "runan-town",
+      "xinye-town",
+      "chaisang-town",
+      "jiangling-town",
+      "changsha-town",
+      "guiyang-town",
+      "fucheng-town",
+      "luocheng-town",
+      "bajun-town",
+      "chengdu-town",
+      "hanzhong-town",
+      "langzhong-town",
+      "maicheng-town",
+      "baidi-town",
+      "wudu-town",
+      "yinping-town"
+    ],
+    "game": [
+      "古城城內",
+      "成都城內",
+      "白帝城內",
+      "許昌市坊及民居"
+    ],
+    "result": "PASS",
+    "viewport": "Edge 390×844 觸控模擬",
+    "description": "23張正式遊戲／攻略／本機發布WebP逐位一致；7個正式程式正規化換行後一致；23處原攻略互動開圖並點首個字卡；古城、成都、白帝客棧進出與重開，許昌市坊及民居往返，劇情記錄不變，沒有頁面錯誤或404。走防正式版本與發布前相同。",
+    "scope": "線上抽驗不代替前列本機完整離線／四關實戰測試。"
+  }
 }
