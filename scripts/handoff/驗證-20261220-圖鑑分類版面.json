@@ -1,0 +1,54 @@
+{
+  "date": "2026-12-20",
+  "baseCommit": "f5f6f5f0bbeed49f0d2c86aed1ad89286c7cef05",
+  "status": "本機已驗，待發布",
+  "scope": "兩款現行圖鑑篩選版面；吞食23處城內關內歸回原分類；遊戲與封存未改",
+  "layout": {
+    "base": "http://127.0.0.1:43479/",
+    "checks": [
+      {
+        "edition": "guide/",
+        "width": 1280,
+        "filters": 14,
+        "toolsHeight": 293,
+        "result": "PASS"
+      },
+      {
+        "edition": "guide/",
+        "width": 390,
+        "filters": 14,
+        "toolsHeight": 468,
+        "result": "PASS"
+      },
+      {
+        "edition": "swallow/guide/",
+        "width": 1280,
+        "filters": 31,
+        "toolsHeight": 387,
+        "result": "PASS"
+      },
+      {
+        "edition": "swallow/guide/",
+        "width": 390,
+        "filters": 31,
+        "toolsHeight": 744,
+        "result": "PASS"
+      }
+    ]
+  },
+  "tests": [
+    "npm run build 通過",
+    "test-handbook-architecture.cjs 通過",
+    "test-guide-pages.cjs 通過",
+    "Edge 1280×900與390×900：上下三層、等寬分類、無橫向溢出、狀態選取、搜尋及汜水關內入口通過",
+    "23處沿用相連外景的分類；不再列新增城內或關城內部"
+  ],
+  "localVersions": {
+    "swallowGame": "1475916747dc",
+    "defenseGame": "44476c719b01",
+    "swallowGuide": "45822ff4ba138cee",
+    "defenseGuide": "bc6c0fb07eaad8cb"
+  },
+  "commit": null,
+  "deployment": null
+}

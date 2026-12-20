@@ -9,7 +9,14 @@
     "swallow": "20-5"
   },
   "coordination": {
-    "activeImplementation": [],
+    "activeImplementation": [
+      {
+        "owner": "原 Work",
+        "status": "本機已驗，準備發布",
+        "baseCommit": "f5f6f5f",
+        "scope": "恢復23處城內關內的既有區域分類，整理圖鑑搜尋／狀態／分類版面；不改遊戲玩法或原圖。"
+      }
+    ],
     "messageDelivery": "原 Work 收得到阿冬交接；原 Work 發回來源聊天時工具回報 thread not found。此共用表作為不依賴私訊的交接入口。",
     "requestedFromAdong": [
       "如有其他未提交修改，在本表登記分支、檔案及範圍",
@@ -1080,6 +1087,28 @@
       "next": "先讀城內關內設計交接-20261220.txt。後續每段先核場所、設施、字卡、往返與劇情位置，完成圖鑑／互動／遊戲驗收；不能只推主線文字。",
       "deployment": "https://ef6cf8e9.sgk-pgame.pages.dev",
       "liveVerification": "驗證-20261220-城內關內.json 的 liveVerification；23張圖、23處攻略、4組正式往返通過。"
+    },
+    {
+      "id": "atlas-groups-layout-20261220",
+      "owner": "原 Work",
+      "status": "本機已驗，待發布",
+      "scope": "兩款現行圖鑑篩選版面；吞食23處城內關內歸回原分類；遊戲與封存未改",
+      "baseCommit": "f5f6f5f0bbeed49f0d2c86aed1ad89286c7cef05",
+      "commit": null,
+      "files": [
+        "scripts/apply-handbook-atlas-navigation.cjs",
+        "scripts/apply-handbook-city-interiors.cjs",
+        "scripts/handoff/驗證-20261220-圖鑑分類版面.json"
+      ],
+      "verification": [
+        "npm run build 通過",
+        "test-handbook-architecture.cjs 通過",
+        "test-guide-pages.cjs 通過",
+        "Edge 1280×900與390×900：上下三層、等寬分類、無橫向溢出、狀態選取、搜尋及汜水關內入口通過",
+        "23處沿用相連外景的分類；不再列新增城內或關城內部"
+      ],
+      "missing": [],
+      "next": "發布後核正式站與補版本；阿冬接續須沿用既有分類及分層篩選。"
     }
   ],
   "designDirectionCorrection": {
@@ -1088,7 +1117,8 @@
       "關內是永久關城，不是野外營地；汜水關、虎牢關各補獨立場景。",
       "後續劇情同步處理字卡、設施、出入往返及適合的對話場所，不只推章節。",
       "已授權合理微調劇情位置；保留原任務前置、戰果、獎勵與舊存檔。",
-      "交接前核對圖鑑、互動模擬、正式接入與待補項，不混用完成狀態。"
+      "交接前核對圖鑑、互動模擬、正式接入與待補項，不混用完成狀態。",
+      "圖鑑沿既有城市／劇情區域分類，新增內景與外景放一起；搜尋、實裝狀態、地區分類上下分層，不以新增批次另開分類。"
     ],
     "recipient": "原 Work 與阿冬",
     "date": "2026-12-20",
