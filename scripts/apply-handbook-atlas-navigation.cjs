@@ -13,8 +13,7 @@ for(const rel of ['guide','swallow/guide']){
  let html=read('劇情場景圖鑑.html');
  const controls=`<section class="tools" aria-label="搜尋與分類">
  <div class="atlas-search-row"><label class="atlas-search">尋找場景或人物<input id="search" type="search" placeholder="例如：劉母、書吏、城主府" /></label><div class="atlas-view"><label>檢視 <select id="guideMode"><option value="annotated">攻略標示</option><option value="plain">純場景</option></select></label><button id="print">列印／另存 PDF</button></div></div>
- <div class="atlas-chapter-row"><label>主章節<select id="atlasChapter"></select></label><label>副章節<select id="atlasSubchapter"></select></label></div>
- <div class="atlas-status-row"><span class="atlas-filter-label" id="atlasStatusLabel">實裝狀態</span><div id="atlasStatus"></div></div>
+ <div class="atlas-chapter-row"><label>主章節<select id="atlasChapter"></select></label><div class="atlas-status-row"><span class="atlas-filter-label" id="atlasStatusLabel">實裝狀態</span><div id="atlasStatus"></div></div></div>
  <div class="atlas-categories"><nav id="atlasAll" aria-label="全部分類"></nav>
  <div class="atlas-category-row"><span class="atlas-filter-label" id="atlasRegionLabel">獨立場所・城鎮／關卡／洞窟／特殊地點</span><nav id="filters" aria-labelledby="atlasRegionLabel"></nav></div>
  <div class="atlas-category-row"><span class="atlas-filter-label" id="atlasStoryLabel">非城場景與劇情・依章節名稱整理</span><nav id="atlasStoryFilters" aria-labelledby="atlasStoryLabel"></nav></div>
@@ -58,7 +57,7 @@ for(const rel of ['guide','swallow/guide']){
 .tools{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-items:start}
 .atlas-search-row{display:flex;align-items:end;gap:16px;min-width:0}.tools .atlas-search{flex:1;min-width:0}.atlas-search input{width:100%}
 .atlas-view{display:flex;align-items:center;gap:12px;flex-shrink:0}.tools .atlas-view label{width:auto;white-space:nowrap}.atlas-view #print{min-height:40px;white-space:nowrap}
-.atlas-chapter-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.atlas-chapter-row label{display:grid;gap:5px;min-width:0}.atlas-chapter-row select{width:100%;min-width:0;min-height:42px;font:inherit}
+.atlas-chapter-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end}.atlas-chapter-row label{display:grid;gap:5px;min-width:0}.atlas-chapter-row select{width:100%;min-width:0;min-height:42px;font:inherit}.atlas-chapter-row .atlas-status-row{align-self:stretch;align-content:end}.atlas-chapter-row .atlas-filter-label{font:inherit}
 .atlas-status-row,.atlas-category-row,.atlas-categories{display:grid;gap:7px;min-width:0}.atlas-categories{gap:12px}.atlas-filter-label{font-size:13px;color:#58664b}
 .tools #guideStatusFilters,.tools #atlasAll{display:flex;flex-wrap:wrap;gap:6px;flex:none}
 .tools .atlas-category-row nav{display:grid;grid-template-columns:repeat(auto-fill,minmax(6.4rem,1fr));gap:7px;flex:none}

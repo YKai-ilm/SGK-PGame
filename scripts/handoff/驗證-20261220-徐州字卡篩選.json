@@ -1,0 +1,88 @@
+{
+  "date": "2026-12-20",
+  "scope": "兩版圖鑑取消副章節篩選，主章節旁並排實裝狀態；補齊徐州點兵既有場景字卡、說明、放大圖及後段驛道互動標記。",
+  "baseCommit": "63815ffc661b1b8d0001d39b2c170674d1cb9ac9",
+  "releaseCommit": null,
+  "deployment": null,
+  "local": {
+    "atlas": {
+      "base": "http://127.0.0.1:43479/",
+      "checks": [
+        {
+          "edition": "guide/",
+          "width": 1280,
+          "assets": 42,
+          "result": "PASS",
+          "chapter3ControlsHeight": 376
+        },
+        {
+          "edition": "guide/",
+          "width": 390,
+          "assets": 42,
+          "result": "PASS",
+          "chapter3ControlsHeight": 535
+        },
+        {
+          "edition": "swallow/guide/",
+          "width": 1280,
+          "assets": 109,
+          "result": "PASS",
+          "chapter3ControlsHeight": 376
+        },
+        {
+          "edition": "swallow/guide/",
+          "width": 390,
+          "assets": 109,
+          "result": "PASS",
+          "chapter3ControlsHeight": 535
+        }
+      ]
+    },
+    "markers": {
+      "base": "http://127.0.0.1:43480/",
+      "checks": [
+        {
+          "edition": "guide/",
+          "width": 1280,
+          "scenes": 4,
+          "status": "PASS"
+        },
+        {
+          "edition": "guide/",
+          "width": 390,
+          "scenes": 4,
+          "status": "PASS"
+        },
+        {
+          "edition": "swallow/guide/",
+          "width": 1280,
+          "scenes": 6,
+          "status": "PASS"
+        },
+        {
+          "edition": "swallow/guide/",
+          "width": 390,
+          "scenes": 6,
+          "status": "PASS"
+        },
+        {
+          "edition": "swallow",
+          "route": "8-2/8-3",
+          "status": "PASS",
+          "checks": "問訊前不開外驛；戰後回訪不重打；普通返回不結算；集結岔路正式撤離"
+        }
+      ]
+    },
+    "checks": [
+      "npm run build",
+      "test-handbook-architecture.cjs",
+      "test-guide-pages.cjs"
+    ],
+    "visualInspection": "1280與390寬控制列、茶站及徐州方向驛道截圖已目視檢查"
+  },
+  "limits": "Edge手機尺寸模擬，非手機真機；圖鑑呈現各階段字卡總覽，虛線標記註明出現條件。後段驛道互動沿既有攻略狀態機，未改正式遊戲或存檔。",
+  "preserveFormalVersions": {
+    "defense": "5787e2b60cd6",
+    "swallow": "8c37ab6d01f4"
+  }
+}
