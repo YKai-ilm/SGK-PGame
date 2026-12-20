@@ -23,10 +23,14 @@
  set('beiping-town-atlas|beiping-gate-atlas','北平','5-1,5-2');
  set('beiping-camp-atlas','北地結援','5-1,5-2','story');
  set('white-wolf-atlas','白狼坡','5-2');
- set('pingyuan-town-atlas|pingyuan-road-atlas','平原','5-3');
+ set('pingyuan-town-atlas','平原','5-3');
+ set('pingyuan-road-atlas','北地結援','5-3','story');
+ set('xuzhou-northgate-atlas','徐州','6-1');
  set('sishui-walkthrough','泗水渡口','6-2');
  set('xuzhou-seal-simulation','徐州','6-3');
  set('xiaopei-lodge-continuous','小沛','7-1');
+ set('xiaopei-lodge-atlas','小沛','7-1');
+ set('xiapi-border-atlas','下邳','7-1,7-2,8-1');
  set('xiaopei-approach','徐州易主（呂布）','7-1','story');
  set('xiapi-town','下邳','7-2,7-3');
  set('xiapi-waterfront|xiapi-watergate','下邳','7-2');
@@ -38,11 +42,17 @@
  explicit['xuzhou-direction-post-road-guide'].browseChapters=['2'];
  explicit['xuzhou-outer-post-live'].browseChapters=['2'];
  set('xuchang-ward|xuchang-home','許都','8-1,8-2');
+ set('xudu-outer-post-live|xudu-post-room-atlas','許都暗流','8-2','story');
+ set('gucheng-approach-live','千里重聚','9-1','story');
  set('gucheng-town','古城','9-2');
  set('runan-town','汝南','9-3');
  set('runan-camp-live','千里重聚','9-3','story');
  set('xinye-town','新野','10-1,10-3');
+ set('xinye-country-road-live','新野立足','10-1,10-2,10-3','story');
+ set('xinye-south-road-live|xinye-south-rally-live','新野立足','10-3','story');
  set('chaisang-town','柴桑','12-1');
+ set('chaisang-river-camp-live','赤壁聯盟','12-1','story');
+ set('red-cliffs-water-camp-live','赤壁聯盟','12-2','story');
  set('huarong-road-live|huarong-refuge-shelter-live','華容道','12-3');
  set('jiangling-south-landing-live|jiangling-town','江陵','13-1');
  set('southern-jingzhou-valley-live','荊南立業','13-2','story');
@@ -54,8 +64,10 @@
  set('jiameng-inner','葭萌關','14-2,15-2');
  set('jiameng-north-gate-live','葭萌關','15-2');
  set('luocheng-mountain-path-live','雒城','14-3');
- set('luocheng-field-hq-live|luocheng-town','雒城','14-4');
- set('bajun-river-camp-live|bajun-riverbank-live|bajun-town','巴郡','15-1');
+ set('luocheng-town','雒城','14-4');
+ set('luocheng-field-hq-live','西川之門','14-4,15-1,15-2,15-3','story');
+ set('bajun-riverbank-live|bajun-town','巴郡','15-1');
+ set('bajun-river-camp-live','成都歸心','15-1','story');
  set('chengdu-outskirts-live','成都','15-3');
  set('chengdu-town','成都','15-3,18-1,19-1');
  set('chengdu-suburban-altar-live','成都','18-1');
@@ -63,10 +75,12 @@
  set('yangping-valley-live|yangping-inner','陽平關','16-1');
  set('dingjun-foothills-live','定軍山','16-2');
  set('hanzhong-town','漢中','16-3');
+ set('hanshui-shu-camp-live','漢中爭鋒','16-3','story');
  set('xiangfan-outskirts-live','樊城','17-1');
  set('jingzhou-abandoned-ferry-live','江口荒渡','17-2');
  set('maicheng-night-ford-live|maicheng-town','麥城','17-3');
- set('langzhong-expedition-camp-live|langzhong-town','閬中','18-2');
+ set('langzhong-town','閬中','18-2');
+ set('langzhong-expedition-camp-live','昭烈承漢','18-2','story');
  set('yiling-forest-retreat-live','夷陵','18-3');
  set('baidi-evening-hall-live|baidi-town','白帝','18-4');
  set('lushui-ferry-live','瀘水','19-2');
@@ -80,6 +94,7 @@
  set('wuzhang-autumn-camp-live','五丈原','20-5');
  const regional={桃園:['1-1','1-2','1-3'],徐州:['2-1','2-2','2-3','2-4'],長社:['3・承接'],廣宗:['3・承接','3-3'],宛城:['3-2'],下曲陽:['3-3'],陳留:['4-1','4-2','4-3','4-4','5-1']};
  function classify(s){
+  if(s.atlasIllustration)return {group:s.illustrationChapterTitle,stages:[s.illustrationStage],kind:'story'};
   if(explicit[s.id])return explicit[s.id];
   if(s.id.startsWith('宛城礦洞・'))return {group:'宛城礦洞',stages:['3-2'],kind:'place'};
   if(['共用室內','保留備用'].includes(s.group))return {group:s.group,stages:[],kind:'material'};

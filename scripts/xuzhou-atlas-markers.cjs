@@ -25,7 +25,7 @@ for(const scene of ['糧道谷關','茶站','盜糧匪寨']){
 }
 // The road's preserved guide image has its shelter on the left. Do not reuse coordinates from the game's older road art.
 const journeyPins={
- 8:{eastRoad:[['回許都','route','xuduOut',50,92],['驛卒','act','warned',28,43],['往外驛','route','xuOut',80,12]],xuOut:[['回驛道','route','eastRoad',49,91],['車冑','act','parley',51,34],['迎敵','act','win',51,34],['集結岔路','act','split',14,47]]},
+ 8:{xuduRoad:[['回下邳','route','xiapiOutside',50,92],['入許昌','route','xuchang',59,26]],eastRoad:[['回許都','route','xuduOut',50,92],['驛卒','act','warned',28,43],['往外驛','route','xuOut',80,12]],xuOut:[['回驛道','route','eastRoad',49,91],['車冑','act','parley',51,34],['迎敵','act','win',51,34],['集結岔路','act','split',14,47]]},
  9:{fromXu:[['古城去向','route','guRoad',12,24]]}
 };
 add('xuzhou-direction-post-road-guide','回許都',50,92,'沿原路回許都外驛；不會取消已完成的問訊。');

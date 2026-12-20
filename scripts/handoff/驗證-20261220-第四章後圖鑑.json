@@ -1,0 +1,62 @@
+{
+  "date": "2026-12-20",
+  "baseCommit": "4107facb90497a580cbf6c7b60dc956699521362",
+  "scope": "第四至二十章圖鑑分類與字卡；原圖、正式遊戲及存檔不變",
+  "checks": [
+    "完整 npm run build、原素材尺寸與離線容量檢查通過",
+    "兩版手冊架構與全部靜態相依檢查通過",
+    "Edge 1280及390寬，走防11圖、吞食84圖之字卡、內容、邊界、放大及章節/狀態分類通過；非手機真機",
+    "既有徐州字卡、主章節篩選、19區礦洞、汜水關內入口、第8章問訊/撤離/不重打回歸通過"
+  ],
+  "browser": {
+    "base": "http://127.0.0.1:43482/",
+    "results": [
+      {
+        "edition": "guide/",
+        "width": 1280,
+        "scenes": 11,
+        "chapters": "4",
+        "status": "PASS"
+      },
+      {
+        "edition": "guide/",
+        "width": 390,
+        "scenes": 11,
+        "chapters": "4",
+        "status": "PASS"
+      },
+      {
+        "edition": "swallow/guide/",
+        "width": 1280,
+        "scenes": 84,
+        "chapters": "4–20",
+        "status": "PASS"
+      },
+      {
+        "edition": "swallow/guide/",
+        "width": 390,
+        "scenes": 84,
+        "chapters": "4–20",
+        "status": "PASS"
+      }
+    ]
+  },
+  "formalVersions": {
+    "defense": "44476c719b01",
+    "swallow": "1475916747dc",
+    "note": "Windows本機建置，與本批修改前一致；發布後另比線上原版本"
+  },
+  "assets": {
+    "originals": "保留全部原圖；新增圖鑑登錄沿用現有WebP",
+    "newSceneEntries": [
+      "徐州北門",
+      "小沛館舍",
+      "下邳交界與城外接道",
+      "許都驛舍"
+    ],
+    "illustrations": "20張舊事件圖納入章節與素材篩選，不再獨立掛於底部或假冒可行走場所"
+  },
+  "publication": {
+    "status": "待發布"
+  }
+}
