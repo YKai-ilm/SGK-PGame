@@ -404,7 +404,7 @@
       ]
     },
     "beiping-town-atlas": {
-      "summary": "依本節劇情次序顯示人物、事件與出入口；同位置字卡在不同階段替換，圖鑑列出各階段供查看。",
+      "summary": "依本節劇情次序顯示人物、事件與出入口；同位置字卡在不同階段替換，圖鑑列出各階段供查看。 城內基本設施現已接正式服務；攻略試走保持獨立資料。",
       "points": [
         {
           "name": "往城門",
@@ -423,26 +423,96 @@
           "name": "役所",
           "x": 74,
           "y": 52,
-          "note": "役所的對話或調查點；需依本節順序完成前置，再查看當前對話。",
-          "conditional": true,
-          "kind": "event",
+          "note": "受理城中戶籍，可進編籍室；軍情仍循原劇情場所交接。",
+          "kind": "route",
+          "conditional": false,
           "source": {
-            "file": "variants/five-v-five/白馬軍書劇情.js",
-            "line": 50,
-            "anchor": "point('役所',74,52"
+            "file": "scripts/city-interior-catalog.cjs",
+            "anchor": "name:'北平城內'"
           }
         },
         {
           "name": "客棧",
           "x": 27,
           "y": 66,
-          "note": "客棧的對話或調查點；需依本節順序完成前置，再查看當前對話。",
-          "conditional": true,
-          "kind": "event",
+          "note": "已接正式客棧服務，室內退出回到本城；貨架與住宿按當期規則。",
+          "kind": "route",
+          "conditional": false,
           "source": {
-            "file": "variants/five-v-five/白馬軍書劇情.js",
-            "line": 50,
-            "anchor": "point('客棧',27,66"
+            "file": "scripts/city-interior-catalog.cjs",
+            "anchor": "name:'北平城內'"
+          }
+        },
+        {
+          "name": "縣衙",
+          "x": 33,
+          "y": 28,
+          "note": "日常縣衙，與役所分開；暫不配置主線人物，可原路返回。",
+          "kind": "route",
+          "conditional": false,
+          "source": {
+            "file": "scripts/city-interior-catalog.cjs",
+            "anchor": "name:'北平城內'"
+          }
+        },
+        {
+          "name": "驛站",
+          "x": 85,
+          "y": 65,
+          "note": "提供城中路況，返回原城；不另開跨城捷徑。",
+          "kind": "route",
+          "conditional": false,
+          "source": {
+            "file": "scripts/city-interior-catalog.cjs",
+            "anchor": "name:'北平城內'"
+          }
+        },
+        {
+          "name": "武器店",
+          "x": 90,
+          "y": 37,
+          "note": "已接正式武器店服務，室內退出回到本城；貨架與住宿按當期規則。",
+          "kind": "route",
+          "conditional": false,
+          "source": {
+            "file": "scripts/city-interior-catalog.cjs",
+            "anchor": "name:'北平城內'"
+          }
+        },
+        {
+          "name": "防具店",
+          "x": 83,
+          "y": 27,
+          "note": "已接正式防具店服務，室內退出回到本城；貨架與住宿按當期規則。",
+          "kind": "route",
+          "conditional": false,
+          "source": {
+            "file": "scripts/city-interior-catalog.cjs",
+            "anchor": "name:'北平城內'"
+          }
+        },
+        {
+          "name": "道具店",
+          "x": 66,
+          "y": 20,
+          "note": "已接正式道具店服務，室內退出回到本城；貨架與住宿按當期規則。",
+          "kind": "route",
+          "conditional": false,
+          "source": {
+            "file": "scripts/city-interior-catalog.cjs",
+            "anchor": "name:'北平城內'"
+          }
+        },
+        {
+          "name": "民居",
+          "x": 26,
+          "y": 79,
+          "note": "居民提供城中近況，可回到來源城內。",
+          "kind": "route",
+          "conditional": false,
+          "source": {
+            "file": "scripts/city-interior-catalog.cjs",
+            "anchor": "name:'北平城內'"
           }
         }
       ]
@@ -575,7 +645,7 @@
       ]
     },
     "pingyuan-town-atlas": {
-      "summary": "依本節劇情次序顯示人物、事件與出入口；同位置字卡在不同階段替換，圖鑑列出各階段供查看。",
+      "summary": "依本節劇情次序顯示人物、事件與出入口；同位置字卡在不同階段替換，圖鑑列出各階段供查看。 城內基本設施現已接正式服務；攻略試走保持獨立資料。",
       "points": [
         {
           "name": "城門",
@@ -601,6 +671,102 @@
             "file": "variants/five-v-five/平原話別劇情.js",
             "line": 43,
             "anchor": "['布告',22,50"
+          }
+        },
+        {
+          "name": "縣衙",
+          "x": 23,
+          "y": 20,
+          "note": "日常縣衙，與役所分開；暫不配置主線人物，可原路返回。",
+          "kind": "route",
+          "conditional": false,
+          "source": {
+            "file": "scripts/city-interior-catalog.cjs",
+            "anchor": "name:'平原城內'"
+          }
+        },
+        {
+          "name": "役所",
+          "x": 46,
+          "y": 20,
+          "note": "受理城中戶籍，可進編籍室；軍情仍循原劇情場所交接。",
+          "kind": "route",
+          "conditional": false,
+          "source": {
+            "file": "scripts/city-interior-catalog.cjs",
+            "anchor": "name:'平原城內'"
+          }
+        },
+        {
+          "name": "客棧",
+          "x": 89,
+          "y": 27,
+          "note": "已接正式客棧服務，室內退出回到本城；貨架與住宿按當期規則。",
+          "kind": "route",
+          "conditional": false,
+          "source": {
+            "file": "scripts/city-interior-catalog.cjs",
+            "anchor": "name:'平原城內'"
+          }
+        },
+        {
+          "name": "驛站",
+          "x": 70,
+          "y": 27,
+          "note": "提供城中路況，返回原城；不另開跨城捷徑。",
+          "kind": "route",
+          "conditional": false,
+          "source": {
+            "file": "scripts/city-interior-catalog.cjs",
+            "anchor": "name:'平原城內'"
+          }
+        },
+        {
+          "name": "武器店",
+          "x": 22,
+          "y": 42,
+          "note": "已接正式武器店服務，室內退出回到本城；貨架與住宿按當期規則。",
+          "kind": "route",
+          "conditional": false,
+          "source": {
+            "file": "scripts/city-interior-catalog.cjs",
+            "anchor": "name:'平原城內'"
+          }
+        },
+        {
+          "name": "防具店",
+          "x": 82,
+          "y": 48,
+          "note": "已接正式防具店服務，室內退出回到本城；貨架與住宿按當期規則。",
+          "kind": "route",
+          "conditional": false,
+          "source": {
+            "file": "scripts/city-interior-catalog.cjs",
+            "anchor": "name:'平原城內'"
+          }
+        },
+        {
+          "name": "道具店",
+          "x": 30,
+          "y": 60,
+          "note": "已接正式道具店服務，室內退出回到本城；貨架與住宿按當期規則。",
+          "kind": "route",
+          "conditional": false,
+          "source": {
+            "file": "scripts/city-interior-catalog.cjs",
+            "anchor": "name:'平原城內'"
+          }
+        },
+        {
+          "name": "民居",
+          "x": 81,
+          "y": 61,
+          "note": "居民提供城中近況，可回到來源城內。",
+          "kind": "route",
+          "conditional": false,
+          "source": {
+            "file": "scripts/city-interior-catalog.cjs",
+            "anchor": "name:'平原城內'"
           }
         }
       ]
@@ -912,7 +1078,7 @@
       ]
     },
     "xiaopei-lodge-continuous": {
-      "summary": "沿用攻略連續試走的門口與設施配置。六處日常設施仍屬攻略配置，未當作正式商店實裝。",
+      "summary": "沿用攻略連續試走的門口與設施配置。六處日常設施仍屬攻略配置，未當作正式商店實裝。 城內基本設施現已接正式服務；攻略試走保持獨立資料。",
       "points": [
         {
           "name": "入小沛館舍",
@@ -922,9 +1088,8 @@
           "conditional": false,
           "kind": "route",
           "source": {
-            "file": "scripts/sishui-walkthrough/泗水撤民互動模擬.html",
-            "line": null,
-            "anchor": null
+            "file": "scripts/city-interior-catalog.cjs",
+            "anchor": "positions:{進館舍:[51,24],回驛路:[52,90]}"
           }
         },
         {
@@ -948,9 +1113,8 @@
           "conditional": true,
           "kind": "event",
           "source": {
-            "file": "scripts/sishui-walkthrough/泗水撤民互動模擬.html",
-            "line": null,
-            "anchor": null
+            "file": "scripts/city-interior-catalog.cjs",
+            "anchor": "positions:{進館舍:[51,24],回驛路:[52,90]}"
           }
         },
         {
@@ -967,81 +1131,87 @@
           }
         },
         {
-          "name": "小沛客棧",
+          "name": "客棧",
           "x": 22,
           "y": 37,
-          "note": "攻略試走的客棧入口；正式遊戲尚未接入此店。",
-          "conditional": true,
-          "kind": "event",
+          "note": "已接正式客棧服務，室內退出回到本城；貨架與住宿按當期規則。",
+          "kind": "route",
+          "conditional": false,
           "source": {
-            "file": "scripts/sishui-walkthrough/泗水撤民互動模擬.html",
-            "line": null,
-            "anchor": null
+            "file": "scripts/city-interior-catalog.cjs",
+            "anchor": "name:'小沛城內'"
           }
         },
         {
-          "name": "小沛驛站",
+          "name": "驛站",
           "x": 34,
           "y": 75,
-          "note": "攻略試走的驛站入口；正式遊戲尚未接入此店。",
-          "conditional": true,
-          "kind": "event",
+          "note": "提供城中路況，返回原城；不另開跨城捷徑。",
+          "kind": "route",
+          "conditional": false,
           "source": {
-            "file": "scripts/sishui-walkthrough/泗水撤民互動模擬.html",
-            "line": null,
-            "anchor": null
+            "file": "scripts/city-interior-catalog.cjs",
+            "anchor": "name:'小沛城內'"
           }
         },
         {
-          "name": "小沛役所",
+          "name": "役所",
           "x": 84,
           "y": 18,
-          "note": "攻略試走的日常役所；求宿主線在館舍，正式遊戲尚未接入此役所。",
-          "conditional": true,
-          "kind": "event",
+          "note": "受理城中戶籍，可進編籍室；軍情仍循原劇情場所交接。",
+          "kind": "route",
+          "conditional": false,
           "source": {
-            "file": "scripts/sishui-walkthrough/泗水撤民互動模擬.html",
-            "line": null,
-            "anchor": null
+            "file": "scripts/city-interior-catalog.cjs",
+            "anchor": "name:'小沛城內'"
           }
         },
         {
-          "name": "小沛道具鋪",
+          "name": "道具店",
           "x": 65,
           "y": 47,
-          "note": "攻略試走的道具鋪；不扣款或發物品，正式遊戲尚未接入此店。",
-          "conditional": true,
-          "kind": "event",
+          "note": "已接正式道具店服務，室內退出回到本城；貨架與住宿按當期規則。",
+          "kind": "route",
+          "conditional": false,
           "source": {
-            "file": "scripts/sishui-walkthrough/泗水撤民互動模擬.html",
-            "line": null,
-            "anchor": null
+            "file": "scripts/city-interior-catalog.cjs",
+            "anchor": "name:'小沛城內'"
           }
         },
         {
-          "name": "小沛武器鋪",
+          "name": "武器店",
           "x": 67,
           "y": 59,
-          "note": "攻略試走的武器鋪；正式遊戲尚未接入此店。",
-          "conditional": true,
-          "kind": "event",
+          "note": "已接正式武器店服務，室內退出回到本城；貨架與住宿按當期規則。",
+          "kind": "route",
+          "conditional": false,
           "source": {
-            "file": "scripts/sishui-walkthrough/泗水撤民互動模擬.html",
-            "line": null,
-            "anchor": null
+            "file": "scripts/city-interior-catalog.cjs",
+            "anchor": "name:'小沛城內'"
           }
         },
         {
-          "name": "小沛防具鋪",
+          "name": "防具店",
           "x": 35,
           "y": 63,
-          "note": "攻略試走的防具鋪；正式遊戲尚未接入此店。",
-          "conditional": true,
-          "kind": "event",
+          "note": "已接正式防具店服務，室內退出回到本城；貨架與住宿按當期規則。",
+          "kind": "route",
+          "conditional": false,
           "source": {
-            "file": "scripts/sishui-walkthrough/泗水撤民互動模擬.html",
-            "line": null,
-            "anchor": null
+            "file": "scripts/city-interior-catalog.cjs",
+            "anchor": "name:'小沛城內'"
+          }
+        },
+        {
+          "name": "民居",
+          "x": 84,
+          "y": 32,
+          "note": "居民提供城中近況，可回到來源城內。",
+          "kind": "route",
+          "conditional": false,
+          "source": {
+            "file": "scripts/city-interior-catalog.cjs",
+            "anchor": "name:'小沛城內'"
           }
         }
       ]
@@ -7929,6 +8099,129 @@
             "file": "天地人三公劇情.js",
             "line": 9,
             "anchor": "['離開',50,93,()=>api.go('內城')]"
+          }
+        }
+      ]
+    },
+    "下曲陽城外": {
+      "shared": true,
+      "summary": "圖鑑合列各階段字卡；安置居民、問清守備、戰勝並處置張寶後才能入城，接著回廣宗覆命。",
+      "points": [
+        {
+          "name": "逃難居民",
+          "x": 25,
+          "y": 65,
+          "note": "接到下曲陽軍令後出現，先安置老幼再問守備。",
+          "conditional": true,
+          "kind": "npc",
+          "source": {
+            "file": "下曲陽劇情.js",
+            "line": 16,
+            "anchor": "[p.quyangRecovered?'鄉民':'逃難居民',25,65,refugees]"
+          }
+        },
+        {
+          "name": "鄉民",
+          "x": 25,
+          "y": 65,
+          "note": "收復後替換逃難居民，改說返鄉情況。",
+          "conditional": true,
+          "kind": "npc",
+          "source": {
+            "file": "下曲陽劇情.js",
+            "line": 16,
+            "anchor": "[p.quyangRecovered?'鄉民':'逃難居民',25,65,refugees]"
+          }
+        },
+        {
+          "name": "引路鄉民",
+          "x": 72,
+          "y": 64,
+          "note": "先安置逃難居民，才能問清守城兵力；收復後改說街巷已通。",
+          "conditional": true,
+          "kind": "npc",
+          "source": {
+            "file": "下曲陽劇情.js",
+            "line": 16,
+            "anchor": "['引路鄉民',72,64,scout]"
+          }
+        },
+        {
+          "name": "守城黃巾",
+          "x": 50,
+          "y": 32,
+          "note": "尚未接到軍令時阻止入城。",
+          "conditional": true,
+          "kind": "npc",
+          "source": {
+            "file": "下曲陽劇情.js",
+            "line": 16,
+            "anchor": "['守城黃巾',50,32"
+          }
+        },
+        {
+          "name": "張寶",
+          "x": 50,
+          "y": 32,
+          "note": "問清守備後出現，戰後在此選擇處置；未完成前不能進城。",
+          "conditional": true,
+          "kind": "npc",
+          "source": {
+            "file": "下曲陽劇情.js",
+            "line": 16,
+            "anchor": "['張寶',50,32,gate]"
+          }
+        },
+        {
+          "name": "進入下曲陽",
+          "x": 50,
+          "y": 30,
+          "note": "完成處置、接管城門後可進城整備。",
+          "conditional": true,
+          "kind": "route",
+          "source": {
+            "file": "下曲陽劇情.js",
+            "line": 16,
+            "anchor": "['進入下曲陽',50,30"
+          }
+        },
+        {
+          "name": "接管軍士",
+          "x": 50,
+          "y": 48,
+          "note": "收復後出現，提醒回廣宗軍前覆命；交接完成後改說返鄉進度。",
+          "conditional": true,
+          "kind": "npc",
+          "source": {
+            "file": "下曲陽劇情.js",
+            "line": 16,
+            "anchor": "['接管軍士',50,48"
+          }
+        },
+        {
+          "name": "返回廣宗軍前",
+          "x": 28,
+          "y": 90,
+          "note": "接到軍令後可往返，收復後向皇甫嵩覆命。",
+          "conditional": true,
+          "kind": "route",
+          "source": {
+            "file": "下曲陽劇情.js",
+            "line": 16,
+            "anchor": "['返回廣宗軍前',28,90"
+          }
+        },
+        {
+          "name": "離開",
+          "x": 72,
+          "y": 90,
+          "note": "選擇大地圖、掃蕩或符合進度的任務去向；不自動替玩家覆命。",
+          "conditional": false,
+          "kind": "route",
+          "source": {
+            "file": "下曲陽劇情.js",
+            "line": 16,
+            "anchor": "['離開',72,90"
           }
         }
       ]

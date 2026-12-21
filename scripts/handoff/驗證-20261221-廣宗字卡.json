@@ -63,5 +63,8 @@
   },
   "build": "npm run build PASS",
   "guideChecks": "test-handbook-architecture.cjs / test-guide-pages.cjs PASS",
-  "publication": "待發布"
+  "publication": "待發布",
+  "releaseCommit": "98b6af443ee46fafeadb5bfbd5545d7b060563ab",
+  "deployment": "https://d7826705.sgk-pgame.pages.dev",
+  "liveVerified": true
 }

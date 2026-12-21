@@ -36,4 +36,10 @@ const xuchang=[
  {id:'xuchang-ward',name:'許昌市坊',chapter:8,front:'許昌城內',formal:true,image:'許昌市坊-v1.webp',original:'許昌市坊-v1.png',points:[['役所',32,28,'役所'],['驛站',69,37,'驛站'],['客棧',26,54,'客棧'],['編輯所',11,66,'編輯所'],['民居',66,69,'#xuchang-home'],['回內城',50,91,'@front']]},
  {id:'xuchang-home',name:'許昌市坊民居',chapter:8,front:'許昌市坊',formal:true,image:'許昌市坊民居-v1.webp',original:'許昌市坊民居-v1.png',points:[['居民',29,34,'@居民'],['回市坊',50,91,'#xuchang-ward']]}
 ];
-module.exports={towns,passes,xuchang,all:[...passes,...xuchang,...towns]};
+// Existing early-city artwork and quest routes stay in their owners. Add services only.
+const earlyTowns=[
+ {id:'beiping-town-atlas',name:'北平城內',chapter:5,owner:'WhiteHorseUI',cityId:'beiping',image:'北平城內-v1.webp',guideImage:'sishui-walkthrough/beiping.webp',guidePlace:'town',aliases:{北平役所:'役所',北平客棧:'客棧'},points:[['役所',74,52,'役所'],['客棧',27,66,'客棧'],['縣衙',33,28,'縣衙'],['驛站',85,65,'驛站'],['武器店',90,37,'武器店'],['防具店',83,27,'防具店'],['道具店',66,20,'道具店'],['民居',26,79,'民居']],weapons:['blade','spear','axe','bow'],horse:'驛馬',localLine:'軍營在城外，公孫將軍的軍令到營中交接。役所受理城中戶籍，縣衙與鋪子各有門戶。'},
+ {id:'pingyuan-town-atlas',name:'平原城內',chapter:5,owner:'PingyuanUI',cityId:'pingyuan',image:'平原城內-v1.webp',guideImage:'sishui-walkthrough/pingyuan.webp',guidePlace:'pingyuan',points:[['縣衙',23,20,'縣衙'],['役所',46,20,'役所'],['客棧',89,27,'客棧'],['驛站',70,27,'驛站'],['武器店',22,42,'武器店'],['防具店',82,48,'防具店'],['道具店',30,60,'道具店'],['民居',81,61,'民居']],weapons:['sword','lance','halberd','fan','staff'],horse:'良馬',localLine:'城外驛道是行旅歇腳處，城裡的役所整理住戶名冊。軍情請循原路問當值軍士。'},
+ {id:'xiaopei-lodge-continuous',name:'小沛城內',chapter:7,owner:'XiaopeiStayUI',cityId:'xiaopei',image:'小沛城內-v1.webp',guideImage:'shu-scenes/xiaopei-town.webp',guidePlace:'xiaopei',positions:{進館舍:[51,24],回驛路:[52,90]},points:[['客棧',22,37,'客棧'],['驛站',34,75,'驛站'],['役所',84,18,'役所'],['道具店',65,47,'道具店'],['武器店',67,59,'武器店'],['防具店',35,63,'防具店'],['民居',84,32,'民居']],weapons:['blade','spear','axe','bow'],horse:'驛馬',localLine:'客棧接待行旅，館舍另作暫住登記。城防、軍報與借宿要到館舍問明；日常役所不代辦軍令。'}
+].map(d=>({...d,front:d.name,formal:true,existing:true,followSupply:true}));
+module.exports={towns,earlyTowns,passes,xuchang,all:[...passes,...xuchang,...towns]};

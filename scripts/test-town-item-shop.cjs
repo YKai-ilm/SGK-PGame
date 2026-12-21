@@ -1,4 +1,25 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+{
+ const {earlyTowns}=require('./city-interior-catalog.cjs'),db=new Map(),pk='sgk-swallow-interface-preview-v1',gk='early-shop-test';
+ const profile={storyFaction:'蜀',storyEvents:{shopSupply:{蜀:{chapter:5}}}};
+ db.set(pk,JSON.stringify(profile));db.set(gk,JSON.stringify({coins:100000,items:{keep:1},equipment:{story:{items:[],loadouts:{}}}}));
+ const c={SWALLOW_CAMPAIGN:true,CityInteriorData:earlyTowns,crypto:require('crypto').webcrypto,localStorage:{getItem:k=>db.get(k)||null,setItem:(k,v)=>db.set(k,v)},FiveVFiveGame:{key:gk,read:()=>JSON.parse(db.get(gk))}};c.window=c;vm.createContext(c);
+ for(const f of ['共用錢包.js','武將裝備.js','variants/five-v-five/城內增補.js'])vm.runInContext(fs.readFileSync(f,'utf8'),c);
+ vm.runInContext(require('./city-interior-supply.cjs')(fs.readFileSync('城鎮道具店.js','utf8')),c);const shop=c.TownItemShop;
+ for(const chapter of [5,7]){
+  profile.storyEvents.shopSupply.蜀.chapter=chapter;db.set(pk,JSON.stringify(profile));const union=new Set();
+  for(const d of earlyTowns.filter(d=>d.chapter<=chapter)){
+   const stock=shop.equipmentCatalogue(d.cityId,'weapon');assert(stock.length>=4);assert.equal(stock.length,new Set(stock.map(w=>w.weaponType)).size);stock.forEach(w=>union.add(w.weaponType));assert.equal(shop.shopTier(d.cityId),chapter<7?2:3);
+   const armor=shop.equipmentCatalogue(d.cityId,'armor');assert.equal(armor.length,3);
+   for(const id of ['revivalPill','antidotePowder','protectionSmoke','spiritPill'])assert(shop.stock(d.cityId).items.some(x=>x.id===id));
+   const horse=shop.horseStock(d.cityId);assert.equal(horse.length,1);assert(['驛馬','良馬'].includes(horse[0].name));
+   const coins=c.FiveVFiveGame.read().coins;shop.buyEquipment(d.cityId,'weapon',stock[0].id);shop.buyEquipment(d.cityId,'armor',armor[0].id);assert.equal(c.FiveVFiveGame.read().coins,coins-stock[0].price-armor[0].price);assert.equal(c.FiveVFiveGame.read().items.keep,1);
+  }
+  assert.equal(union.size,9,'chapter '+chapter+' city pair coverage');
+ }
+ c.SWALLOW_CAMPAIGN=false;for(const d of earlyTowns)assert.equal(shop.equipmentCatalogue(d.cityId,'weapon').length,0);
+ console.log('PASS 北平/平原/小沛: current chapter tier, 4+ categories, combined nine types, basic goods/horse, real purchase persistence and Defense isolation');
+}
 // New city shops use exactly the Swallow build adapter; no other edition gains this stock.
 {
  const {towns}=require('./city-interior-catalog.cjs'),pk='sgk-swallow-interface-preview-v1',gk='city-shop-test',db=new Map();

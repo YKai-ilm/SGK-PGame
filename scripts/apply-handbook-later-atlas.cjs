@@ -48,8 +48,9 @@ for(const edition of ['guide','swallow/guide']){
   if(s.id==='xiapi-waterfront'){s.status='素材預覽／水岸候選';s.guide='原水岸候選圖保留；正式城外接道另見吞食「下邳交界與城外接道」，水門另有專用圖。';s.previewOnly=true;}
   if(s.id==='beiping-gate-atlas'){s.status='規劃中／攻略互動模擬';s.guide='此圖為手冊城門轉點；正式城門接道沿用北平城內圖，不拿兩圖的點位互套。';s.previewOnly=true;}
   if(${!swallow}&&['xiapi-town','baimen-tower'].includes(s.id)){s.status='素材或規劃／未實裝';s.previewOnly=true;}
-  if(['xudu-road-guide','xuzhou-direction-post-road-guide','xiaopei-approach','xiaopei-lodge-continuous'].includes(s.id)){s.status='規劃中／攻略互動模擬';s.previewOnly=true;}
-  if(${swallow}&&['sishui-walkthrough','xuzhou-seal-simulation'].includes(s.id)){s.status='已實裝';s.guide+=' 此圖與主線已實裝，連結仍只開獨立攻略試走。';}
+  if(['xudu-road-guide','xuzhou-direction-post-road-guide','xiaopei-approach'].includes(s.id)){s.status='規劃中／攻略互動模擬';s.previewOnly=true;}
+  if(${swallow}&&['xiaopei-lodge-continuous','sishui-walkthrough','xuzhou-seal-simulation'].includes(s.id)){s.status='已實裝';s.guide+=' 此圖與主線已實裝，連結仍只開獨立攻略試走。';}
+  if(/插畫|囚車|水神・事件圖像/.test(s.name+' '+s.id))s.atlasEventImage=true;
   const cityEntry=laterAtlasCatalog[s.id]?.points.find(p=>p.source.file==='scripts/city-interior-catalog.cjs');
   if(cityEntry){s.guide=LaterAtlasSummaries[s.id]+' '+cityEntry.note;s.desc=s.desc.replace(/，?不開(?:整座白帝城|城內或漢中|成都|城內|整座白帝城)。/g,'。').replace('不能進城。','城內入口依通行條件開放。');}
  }
@@ -60,7 +61,7 @@ for(const edition of ['guide','swallow/guide']){
  fs.copyFileSync(path.join(__dirname,'later-atlas-runtime.js'),path.join(dir,'後段場景標記.js'));
  let marker=read('劇情攻略標記.js');
  marker=marker.replace('function tableHTML(id){',"function tableHTML(id){if(window.LaterAtlasSceneIDs?.includes(id))return '<p class=\"guide-note\">'+esc(window.LaterAtlasSummaries[id])+'</p><p class=\"guide-note\">帶 … 的字卡合併顯示同處或鄰近位置的各階段，點擊可讀完整名稱與說明。</p><table class=\"guide-table later-table\"><tr><th>字卡</th><th>條件／用途</th></tr>'+points(id).map(p=>'<tr><td>'+esc(p[0])+'</td><td>'+esc(window.XuzhouGuideNotes[p[5]])+'</td></tr>').join('')+'</table>';");
- marker=marker.replace("p.textContent='尚無正式遊戲字卡配置；此圖保留純底圖。'","p.textContent=s.atlasIllustration?'原事件圖；不作可行走場景或字卡位置依據。':'尚無正式遊戲字卡配置；此圖保留純底圖。'");
+ marker=marker.replace("p.textContent='尚無正式遊戲字卡配置；此圖保留純底圖。'","p.textContent=(s.atlasIllustration||s.atlasEventImage)?'原事件圖；不作可行走場景或字卡位置依據。':'尚無正式遊戲字卡配置；此圖保留純底圖。'");
  write('劇情攻略標記.js',marker);
  write('劇情場景圖鑑.css',read('劇情場景圖鑑.css')+'\n.later-table td,.guide-info{white-space:pre-line}.guide-marker[data-mark^="later:"]{padding:2px 1px;min-width:0;max-width:none;height:2.8%}.guide-marker[data-mark^="later:"] span{font-size:clamp(8px,2.5cqi,14px);line-height:1.25;white-space:normal;overflow-wrap:anywhere}\n');
 }

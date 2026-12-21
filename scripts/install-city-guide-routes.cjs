@@ -1,10 +1,23 @@
 'use strict';
-const {all,towns}=require('./city-interior-catalog.cjs');
+const {all,towns,earlyTowns}=require('./city-interior-catalog.cjs');
 const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path'),scope={window:{}};
 scope.SharedInteriorScenes=[];vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../共用室內場景資料.js'),'utf8').replaceAll('SharedInteriorScenes.push','window.SharedInteriorScenes.push'),scope);
 const bases=scope.window.SharedInteriorScenes;
 module.exports=function install(rounds){
+ // Earlier route summaries predate the delivered scene pack; reuse it, never redraw.
+ for(const[n,key,image]of [[5,'camp','sishui-walkthrough/camp.webp'],[5,'wolf','sishui-walkthrough/slope.webp'],[5,'north','sishui-walkthrough/road.webp'],[5,'pingroad','sishui-walkthrough/road.webp'],[6,'gate','sishui-walkthrough/north.webp'],[6,'ford','sishui-walkthrough/sishui.webp'],[6,'palace','共用室內場景/城主府大堂一-v2-側通道.webp'],[7,'east','shu-scenes/xiapi.webp']])rounds[n].nodes[key][4]=image;
  function facility(r,root,key,label,base){r.nodes[key]=[label,'室內往返預覽；不扣款、不發獎，不代表新增正式供貨。',[[ '返回'+r.nodes[root][0],root]],false,base.image.replace('.png','.webp')];}
+ for(const d of earlyTowns){
+  const r=rounds[d.chapter],root=d.cityId==='beiping'?'beiping':d.guidePlace,node=r.nodes[root];
+  node[3]=false;node[4]=d.guideImage;node[5]??=[];
+  for(const[label,x,y,target]of d.points){const key=root+'-'+target;
+   if(target==='民居')r.nodes[key]=[d.name+'民居',d.localLine,[['回城內',root]],false,'shu-scenes/許昌市坊民居-v1.webp'];
+   else facility(r,root,key,d.name+'・'+label,bases.find(b=>b.id===target));
+   node[2].push([label,key]);node[5].push([label,key,x,y]);
+  }
+  const editor=root+'-編輯所';facility(r,root,editor,d.name+'・編籍室',bases.find(b=>b.id==='編輯所'));r.nodes[root+'-役所'][2].push(['編籍室',editor]);
+  if(d.cityId==='xiaopei')node[5].push(['入小沛館舍','inn',51,24]);
+ }
  for(const [n,id,front,inner,office]of [[14,'jiameng-inner','jiameng','jiamengInner','jiamengOffice'],[16,'yangping-inner','yangping','yangpingInner','yangpingOffice']]){
   const r=rounds[n],d=all.find(x=>x.id===id);r.nodes[front][2].push(['進入'+d.name,inner,'win']);
   r.nodes[inner]=[d.name,'永久關城：守備署、兵舍、糧庫、軍械所與馬廄。',[['守備署',office],['返回關外',front]],false,'shu-scenes/'+d.image];

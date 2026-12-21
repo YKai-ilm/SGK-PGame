@@ -3,7 +3,7 @@
   "updatedAt": "2026-12-21",
   "timezone": "Asia/Taipei",
   "repository": "https://github.com/YKai-ilm/SGK-PGame",
-  "verifiedRemoteMain": "b24c864",
+  "verifiedRemoteMain": "98b6af443ee46fafeadb5bfbd5545d7b060563ab",
   "formalPlayableThrough": {
     "defense": "4-2",
     "swallow": "20-5"
@@ -12,15 +12,16 @@
     "activeImplementation": [
       {
         "owner": "原 Work",
-        "status": "本機已驗，準備發布",
-        "baseCommit": "b24c864",
-        "scope": "兩版圖鑑補廣宗敵陣、廣宗軍前、廣宗攻城口與黃巾藏營字卡；沿用原劇情座標及狀態，原圖及正式遊戲不變"
+        "status": "已完成本機功能與逐章測試，正在最終建置發布",
+        "baseCommit": "98b6af4",
+        "scope": "三城設施、下曲陽字卡、現有1至20章資料與5至20章互動路線全面核對；21至25章來源待收件"
       }
     ],
-    "messageDelivery": "原 Work 收得到阿冬交接；原 Work 發回來源聊天時工具回報 thread not found。此共用表作為不依賴私訊的交接入口。",
+    "messageDelivery": "2026-12-21兩次嘗試聯絡阿冬來源聊天，分別回報 invalid rate-limit caller identity 與 thread not found，均未送達。以GitHub共用交接表為可靠入口。",
     "requestedFromAdong": [
       "如有其他未提交修改，在本表登記分支、檔案及範圍",
-      "如保留第5章北平城、北平軍營、白狼坡、平原城、平原驛道原始PNG，請交共用位置並記SHA-256；現有WebP已可用，不需重畫。"
+      "如保留第5章北平城、北平軍營、白狼坡、平原城、平原驛道原始PNG，請交共用位置並記SHA-256；現有WebP已可用，不需重畫。",
+      "2026-12-21 阿凱要求整合已新增至25章成果；最新main98b6af4及既有交接目錄只查到20-5。請交21至25章提交或檔案、原圖與完成／未發布清單；直接聯繫工具回報invalid rate-limit caller identity，未送達。"
     ],
     "lastCompleted": {
       "owner": "原 Work",
@@ -1190,7 +1191,7 @@
     {
       "id": "guangzong-atlas-markers-20261221",
       "owner": "原 Work",
-      "status": "本機已驗，準備發布",
+      "status": "已發布，正式站兩版桌面及手機尺寸已驗",
       "baseCommit": "b24c864",
       "scope": "兩版圖鑑補廣宗敵陣、廣宗軍前、廣宗攻城口、黃巾藏營共18個階段字卡，沿用正式座標，不改遊戲或原圖",
       "files": [
@@ -1205,7 +1206,32 @@
         "Edge桌面1280及手機尺寸390，兩版3至20章字卡／放大／點擊說明／篩選回歸通過；非手機真機"
       ],
       "missing": [],
-      "next": "新增場景須同時檢查字卡來源，不能只按章節批次認定已有標記。"
+      "next": "新增場景須同時檢查字卡來源，不能只按章節批次認定已有標記。",
+      "commit": "98b6af443ee46fafeadb5bfbd5545d7b060563ab",
+      "deployment": "https://d7826705.sgk-pgame.pages.dev"
+    },
+    {
+      "id": "full-story-city-audit-20261221",
+      "owner": "原 Work",
+      "status": "本機已驗，待最終發布",
+      "baseCommit": "98b6af4",
+      "scope": "北平／平原／小沛23設施入口與編籍；下曲陽城外9個階段字卡；現有章節攻略／城內／路線統一核對",
+      "verification": [
+        "三城實際購物、住宿單次扣款、編輯所與舊房間重載通過，任務旗標不變",
+        "白馬軍書、平原話別、小沛求宿手機尺寸及完整離線通過",
+        "泗水撤民至徐州交印、小沛求宿原連續試走通過",
+        "第5至20章686次畫面按鈕操作、294場景／室內節點圖片、785個模型斷言通過",
+        "兩版圖鑑133／249筆全盤點；16／89筆重點場景桌面及手機尺寸字卡點擊／放大／篩選通過",
+        "商店按章節當期價階，每店4類以上，北平／平原合計9類、基本馬與消耗品、購買持久化通過"
+      ],
+      "records": [
+        "scripts/handoff/劇情場景總檢-20261221.json",
+        "scripts/handoff/接續交接-20261221.txt"
+      ],
+      "missing": [
+        "阿冬第21～25章的提交或可讀共用檔案、既有原圖，未找到來源，未自行重編"
+      ],
+      "next": "阿冬接手先同步最新main；提供21至25章原稿後在現行基準續接，不用舊整包覆蓋本批設施與字卡。"
     }
   ],
   "designDirectionCorrection": {
