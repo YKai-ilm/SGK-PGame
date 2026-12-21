@@ -11,11 +11,11 @@ process.env.PORT='43482';const server=process.env.LIVE?null:require('./serve.cjs
   await p.goto(base+edition+encodeURI('劇情場景圖鑑.html'));await p.locator('#groups .card').first().waitFor();
   const all=await p.evaluate(()=>AtlasUnderTest.map(s=>({id:s.id,status:s.status,group:s.group,stages:s.atlasStages,image:s.image,art:s.atlasIllustration,points:StoryGuidePoints[s.id]||[],notes:(StoryGuidePoints[s.id]||[]).map(x=>XuzhouGuideNotes[x[5]])})));
   assert.equal(new Set(all.map(s=>s.id)).size,all.length,'scene IDs unique');
-  const expected=Object.keys(catalog).filter(id=>swallow||['陳留','聯軍營地','接應前線'].includes(id)||id.startsWith('陳留・'));
+  const expected=Object.keys(catalog).filter(id=>swallow||catalog[id].shared||['陳留','聯軍營地','接應前線'].includes(id)||id.startsWith('陳留・'));
   for(const id of expected){const s=all.find(s=>s.id===id);assert(s,id);assert(s.points.length,id);assert(s.notes.every(x=>typeof x==='string'&&x.length>5),id);for(const row of catalog[id].points)assert(s.notes.some(note=>note.includes(row.name+'：')),id+' '+row.name);}
   assert.equal(await p.locator('#shu-main-gallery').count(),0,'no unfiltered duplicate gallery');
   if(swallow){assert.equal(all.filter(s=>s.art).length,20);assert.equal(all.find(s=>s.id==='xiapi-waterfront').status,'素材預覽／水岸候選');assert.match(all.find(s=>s.id==='beiping-gate-atlas').status,/規劃中/);}
-  for(let chapter=4;chapter<=(swallow?20:4);chapter++){
+  for(let chapter=3;chapter<=(swallow?20:4);chapter++){
    await p.locator('#atlasChapter').selectOption(String(chapter));
    const names=await p.locator('#groups .card h3').allTextContents();assert(names.length,'chapter '+chapter);
    const ids=await p.locator('#groups [data-guide-scene]').evaluateAll(es=>es.map(e=>e.dataset.guideScene));
@@ -33,7 +33,7 @@ process.env.PORT='43482';const server=process.env.LIVE?null:require('./serve.cjs
    // An illustration must not leak into other chapters, nor appear as a formal location.
    if(swallow){const arts=await p.locator('#groups .card').evaluateAll(es=>es.filter(e=>e.querySelector('h3').textContent.endsWith('原事件圖')).map(e=>e.querySelector('.atlas-stage-note').textContent));assert(arts.every(t=>t.includes('：'+chapter+'-')));}
   }
-  for(const id of swallow?['sishui-approach-atlas','xiaopei-lodge-continuous','nanzhong-hill-stockade-live','wuzhang-autumn-camp-live']:['陳留','聯軍營地']){
+  for(const id of ['廣宗敵陣','廣宗軍前','廣宗攻城口','黃巾藏營',...(swallow?['sishui-approach-atlas','xiaopei-lodge-continuous','nanzhong-hill-stockade-live','wuzhang-autumn-camp-live']:['陳留','聯軍營地'])]){
    await p.locator('#atlasChapter').selectOption('');await p.locator('#search').fill(all.find(s=>s.id===id)?.id==='陳留'?'陳留':(await p.evaluate(id=>AtlasUnderTest.find(s=>s.id===id).name,id)));
    const wrap=p.locator('#groups [data-guide-scene="'+id+'"]');await wrap.getByRole('button',{name:'放大查看',exact:true}).click();await p.locator('#zoom .guide-map img').evaluate(i=>i.decode());
    const count=await p.locator('#zoom [data-mark]').count();assert.equal(count,all.find(s=>s.id===id).points.length);await p.locator('#zoom [data-mark]').first().click();
@@ -43,7 +43,7 @@ process.env.PORT='43482';const server=process.env.LIVE?null:require('./serve.cjs
   const statuses=await p.locator('#groups .badge').allTextContents();assert(statuses.length);assert(statuses.every(s=>s==='已實裝'));
   if(!swallow){await p.locator('#atlasChapter').selectOption('7');const shown=await p.locator('#groups .card h3').allTextContents();assert(!shown.some(n=>/下邳|白門樓/.test(n)),'Defense chapter7 remains unimplemented; existing Xuzhou is still a formal city');}
   assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));assert.deepEqual(errors,[]);
-  results.push({edition,width,scenes:expected.length,chapters:swallow?'4–20':'4',status:'PASS'});console.log('PASS',edition,width,expected.length);await c.close();
+  results.push({edition,width,scenes:expected.length,chapters:swallow?'3–20':'3–4',status:'PASS'});console.log('PASS',edition,width,expected.length);await c.close();
  }
  fs.writeFileSync('.tmp-later-atlas-results.json',JSON.stringify({base,results},null,2));
  }finally{await b.close();server?.close();}})().catch(e=>{console.error(e);server?.close();process.exitCode=1;});

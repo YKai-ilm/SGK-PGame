@@ -1,0 +1,67 @@
+{
+  "date": "2026-12-21",
+  "scope": "兩版圖鑑補廣宗敵陣、廣宗軍前、廣宗攻城口、黃巾藏營共18個階段字卡，沿用正式座標，不改遊戲或原圖",
+  "baseCommit": "b24c864",
+  "sourceStates": [
+    {
+      "id": "廣宗敵陣",
+      "stageCases": 1,
+      "points": 3
+    },
+    {
+      "id": "廣宗軍前",
+      "stageCases": 4,
+      "points": 6
+    },
+    {
+      "id": "廣宗攻城口",
+      "stageCases": 2,
+      "points": 3
+    },
+    {
+      "id": "黃巾藏營",
+      "stageCases": 3,
+      "points": 6
+    }
+  ],
+  "browser": {
+    "base": "http://127.0.0.1:43482/",
+    "results": [
+      {
+        "edition": "guide/",
+        "width": 1280,
+        "scenes": 15,
+        "chapters": "3–4",
+        "status": "PASS"
+      },
+      {
+        "edition": "guide/",
+        "width": 390,
+        "scenes": 15,
+        "chapters": "3–4",
+        "status": "PASS"
+      },
+      {
+        "edition": "swallow/guide/",
+        "width": 1280,
+        "scenes": 88,
+        "chapters": "3–20",
+        "status": "PASS"
+      },
+      {
+        "edition": "swallow/guide/",
+        "width": 390,
+        "scenes": 88,
+        "chapters": "3–20",
+        "status": "PASS"
+      }
+    ]
+  },
+  "localFormalVersions": {
+    "offline-manifest.json": "44476c719b01",
+    "swallow/offline-manifest.json": "1475916747dc"
+  },
+  "build": "npm run build PASS",
+  "guideChecks": "test-handbook-architecture.cjs / test-guide-pages.cjs PASS",
+  "publication": "待發布"
+}

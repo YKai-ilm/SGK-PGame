@@ -7674,6 +7674,264 @@
           }
         }
       ]
+    },
+    "廣宗敵陣": {
+      "shared": true,
+      "summary": "退守過場：初次聽完盧植軍情後顯示張角與張梁，對話完成返回軍營；不是可自由掃蕩的敵營。",
+      "points": [
+        {
+          "name": "張角",
+          "x": 43,
+          "y": 34,
+          "note": "過場中與張梁交談，接張角召雷及退守廣宗的劇情；已完成的存檔不重播。",
+          "conditional": true,
+          "kind": "npc",
+          "source": {
+            "file": "漢軍會師劇情.js",
+            "line": 17,
+            "anchor": "point('張角',43,34,'hanEnemyRetreat')"
+          }
+        },
+        {
+          "name": "張梁",
+          "x": 65,
+          "y": 43,
+          "note": "與張角同場交代退守廣宗，完成對話後回盧植軍營。",
+          "conditional": true,
+          "kind": "npc",
+          "source": {
+            "file": "漢軍會師劇情.js",
+            "line": 17,
+            "anchor": "point('張梁',65,43,'hanEnemyRetreat')"
+          }
+        },
+        {
+          "name": "返回軍營",
+          "x": 50,
+          "y": 93,
+          "note": "完成退守過場後返回盧植軍營，再向傳令兵問路。",
+          "conditional": false,
+          "kind": "route",
+          "source": {
+            "file": "漢軍會師劇情.js",
+            "line": 17,
+            "anchor": "['返回軍營',50,93,()=>npc('hanEnemyRetreat')]"
+          }
+        }
+      ]
+    },
+    "廣宗軍前": {
+      "shared": true,
+      "summary": "宛城戰後接令北上。先問皇甫嵩、再問斥候，開放攻城口；首攻受挫後回營休整，接夜間軍令。虛線項目依階段出現。",
+      "points": [
+        {
+          "name": "皇甫嵩",
+          "x": 40,
+          "y": 43,
+          "note": "交代軍情；首攻受挫後下令休整；廣宗接管後在此覆命並續接下曲陽軍令。",
+          "conditional": false,
+          "kind": "npc",
+          "source": {
+            "file": "討伐三張劇情.js",
+            "line": 15,
+            "anchor": "['皇甫嵩',40,43,commander]"
+          }
+        },
+        {
+          "name": "斥候",
+          "x": 72,
+          "y": 53,
+          "note": "先聽皇甫嵩調遣，再探明城門守勢；完整軍報後開放廣宗攻城口。",
+          "conditional": false,
+          "kind": "npc",
+          "source": {
+            "file": "討伐三張劇情.js",
+            "line": 15,
+            "anchor": "['斥候',72,53,scout]"
+          }
+        },
+        {
+          "name": "軍帳休息",
+          "x": 22,
+          "y": 65,
+          "note": "首攻受挫且皇甫嵩下令休整後出現；免費休整，接續夜間軍令。完成休整或戰勝後隱藏。",
+          "conditional": true,
+          "kind": "event",
+          "source": {
+            "file": "討伐三張劇情.js",
+            "line": 15,
+            "anchor": "['軍帳休息',22,65"
+          }
+        },
+        {
+          "name": "傳令兵",
+          "x": 60,
+          "y": 65,
+          "note": "休整完成、尚未領取奇襲軍令時出現；交談後準備黎明奇襲。",
+          "conditional": true,
+          "kind": "npc",
+          "source": {
+            "file": "討伐三張劇情.js",
+            "line": 15,
+            "anchor": "['傳令兵',60,65,night]"
+          }
+        },
+        {
+          "name": "廣宗攻城口",
+          "x": 50,
+          "y": 18,
+          "note": "聽完斥候軍報後開放，前往城外探明守勢；首攻受挫後須完成休整與夜令才可再戰。",
+          "conditional": true,
+          "kind": "route",
+          "source": {
+            "file": "討伐三張劇情.js",
+            "line": 15,
+            "anchor": "['廣宗攻城口',50,18"
+          }
+        },
+        {
+          "name": "離開",
+          "x": 50,
+          "y": 93,
+          "note": "開啟去向選單：返回南陽軍前或大地圖；收復廣宗後可進城，下曲陽與徐州覆命選項依原進度開放。",
+          "conditional": false,
+          "kind": "route",
+          "source": {
+            "file": "討伐三張劇情.js",
+            "line": 15,
+            "anchor": "['離開',50,93,()=>api.menu('離開軍營'"
+          }
+        }
+      ]
+    },
+    "廣宗攻城口": {
+      "shared": true,
+      "summary": "戰前與張梁交涉；勝後處置張梁並接管城門。城門接管後才顯示進入廣宗，返回軍營可覆命。",
+      "points": [
+        {
+          "name": "張梁",
+          "x": 50,
+          "y": 42,
+          "note": "戰前交涉並選擇作戰；首攻受挫後先回營。勝利並讀完戰報後可選斬殺或放走，處置完成後本字卡消失。",
+          "conditional": true,
+          "kind": "npc",
+          "source": {
+            "file": "討伐三張劇情.js",
+            "line": 15,
+            "anchor": "['張梁',50,42,gate]"
+          }
+        },
+        {
+          "name": "進入廣宗",
+          "x": 50,
+          "y": 32,
+          "note": "處置張梁、完成廣宗接管後出現；進入廣宗城內。",
+          "conditional": true,
+          "kind": "route",
+          "source": {
+            "file": "討伐三張劇情.js",
+            "line": 15,
+            "anchor": "['進入廣宗',50,32"
+          }
+        },
+        {
+          "name": "返回軍營",
+          "x": 50,
+          "y": 93,
+          "note": "返回廣宗軍前；收復城池後找皇甫嵩覆命。",
+          "conditional": false,
+          "kind": "route",
+          "source": {
+            "file": "討伐三張劇情.js",
+            "line": 15,
+            "anchor": "['返回軍營',50,93,()=>go('廣宗軍前')]"
+          }
+        }
+      ]
+    },
+    "黃巾藏營": {
+      "shared": true,
+      "summary": "兩弟皆放走、黃巾章覆命並完成10場掃蕩後，由糜竺軍報與討伐軍令開啟。圖鑑合列不同階段，正式場景會按進度替換。",
+      "points": [
+        {
+          "name": "張梁",
+          "x": 45,
+          "y": 42,
+          "note": "初戰在前陣與張寶交談；擊敗兩弟後續談，才揭露張角仍然在世。張角現身後張梁移至左側。",
+          "conditional": true,
+          "kind": "npc",
+          "source": {
+            "file": "天地人三公劇情.js",
+            "line": 9,
+            "anchor": "[p.revealed?'張角':'張梁',45,p.revealed?30:42,judgment]"
+          }
+        },
+        {
+          "name": "張角",
+          "x": 45,
+          "y": 30,
+          "note": "擊敗兩弟並完成揭露對話後出現，開放三公聯戰；戰勝後換為降軍。",
+          "conditional": true,
+          "kind": "npc",
+          "source": {
+            "file": "天地人三公劇情.js",
+            "line": 9,
+            "anchor": "[p.revealed?'張角':'張梁',45,p.revealed?30:42,judgment]"
+          }
+        },
+        {
+          "name": "張梁",
+          "x": 29,
+          "y": 46,
+          "note": "張角現身後移至左側，與張寶、張角共同迎戰；三公戰勝後隱藏。",
+          "conditional": true,
+          "kind": "npc",
+          "source": {
+            "file": "天地人三公劇情.js",
+            "line": 9,
+            "anchor": "['張梁',29,46,judgment]"
+          }
+        },
+        {
+          "name": "張寶",
+          "x": 64,
+          "y": 46,
+          "note": "在兩弟初戰及三公聯戰階段出現，交談接軍情或作戰選項。",
+          "conditional": true,
+          "kind": "npc",
+          "source": {
+            "file": "天地人三公劇情.js",
+            "line": 9,
+            "anchor": "['張寶',64,46,judgment]"
+          }
+        },
+        {
+          "name": "降軍",
+          "x": 50,
+          "y": 44,
+          "note": "三公聯戰勝利後取代敵將字卡，告知餘眾繳械，應返回徐州找陶謙覆命。",
+          "conditional": true,
+          "kind": "npc",
+          "source": {
+            "file": "天地人三公劇情.js",
+            "line": 9,
+            "anchor": "['降軍',50,44,judgment]"
+          }
+        },
+        {
+          "name": "離開",
+          "x": 50,
+          "y": 93,
+          "note": "返回徐州城，可在作戰前整備；戰後須親自向陶謙覆命。尚未接到討伐任務時同處只顯示返回徐州城。",
+          "conditional": false,
+          "kind": "route",
+          "source": {
+            "file": "天地人三公劇情.js",
+            "line": 9,
+            "anchor": "['離開',50,93,()=>api.go('內城')]"
+          }
+        }
+      ]
     }
   }
 }

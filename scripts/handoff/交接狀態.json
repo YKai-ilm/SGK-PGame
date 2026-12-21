@@ -1,15 +1,22 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-20",
+  "updatedAt": "2026-12-21",
   "timezone": "Asia/Taipei",
   "repository": "https://github.com/YKai-ilm/SGK-PGame",
-  "verifiedRemoteMain": "14c8f5938500426cc87e858bddad7a5b9c70beff",
+  "verifiedRemoteMain": "b24c864",
   "formalPlayableThrough": {
     "defense": "4-2",
     "swallow": "20-5"
   },
   "coordination": {
-    "activeImplementation": [],
+    "activeImplementation": [
+      {
+        "owner": "原 Work",
+        "status": "本機已驗，準備發布",
+        "baseCommit": "b24c864",
+        "scope": "兩版圖鑑補廣宗敵陣、廣宗軍前、廣宗攻城口與黃巾藏營字卡；沿用原劇情座標及狀態，原圖及正式遊戲不變"
+      }
+    ],
     "messageDelivery": "原 Work 收得到阿冬交接；原 Work 發回來源聊天時工具回報 thread not found。此共用表作為不依賴私訊的交接入口。",
     "requestedFromAdong": [
       "如有其他未提交修改，在本表登記分支、檔案及範圍",
@@ -1179,6 +1186,26 @@
       ],
       "next": "繼續沿主章節篩選：城市、關卡、洞窟及特殊地點獨立；普通外景歸本章。新增場景同步字卡及往返，事件插畫不作遊戲底圖。修改座標時同步later-atlas-markers來源錨點。",
       "deployment": "https://3951165a.sgk-pgame.pages.dev"
+    },
+    {
+      "id": "guangzong-atlas-markers-20261221",
+      "owner": "原 Work",
+      "status": "本機已驗，準備發布",
+      "baseCommit": "b24c864",
+      "scope": "兩版圖鑑補廣宗敵陣、廣宗軍前、廣宗攻城口、黃巾藏營共18個階段字卡，沿用正式座標，不改遊戲或原圖",
+      "files": [
+        "scripts/later-atlas-markers.json",
+        "scripts/apply-handbook-later-atlas.cjs",
+        "scripts/test-later-atlas-browser.cjs",
+        "scripts/handoff/驗證-20261221-廣宗字卡.json"
+      ],
+      "verification": [
+        "完整建置及兩版手冊架構／相依檢查通過",
+        "4處10種原劇情狀態所產生字卡與圖鑑18點一一核對通過",
+        "Edge桌面1280及手機尺寸390，兩版3至20章字卡／放大／點擊說明／篩選回歸通過；非手機真機"
+      ],
+      "missing": [],
+      "next": "新增場景須同時檢查字卡來源，不能只按章節批次認定已有標記。"
     }
   ],
   "designDirectionCorrection": {

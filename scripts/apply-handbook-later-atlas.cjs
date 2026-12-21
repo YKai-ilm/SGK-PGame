@@ -40,7 +40,7 @@ for(const edition of ['guide','swallow/guide']){
   }
   html=html.replace(gallery[0],'');
  }
- const selected=Object.fromEntries(Object.entries(catalog).filter(([id])=>swallow||['陳留','聯軍營地','接應前線'].includes(id)||id.startsWith('陳留・')));
+ const selected=Object.fromEntries(Object.entries(catalog).filter(([id,data])=>swallow||data.shared||['陳留','聯軍營地','接應前線'].includes(id)||id.startsWith('陳留・')));
  const routes=Object.fromEntries(extra.filter(s=>s.preview.startsWith('場景重測')).map(s=>[s.id,s.preview.split('scene=')[1]]));
  if(swallow)routes['xuzhou-northgate-atlas']='shu-6-2'; // The continuous 6-2 trial starts at the north gate with 6-1 prerequisites.
  const setup=`scenes.push(...${JSON.stringify(extra)});Object.assign(window.SceneTestGuideIDs,${JSON.stringify(routes)});const laterAtlasCatalog=${JSON.stringify(selected)};LaterAtlasMarkers.install(scenes,laterAtlasCatalog);
