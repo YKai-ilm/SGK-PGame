@@ -3116,5 +3116,112 @@
     "攻略686次操作與294個場景／室內節點檢查是獨立模擬，不是正式遊戲1至20章全程實戰。",
     "正式改動集中三城服務，三城實買、住宿、編籍、重載與第5/7章線上／完整離線回歸另驗；未改阿冬後段任務旗標、戰果或原圖。",
     "樊城門外、襄樊外圍、武陵／零陵開渡等仍依原劇情不開敵方城門，不能因城名出現就標成可自由進城。"
-  ]
+  ],
+  "release": {
+    "commit": "b95031dc2e0d908466b088b37f8bf762f6759f01",
+    "deployment": "https://fb2c3600.sgk-pgame.pages.dev",
+    "status": "已發布並正式站點驗",
+    "base": "https://sgk-pgame.pages.dev/",
+    "versions": {
+      "offline-manifest.json": "5787e2b60cd6",
+      "swallow/offline-manifest.json": "de2d9eed1535",
+      "guide/version.json": "5d7759e300136fd8",
+      "swallow/guide/version.json": "e90c878ede4a0472"
+    },
+    "checked": [
+      "swallow/城內增補.js",
+      "swallow/城內增補資料.js",
+      "swallow/guide/泗水撤民互動模擬.html",
+      "swallow/guide/後段場景標記.js",
+      "guide/後段場景標記.js"
+    ],
+    "offlineBytes": 117851930,
+    "offlineAssets": 365,
+    "defenseUnchanged": true,
+    "handoffExcluded": true
+  },
+  "liveEarlyCities": {
+    "base": "https://sgk-pgame.pages.dev/",
+    "results": [
+      {
+        "city": "北平城內",
+        "rooms": 8,
+        "roundtrip": true,
+        "saveResume": true,
+        "buy": true,
+        "innOnce": true,
+        "editor": true
+      },
+      {
+        "city": "平原城內",
+        "rooms": 8,
+        "roundtrip": true,
+        "saveResume": true,
+        "buy": true,
+        "innOnce": true,
+        "editor": true
+      },
+      {
+        "city": "小沛城內",
+        "rooms": 7,
+        "roundtrip": true,
+        "saveResume": true,
+        "buy": true,
+        "innOnce": true,
+        "editor": true
+      }
+    ],
+    "guide": true,
+    "questFlagsUnchanged": true,
+    "errors": []
+  },
+  "liveAtlas": {
+    "base": "https://sgk-pgame.pages.dev/",
+    "results": [
+      {
+        "edition": "guide/",
+        "width": 1280,
+        "scenes": 16,
+        "chapters": "3–4",
+        "status": "PASS"
+      },
+      {
+        "edition": "guide/",
+        "width": 390,
+        "scenes": 16,
+        "chapters": "3–4",
+        "status": "PASS"
+      },
+      {
+        "edition": "swallow/guide/",
+        "width": 1280,
+        "scenes": 89,
+        "chapters": "3–20",
+        "status": "PASS"
+      },
+      {
+        "edition": "swallow/guide/",
+        "width": 390,
+        "scenes": 89,
+        "chapters": "3–20",
+        "status": "PASS"
+      }
+    ],
+    "firstAttempt": "與三城服務測試同時執行時，吞食圖鑑導覽等待load逾時；未修改網頁或測試，單獨重跑後兩版1280／390全部通過。未將首次逾時記成通過。"
+  },
+  "regression": {
+    "releaseSuite": "npm run release 全套通過",
+    "lateCityBrowser": "15城線上及完全離線，各設施往返／重載／原任務不變；許昌市坊民居與23處攻略入口",
+    "lateCity20Model": "武都／陰平原兩簿與報告門檻，角色陣營限制與返回，不改獎勵",
+    "earlierFormalBrowser": [
+      "test-swallow-white-horse-browser.cjs",
+      "test-swallow-pingyuan-browser.cjs",
+      "test-swallow-xiaopei-stay-browser.cjs"
+    ],
+    "continuousGuideBrowser": [
+      "test-sishui-walkthrough-browser.cjs",
+      "test-xiaopei-walkthrough-browser.cjs"
+    ],
+    "testEnvironment": "Windows Edge；390×844觸控模擬與1280桌面，非手機真機"
+  }
 }
