@@ -42,3 +42,9 @@ scripts/test-peripheral-atlas-browser.cjs：兩版390／1280畫面，清單→�
 scripts/test-peripheral-travel-offline-browser.cjs：真正行旅／傳送／續行及兩款實際Service Worker斷網首訪。
 scripts/test-peripheral-release.cjs：PNG／WebP尺寸與來源、離線清單、私有交接排除。
 scripts/test-town-item-shop.cjs及release既有回歸：保留商店、武將編制、劇情、舊存檔和分版隔離。
+
+發布與正式站驗收
+程式提交：22625e8c9e5a29fa1f4b6a76e4cbab3b1ae0374c
+部署：https://290c9cb5.sgk-pgame.pages.dev
+正式站兩版北海／壽春各九類室內、交易保存、住宿、編制返回及城門往返通過；兩版圖鑑390／1280和全部25城清單通過。50份外景WebP及8份執行程式逐位元相同，兩版版本表與兩版城池清單僅建置版本碼差異。既有release全部回歸通過。
+此批已完成；走防樊城／夷陵／陳倉及前批PNG缺件仍依上節分類保留，不宣稱已完成。

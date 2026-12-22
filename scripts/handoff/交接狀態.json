@@ -3,21 +3,13 @@
   "updatedAt": "2026-12-23",
   "timezone": "Asia/Taipei",
   "repository": "https://github.com/YKai-ilm/SGK-PGame",
-  "verifiedRemoteMain": "4d4c031e84e75a326c41e1a652b6fccf8260d265",
+  "verifiedRemoteMain": "22625e8c9e5a29fa1f4b6a76e4cbab3b1ae0374c",
   "formalPlayableThrough": {
     "defense": "4-2",
     "swallow": "25-3"
   },
   "coordination": {
-    "activeImplementation": [
-      {
-        "owner": "原 Work",
-        "date": "2026-12-23",
-        "baseCommit": "4d4c031",
-        "scope": "25座缺圖周邊城池：依主線鄰近道路排序補城內、設施、往返、兩版圖鑑與獨立互動模擬，核對實際通行與供貨",
-        "status": "25城、兩版正式及攻略、實際離線試走已驗；準備發布"
-      }
-    ],
+    "activeImplementation": [],
     "messageDelivery": "2026-12-21兩次嘗試聯絡阿冬來源聊天，分別回報 invalid rate-limit caller identity 與 thread not found，均未送達。以GitHub共用交接表為可靠入口。",
     "requestedFromAdong": [
       "如有其他未提交修改，在本表登記分支、檔案及範圍",
@@ -25,22 +17,22 @@
     ],
     "lastCompleted": {
       "owner": "原 Work",
-      "commit": "56e902d298c5a4b3552548a517f25a974e0a40d6",
-      "scope": "兩座王城六張底圖、93場景、設施／出口字卡、兩版大地圖與非劇情城池、共用城內重測及入口隔離",
-      "deployment": "https://1f2c56a4.sgk-pgame.pages.dev",
+      "commit": "22625e8c9e5a29fa1f4b6a76e4cbab3b1ae0374c",
+      "scope": "25座周邊城池、兩版9類室內設施、250張圖鑑卡與獨立試走、真正進出及離線下載",
+      "deployment": "https://290c9cb5.sgk-pgame.pages.dev",
       "verifiedLive": true
     },
     "handoffReady": {
       "date": "2026-12-23",
       "from": "原 Work",
       "to": "阿冬",
-      "status": "前批已完成；本批周邊城池發布核對中，勿並行修改",
+      "status": "本批已發布並完成正式站點驗；接續前先核最新main與工作樹",
+      "releaseCommit": "22625e8c9e5a29fa1f4b6a76e4cbab3b1ae0374c",
       "records": [
-        "scripts/handoff/接續交接-20261223-王城與字卡.txt",
-        "scripts/handoff/驗證-20261223-王城與字卡.json"
+        "scripts/handoff/接續交接-20261223-周邊城池.txt",
+        "scripts/handoff/驗證-20261223-周邊城池.json"
       ],
-      "next": "周邊城池逐城補底圖、設施、往返及服務，勿把有圖當正式完成。",
-      "releaseCommit": "56e902d298c5a4b3552548a517f25a974e0a40d6"
+      "next": "本批25城已完成，不重畫或重做；走防樊城／夷陵／陳倉仍屬後段主線待補，原缺件沿既有紀錄處理。後續依阿凱指示接續。"
     },
     "handoffAccepted": {
       "date": "2026-12-20",
@@ -61,9 +53,9 @@
     ],
     "previousCompleted": {
       "owner": "原 Work",
-      "commit": "4741611de1240352a602100fdfbf0bf163d6ccf8",
-      "scope": "吞食21-1渭水驛路、六處可走場景、醫棚及民車分支、圖鑑攻略與獨立重測；21-2起仍待補",
-      "deployment": "https://edbd46ee.sgk-pgame.pages.dev",
+      "commit": "56e902d298c5a4b3552548a517f25a974e0a40d6",
+      "scope": "兩座王城六張底圖、93場景、設施／出口字卡、兩版大地圖與非劇情城池、共用城內重測及入口隔離",
+      "deployment": "https://1f2c56a4.sgk-pgame.pages.dev",
       "verifiedLive": true
     },
     "previousHandoffReady": {
@@ -1383,7 +1375,7 @@
     {
       "id": "peripheral-towns-20261223",
       "owner": "原 Work",
-      "status": "已驗未發布",
+      "status": "已發布並完成正式站點驗",
       "baseCommit": "4d4c031e84e75a326c41e1a652b6fccf8260d265",
       "scope": "25座周邊城池，兩款正式設施、250張圖鑑卡與獨立模擬、依賴室內離線下載",
       "files": [
@@ -1395,10 +1387,12 @@
         "scripts/handoff/接續交接-20261223-周邊城池.txt",
         "scripts/handoff/驗證-20261223-周邊城池.json"
       ],
-      "verification": "本機兩款正式和攻略25城×9室內；390/1280圖鑑、真步行／驛站／主城續行、完整下載後斷網首訪均通過；發布全回歸另行執行。",
+      "verification": "本機25城×9室內×4模式、390/1280兩版圖鑑、實際行旅／驛站／主城續行、完整下載後斷網首訪通過；release全回歸通過。正式站兩版北海／壽春18室內×4模式及兩版清單／圖鑑／模擬通過；62檔核對完成。",
       "missing": [],
-      "next": "發布後核對正式站，再更新提交與部署。",
-      "deployment": null
+      "next": "本批無缺件。後續城池按同樣標準補設施、字卡、往返和版本獨立狀態，不把主線待補場景列為本批已完成。",
+      "deployment": "https://290c9cb5.sgk-pgame.pages.dev",
+      "commit": "22625e8c9e5a29fa1f4b6a76e4cbab3b1ae0374c",
+      "verifiedLive": true
     }
   ],
   "designDirectionCorrection": {

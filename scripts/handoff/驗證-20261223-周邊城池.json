@@ -1,7 +1,7 @@
 {
   "date": "2026-12-23",
   "baseCommit": "4d4c031e84e75a326c41e1a652b6fccf8260d265",
-  "status": "本機測試通過；發布待核",
+  "status": "已發布；本機全檢與正式站點驗通過",
   "formalPlayableThrough": {
     "defense": "4-2",
     "swallow": "25-3"
@@ -843,5 +843,820 @@
     "現有兩款主線門檻及圖上道路保持原規則。",
     "走防樊城／夷陵／陳倉仍屬後段主線待補，本批不列周邊25城完成數。"
   ],
-  "deployment": null
+  "deployment": "https://290c9cb5.sgk-pgame.pages.dev",
+  "releaseCommit": "22625e8c9e5a29fa1f4b6a76e4cbab3b1ae0374c",
+  "releaseRegression": "npm run release 全部既有回歸、建置、商店供貨、離線、手冊架構與新城池檢查通過。",
+  "live": {
+    "origin": "https://sgk-pgame.pages.dev",
+    "commit": "22625e8c9e5a29fa1f4b6a76e4cbab3b1ae0374c",
+    "deployment": "https://290c9cb5.sgk-pgame.pages.dev",
+    "cloudflare": "success",
+    "browser": [
+      {
+        "edition": "defense",
+        "guide": false,
+        "towns": 2,
+        "rooms": 18,
+        "phone": true,
+        "checks": [
+          "doors",
+          "room returns",
+          "city exit/reentry",
+          "buy persistence",
+          "inn charge",
+          "roster return",
+          "storage isolation"
+        ]
+      },
+      {
+        "edition": "defense",
+        "guide": true,
+        "towns": 2,
+        "rooms": 18,
+        "phone": true,
+        "checks": [
+          "doors",
+          "room returns",
+          "city exit/reentry",
+          "buy persistence",
+          "inn charge",
+          "roster return",
+          "storage isolation"
+        ]
+      },
+      {
+        "edition": "swallow",
+        "guide": false,
+        "towns": 2,
+        "rooms": 18,
+        "phone": true,
+        "checks": [
+          "doors",
+          "room returns",
+          "city exit/reentry",
+          "buy persistence",
+          "inn charge",
+          "roster return",
+          "storage isolation"
+        ]
+      },
+      {
+        "edition": "swallow",
+        "guide": true,
+        "towns": 2,
+        "rooms": 18,
+        "phone": true,
+        "checks": [
+          "doors",
+          "room returns",
+          "city exit/reentry",
+          "buy persistence",
+          "inn charge",
+          "roster return",
+          "storage isolation"
+        ]
+      }
+    ],
+    "atlas": [
+      {
+        "edition": "guide",
+        "width": 390,
+        "all25Listed": true,
+        "tenCardsEach": true,
+        "atlasToSimulation": true,
+        "labelsFit": true
+      },
+      {
+        "edition": "swallow/guide",
+        "width": 390,
+        "all25Listed": true,
+        "tenCardsEach": true,
+        "atlasToSimulation": true,
+        "labelsFit": true
+      },
+      {
+        "edition": "guide",
+        "width": 1280,
+        "all25Listed": true,
+        "tenCardsEach": true,
+        "atlasToSimulation": true,
+        "labelsFit": true
+      },
+      {
+        "edition": "swallow/guide",
+        "width": 1280,
+        "all25Listed": true,
+        "tenCardsEach": true,
+        "atlasToSimulation": true,
+        "labelsFit": true
+      }
+    ],
+    "files": {
+      "origin": "https://sgk-pgame.pages.dev/",
+      "files": [
+        {
+          "file": "周邊城池.js",
+          "bytes": 6838,
+          "sha256": "e53c1b5ec1bd811da76dd706cda0a2ddebd72075080db6b2dc6bf81a8534d8a8",
+          "matches": true
+        },
+        {
+          "file": "周邊城池服務.js",
+          "bytes": 1868,
+          "sha256": "33e77fdf8b9a4ec2c448da26179b3424a307aabe539c296eb776d4295b0eaf25",
+          "matches": true
+        },
+        {
+          "file": "周邊城池資料.js",
+          "bytes": 18339,
+          "sha256": "8e47ffd987b23f3364abc0515068c80951392dfca374debfebc657cb9fbdc017",
+          "matches": true
+        },
+        {
+          "file": "guide/version.json",
+          "bytes": 2492,
+          "sha256": "8ff094b67db8afde473078feb8c3f547901ea4813c7dc4ee3d35274e0809c217",
+          "matches": false,
+          "live": {
+            "version": "fb3cefb66923e56c",
+            "edition": "defense",
+            "pages": [
+              "下曲陽討伐攻略.html",
+              "下邳場景預覽.html",
+              "人物能力資料庫.html",
+              "全武將技能總覽.html",
+              "全武將能力複核.html",
+              "全篇裝備成長配置.html",
+              "六維特色成長試算.html",
+              "共用室內場景預覽.html",
+              "副章節劇情.html",
+              "劇情場景圖鑑.html",
+              "劇情規劃紀錄.html",
+              "劇情進度與規劃.html",
+              "劇情關卡養成對照.html",
+              "區域裝備平衡試算.html",
+              "升星修正方案比較.html",
+              "升星成長試算.html",
+              "原資料索引.html",
+              "各城掃蕩攻略.html",
+              "周邊城池.html",
+              "單字卡能力設定.html",
+              "固定六維戰鬥屬性試算.html",
+              "地圖擺放工具.html",
+              "地形圖鑑.html",
+              "城鎮商店攻略.html",
+              "場景物件預覽.html",
+              "場景重測.html",
+              "大地圖通行攻略.html",
+              "天下輿圖攻略.html",
+              "天地人三公攻略.html",
+              "宛城礦洞預覽.html",
+              "宛城討伐劇情提案.html",
+              "宛城討伐攻略.html",
+              "寶箱規則制定表.html",
+              "廣宗討伐攻略.html",
+              "徐州劇情.html",
+              "徐州城內城預覽.html",
+              "恢復計策設計.html",
+              "戰場路線總覽.html",
+              "手機發布說明.html",
+              "接應先鋒攻略.html",
+              "散字連動戰鬥試算.html",
+              "格擋治療壓力試算.html",
+              "桃園起兵.html",
+              "檄文再起攻略.html",
+              "武器技能展示.html",
+              "武器造型預覽.html",
+              "武器防具道具-名稱參考.html",
+              "武將名單補漏.html",
+              "武將實戰能力對照.html",
+              "武將裸裝生命基準.html",
+              "漢軍會師.html",
+              "漢軍會師劇情提案.html",
+              "漢軍會師攻略.html",
+              "特殊稱號與羈絆候選.html",
+              "玩家武將攻略.html",
+              "第二批武將技能規劃.html",
+              "羈絆試配.html",
+              "蜀國主線攻略.html",
+              "蜀國五十將技能總表.html",
+              "蜀線序章關卡規劃.html",
+              "蜀線第21章攻略.html",
+              "蜀線第22章攻略.html",
+              "蜀線第23章攻略.html",
+              "蜀線第24章攻略.html",
+              "蜀線第25章攻略.html",
+              "蜀陣營主線架構.html",
+              "行旅手冊.html",
+              "補充武將能力評定.html",
+              "補強資源試算.html",
+              "裝備道具建議清單.html",
+              "裝備道具設計紀錄.html",
+              "討伐三張劇情提案.html",
+              "討董會盟.html",
+              "討董會盟劇情提案.html",
+              "軍師與計策試算.html",
+              "逐波陣容壓力試算.html",
+              "郝昭成長區間.html",
+              "防具取得階段驗算.html",
+              "防具攻防驗算.html",
+              "雲龍山場景預覽.html",
+              "非劇情城池.html",
+              "養成戰鬥對照.html",
+              "首批技能與羈絆聯測.html",
+              "首批武將技能規劃.html",
+              "驛站票價圖.html",
+              "黃巾前線.html",
+              "黃巾字卡武將技能.html"
+            ]
+          },
+          "local": {
+            "version": "d4e01efdbeb0af49",
+            "edition": "defense",
+            "pages": [
+              "下曲陽討伐攻略.html",
+              "下邳場景預覽.html",
+              "人物能力資料庫.html",
+              "全武將技能總覽.html",
+              "全武將能力複核.html",
+              "全篇裝備成長配置.html",
+              "六維特色成長試算.html",
+              "共用室內場景預覽.html",
+              "副章節劇情.html",
+              "劇情場景圖鑑.html",
+              "劇情規劃紀錄.html",
+              "劇情進度與規劃.html",
+              "劇情關卡養成對照.html",
+              "區域裝備平衡試算.html",
+              "升星修正方案比較.html",
+              "升星成長試算.html",
+              "原資料索引.html",
+              "各城掃蕩攻略.html",
+              "周邊城池.html",
+              "單字卡能力設定.html",
+              "固定六維戰鬥屬性試算.html",
+              "地圖擺放工具.html",
+              "地形圖鑑.html",
+              "城鎮商店攻略.html",
+              "場景物件預覽.html",
+              "場景重測.html",
+              "大地圖通行攻略.html",
+              "天下輿圖攻略.html",
+              "天地人三公攻略.html",
+              "宛城礦洞預覽.html",
+              "宛城討伐劇情提案.html",
+              "宛城討伐攻略.html",
+              "寶箱規則制定表.html",
+              "廣宗討伐攻略.html",
+              "徐州劇情.html",
+              "徐州城內城預覽.html",
+              "恢復計策設計.html",
+              "戰場路線總覽.html",
+              "手機發布說明.html",
+              "接應先鋒攻略.html",
+              "散字連動戰鬥試算.html",
+              "格擋治療壓力試算.html",
+              "桃園起兵.html",
+              "檄文再起攻略.html",
+              "武器技能展示.html",
+              "武器造型預覽.html",
+              "武器防具道具-名稱參考.html",
+              "武將名單補漏.html",
+              "武將實戰能力對照.html",
+              "武將裸裝生命基準.html",
+              "漢軍會師.html",
+              "漢軍會師劇情提案.html",
+              "漢軍會師攻略.html",
+              "特殊稱號與羈絆候選.html",
+              "玩家武將攻略.html",
+              "第二批武將技能規劃.html",
+              "羈絆試配.html",
+              "蜀國主線攻略.html",
+              "蜀國五十將技能總表.html",
+              "蜀線序章關卡規劃.html",
+              "蜀線第21章攻略.html",
+              "蜀線第22章攻略.html",
+              "蜀線第23章攻略.html",
+              "蜀線第24章攻略.html",
+              "蜀線第25章攻略.html",
+              "蜀陣營主線架構.html",
+              "行旅手冊.html",
+              "補充武將能力評定.html",
+              "補強資源試算.html",
+              "裝備道具建議清單.html",
+              "裝備道具設計紀錄.html",
+              "討伐三張劇情提案.html",
+              "討董會盟.html",
+              "討董會盟劇情提案.html",
+              "軍師與計策試算.html",
+              "逐波陣容壓力試算.html",
+              "郝昭成長區間.html",
+              "防具取得階段驗算.html",
+              "防具攻防驗算.html",
+              "雲龍山場景預覽.html",
+              "非劇情城池.html",
+              "養成戰鬥對照.html",
+              "首批技能與羈絆聯測.html",
+              "首批武將技能規劃.html",
+              "驛站票價圖.html",
+              "黃巾前線.html",
+              "黃巾字卡武將技能.html"
+            ]
+          }
+        },
+        {
+          "file": "周邊城池.html",
+          "bytes": 1962,
+          "sha256": "6acbbd150b35752d49644ebc3c3f5961641c9d48b13e7e310a08c6c2977c3223",
+          "matches": true
+        },
+        {
+          "file": "guide/非劇情城池.html",
+          "bytes": 80969,
+          "sha256": "42b415762b65803968241f3ba2b2fda99eb7d6b17403e482f85fe3ab89f37733",
+          "matches": false
+        },
+        {
+          "file": "周邊城池場景/北海城內-v1.webp",
+          "bytes": 703892,
+          "sha256": "c76c43af652421b567190b9f6bf603a9c7f6c8572ba28032a3a9174af71ef913",
+          "matches": true
+        },
+        {
+          "file": "周邊城池場景/壽春城內-v1.webp",
+          "bytes": 719100,
+          "sha256": "257f11ea13e4738dbbd8fd767da94df8f771aeff530b515e5108be50e775febd",
+          "matches": true
+        },
+        {
+          "file": "周邊城池場景/合肥城內-v1.webp",
+          "bytes": 711112,
+          "sha256": "998e9769720bd42df42da0d964fc91582a5d9e772ff5351cdea6ebec9a22da72",
+          "matches": true
+        },
+        {
+          "file": "周邊城池場景/廬江城內-v1.webp",
+          "bytes": 725730,
+          "sha256": "2575df46f5aa64130efc38d2cb464db2f3b051bb3b841981743312acbed6711f",
+          "matches": true
+        },
+        {
+          "file": "周邊城池場景/會稽城內-v1.webp",
+          "bytes": 725844,
+          "sha256": "880480ec375e5544ddf091181aebef00ee99d4d768421cd74941e4b8a3818b2d",
+          "matches": true
+        },
+        {
+          "file": "周邊城池場景/弘農城內-v1.webp",
+          "bytes": 751786,
+          "sha256": "9ec6983f34ff17cf5f0e0cef186b299db8faf225f0bc2ffec1627feab22fa128",
+          "matches": true
+        },
+        {
+          "file": "周邊城池場景/雁門城內-v1.webp",
+          "bytes": 659318,
+          "sha256": "a43f9d33eb16a8d2168153ca13dbf5d533fd27046ca0b0d18dda19326a4ca254",
+          "matches": true
+        },
+        {
+          "file": "周邊城池場景/宜陽城內-v1.webp",
+          "bytes": 710058,
+          "sha256": "d58db203901e2bbaa77e8f4eb72ca96e9b72bf068e4f1b9f46bd1a893463a159",
+          "matches": true
+        },
+        {
+          "file": "周邊城池場景/江夏城內-v1.webp",
+          "bytes": 718880,
+          "sha256": "3067aa3e7c15ce19fcf7b59bc41c1a75e4d2f01845aaddd193d271096b867cfe",
+          "matches": true
+        },
+        {
+          "file": "周邊城池場景/建安城內-v1.webp",
+          "bytes": 748150,
+          "sha256": "f47a5b1930576b6086e9feeec528ea90ac7200227ad7e956b2540844c37789b9",
+          "matches": true
+        },
+        {
+          "file": "周邊城池場景/豫章城內-v1.webp",
+          "bytes": 666870,
+          "sha256": "ee319b3ef875248e98528486ab9f298cf1f1fb422db77911c6c828ceb546acd1",
+          "matches": true
+        },
+        {
+          "file": "周邊城池場景/天水城內-v1.webp",
+          "bytes": 653810,
+          "sha256": "fde68969325dab6767c97d618e41a609a99022cc0605230605783579d9ed874b",
+          "matches": true
+        },
+        {
+          "file": "周邊城池場景/朔方城內-v1.webp",
+          "bytes": 702286,
+          "sha256": "09b905c54dcef36f4587095563446e39b3568be8d23b923f74cbeb3b669db05f",
+          "matches": true
+        },
+        {
+          "file": "周邊城池場景/武陵城內-v1.webp",
+          "bytes": 717548,
+          "sha256": "6ee11d5bd0398e51cac7164e2c4a1172f1e9f04b34da66a220711c3f14fc2ae1",
+          "matches": true
+        },
+        {
+          "file": "周邊城池場景/南海城內-v1.webp",
+          "bytes": 741306,
+          "sha256": "d2fbaf730acbc16e41583cbb8c9255b170a435f33694c50da216ab4d0f7d97a4",
+          "matches": true
+        },
+        {
+          "file": "周邊城池場景/零陵城內-v1.webp",
+          "bytes": 714944,
+          "sha256": "a35cd341ed27656be6dcf5588b9af81ac195275218c651aedd03bfc138bbdffe",
+          "matches": true
+        },
+        {
+          "file": "周邊城池場景/金城城內-v1.webp",
+          "bytes": 692098,
+          "sha256": "5ea12498fde8dd28115b2ec402e784c9fa1a6ba43171bb1031fd187f59e3069c",
+          "matches": true
+        },
+        {
+          "file": "周邊城池場景/雲南城內-v1.webp",
+          "bytes": 702970,
+          "sha256": "888a4b79d73dc8b57f6343676102f5595dc4d68ae0476e10cc32ad6626c0c34d",
+          "matches": true
+        },
+        {
+          "file": "周邊城池場景/安定城內-v1.webp",
+          "bytes": 692976,
+          "sha256": "252752aeaed4f2978cf6f7ed1c675cd35f265bdeacefabbbdf22db6d098ee2dc",
+          "matches": true
+        },
+        {
+          "file": "周邊城池場景/江州城內-v1.webp",
+          "bytes": 710598,
+          "sha256": "e491003515c368b2a3c5ca6a61986ec62d333b84ead90ea9f1eaf49721a9de47",
+          "matches": true
+        },
+        {
+          "file": "周邊城池場景/建寧城內-v1.webp",
+          "bytes": 730474,
+          "sha256": "685a449d0f37359b7a6fc4864235f14d5eafbb7b1714f3c3268f81f6c5b4c152",
+          "matches": true
+        },
+        {
+          "file": "周邊城池場景/武威城內-v1.webp",
+          "bytes": 667540,
+          "sha256": "c0105b423af19e18cff4e930ac1d368471a5513d2126ad46455583c67f4d4373",
+          "matches": true
+        },
+        {
+          "file": "swallow/周邊城池.html",
+          "bytes": 2171,
+          "sha256": "c85bf6715c84c1ffd5ce84bb9eea72e78507a8907fb1561e01ff4a174a859f1a",
+          "matches": true
+        },
+        {
+          "file": "周邊城池場景/江陽城內-v1.webp",
+          "bytes": 722810,
+          "sha256": "7c61a4886f43653ab88a680367f84cb23ccc3ce3c497dde7ea1836d2f0078e13",
+          "matches": true
+        },
+        {
+          "file": "swallow/周邊城池資料.js",
+          "bytes": 18339,
+          "sha256": "8e47ffd987b23f3364abc0515068c80951392dfca374debfebc657cb9fbdc017",
+          "matches": true
+        },
+        {
+          "file": "swallow/周邊城池.js",
+          "bytes": 6838,
+          "sha256": "e53c1b5ec1bd811da76dd706cda0a2ddebd72075080db6b2dc6bf81a8534d8a8",
+          "matches": true
+        },
+        {
+          "file": "swallow/周邊城池服務.js",
+          "bytes": 1868,
+          "sha256": "33e77fdf8b9a4ec2c448da26179b3424a307aabe539c296eb776d4295b0eaf25",
+          "matches": true
+        },
+        {
+          "file": "swallow/guide/version.json",
+          "bytes": 1769,
+          "sha256": "5c5c8a1b624441b498f25c566fb7d740ab4b155c7e62cf33206dbdc507df0feb",
+          "matches": false,
+          "live": {
+            "version": "3dab87d52b2deba3",
+            "edition": "swallow",
+            "pages": [
+              "三哥吞食劇情編隊表.html",
+              "三哥吞食武將技能表.html",
+              "三哥吞食武技效果展示.html",
+              "三哥吞食計策攻略.html",
+              "三哥吞食計策效果展示.html",
+              "下曲陽討伐攻略.html",
+              "下邳場景預覽.html",
+              "全武將能力複核.html",
+              "共用室內場景預覽.html",
+              "共用資料與版別對照.html",
+              "副章節劇情.html",
+              "劇情場景圖鑑.html",
+              "劇情進度與規劃.html",
+              "周邊城池.html",
+              "地形圖鑑.html",
+              "城鎮商店攻略.html",
+              "場景物件預覽.html",
+              "場景重測.html",
+              "天下輿圖攻略.html",
+              "宛城礦洞預覽.html",
+              "宛城討伐攻略.html",
+              "廣宗討伐攻略.html",
+              "徐州劇情.html",
+              "徐州城內城預覽.html",
+              "接應先鋒攻略.html",
+              "桃園起兵.html",
+              "檄文再起攻略.html",
+              "武器造型預覽.html",
+              "泗水撤民互動模擬.html",
+              "漢軍會師.html",
+              "漢軍會師攻略.html",
+              "蜀國主線攻略.html",
+              "蜀國續篇.html",
+              "蜀線武將入列與編隊.html",
+              "蜀線第10章攻略.html",
+              "蜀線第11章攻略.html",
+              "蜀線第12章攻略.html",
+              "蜀線第13章攻略.html",
+              "蜀線第14章攻略.html",
+              "蜀線第15章攻略.html",
+              "蜀線第16章攻略.html",
+              "蜀線第17章攻略.html",
+              "蜀線第18章攻略.html",
+              "蜀線第19章攻略.html",
+              "蜀線第20章攻略.html",
+              "蜀線第21章攻略.html",
+              "蜀線第22章攻略.html",
+              "蜀線第23章攻略.html",
+              "蜀線第24章攻略.html",
+              "蜀線第25章攻略.html",
+              "蜀線第4章攻略.html",
+              "蜀線第5章攻略.html",
+              "蜀線第6章攻略.html",
+              "蜀線第7章攻略.html",
+              "蜀線第8章攻略.html",
+              "蜀線第9章攻略.html",
+              "蜀陣營主線架構.html",
+              "行旅手冊.html",
+              "討董會盟.html",
+              "雲龍山場景預覽.html",
+              "非劇情城池.html",
+              "養成與戰鬥攻略.html",
+              "黃巾前線.html"
+            ]
+          },
+          "local": {
+            "version": "0eb04ce9f847ae89",
+            "edition": "swallow",
+            "pages": [
+              "三哥吞食劇情編隊表.html",
+              "三哥吞食武將技能表.html",
+              "三哥吞食武技效果展示.html",
+              "三哥吞食計策攻略.html",
+              "三哥吞食計策效果展示.html",
+              "下曲陽討伐攻略.html",
+              "下邳場景預覽.html",
+              "全武將能力複核.html",
+              "共用室內場景預覽.html",
+              "共用資料與版別對照.html",
+              "副章節劇情.html",
+              "劇情場景圖鑑.html",
+              "劇情進度與規劃.html",
+              "周邊城池.html",
+              "地形圖鑑.html",
+              "城鎮商店攻略.html",
+              "場景物件預覽.html",
+              "場景重測.html",
+              "天下輿圖攻略.html",
+              "宛城礦洞預覽.html",
+              "宛城討伐攻略.html",
+              "廣宗討伐攻略.html",
+              "徐州劇情.html",
+              "徐州城內城預覽.html",
+              "接應先鋒攻略.html",
+              "桃園起兵.html",
+              "檄文再起攻略.html",
+              "武器造型預覽.html",
+              "泗水撤民互動模擬.html",
+              "漢軍會師.html",
+              "漢軍會師攻略.html",
+              "蜀國主線攻略.html",
+              "蜀國續篇.html",
+              "蜀線武將入列與編隊.html",
+              "蜀線第10章攻略.html",
+              "蜀線第11章攻略.html",
+              "蜀線第12章攻略.html",
+              "蜀線第13章攻略.html",
+              "蜀線第14章攻略.html",
+              "蜀線第15章攻略.html",
+              "蜀線第16章攻略.html",
+              "蜀線第17章攻略.html",
+              "蜀線第18章攻略.html",
+              "蜀線第19章攻略.html",
+              "蜀線第20章攻略.html",
+              "蜀線第21章攻略.html",
+              "蜀線第22章攻略.html",
+              "蜀線第23章攻略.html",
+              "蜀線第24章攻略.html",
+              "蜀線第25章攻略.html",
+              "蜀線第4章攻略.html",
+              "蜀線第5章攻略.html",
+              "蜀線第6章攻略.html",
+              "蜀線第7章攻略.html",
+              "蜀線第8章攻略.html",
+              "蜀線第9章攻略.html",
+              "蜀陣營主線架構.html",
+              "行旅手冊.html",
+              "討董會盟.html",
+              "雲龍山場景預覽.html",
+              "非劇情城池.html",
+              "養成與戰鬥攻略.html",
+              "黃巾前線.html"
+            ]
+          }
+        },
+        {
+          "file": "周邊城池場景/綿虒城內-v1.webp",
+          "bytes": 715760,
+          "sha256": "78fa52a0606867a26c519121932ca4019fbe738606f4628775d1ab44e350c825",
+          "matches": true
+        },
+        {
+          "file": "swallow/guide/非劇情城池.html",
+          "bytes": 81649,
+          "sha256": "0b6efa4bdf16737099ed6d7136fdc74bce9ba25efbd541f71badf15e435d8650",
+          "matches": false
+        },
+        {
+          "file": "周邊城池場景/朱提城內-v1.webp",
+          "bytes": 736748,
+          "sha256": "1760df9c6fcee9b107dd63fb0e9d260a8867b88c84816d7d9defd586c34f6e51",
+          "matches": true
+        },
+        {
+          "file": "swallow/周邊城池場景/北海城內-v1.webp",
+          "bytes": 703892,
+          "sha256": "c76c43af652421b567190b9f6bf603a9c7f6c8572ba28032a3a9174af71ef913",
+          "matches": true
+        },
+        {
+          "file": "swallow/周邊城池場景/廬江城內-v1.webp",
+          "bytes": 725730,
+          "sha256": "2575df46f5aa64130efc38d2cb464db2f3b051bb3b841981743312acbed6711f",
+          "matches": true
+        },
+        {
+          "file": "swallow/周邊城池場景/合肥城內-v1.webp",
+          "bytes": 711112,
+          "sha256": "998e9769720bd42df42da0d964fc91582a5d9e772ff5351cdea6ebec9a22da72",
+          "matches": true
+        },
+        {
+          "file": "swallow/周邊城池場景/會稽城內-v1.webp",
+          "bytes": 725844,
+          "sha256": "880480ec375e5544ddf091181aebef00ee99d4d768421cd74941e4b8a3818b2d",
+          "matches": true
+        },
+        {
+          "file": "swallow/周邊城池場景/壽春城內-v1.webp",
+          "bytes": 719100,
+          "sha256": "257f11ea13e4738dbbd8fd767da94df8f771aeff530b515e5108be50e775febd",
+          "matches": true
+        },
+        {
+          "file": "swallow/周邊城池場景/弘農城內-v1.webp",
+          "bytes": 751786,
+          "sha256": "9ec6983f34ff17cf5f0e0cef186b299db8faf225f0bc2ffec1627feab22fa128",
+          "matches": true
+        },
+        {
+          "file": "swallow/周邊城池場景/宜陽城內-v1.webp",
+          "bytes": 710058,
+          "sha256": "d58db203901e2bbaa77e8f4eb72ca96e9b72bf068e4f1b9f46bd1a893463a159",
+          "matches": true
+        },
+        {
+          "file": "swallow/周邊城池場景/豫章城內-v1.webp",
+          "bytes": 666870,
+          "sha256": "ee319b3ef875248e98528486ab9f298cf1f1fb422db77911c6c828ceb546acd1",
+          "matches": true
+        },
+        {
+          "file": "swallow/周邊城池場景/雁門城內-v1.webp",
+          "bytes": 659318,
+          "sha256": "a43f9d33eb16a8d2168153ca13dbf5d533fd27046ca0b0d18dda19326a4ca254",
+          "matches": true
+        },
+        {
+          "file": "swallow/周邊城池場景/建安城內-v1.webp",
+          "bytes": 748150,
+          "sha256": "f47a5b1930576b6086e9feeec528ea90ac7200227ad7e956b2540844c37789b9",
+          "matches": true
+        },
+        {
+          "file": "swallow/周邊城池場景/江夏城內-v1.webp",
+          "bytes": 718880,
+          "sha256": "3067aa3e7c15ce19fcf7b59bc41c1a75e4d2f01845aaddd193d271096b867cfe",
+          "matches": true
+        },
+        {
+          "file": "swallow/周邊城池場景/朔方城內-v1.webp",
+          "bytes": 702286,
+          "sha256": "09b905c54dcef36f4587095563446e39b3568be8d23b923f74cbeb3b669db05f",
+          "matches": true
+        },
+        {
+          "file": "swallow/周邊城池場景/武陵城內-v1.webp",
+          "bytes": 717548,
+          "sha256": "6ee11d5bd0398e51cac7164e2c4a1172f1e9f04b34da66a220711c3f14fc2ae1",
+          "matches": true
+        },
+        {
+          "file": "swallow/周邊城池場景/天水城內-v1.webp",
+          "bytes": 653810,
+          "sha256": "fde68969325dab6767c97d618e41a609a99022cc0605230605783579d9ed874b",
+          "matches": true
+        },
+        {
+          "file": "swallow/周邊城池場景/金城城內-v1.webp",
+          "bytes": 692098,
+          "sha256": "5ea12498fde8dd28115b2ec402e784c9fa1a6ba43171bb1031fd187f59e3069c",
+          "matches": true
+        },
+        {
+          "file": "swallow/周邊城池場景/零陵城內-v1.webp",
+          "bytes": 714944,
+          "sha256": "a35cd341ed27656be6dcf5588b9af81ac195275218c651aedd03bfc138bbdffe",
+          "matches": true
+        },
+        {
+          "file": "swallow/周邊城池場景/南海城內-v1.webp",
+          "bytes": 741306,
+          "sha256": "d2fbaf730acbc16e41583cbb8c9255b170a435f33694c50da216ab4d0f7d97a4",
+          "matches": true
+        },
+        {
+          "file": "swallow/周邊城池場景/雲南城內-v1.webp",
+          "bytes": 702970,
+          "sha256": "888a4b79d73dc8b57f6343676102f5595dc4d68ae0476e10cc32ad6626c0c34d",
+          "matches": true
+        },
+        {
+          "file": "swallow/周邊城池場景/安定城內-v1.webp",
+          "bytes": 692976,
+          "sha256": "252752aeaed4f2978cf6f7ed1c675cd35f265bdeacefabbbdf22db6d098ee2dc",
+          "matches": true
+        },
+        {
+          "file": "swallow/周邊城池場景/武威城內-v1.webp",
+          "bytes": 667540,
+          "sha256": "c0105b423af19e18cff4e930ac1d368471a5513d2126ad46455583c67f4d4373",
+          "matches": true
+        },
+        {
+          "file": "swallow/周邊城池場景/江州城內-v1.webp",
+          "bytes": 710598,
+          "sha256": "e491003515c368b2a3c5ca6a61986ec62d333b84ead90ea9f1eaf49721a9de47",
+          "matches": true
+        },
+        {
+          "file": "swallow/周邊城池場景/江陽城內-v1.webp",
+          "bytes": 722810,
+          "sha256": "7c61a4886f43653ab88a680367f84cb23ccc3ce3c497dde7ea1836d2f0078e13",
+          "matches": true
+        },
+        {
+          "file": "swallow/周邊城池場景/建寧城內-v1.webp",
+          "bytes": 730474,
+          "sha256": "685a449d0f37359b7a6fc4864235f14d5eafbb7b1714f3c3268f81f6c5b4c152",
+          "matches": true
+        },
+        {
+          "file": "swallow/周邊城池場景/綿虒城內-v1.webp",
+          "bytes": 715760,
+          "sha256": "78fa52a0606867a26c519121932ca4019fbe738606f4628775d1ab44e350c825",
+          "matches": true
+        },
+        {
+          "file": "swallow/周邊城池場景/朱提城內-v1.webp",
+          "bytes": 736748,
+          "sha256": "1760df9c6fcee9b107dd63fb0e9d260a8867b88c84816d7d9defd586c34f6e51",
+          "matches": true
+        }
+      ]
+    },
+    "interpretation": "62檔已核：58檔逐位元一致；兩版version.json及兩版非劇情城池.html只差建置版本碼，去除版本碼後本文／篇目完全一致。正式站字卡、設施及圖片實點通過。",
+    "notes": [
+      "首次圖鑑圖片decode未成功；重新請求後兩版390/1280均通過，50份正式外景WebP與本機逐位元一致。",
+      "正式站Cloudflare會將.html導向無副檔名網址；真站往返測試已按此規則驗證。",
+      "正式站使用全新瀏覽器與合成存檔，不修改使用者現有存檔。"
+    ]
+  }
 }
