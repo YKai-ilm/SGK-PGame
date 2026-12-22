@@ -3,20 +3,13 @@
   "updatedAt": "2026-12-22",
   "timezone": "Asia/Taipei",
   "repository": "https://github.com/YKai-ilm/SGK-PGame",
-  "verifiedRemoteMain": "a8e4f273f752c8260627a3ad7bd41e4baddd4ea2",
+  "verifiedRemoteMain": "4741611de1240352a602100fdfbf0bf163d6ccf8",
   "formalPlayableThrough": {
     "defense": "4-2",
-    "swallow": "20-5"
+    "swallow": "21-1"
   },
   "coordination": {
-    "activeImplementation": [
-      {
-        "owner": "原 Work",
-        "status": "本機已驗，準備發布",
-        "baseCommit": "a8e4f273f752c8260627a3ad7bd41e4baddd4ea2",
-        "scope": "先完成21-1渭水驛路：20-5交班承接、驛站與醫棚、民居與外關往返、人物查證分支、圖鑑及獨立攻略重測"
-      }
-    ],
+    "activeImplementation": [],
     "messageDelivery": "2026-12-21兩次嘗試聯絡阿冬來源聊天，分別回報 invalid rate-limit caller identity 與 thread not found，均未送達。以GitHub共用交接表為可靠入口。",
     "requestedFromAdong": [
       "如有其他未提交修改，在本表登記分支、檔案及範圍",
@@ -24,21 +17,22 @@
     ],
     "lastCompleted": {
       "owner": "原 Work",
-      "commit": "b95031dc2e0d908466b088b37f8bf762f6759f01",
-      "scope": "三城23設施與下曲陽字卡、現有1至20章資料盤點及第5至20章攻略逐章驗證；21至25章原稿待收",
-      "deployment": "https://fb2c3600.sgk-pgame.pages.dev",
+      "commit": "4741611de1240352a602100fdfbf0bf163d6ccf8",
+      "scope": "吞食21-1渭水驛路、六處可走場景、醫棚及民車分支、圖鑑攻略與獨立重測；21-2起仍待補",
+      "deployment": "https://edbd46ee.sgk-pgame.pages.dev",
       "verifiedLive": true
     },
     "handoffReady": {
       "date": "2026-12-22",
       "from": "原 Work",
       "to": "阿冬",
-      "status": "本批收尾與發布驗證中，請勿並行修改21章",
+      "status": "本批已發布並完成正式站點驗，可接續21-2及長安城內",
       "records": [
         "scripts/handoff/接續交接-20261222-渭水.txt",
         "scripts/handoff/驗證-20261222-渭水.json"
       ],
-      "next": "21-1發布核妥後接21-2及長安城內；先讀現行程式，不用舊稿整包覆蓋。"
+      "next": "先核對最新main；原稿21～25已收，不需重索。接21-2城門與21-3城內、設施、字卡和往返，原圖及20-5回條不得覆寫。日常補給交易尚未開。",
+      "releaseCommit": "4741611de1240352a602100fdfbf0bf163d6ccf8"
     },
     "handoffAccepted": {
       "date": "2026-12-20",
@@ -58,10 +52,10 @@
       }
     ],
     "previousCompleted": {
-      "owner": "阿冬",
-      "commit": "c4184b06f6b991bd163bdd6ca069df79d7fbdd5a",
-      "scope": "吞食蜀線正式到五丈原燈；守住秋營後可選撤線或協守，兩份交班與姜維末句才封存。不另開第21章。",
-      "deployment": "https://dc0eeff4.sgk-pgame.pages.dev",
+      "owner": "原 Work",
+      "commit": "b95031dc2e0d908466b088b37f8bf762f6759f01",
+      "scope": "三城23設施與下曲陽字卡、現有1至20章資料盤點及第5至20章攻略逐章驗證；21至25章原稿待收",
+      "deployment": "https://fb2c3600.sgk-pgame.pages.dev",
       "verifiedLive": true
     },
     "previousHandoffReady": {
@@ -1257,13 +1251,15 @@
     {
       "id": "chapter21-1-weiwater-20261222",
       "owner": "原 Work",
-      "status": "已驗未發布",
+      "status": "已發布",
       "baseCommit": "a8e4f273f752c8260627a3ad7bd41e4baddd4ea2",
       "scope": "先完成21-1渭水驛路：20-5交班承接、驛站與醫棚、民居與外關往返、人物查證分支、圖鑑及獨立攻略重測",
       "received": "21至25章三份設計正文已私有收件；未取得已完成新圖或程式",
       "missing": [],
-      "next": "完成發布、正式站點驗後才交接；後續21-2/21-3另段補齊。",
-      "verification": "驗證-20261222-渭水.json"
+      "next": "21-2城門通行與21-3長安城內；22至25待逐段實作；渭水日常補給交易待接。",
+      "verification": "驗證-20261222-渭水.json：全套release通過；正式站兩路線390×844、攻略390／1280、六卡、重載和存檔隔離；16程式／圖片一致",
+      "commit": "4741611de1240352a602100fdfbf0bf163d6ccf8",
+      "deployment": "https://edbd46ee.sgk-pgame.pages.dev"
     }
   ],
   "designDirectionCorrection": {

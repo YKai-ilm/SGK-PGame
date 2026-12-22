@@ -2,7 +2,7 @@
   "date": "2026-12-22",
   "timezone": "Asia/Taipei",
   "baseCommit": "a8e4f273f752c8260627a3ad7bd41e4baddd4ea2",
-  "status": "本機驗證通過，待發布完整檢查及正式站點驗",
+  "status": "已發布，正式站點驗通過",
   "scope": "吞食21-1渭水驛路；21-2起不宣稱正式實裝",
   "received": [
     {
@@ -125,7 +125,144 @@
       }
     ],
     "scope": "Edge瀏覽器390×844手機尺寸及1280桌面；不是手機真機。遊戲以合成20-5已結案存檔驗證新段，Wudu前章來源以測試替身提供；實際20-5回條核驗及新段UI使用正式程式。沒有宣稱從第一章一路實打至21-1。",
-    "build": "完整建置及手冊架構、場景頁、發布素材、商店章節檢查已通過；最終發布命令將再次跑必要完整檢查。"
+    "build": "release完整檢查及建置通過；246條PASS輸出（不是246個獨立測試檔）。包括商店、回條與存檔、戰鬥、離線、圖片尺寸及手冊架構。",
+    "releaseLog": {
+      "localPath": ".tmp-weiwater-release.log",
+      "bytes": 38612,
+      "sha256": "efa37af23e34e70b2b0242af803150814c2fcf67b39aea7fab0d98f1990a2f2a"
+    },
+    "liveBrowser": {
+      "command": "LIVE=https://sgk-pgame.pages.dev/ node scripts/test-weiwater-browser.cjs",
+      "exitCode": 0,
+      "results": [
+        {
+          "game": "withdraw",
+          "viewport": "390×844",
+          "roundtrip": true,
+          "medical": "resting",
+          "reload": true
+        },
+        {
+          "game": "hold",
+          "viewport": "390×844",
+          "roundtrip": true,
+          "medical": "deceased",
+          "reload": true
+        },
+        {
+          "guide": 390,
+          "sameMedicalResult": true,
+          "atlasCards": 6,
+          "savesIsolated": true
+        },
+        {
+          "guide": 1280,
+          "sameMedicalResult": true,
+          "atlasCards": 6,
+          "savesIsolated": true
+        }
+      ],
+      "scope": "Edge瀏覽器390×844手機尺寸及1280桌面；不是手機真機。遊戲以合成20-5已結案存檔驗證新段，Wudu前章來源以測試替身提供；實際20-5回條核驗及新段UI使用正式程式。沒有宣稱從第一章一路實打至21-1。"
+    },
+    "liveFileMatches": [
+      {
+        "path": "swallow/渭水驛路資料.js",
+        "status": 200,
+        "sha256": "4c9c8f725a5f862f5ba11825a74631ea33477e938419d92c5962a01977dc1236",
+        "normalizedLF": true
+      },
+      {
+        "path": "swallow/渭水驛路劇情.js",
+        "status": 200,
+        "sha256": "7d3872a86b1487226c12009881e4b53d145bc51ea6c65ce39ddba47a54f4e775",
+        "normalizedLF": true
+      },
+      {
+        "path": "swallow/五丈原燈劇情.js",
+        "status": 200,
+        "sha256": "13543ac3e7c2d970319ef5c0d896b7aa6db31ad2a487ab86a3e55fe335db888e",
+        "normalizedLF": true
+      },
+      {
+        "path": "swallow/吞食徐州.js",
+        "status": 200,
+        "sha256": "1cb64a2c6f6cb31357e4f602d8ecfa38d286456a9e34fe54d20b52aa597d2052",
+        "normalizedLF": true
+      },
+      {
+        "path": "swallow/故城新難劇情.js",
+        "status": 200,
+        "sha256": "537a43d051e0faa89eff0acc5c7bf5d9e08bc7953ee0dc1b0886672891e352f8",
+        "normalizedLF": true
+      },
+      {
+        "path": "swallow/guide/渭水驛路資料.js",
+        "status": 200,
+        "sha256": "4c9c8f725a5f862f5ba11825a74631ea33477e938419d92c5962a01977dc1236",
+        "normalizedLF": true
+      },
+      {
+        "path": "swallow/guide/渭水驛路劇情.js",
+        "status": 200,
+        "sha256": "7d3872a86b1487226c12009881e4b53d145bc51ea6c65ce39ddba47a54f4e775",
+        "normalizedLF": true
+      },
+      {
+        "path": "swallow/guide/渭水驛路重測.js",
+        "status": 200,
+        "sha256": "038cda1890cb11997d57e3905abff1e9722548cf34006b5e5f14dd6055e04d20",
+        "normalizedLF": true
+      },
+      {
+        "path": "swallow/weiwater-road.webp",
+        "status": 200,
+        "sha256": "df9e55c073174db3b8c56f57aae9a373f5d25701da196435a145ad2517427116",
+        "normalizedLF": false
+      },
+      {
+        "path": "swallow/guide/shu-scenes/weiwater-road.webp",
+        "status": 200,
+        "sha256": "df9e55c073174db3b8c56f57aae9a373f5d25701da196435a145ad2517427116",
+        "normalizedLF": false
+      },
+      {
+        "path": "swallow/weiwater-station.webp",
+        "status": 200,
+        "sha256": "d427b9ea1829a5560139e292045eeb90939e14132e865e23a1148d0b9ae327ea",
+        "normalizedLF": false
+      },
+      {
+        "path": "swallow/guide/shu-scenes/weiwater-station.webp",
+        "status": 200,
+        "sha256": "d427b9ea1829a5560139e292045eeb90939e14132e865e23a1148d0b9ae327ea",
+        "normalizedLF": false
+      },
+      {
+        "path": "swallow/weiwater-infirmary.webp",
+        "status": 200,
+        "sha256": "ba6d9177d532cb49da060210aca04740c224b1950034c5ea901f21191e34a447",
+        "normalizedLF": false
+      },
+      {
+        "path": "swallow/guide/shu-scenes/weiwater-infirmary.webp",
+        "status": 200,
+        "sha256": "ba6d9177d532cb49da060210aca04740c224b1950034c5ea901f21191e34a447",
+        "normalizedLF": false
+      },
+      {
+        "path": "swallow/changan-outer-pass.webp",
+        "status": 200,
+        "sha256": "92e6420c0d4132d853a639d3ec9ab03d585f1a3fa33e59fc686ff98d0b55d03b",
+        "normalizedLF": false
+      },
+      {
+        "path": "swallow/guide/shu-scenes/changan-outer-pass.webp",
+        "status": 200,
+        "sha256": "92e6420c0d4132d853a639d3ec9ab03d585f1a3fa33e59fc686ff98d0b55d03b",
+        "normalizedLF": false
+      }
+    ],
+    "versionNote": "正式站Linux建置版本與Windows本機版本可能不同；16檔逐一比對，JS只正規化CRLF/LF，圖片逐byte一致。"
   },
   "isolation": {
     "defenseGameplay": "未改",
@@ -141,5 +278,14 @@
     "渭水民車支線已接選擇與回訪；原稿提到的日常補給交易未開，未增加物品或金幣獎勵",
     "第5章北平等原PNG仍待阿冬交付；現有WebP沿用"
   ],
-  "release": null
+  "release": {
+    "commit": "4741611de1240352a602100fdfbf0bf163d6ccf8",
+    "deployment": "https://edbd46ee.sgk-pgame.pages.dev",
+    "canonical": "https://sgk-pgame.pages.dev/",
+    "checkedAt": "2026-12-22",
+    "guideVersion": "e92e17ec2c90f04f",
+    "gameVersion": "a9d09c32f029",
+    "command": "npm run release -- \"Add Swallow 21-1 Weiwater scenes, verified branches and handbook replay\"",
+    "exitCode": 0
+  }
 }
