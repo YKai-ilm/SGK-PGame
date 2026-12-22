@@ -48,10 +48,10 @@ window.createWeiwaterUI=env=>{
    return choose('走散的民車','家屬報出的車號與近岸民車相符。接應安排不影響通行或醫棚查訪。',[['帶話到驛站接應','familyStation'],['讓家人原地等候','familyWait']]);
   }
   if(key==='local')return doFirst(['familyClose'],'驛卒',M.has(p,'familyClose')?'家屬接應已照選擇辦妥。井邊可歇腳，軍令仍在簿房辦理。':'近岸有戶人家正在找民車。驛路右側民居可問；若要先辦軍務也無妨。');
-  if(key==='guard')return note('門卒',M.completed(p)?'驛丞驗封相合，可在外關候問。城門交割尚未開放，先回驛站整備，原通行簿保留。':'外關只認驛丞核過的驗封。可原路返回簿房，不必在關前等。');
-  if(key==='outerClerk')return note('外關軍吏',M.completed(p)?'來路通行已驗，不等於長安守軍交城。內城及糧倉交接是下一段軍務。':'請先在驛路驗封，再由驛丞登通行簿。');
+  if(key==='guard')return note('門卒',M.completed(p)?'驛丞驗封相合，可在外關候問。可向外關軍吏核城門交接，原通行簿保留，仍能回驛站整備。':'外關只認驛丞核過的驗封。可原路返回簿房，不必在關前等。');
+  if(key==='outerClerk')return note('外關軍吏',M.completed(p)?'來路通行已驗，不等於長安守軍交城。請核本關驗封，再到長安城門問守將；內城糧倉仍須親自交接。':'請先在驛路驗封，再由驛丞登通行簿。');
  }
- function scene(name){if(!ownsScene(name))return null;const d=M.scenes.find(s=>s.name===name);return {image:d.image,points:[...d.points.map(([label,x,y,target])=>[label,x,y,()=>go(target)]),...d.actors.map(([label,x,y,key])=>[label,x,y,()=>{if(here(name))actor(key);}])]};}
+ function scene(name){if(!ownsScene(name))return null;const d=M.scenes.find(s=>s.name===name);return {image:d.image,points:[...(name===M.gate&&window.UnificationUI?.departurePoint()?[window.UnificationUI.departurePoint()]:[]),...(name===M.station&&M.has(progress(),'familyClose')?[['行旅補給',72,68,()=>{if(here(name)&&idle())api.shopTalk('道具店','長安','驛卒','接應已辦妥，此處可購日常補給。');}]]:[]),...d.points.map(([label,x,y,target])=>[label,x,y,()=>go(target)]),...d.actors.map(([label,x,y,key])=>[label,x,y,()=>{if(here(name))actor(key);}])]};}
  function finish(flag){
   if(!flag?.startsWith(prefix))return false;
   const p=progress(),key=flag.split(':').at(-1),name=api.state.scene,expected=p&&M.lines(p,key);

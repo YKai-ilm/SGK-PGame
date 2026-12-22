@@ -1,5 +1,26 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 {
+ const M=require('../variants/five-v-five/一統續篇資料.js'),db=new Map(),pk='sgk-swallow-interface-preview-v1',gk='continuation-shop-test';
+ const p=M.initial({wuzhangRun:'shop-boundary',ending:'hold',pass:'weiwater-seal-registered'},'shop-case'),ctx={life:'unknown'};
+ for(const a of M.actions){if(a.depart&&a.depart==='east'&&!M.has(p,'departWest'))continue;if(M.can(p,a.id,a.scene,ctx))M.apply(p,a.id,a.scene,ctx,'shop-'+a.id);}
+ // All six town access gates are checked from the continuation state, not map coordinates.
+ for(const city of M.cities)assert(M.available(p,M.scenes.find(s=>s.id===city.id)),city.name+' inaccessible');
+ const profile={storyFaction:'蜀',storyEvents:{unification:p,shopSupply:{蜀:{chapter:25}}}};
+ db.set(pk,JSON.stringify(profile));db.set(gk,JSON.stringify({coins:100000,items:{questLetter:1},equipment:{story:{items:[],loadouts:{}}},progress:{keep:true}}));
+ const c={SWALLOW_CAMPAIGN:true,UnificationUI:{retail:M.retail},crypto:require('crypto').webcrypto,localStorage:{getItem:k=>db.get(k)||null,setItem:(k,v)=>db.set(k,v)},FiveVFiveGame:{key:gk,read:()=>JSON.parse(db.get(gk))}};c.window=c;vm.createContext(c);
+ for(const f of ['共用錢包.js','武將裝備.js'])vm.runInContext(fs.readFileSync(f,'utf8'),c);
+ vm.runInContext(require('./city-interior-supply.cjs')(fs.readFileSync('城鎮道具店.js','utf8')),c);
+ const shop=c.TownItemShop,types=new Set();
+ for(const city of M.cities){
+  const weapons=shop.equipmentCatalogue(city.name,'weapon'),armor=shop.equipmentCatalogue(city.name,'armor'),items=shop.catalogue(city.name);assert(weapons.length>=4);assert.equal(new Set(weapons.map(w=>w.weaponType)).size,weapons.length);for(const w of weapons)types.add(w.weaponType);assert(armor.length>=3);assert(items.some(v=>v.name==='良馬'));assert(items.some(v=>v.id==='redHeartPill'));
+  for(const d of [weapons[0],armor[0]]){const before=c.FiveVFiveGame.read();shop.buyEquipment(city.name,d.slot,d.id);const after=c.FiveVFiveGame.read();assert.equal(after.coins,before.coins-d.price);assert(after.equipment.story.items.some(i=>i.name===d.name));}
+  const pill=items.find(v=>v.id==='redHeartPill'),before=c.FiveVFiveGame.read();shop.buy(city.name,pill.id,1);assert.equal(c.FiveVFiveGame.read().coins,before.coins-pill.price);assert.equal(c.FiveVFiveGame.read().items.questLetter,1);
+ }
+ assert.equal(types.size,9);assert.equal(db.get(pk),JSON.stringify(profile));assert(c.FiveVFiveGame.read().progress.keep);
+ c.SWALLOW_CAMPAIGN=false;for(const name of ['長安','洛陽','鄴城','襄陽','建業'])assert.equal(shop.shopTier(name),null);
+ console.log('PASS 21–25 reachable six cities: four-plus weapon types each, all nine covered; ordinary armor/medicine/mounts; real purchases and saved inventory; edition isolation');
+}
+{
  const {earlyTowns}=require('./city-interior-catalog.cjs'),db=new Map(),pk='sgk-swallow-interface-preview-v1',gk='early-shop-test';
  const profile={storyFaction:'蜀',storyEvents:{shopSupply:{蜀:{chapter:5}}}};
  db.set(pk,JSON.stringify(profile));db.set(gk,JSON.stringify({coins:100000,items:{keep:1},equipment:{story:{items:[],loadouts:{}}}}));

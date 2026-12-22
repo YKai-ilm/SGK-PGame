@@ -94,6 +94,7 @@ const server=require('./serve.cjs');
   console.log('PASS legacy profile equipment migration + active strategist and reserve stats, reload, unchanged SP');
   await page.getByRole('link',{name:'返回編輯所',exact:true}).tap();
   await page.waitForURL(url=>decodeURI(url.pathname).endsWith('/徐州劇情.html'));
+  await page.locator('[data-name="編籍吏"]').waitFor({state:'visible'});
   assert(await page.locator('[data-name="編籍吏"]').isVisible(),'返回原本城鎮的編輯所場景');
   assert.deepEqual(errors,[]);
   console.log('PASS phone touch: town/office route, compatible in-stock gear only, loadout/stat save, formation draft isolation, persistent return, widths 320/390/430');

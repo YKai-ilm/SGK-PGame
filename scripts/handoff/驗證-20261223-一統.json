@@ -1,0 +1,137 @@
+{
+  "date": "2026-12-23",
+  "timezone": "Asia/Taipei",
+  "baseCommit": "3c8c99ac984c083277344fde05ec0213ee51b3b6",
+  "status": "本機已驗，準備發布",
+  "formalBefore": {
+    "swallow": "21-1",
+    "defense": "4-2"
+  },
+  "candidateThrough": "25-3",
+  "newSections": 14,
+  "sceneConfigurations": 90,
+  "newPng": 24,
+  "originalBytes": 91930787,
+  "webpBytes": 14610264,
+  "browser": [
+    {
+      "game": "west",
+      "completed": "25-3",
+      "scenesWalked": 88,
+      "viewport": "390×844",
+      "defenseUnchanged": true
+    },
+    {
+      "battle": "changan",
+      "outcome": "retreat",
+      "nativeEngine": true,
+      "returned": true
+    },
+    {
+      "battle": "changan",
+      "outcome": "defeat",
+      "nativeEngine": true,
+      "returned": true
+    },
+    {
+      "battle": "changan",
+      "outcome": "victory",
+      "nativeEngine": true,
+      "returned": true
+    },
+    {
+      "battle": "river",
+      "outcome": "victory",
+      "nativeEngine": true,
+      "returned": true
+    },
+    {
+      "battle": "ruxu",
+      "outcome": "victory",
+      "nativeEngine": true,
+      "returned": true
+    },
+    {
+      "battle": "jianye",
+      "outcome": "victory",
+      "nativeEngine": true,
+      "returned": true
+    },
+    {
+      "battle": "tongguan",
+      "outcome": "victory",
+      "nativeEngine": true,
+      "returned": true
+    },
+    {
+      "battle": "luoyang",
+      "outcome": "victory",
+      "nativeEngine": true,
+      "returned": true
+    },
+    {
+      "battle": "ye",
+      "outcome": "victory",
+      "nativeEngine": true,
+      "returned": true
+    },
+    {
+      "game": "east",
+      "completed": "25-3",
+      "scenesWalked": 88,
+      "viewport": "390×844",
+      "defenseUnchanged": true
+    },
+    {
+      "guide": 390,
+      "all14SectionStarts": true,
+      "reload": true,
+      "isolated": true
+    },
+    {
+      "guide": 1280,
+      "all14SectionStarts": true,
+      "reload": true,
+      "isolated": true
+    }
+  ],
+  "home": {
+    "offices": [
+      "長安・役所",
+      "洛陽・役所",
+      "鄴城・役所",
+      "襄陽・役所",
+      "江陵・役所",
+      "建業・役所"
+    ],
+    "homeResume": true,
+    "roundtrip": true,
+    "noStreetEditing": true,
+    "errors": []
+  },
+  "layout": {
+    "checked": 90,
+    "issues": [],
+    "errors": []
+  },
+  "regression": [
+    "scripts/test-weiwater-browser.cjs：兩條20-5路線、渭水醫棚、實際補給與21-2入口通過",
+    "scripts/test-town-item-shop.cjs：六城供貨與存檔通過",
+    "scripts/test-unification-release.cjs：90場景離線、原圖尺寸／SHA及兩版狀態通過"
+  ],
+  "releaseSuite": "待npm run release",
+  "deployment": null,
+  "limitations": [
+    "手機測試為Edge 390×844模擬，非實體iPhone",
+    "瀏覽器流程由可信21-1邊界測試存檔起走，非序章至25章全程",
+    "原生戰鬥使用測試生命值取得可重現的勝退敗，不作戰力平衡結論"
+  ],
+  "build": {
+    "swallow": "60a2f2230bc3",
+    "defense": "270bedcf8c0c",
+    "swallowGuide": "1aa8c92f032f3c31",
+    "defenseGuide": "f8cf167c6a69381f",
+    "swallowOfflineMiB": 131.5,
+    "defenseOfflineMiB": 69.2
+  }
+}

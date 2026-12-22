@@ -1,15 +1,22 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-22",
+  "updatedAt": "2026-12-23",
   "timezone": "Asia/Taipei",
   "repository": "https://github.com/YKai-ilm/SGK-PGame",
-  "verifiedRemoteMain": "4741611de1240352a602100fdfbf0bf163d6ccf8",
+  "verifiedRemoteMain": "3c8c99ac984c083277344fde05ec0213ee51b3b6",
   "formalPlayableThrough": {
     "defense": "4-2",
     "swallow": "21-1"
   },
   "coordination": {
-    "activeImplementation": [],
+    "activeImplementation": [
+      {
+        "owner": "原 Work",
+        "status": "本機已驗，準備發布",
+        "baseCommit": "3c8c99ac984c083277344fde05ec0213ee51b3b6",
+        "scope": "使用者明確指示直接完成21-2至25-3；同步正式劇情、原生戰鬥、城內關內與設施、原圖、攻略圖鑑與獨立重測、測試、發布及交接，不逐段停手等確認"
+      }
+    ],
     "messageDelivery": "2026-12-21兩次嘗試聯絡阿冬來源聊天，分別回報 invalid rate-limit caller identity 與 thread not found，均未送達。以GitHub共用交接表為可靠入口。",
     "requestedFromAdong": [
       "如有其他未提交修改，在本表登記分支、檔案及範圍",
@@ -23,15 +30,15 @@
       "verifiedLive": true
     },
     "handoffReady": {
-      "date": "2026-12-22",
+      "date": "2026-12-23",
       "from": "原 Work",
       "to": "阿冬",
-      "status": "本批已發布並完成正式站點驗，可接續21-2及長安城內",
+      "status": "原 Work 正在發布前核對；完成後依本表接手，勿並行覆蓋",
       "records": [
         "scripts/handoff/接續交接-20261222-渭水.txt",
         "scripts/handoff/驗證-20261222-渭水.json"
       ],
-      "next": "先核對最新main；原稿21～25已收，不需重索。接21-2城門與21-3城內、設施、字卡和往返，原圖及20-5回條不得覆寫。日常補給交易尚未開。",
+      "next": "21-2至25-3已補齊；等待本表發布與正式站結果。第5章原PNG歷史缺件仍保留。",
       "releaseCommit": "4741611de1240352a602100fdfbf0bf163d6ccf8"
     },
     "handoffAccepted": {
@@ -1256,10 +1263,28 @@
       "scope": "先完成21-1渭水驛路：20-5交班承接、驛站與醫棚、民居與外關往返、人物查證分支、圖鑑及獨立攻略重測",
       "received": "21至25章三份設計正文已私有收件；未取得已完成新圖或程式",
       "missing": [],
-      "next": "21-2城門通行與21-3長安城內；22至25待逐段實作；渭水日常補給交易待接。",
+      "next": "21-2至25-3及渭水補給已補作，本批發布狀態另見unification-through-25-20261223。",
       "verification": "驗證-20261222-渭水.json：全套release通過；正式站兩路線390×844、攻略390／1280、六卡、重載和存檔隔離；16程式／圖片一致",
       "commit": "4741611de1240352a602100fdfbf0bf163d6ccf8",
       "deployment": "https://edbd46ee.sgk-pgame.pages.dev"
+    },
+    {
+      "id": "unification-through-25-20261223",
+      "owner": "原 Work",
+      "status": "本機已驗，準備發布",
+      "baseCommit": "3c8c99ac984c083277344fde05ec0213ee51b3b6",
+      "commit": null,
+      "scope": "21-2至25-3正式劇情、七場原生戰鬥、90場景與六城設施、24原PNG、兩版攻略圖鑑與隔離重測；走防正式仍4-2",
+      "files": [
+        "variants/five-v-five/一統續篇資料.js",
+        "variants/five-v-five/一統續篇劇情.js",
+        "scripts/handbook-world-scenes/續篇場景素材來源.json",
+        "scripts/handoff/接續交接-20261223-一統.txt",
+        "scripts/handoff/驗證-20261223-一統.json"
+      ],
+      "verification": "本機兩線實點至25-3、七戰勝退敗、兩種尺寸攻略14分節、六城設施及原圖／離線清單；正式站待本次發布後核對。",
+      "missing": [],
+      "next": "發布驗證後更新本項；勿重做或覆蓋阿冬舊成果。"
     }
   ],
   "designDirectionCorrection": {

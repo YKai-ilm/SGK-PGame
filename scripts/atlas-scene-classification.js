@@ -98,6 +98,7 @@
  set('changan-outer-pass','長安外關','21-1,21-2');
  const regional={桃園:['1-1','1-2','1-3'],徐州:['2-1','2-2','2-3','2-4'],長社:['3・承接'],廣宗:['3・承接','3-3'],宛城:['3-2'],下曲陽:['3-3'],陳留:['4-1','4-2','4-3','4-4','5-1']};
  function classify(s){
+  if(s.continuationStages)return {group:s.group,stages:s.continuationStages,kind:s.continuationKind||'place'};
   if(s.atlasIllustration)return {group:s.illustrationChapterTitle,stages:[s.illustrationStage],kind:'story'};
   if(explicit[s.id])return explicit[s.id];
   if(s.id.startsWith('宛城礦洞・'))return {group:'宛城礦洞',stages:['3-2'],kind:'place'};
