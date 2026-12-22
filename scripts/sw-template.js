@@ -6,13 +6,14 @@ let job=null,state={phase:'checking',version:VERSION,done:0,total:ASSETS.length,
 const packDefs=typeof PACKS==='undefined'?[{id:'core',name:'遊戲資料',default:true}]:PACKS;
 const META='sgk-offline-preferences',META_KEY=url('__offline_selection');
 let selected=null,selectionJob=Promise.resolve();
+function withDependencies(ids){const result=new Set();function add(id){const pack=packDefs.find(p=>p.id===id);if(!pack||result.has(id))return;result.add(id);for(const dependency of pack.requires||[])add(dependency);}for(const id of ids)add(id);return result;}
 async function selection(){
  const meta=await caches.open(META),r=await meta.match(META_KEY);let ids=[],readable=false;try{ids=r?await r.json():[];readable=!!r&&Array.isArray(ids);if(!Array.isArray(ids))ids=[];}catch{}
  // 舊版曾整包下載的玩家保留已備妥章節，不因改成分包而失去離線場景。
  if(!readable){for(const key of (await caches.keys()).filter(k=>k.startsWith('sgk-release-'))){const old=await caches.open(key);for(const p of packDefs.filter(p=>!p.default)){const group=ASSETS.filter(a=>a.pack===p.id);if(group.length&&(await Promise.all(group.map(a=>old.match(url(a.file))))).some(Boolean))ids.push(p.id);}}if(ids.length)await meta.put(META_KEY,new Response(JSON.stringify(ids)));}
- selected=new Set([...packDefs.filter(p=>p.default).map(p=>p.id),...ids.filter(id=>packDefs.some(p=>p.id===id))]);return selected;
+ selected=withDependencies([...packDefs.filter(p=>p.default).map(p=>p.id),...ids]);return selected;
 }
-function selectPack(id){selectionJob=selectionJob.catch(()=>{}).then(async()=>{await selection();if(packDefs.some(p=>p.id===id)){selected.add(id);await (await caches.open(META)).put(META_KEY,new Response(JSON.stringify([...selected])));}});return selectionJob;}
+function selectPack(id){selectionJob=selectionJob.catch(()=>{}).then(async()=>{await selection();if(packDefs.some(p=>p.id===id)){selected=withDependencies([...selected,id]);await (await caches.open(META)).put(META_KEY,new Response(JSON.stringify([...selected])));}});return selectionJob;}
 async function scopedClients(){return (await self.clients.matchAll({type:'window',includeUncontrolled:true})).filter(c=>{try{return new URL('./',c.url).href===ROOT.href;}catch{return false;}});}
 async function notify(){for(const c of await scopedClients())c.postMessage({type:'OFFLINE_STATUS',...state});}
 async function digest(b){return [...new Uint8Array(await crypto.subtle.digest('SHA-256',b))].map(x=>x.toString(16).padStart(2,'0')).join('');}

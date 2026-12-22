@@ -1,0 +1,847 @@
+{
+  "date": "2026-12-23",
+  "baseCommit": "4d4c031e84e75a326c41e1a652b6fccf8260d265",
+  "status": "本機測試通過；發布待核",
+  "formalPlayableThrough": {
+    "defense": "4-2",
+    "swallow": "25-3"
+  },
+  "towns": [
+    {
+      "name": "北海",
+      "order": 1,
+      "route": [
+        "徐州",
+        "東海",
+        "北海"
+      ],
+      "image": "周邊城池場景/北海城內-v1.png",
+      "facilities": [
+        "太守府",
+        "役所",
+        "客棧",
+        "驛站",
+        "武器店",
+        "防具店",
+        "道具店",
+        "民居",
+        "編輯所"
+      ]
+    },
+    {
+      "name": "壽春",
+      "order": 2,
+      "route": [
+        "徐州",
+        "下邳",
+        "壽春"
+      ],
+      "image": "周邊城池場景/壽春城內-v1.png",
+      "facilities": [
+        "城主府",
+        "役所",
+        "客棧",
+        "驛站",
+        "武器店",
+        "防具店",
+        "道具店",
+        "民居",
+        "編輯所"
+      ]
+    },
+    {
+      "name": "合肥",
+      "order": 3,
+      "route": [
+        "徐州",
+        "下邳",
+        "壽春",
+        "合肥"
+      ],
+      "image": "周邊城池場景/合肥城內-v1.png",
+      "facilities": [
+        "縣衙",
+        "役所",
+        "客棧",
+        "驛站",
+        "武器店",
+        "防具店",
+        "道具店",
+        "民居",
+        "編輯所"
+      ]
+    },
+    {
+      "name": "廬江",
+      "order": 4,
+      "route": [
+        "徐州",
+        "下邳",
+        "壽春",
+        "合肥",
+        "廬江"
+      ],
+      "image": "周邊城池場景/廬江城內-v1.png",
+      "facilities": [
+        "太守府",
+        "役所",
+        "客棧",
+        "驛站",
+        "武器店",
+        "防具店",
+        "道具店",
+        "民居",
+        "編輯所"
+      ]
+    },
+    {
+      "name": "會稽",
+      "order": 5,
+      "route": [
+        "徐州",
+        "下邳",
+        "壽春",
+        "合肥",
+        "建業",
+        "會稽"
+      ],
+      "image": "周邊城池場景/會稽城內-v1.png",
+      "facilities": [
+        "太守府",
+        "役所",
+        "客棧",
+        "驛站",
+        "武器店",
+        "防具店",
+        "道具店",
+        "民居",
+        "編輯所"
+      ]
+    },
+    {
+      "name": "弘農",
+      "order": 6,
+      "route": [
+        "徐州",
+        "小沛",
+        "陳留",
+        "許昌",
+        "虎牢關",
+        "洛陽",
+        "弘農"
+      ],
+      "image": "周邊城池場景/弘農城內-v1.png",
+      "facilities": [
+        "太守府",
+        "役所",
+        "客棧",
+        "驛站",
+        "武器店",
+        "防具店",
+        "道具店",
+        "民居",
+        "編輯所"
+      ]
+    },
+    {
+      "name": "宜陽",
+      "order": 7,
+      "route": [
+        "徐州",
+        "小沛",
+        "陳留",
+        "許昌",
+        "虎牢關",
+        "洛陽",
+        "宜陽"
+      ],
+      "image": "周邊城池場景/宜陽城內-v1.png",
+      "facilities": [
+        "縣衙",
+        "役所",
+        "客棧",
+        "驛站",
+        "武器店",
+        "防具店",
+        "道具店",
+        "民居",
+        "編輯所"
+      ]
+    },
+    {
+      "name": "雁門",
+      "order": 8,
+      "route": [
+        "徐州",
+        "小沛",
+        "平原",
+        "冀州",
+        "桃源村",
+        "幽州",
+        "雁門"
+      ],
+      "image": "周邊城池場景/雁門城內-v1.png",
+      "facilities": [
+        "太守府",
+        "役所",
+        "客棧",
+        "驛站",
+        "武器店",
+        "防具店",
+        "道具店",
+        "民居",
+        "編輯所"
+      ]
+    },
+    {
+      "name": "建安",
+      "order": 9,
+      "route": [
+        "徐州",
+        "下邳",
+        "壽春",
+        "合肥",
+        "建業",
+        "會稽",
+        "建安"
+      ],
+      "image": "周邊城池場景/建安城內-v1.png",
+      "facilities": [
+        "縣衙",
+        "役所",
+        "客棧",
+        "驛站",
+        "武器店",
+        "防具店",
+        "道具店",
+        "民居",
+        "編輯所"
+      ]
+    },
+    {
+      "name": "江夏",
+      "order": 10,
+      "route": [
+        "徐州",
+        "下邳",
+        "壽春",
+        "合肥",
+        "廬江",
+        "柴桑",
+        "江夏"
+      ],
+      "image": "周邊城池場景/江夏城內-v1.png",
+      "facilities": [
+        "太守府",
+        "役所",
+        "客棧",
+        "驛站",
+        "武器店",
+        "防具店",
+        "道具店",
+        "民居",
+        "編輯所"
+      ]
+    },
+    {
+      "name": "豫章",
+      "order": 11,
+      "route": [
+        "徐州",
+        "下邳",
+        "壽春",
+        "合肥",
+        "廬江",
+        "柴桑",
+        "豫章"
+      ],
+      "image": "周邊城池場景/豫章城內-v1.png",
+      "facilities": [
+        "太守府",
+        "役所",
+        "客棧",
+        "驛站",
+        "武器店",
+        "防具店",
+        "道具店",
+        "民居",
+        "編輯所"
+      ]
+    },
+    {
+      "name": "朔方",
+      "order": 12,
+      "route": [
+        "徐州",
+        "小沛",
+        "平原",
+        "冀州",
+        "桃源村",
+        "幽州",
+        "雁門",
+        "朔方"
+      ],
+      "image": "周邊城池場景/朔方城內-v1.png",
+      "facilities": [
+        "太守府",
+        "役所",
+        "客棧",
+        "驛站",
+        "武器店",
+        "防具店",
+        "道具店",
+        "民居",
+        "編輯所"
+      ]
+    },
+    {
+      "name": "武陵",
+      "order": 13,
+      "route": [
+        "徐州",
+        "下邳",
+        "壽春",
+        "合肥",
+        "廬江",
+        "柴桑",
+        "江夏",
+        "赤壁",
+        "長沙",
+        "武陵"
+      ],
+      "image": "周邊城池場景/武陵城內-v1.png",
+      "facilities": [
+        "太守府",
+        "役所",
+        "客棧",
+        "驛站",
+        "武器店",
+        "防具店",
+        "道具店",
+        "民居",
+        "編輯所"
+      ]
+    },
+    {
+      "name": "天水",
+      "order": 14,
+      "route": [
+        "徐州",
+        "小沛",
+        "陳留",
+        "許昌",
+        "虎牢關",
+        "洛陽",
+        "弘農",
+        "長安",
+        "陳倉",
+        "天水"
+      ],
+      "image": "周邊城池場景/天水城內-v1.png",
+      "facilities": [
+        "太守府",
+        "役所",
+        "客棧",
+        "驛站",
+        "武器店",
+        "防具店",
+        "道具店",
+        "民居",
+        "編輯所"
+      ]
+    },
+    {
+      "name": "零陵",
+      "order": 15,
+      "route": [
+        "徐州",
+        "下邳",
+        "壽春",
+        "合肥",
+        "廬江",
+        "柴桑",
+        "江夏",
+        "赤壁",
+        "長沙",
+        "桂陽",
+        "零陵"
+      ],
+      "image": "周邊城池場景/零陵城內-v1.png",
+      "facilities": [
+        "太守府",
+        "役所",
+        "客棧",
+        "驛站",
+        "武器店",
+        "防具店",
+        "道具店",
+        "民居",
+        "編輯所"
+      ]
+    },
+    {
+      "name": "南海",
+      "order": 16,
+      "route": [
+        "徐州",
+        "下邳",
+        "壽春",
+        "合肥",
+        "廬江",
+        "柴桑",
+        "江夏",
+        "赤壁",
+        "長沙",
+        "桂陽",
+        "南海"
+      ],
+      "image": "周邊城池場景/南海城內-v1.png",
+      "facilities": [
+        "太守府",
+        "役所",
+        "客棧",
+        "驛站",
+        "武器店",
+        "防具店",
+        "道具店",
+        "民居",
+        "編輯所"
+      ]
+    },
+    {
+      "name": "金城",
+      "order": 17,
+      "route": [
+        "徐州",
+        "小沛",
+        "陳留",
+        "許昌",
+        "虎牢關",
+        "洛陽",
+        "弘農",
+        "長安",
+        "陳倉",
+        "天水",
+        "金城"
+      ],
+      "image": "周邊城池場景/金城城內-v1.png",
+      "facilities": [
+        "太守府",
+        "役所",
+        "客棧",
+        "驛站",
+        "武器店",
+        "防具店",
+        "道具店",
+        "民居",
+        "編輯所"
+      ]
+    },
+    {
+      "name": "安定",
+      "order": 18,
+      "route": [
+        "徐州",
+        "小沛",
+        "陳留",
+        "許昌",
+        "虎牢關",
+        "洛陽",
+        "弘農",
+        "長安",
+        "陳倉",
+        "五丈原",
+        "街亭",
+        "安定"
+      ],
+      "image": "周邊城池場景/安定城內-v1.png",
+      "facilities": [
+        "太守府",
+        "役所",
+        "客棧",
+        "驛站",
+        "武器店",
+        "防具店",
+        "道具店",
+        "民居",
+        "編輯所"
+      ]
+    },
+    {
+      "name": "武威",
+      "order": 19,
+      "route": [
+        "徐州",
+        "小沛",
+        "陳留",
+        "許昌",
+        "虎牢關",
+        "洛陽",
+        "弘農",
+        "長安",
+        "陳倉",
+        "天水",
+        "金城",
+        "武威"
+      ],
+      "image": "周邊城池場景/武威城內-v1.png",
+      "facilities": [
+        "太守府",
+        "役所",
+        "客棧",
+        "驛站",
+        "武器店",
+        "防具店",
+        "道具店",
+        "民居",
+        "編輯所"
+      ]
+    },
+    {
+      "name": "雲南",
+      "order": 20,
+      "route": [
+        "徐州",
+        "下邳",
+        "壽春",
+        "合肥",
+        "廬江",
+        "柴桑",
+        "江夏",
+        "赤壁",
+        "長沙",
+        "桂陽",
+        "南海",
+        "交趾",
+        "雲南"
+      ],
+      "image": "周邊城池場景/雲南城內-v1.png",
+      "facilities": [
+        "縣衙",
+        "役所",
+        "客棧",
+        "驛站",
+        "武器店",
+        "防具店",
+        "道具店",
+        "民居",
+        "編輯所"
+      ]
+    },
+    {
+      "name": "江州",
+      "order": 21,
+      "route": [
+        "徐州",
+        "下邳",
+        "壽春",
+        "合肥",
+        "廬江",
+        "柴桑",
+        "江夏",
+        "襄陽",
+        "長坂坡",
+        "江陵",
+        "麥城",
+        "夷陵",
+        "白帝城",
+        "江州"
+      ],
+      "image": "周邊城池場景/江州城內-v1.png",
+      "facilities": [
+        "縣衙",
+        "役所",
+        "客棧",
+        "驛站",
+        "武器店",
+        "防具店",
+        "道具店",
+        "民居",
+        "編輯所"
+      ]
+    },
+    {
+      "name": "建寧",
+      "order": 22,
+      "route": [
+        "徐州",
+        "下邳",
+        "壽春",
+        "合肥",
+        "廬江",
+        "柴桑",
+        "江夏",
+        "赤壁",
+        "長沙",
+        "桂陽",
+        "南海",
+        "交趾",
+        "雲南",
+        "建寧"
+      ],
+      "image": "周邊城池場景/建寧城內-v1.png",
+      "facilities": [
+        "太守府",
+        "役所",
+        "客棧",
+        "驛站",
+        "武器店",
+        "防具店",
+        "道具店",
+        "民居",
+        "編輯所"
+      ]
+    },
+    {
+      "name": "江陽",
+      "order": 23,
+      "route": [
+        "徐州",
+        "小沛",
+        "陳留",
+        "許昌",
+        "虎牢關",
+        "洛陽",
+        "弘農",
+        "長安",
+        "漢中",
+        "定軍山",
+        "葭萌",
+        "涪城",
+        "雒城",
+        "成都",
+        "江陽"
+      ],
+      "image": "周邊城池場景/江陽城內-v1.png",
+      "facilities": [
+        "太守府",
+        "役所",
+        "客棧",
+        "驛站",
+        "武器店",
+        "防具店",
+        "道具店",
+        "民居",
+        "編輯所"
+      ]
+    },
+    {
+      "name": "綿虒",
+      "order": 24,
+      "route": [
+        "徐州",
+        "小沛",
+        "陳留",
+        "許昌",
+        "虎牢關",
+        "洛陽",
+        "弘農",
+        "長安",
+        "漢中",
+        "定軍山",
+        "葭萌",
+        "涪城",
+        "雒城",
+        "成都",
+        "綿虒"
+      ],
+      "image": "周邊城池場景/綿虒城內-v1.png",
+      "facilities": [
+        "縣衙",
+        "役所",
+        "客棧",
+        "驛站",
+        "武器店",
+        "防具店",
+        "道具店",
+        "民居",
+        "編輯所"
+      ]
+    },
+    {
+      "name": "朱提",
+      "order": 25,
+      "route": [
+        "徐州",
+        "下邳",
+        "壽春",
+        "合肥",
+        "廬江",
+        "柴桑",
+        "江夏",
+        "赤壁",
+        "長沙",
+        "桂陽",
+        "南海",
+        "交趾",
+        "雲南",
+        "建寧",
+        "朱提"
+      ],
+      "image": "周邊城池場景/朱提城內-v1.png",
+      "facilities": [
+        "縣衙",
+        "役所",
+        "客棧",
+        "驛站",
+        "武器店",
+        "防具店",
+        "道具店",
+        "民居",
+        "編輯所"
+      ]
+    }
+  ],
+  "browser": [
+    {
+      "edition": "defense",
+      "guide": false,
+      "towns": 25,
+      "rooms": 225,
+      "phone": true,
+      "checks": [
+        "doors",
+        "room returns",
+        "city exit/reentry",
+        "buy persistence",
+        "inn charge",
+        "roster return",
+        "storage isolation"
+      ]
+    },
+    {
+      "edition": "defense",
+      "guide": true,
+      "towns": 25,
+      "rooms": 225,
+      "phone": true,
+      "checks": [
+        "doors",
+        "room returns",
+        "city exit/reentry",
+        "buy persistence",
+        "inn charge",
+        "roster return",
+        "storage isolation"
+      ]
+    },
+    {
+      "edition": "swallow",
+      "guide": false,
+      "towns": 25,
+      "rooms": 225,
+      "phone": true,
+      "checks": [
+        "doors",
+        "room returns",
+        "city exit/reentry",
+        "buy persistence",
+        "inn charge",
+        "roster return",
+        "storage isolation"
+      ]
+    },
+    {
+      "edition": "swallow",
+      "guide": true,
+      "towns": 25,
+      "rooms": 225,
+      "phone": true,
+      "checks": [
+        "doors",
+        "room returns",
+        "city exit/reentry",
+        "buy persistence",
+        "inn charge",
+        "roster return",
+        "storage isolation"
+      ]
+    }
+  ],
+  "atlas": [
+    {
+      "edition": "guide",
+      "width": 390,
+      "all25Listed": true,
+      "tenCardsEach": true,
+      "atlasToSimulation": true,
+      "labelsFit": true
+    },
+    {
+      "edition": "swallow/guide",
+      "width": 390,
+      "all25Listed": true,
+      "tenCardsEach": true,
+      "atlasToSimulation": true,
+      "labelsFit": true
+    },
+    {
+      "edition": "guide",
+      "width": 1280,
+      "all25Listed": true,
+      "tenCardsEach": true,
+      "atlasToSimulation": true,
+      "labelsFit": true
+    },
+    {
+      "edition": "swallow/guide",
+      "width": 1280,
+      "all25Listed": true,
+      "tenCardsEach": true,
+      "atlasToSimulation": true,
+      "labelsFit": true
+    }
+  ],
+  "travelAndOffline": [
+    {
+      "edition": "defense",
+      "roadArrival": true,
+      "stationCharge": true,
+      "resume": true
+    },
+    {
+      "edition": "swallow",
+      "roadArrival": true,
+      "stationCharge": false,
+      "resume": true
+    },
+    {
+      "edition": "defense",
+      "realServiceWorker": true,
+      "all25CitiesOffline": true,
+      "all9RoomsOffline": true
+    },
+    {
+      "edition": "swallow",
+      "realServiceWorker": true,
+      "all25CitiesOffline": true,
+      "all9RoomsOffline": true
+    }
+  ],
+  "checks": [
+    "test-town-item-shop（包含周邊25城、九種武器、實買及穿戴既有回歸）",
+    "test-offline（包含依賴包、中斷續傳、舊選擇升級）",
+    "test-backup",
+    "test-local-update",
+    "test-peripheral-release",
+    "test-guide-pages",
+    "test-handbook-architecture",
+    "test-scene-signs-palace-browser（兩版390/1280、80大地圖節點、六張王城圖、存檔隔離）"
+  ],
+  "art": {
+    "originals": 25,
+    "width": 1024,
+    "height": 1536,
+    "originalsPreserved": true,
+    "webpQuality": 88,
+    "webpBytes": 17742608,
+    "source": "scripts/handbook-world-scenes/周邊城池素材來源.json"
+  },
+  "limits": [
+    "瀏覽器手機尺寸實測，非iPhone/Android真機。",
+    "公堂可進出但暫無劇情NPC；沒有新增太守任務。",
+    "現有兩款主線門檻及圖上道路保持原規則。",
+    "走防樊城／夷陵／陳倉仍屬後段主線待補，本批不列周邊25城完成數。"
+  ],
+  "deployment": null
+}

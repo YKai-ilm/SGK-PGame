@@ -241,3 +241,6 @@ console.log('PASS swallow-only SP supplies, chapter stock, purchase prices and s
  assert.equal(c.XuduPlumUI.scene('許昌城內'),null);
  console.log('PASS 許昌三間零售店：原場景來回與對話代理、地方價格與實買賣；其餘城池、掉落、道路及走防保持不變');
 }
+
+// Newly reachable peripheral towns use the same shops and progression.
+require('./test-peripheral-towns.cjs');

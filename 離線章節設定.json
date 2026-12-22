@@ -21,6 +21,11 @@
     {
       "id": "dong-coalition",
       "name": "第四章・討董會盟"
+    },
+    {
+      "id": "peripheral-towns",
+      "name": "周邊城池與共用設施",
+      "requires": ["xuzhou"]
     }
   ],
   "pages": {
@@ -32,7 +37,8 @@
     "黃巾前線.html": "yellow-turban",
     "漢軍會師.html": "yellow-turban",
     "黃巾藏營.html": "yellow-turban",
-    "討董會盟.html": "dong-coalition"
+    "討董會盟.html": "dong-coalition",
+    "周邊城池.html": "peripheral-towns"
   },
   "sceneRules": [
     {
@@ -96,6 +102,12 @@
       "prefixes": [
         "陳留城內",
         "討董聯軍營地"
+      ]
+    },
+    {
+      "pack": "peripheral-towns",
+      "prefixes": [
+        "周邊城池場景/"
       ]
     }
   ]

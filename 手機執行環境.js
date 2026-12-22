@@ -19,6 +19,7 @@ try{FullSave.recover();}catch(e){document.documentElement.textContent='存檔恢
    const config=await (await fetch('離線章節設定.json')).json();
    const page=decodeURIComponent(location.pathname.split('/').pop());
    const required=config.pages[page]||config.pages[page+'.html'];let gate=null;
+   const requiredPacks=new Set(['core']);function need(id){if(!id||requiredPacks.has(id))return;requiredPacks.add(id);for(const dep of config.packs.find(p=>p.id===id)?.requires||[])need(dep);}need(required);
    window.GameDownloadPack=id=>{for(const worker of new Set([reg.installing,reg.waiting,reg.active].filter(Boolean)))worker.postMessage({type:'OFFLINE_PACK',id});};
    if(required){gate=document.createElement('div');gate.style.cssText='position:fixed;inset:0;background:#faf7eb;z-index:2147483646;display:grid;place-content:center;padding:24px;text-align:center;color:#294234';gate.innerHTML='<h2>準備章節場景</h2><p role="status">正在檢查本章離線資料…</p><button>重試下載</button><p><a href="主介面流程預覽.html">回主城</a></p>';gate.querySelector('button').onclick=()=>GameDownloadPack(required);document.body.append(gate);}
    const requestChapter=()=>{if(required)GameDownloadPack(required);};
@@ -28,7 +29,7 @@ try{FullSave.recover();}catch(e){document.documentElement.textContent='存檔恢
    navigator.serviceWorker.addEventListener('message',e=>{
     if(e.source?.scriptURL!==new URL('sw.js',reg.scope).href)return;
     if(e.data?.type==='OFFLINE_STATUS'){
-     if(gate&&e.source===reg.active&&e.data.version===APP_VERSION){if(e.data.completedPacks?.includes(required)&&e.data.completedPacks?.includes('core')){gate.remove();gate=null;}else gate.querySelector('p').textContent=e.data.phase==='error'?'本章尚未下載完成，請連線後重試。':'正在下載章節資料，請稍候…';}
+     if(gate&&e.source===reg.active&&e.data.version===APP_VERSION){if([...requiredPacks].every(id=>e.data.completedPacks?.includes(id))){gate.remove();gate=null;}else gate.querySelector('p').textContent=e.data.phase==='error'?'本章尚未下載完成，請連線後重試。':'正在下載章節資料，請稍候…';}
      if(e.source===reg.active&&(reg.installing||reg.waiting))return;window.GameOffline?.receive(e.data);return;}
     if(e.data?.type==='UPDATE_ABORT'){unlock();return;}
     if(e.data?.type!=='CAN_UPDATE')return;

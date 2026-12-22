@@ -28,6 +28,13 @@ function worker(version,files,packs,assignments={}){const handlers={},messages=[
  w=worker('chapter2',{...chapterFiles,'second.webp':'second-new'},packs,assignment);await w.event('install');assert.deepEqual(calls,['second.webp']);assert(w.messages.at(-1).completedPacks.includes('second'));await w.event('activate');assert(!stores.has('sgk-release-chapter1'));unavailable='all';await w.event('message',{type:'OFFLINE_QUERY'});assert.equal(w.messages.at(-1).phase,'ready');
  unavailable=null;stores.clear();w=worker('legacy',chapterFiles);await w.event('install');await w.event('activate');calls.length=0;w=worker('migrated',chapterFiles,packs,assignment);await w.event('install');assert(w.messages.at(-1).completedPacks.includes('second'));assert.equal(calls.length,0);
 
+ // 周邊城池依賴共用室內：冷啟動、依賴中斷及舊選擇升級均不能缺圖。
+ unavailable=null;stores.clear();calls.length=0;
+ const townPacks=[{id:'core',default:true},{id:'shared'},{id:'towns',requires:['shared']}],townFiles={'index.html':'home','room.webp':'room','town.webp':'town'},townAssignment={'room.webp':'shared','town.webp':'towns'};
+ w=worker('towns1',townFiles,townPacks,townAssignment);await w.event('install');unavailable='room.webp';await w.event('message',{type:'OFFLINE_PACK',id:'towns'});assert.equal(w.messages.at(-1).phase,'error');assert(!w.messages.at(-1).completedPacks.includes('shared'));
+ unavailable=null;w=worker('towns1',townFiles,townPacks,townAssignment);await w.event('message',{type:'OFFLINE_SYNC'});assert(w.messages.at(-1).completedPacks.includes('shared'));assert(w.messages.at(-1).completedPacks.includes('towns'));
+ const meta=await cacheApi.open('sgk-offline-preferences');await meta.put(origin+'__offline_selection',new Response(JSON.stringify(['towns'])));calls.length=0;w=worker('towns2',{...townFiles,'room.webp':'new-room'},townPacks,townAssignment);await w.event('install');assert.deepEqual(calls,['room.webp']);assert(w.messages.at(-1).completedPacks.includes('shared'));
+ console.log('PASS dependent town/interior packs, interrupted recovery and persisted selections across updates.');
  // 模擬當機留下舊完成標記但內容不完整，以及等長內容毀損。
  unavailable=null;stores.clear();w=worker('damage',one);await w.event('install');await w.event('activate');
  for(const damaged of ['cut','FULL-SCENE']){const c=stores.get('sgk-release-damage'),headers=c.get(origin+'scene.png').headers;c.set(origin+'scene.png',new Response(damaged,{headers}));calls.length=0;w=worker('damage',one);await w.event('message',{type:'OFFLINE_QUERY'});assert.deepEqual(calls,['scene.png']);assert.equal(await c.get(origin+'scene.png').clone().text(),'full-scene');assert.equal(w.messages.at(-1).phase,'ready');}

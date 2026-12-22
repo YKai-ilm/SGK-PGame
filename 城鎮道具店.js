@@ -20,7 +20,7 @@ window.TownItemShop=(()=>{
   {id:'focusPill',name:'凝神丹',price:150,chapter:3},
   {id:'greaterSpiritPill',name:'還神丹',price:400,chapter:4}
  ];
- const catalogue=(city,retail=true)=>[...basic.map(d=>({...d,price:swallow()?swallowPrices[d.id]:d.price})),...(swallow()?strategyStock():[]),...(townExtras[city]||[]),...(retail?localRetail(city)?.goods||[]:[]),...horseStock(city)];
+ const catalogue=(city,retail=true)=>[...basic.map(d=>({...d,price:swallow()?swallowPrices[d.id]:d.price})),...(swallow()?strategyStock():[]),...(townExtras[city]||[]),...(retail?(window.PeripheralTownServices?.retail(city)||localRetail(city))?.goods||[]:[]),...horseStock(city)];
  const swallow=()=>!!window.SWALLOW_CAMPAIGN;
  const cityNames={徐州:'xuzhou',長社:'changshe',宛城:'wancheng',廣宗:'guangzong',下曲陽:'xiaquyang',陳留:'chenliu'};
  const cityId=city=>cityNames[city]||city;
@@ -29,7 +29,7 @@ window.TownItemShop=(()=>{
  const story=()=>profile().storyEvents||{};
  const faction=()=>profile().storyFaction||profile().faction||'蜀';
  function strategyStock(){const chapter=supplyState().chapter;return strategyProducts.filter(d=>chapter>=d.chapter).map(({chapter:_,...d})=>d);}
- function horseStock(city){if(faction()!=='蜀')return [];city=cityId(city);const e=story(),h=e.hanCampaign||{},z=e.threeZhang||{},formed=e.grainRoute?.armyFormed||e.yellowOpening?.completed;let name=null;
+ function horseStock(city){if(faction()!=='蜀')return [];const peripheral=window.PeripheralTownServices?.retail(city);if(peripheral)return peripheral.horse?[{id:'mount:'+peripheral.horse,name:peripheral.horse,slot:'mount',price:mountPrices[peripheral.horse]}]:[];city=cityId(city);const e=story(),h=e.hanCampaign||{},z=e.threeZhang||{},formed=e.grainRoute?.armyFormed||e.yellowOpening?.completed;let name=null;
   if(city==='xuzhou'&&formed||city==='changshe'&&(h.dispatched||h.departed||h.completed))name='驛馬';
   if(city==='wancheng'&&e.wancheng?.completed||city==='guangzong'&&z.reported||['xiaquyang','chenliu'].includes(city)&&z.chapterCompleted)name='良馬';
   return name?[{id:'mount:'+name,name,slot:'mount',price:mountPrices[name]}]:[];
@@ -60,9 +60,9 @@ window.TownItemShop=(()=>{
   const distributed=campaignChapter>=4||!!(h.dispatched||h.completed||e.wancheng&&f==='蜀'&&(e.wancheng.ordered||e.wancheng.completed)||z.ordered||z.chapterCompleted)||Array.isArray(authored.openCities)&&authored.openCities.includes('changshe');
   return {faction:f,chapter:campaignChapter,formed,distributed};
  }
- function shopTier(city){const retail=localRetail(city);if(retail)return retail.tier;if(!cityWeapons[cityId(city)])return null;const state=supplyState();return state.chapter>=7?3:state.chapter>=4?2:state.formed?1:0;}
+ function shopTier(city){const retail=window.PeripheralTownServices?.retail(city)||localRetail(city);if(retail)return retail.tier;if(!cityWeapons[cityId(city)])return null;const state=supplyState();return state.chapter>=7?3:state.chapter>=4?2:state.formed?1:0;}
  function equipmentCatalogue(city,slot){if(!['weapon','armor'].includes(slot))throw Error('商店類別無效。');const E=window.EquipmentSystem;if(!E)throw Error('裝備資料尚未載入。');city=cityId(city);const tier=shopTier(city);if(tier===null)return [];
-  const state=supplyState(),types=localRetail(city)?.weapons||(city==='xuzhou'&&!state.distributed?weaponTypes:cityWeapons[city]),names=slot==='weapon'?weaponRows[tier].filter((_,i)=>types.includes(weaponTypes[i])):armorRows[tier],catalog=slot==='weapon'?E.weaponCatalog:E.armorCatalog;
+  const state=supplyState(),types=window.PeripheralTownServices?.retail(city)?.weapons||localRetail(city)?.weapons||(city==='xuzhou'&&!state.distributed?weaponTypes:cityWeapons[city]),names=slot==='weapon'?weaponRows[tier].filter((_,i)=>types.includes(weaponTypes[i])):armorRows[tier],catalog=slot==='weapon'?E.weaponCatalog:E.armorCatalog;
   return names.map(name=>{const d=catalog.find(d=>d.name===name);if(!d)throw Error('缺少裝備資料：'+name);return {id:slot+':'+name,name,slot,price:(slot==='weapon'?weaponPrices:armorPrices)[tier],...(slot==='weapon'?{weaponType:d.type}:{})};});
  }
  // Drop candidates share the actual current shop catalogue; no independent equipment list.
