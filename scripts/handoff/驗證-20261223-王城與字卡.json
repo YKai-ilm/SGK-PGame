@@ -2,7 +2,7 @@
   "date": "2026-12-23",
   "timezone": "Asia/Taipei",
   "baseCommit": "4ed66e908d024d75b48d17f3353fd3585cd41d92",
-  "status": "雲端建置依賴已修正，重新發布中",
+  "status": "已發布並正式站驗收",
   "formalPlayableThrough": {
     "swallow": "25-3",
     "defense": "4-2"
@@ -306,7 +306,10 @@
     "test-unification-release.cjs: 93場景、30張原PNG、同尺寸WebP及離線清單",
     "test-guide-pages.cjs: 頁面歸屬、靜態依賴、隔離",
     "test-handbook-architecture.cjs: 兩版架構與狀態",
-    "git diff --check"
+    "git diff --check",
+    "npm run release: 全部必要測試與建置通過",
+    "test-unification-live.cjs: 正式站檔案及離線內容核對",
+    "test-scene-signs-palace-browser.cjs LIVE: 兩版手機／桌面實點與圖片核對"
   ],
   "limitations": [
     "周邊城池缺圖尚未全補；清單不是逐城服務／通行驗收。",
@@ -318,6 +321,601 @@
       "commit": "53df88239a87ff57372cc1a4a42089d4c75b121d",
       "status": "Cloudflare建置失敗，未取代正式站",
       "fix": "清單原讀取本機未追蹤的地圖編輯JSON，改讀已發布的三國大地圖預覽.js節點；已核80節點完全一致。"
+    }
+  ],
+  "releaseCommit": "56e902d298c5a4b3552548a517f25a974e0a40d6",
+  "deployment": "https://1f2c56a4.sgk-pgame.pages.dev",
+  "live": {
+    "date": "2026-12-22T18:48:11.367Z",
+    "base": "https://sgk-pgame.pages.dev/",
+    "matched": 90,
+    "guideVersions": {
+      "guide": "c81644f74f7a2cd1",
+      "swallow/guide": "712e7910fa3dad53"
+    },
+    "versions": {
+      "offline-manifest.json": "d6cc1a74e567",
+      "swallow/offline-manifest.json": "3461d9a23f8a"
+    },
+    "files": [
+      {
+        "file": "guide/一統續篇重測.js",
+        "bytes": 9091,
+        "sha256": "9fd9b3857d7f776548b4c761b72226b2d0c0291bb4a19be1a98ebd5339832d38",
+        "comparison": "exact-sha256"
+      },
+      {
+        "file": "guide/一統續篇資料.js",
+        "bytes": 40245,
+        "sha256": "de4d119a45c4b8a9c4a55398e90e3a7de762fa3c8ed9432cff457cfff62d05a0",
+        "comparison": "exact-sha256"
+      },
+      {
+        "file": "guide/一統續篇劇情.js",
+        "bytes": 9314,
+        "sha256": "5a0f7f3bb1c7174bf733c3293d6737b6d23ccc1a32d16e715b6f74bec8276038",
+        "comparison": "exact-sha256"
+      },
+      {
+        "file": "guide/人物字卡樣式.js",
+        "bytes": 2164,
+        "sha256": "34a4359fc82908f8e71363381c86baae14271efb4ef8cffd686d402b2ad8ba29",
+        "comparison": "identical-text-except-line-endings-and-validated-guide-version"
+      },
+      {
+        "file": "guide/三國大地圖-候選-v1.webp",
+        "bytes": 681970,
+        "sha256": "18dbefd96e7a792f4dd493190ca7e13f3101ce0943ed08ca9e37d451a34cb57f",
+        "comparison": "exact-sha256"
+      },
+      {
+        "file": "guide/三國大地圖預覽.js",
+        "bytes": 44358,
+        "sha256": "5b7313cab31dadc9305b63a1b0426717ab8f47b9f09f7cc6e71ea3e752e36f44",
+        "comparison": "identical-text-except-line-endings-and-validated-guide-version"
+      },
+      {
+        "file": "guide/天下輿圖攻略.html",
+        "bytes": 6508,
+        "sha256": "7fbc6bc54e7e645b13a9d871e44d43e58060be7a0fed41ffdac2e6c5e8f55108",
+        "comparison": "identical-text-except-line-endings-and-validated-guide-version"
+      },
+      {
+        "file": "guide/行旅手冊.html",
+        "bytes": 17740,
+        "sha256": "992d9bb691d8203266e57b8cea199994c86ed377130ee12fe283362ece22f198",
+        "comparison": "identical-text-except-line-endings-and-validated-guide-version"
+      },
+      {
+        "file": "guide/非劇情城池.html",
+        "bytes": 42196,
+        "sha256": "b8d41a4714d1f1a124f57f72e9f56f0c724ed5fa5b3d73326179581dbe4a4307",
+        "comparison": "identical-text-except-line-endings-and-validated-guide-version"
+      },
+      {
+        "file": "guide/城內關內重測.js",
+        "bytes": 5343,
+        "sha256": "efd68be2d417f730cb9a0ef2751f549ccf7500b1626676a9245d16a29b2e5aba",
+        "comparison": "exact-sha256"
+      },
+      {
+        "file": "guide/副章節劇情.html",
+        "bytes": 94687,
+        "sha256": "7148c828c78d033bb127e9d012334ee99b1248c7df5bde4ec0320c699891582b",
+        "comparison": "identical-text-except-line-endings-and-validated-guide-version"
+      },
+      {
+        "file": "guide/蜀線第21章攻略.html",
+        "bytes": 16486,
+        "sha256": "b91c4639823d0dce443edfc075e08425f5c9ea8b6edcca0993eb07fb04e638b2",
+        "comparison": "identical-text-except-line-endings-and-validated-guide-version"
+      },
+      {
+        "file": "guide/蜀線第22章攻略.html",
+        "bytes": 23570,
+        "sha256": "1d32d5ebf30f6f15f90d738f82d6c3d8a12b93682cd6ffe492eeb5cb5a162a73",
+        "comparison": "identical-text-except-line-endings-and-validated-guide-version"
+      },
+      {
+        "file": "guide/蜀線第23章攻略.html",
+        "bytes": 20914,
+        "sha256": "7de2b21697786aed9c1960b28ab9b28c9c99fa4feb6874b49c357abe957f9266",
+        "comparison": "identical-text-except-line-endings-and-validated-guide-version"
+      },
+      {
+        "file": "guide/蜀線第24章攻略.html",
+        "bytes": 17903,
+        "sha256": "7be466d2413ea226be622c911d3ee8997a148cba3dd61c66a87d3a29531935ce",
+        "comparison": "identical-text-except-line-endings-and-validated-guide-version"
+      },
+      {
+        "file": "guide/蜀線第25章攻略.html",
+        "bytes": 13721,
+        "sha256": "319c1d7337d9ed9be9c2f2e45a15b9d17aa3a8c8177ff080f2fa6eb28b04daef",
+        "comparison": "identical-text-except-line-endings-and-validated-guide-version"
+      },
+      {
+        "file": "guide/劇情場景圖鑑.html",
+        "bytes": 6684,
+        "sha256": "40bc3871fbeda80b1345dea21997321a5a48be09c53f5242a905964f2010c4f0",
+        "comparison": "identical-text-except-line-endings-and-validated-guide-version"
+      },
+      {
+        "file": "guide/product-manifest.json",
+        "bytes": 12410,
+        "sha256": "e3c4f17186e38bd061c8f7aa010a09b69ca9ad4085d26a123783fd1de468cd76",
+        "comparison": "same-catalogue-and-validated-guide-version"
+      },
+      {
+        "file": "offline-manifest.json",
+        "bytes": 57248,
+        "sha256": "9174ffd59f9c87b05fe2c48ac23fc70d5ea81670e2b4cea23a8e8f425426ef2e",
+        "comparison": "same-membership-and-binary-hashes"
+      },
+      {
+        "file": "swallow/一統續篇資料.js",
+        "bytes": 40245,
+        "sha256": "de4d119a45c4b8a9c4a55398e90e3a7de762fa3c8ed9432cff457cfff62d05a0",
+        "comparison": "exact-sha256"
+      },
+      {
+        "file": "swallow/一統續篇劇情.js",
+        "bytes": 9315,
+        "sha256": "9729de0491cd66c85d655308e65a4931aa8f554187a421d21ce84ffb82ccc770",
+        "comparison": "exact-sha256"
+      },
+      {
+        "file": "swallow/主介面流程預覽.html",
+        "bytes": 3447,
+        "sha256": "daa54d54e36f227e5a70b3f8b15b17799bfe423801a3bfe2c6eabbec5ed0ff84",
+        "comparison": "identical-text-except-line-endings-and-validated-guide-version"
+      },
+      {
+        "file": "swallow/共用室內場景/役所-v1.webp",
+        "bytes": 352442,
+        "sha256": "e52f83411361423621268e2e77b9fd405fecca885a65c38b6b8c8ea4e0cbb69d",
+        "comparison": "exact-sha256"
+      },
+      {
+        "file": "swallow/共用室內場景/防具店-v1.webp",
+        "bytes": 351588,
+        "sha256": "4b86882da5ca167b8c4e7a2fb3c34650543fe45ae90d5dfe6a418e032c7885b3",
+        "comparison": "exact-sha256"
+      },
+      {
+        "file": "swallow/共用室內場景/武器店-v1.webp",
+        "bytes": 389660,
+        "sha256": "f3cbb06f14268a85aa832ac0febe7b1f4a428164d0c651f2f1f550c10ebf8912",
+        "comparison": "exact-sha256"
+      },
+      {
+        "file": "swallow/共用室內場景/城主府大堂三-v2-方正議事廳.webp",
+        "bytes": 330136,
+        "sha256": "dce0cb8135088af23d4875cc79791d0a75ea56b84751a08fcba0285e9f77cf3e",
+        "comparison": "exact-sha256"
+      },
+      {
+        "file": "swallow/共用室內場景/客棧-v1.webp",
+        "bytes": 382276,
+        "sha256": "07899eb92230f142256b83a53eb6e6ead7d43d7d686f24ceb4d0dd33132fc5f8",
+        "comparison": "exact-sha256"
+      },
+      {
+        "file": "swallow/共用室內場景/道具店-v1.webp",
+        "bytes": 371046,
+        "sha256": "802de2b0906dc204a9010dffdb9dc2974920a4f207947d5498e3a7bc7372769f",
+        "comparison": "exact-sha256"
+      },
+      {
+        "file": "swallow/共用室內場景/縣衙-v1.webp",
+        "bytes": 298850,
+        "sha256": "8c7d195894f0e6d61413afc2386544c83d195a8038708f20ac5c2c6aa2d7262f",
+        "comparison": "exact-sha256"
+      },
+      {
+        "file": "swallow/共用室內場景/驛站-v1.webp",
+        "bytes": 419758,
+        "sha256": "ca2524df45be7d7b78979f02510b904f5cdab014d05d2f628bb0d170b3f56db8",
+        "comparison": "exact-sha256"
+      },
+      {
+        "file": "swallow/吞食主頁.js",
+        "bytes": 13419,
+        "sha256": "612301728565e9c47eca9010b36cb7b882dee4d6f5b04a379a2942d377e021b4",
+        "comparison": "identical-text-except-line-endings-and-validated-guide-version"
+      },
+      {
+        "file": "swallow/吞食玩家編制.js",
+        "bytes": 8619,
+        "sha256": "83f0faaf04edae6764de71d7c1683b4c8a7e838eaa1970b4ef56ce99f07276ba",
+        "comparison": "identical-text-except-line-endings-and-validated-guide-version"
+      },
+      {
+        "file": "swallow/吞食銜接.js",
+        "bytes": 21969,
+        "sha256": "b8bec9de70b4cf18cc8d293828e7348df64a7416d64ed163214e1032dfedeecf",
+        "comparison": "identical-text-except-line-endings-and-validated-guide-version"
+      },
+      {
+        "file": "swallow/續篇場景/江陵城內-v1.webp",
+        "bytes": 751028,
+        "sha256": "ca0fa0db0f50d39d33ec3452427bf76c711efb23788d2062f369abf8ce85b941",
+        "comparison": "exact-sha256"
+      },
+      {
+        "file": "swallow/續篇場景/changan-gate.webp",
+        "bytes": 586920,
+        "sha256": "a02826c50d40e6ccabb8181d23e7828fdc6d7f0ed1166d7a487d5c396877a196",
+        "comparison": "exact-sha256"
+      },
+      {
+        "file": "swallow/續篇場景/changan-main.webp",
+        "bytes": 687004,
+        "sha256": "d4e3645c726f30e90203d4e59635a4992cc331a1135c043ef99a5c2380359962",
+        "comparison": "exact-sha256"
+      },
+      {
+        "file": "swallow/續篇場景/changan-outer-pass.webp",
+        "bytes": 511584,
+        "sha256": "92e6420c0d4132d853a639d3ec9ab03d585f1a3fa33e59fc686ff98d0b55d03b",
+        "comparison": "exact-sha256"
+      },
+      {
+        "file": "swallow/續篇場景/changan-palace-court.webp",
+        "bytes": 586708,
+        "sha256": "5ea3759a1f833681bdd970372c39aa24346f8ff48944133a968b7c0e6c6f17c8",
+        "comparison": "exact-sha256"
+      },
+      {
+        "file": "swallow/續篇場景/changan-palace-hall.webp",
+        "bytes": 309110,
+        "sha256": "25628263b129111d79b79fd3e3131faac596905ecabe1e1bc16c10b390bf4b5f",
+        "comparison": "exact-sha256"
+      },
+      {
+        "file": "swallow/續篇場景/changan-prefecture.webp",
+        "bytes": 311698,
+        "sha256": "40c93868189c407f6614d309b2146e4b1428751d92c7428f7244237bb9248f06",
+        "comparison": "exact-sha256"
+      },
+      {
+        "file": "swallow/續篇場景/common-house.webp",
+        "bytes": 390320,
+        "sha256": "d458ffccf73e9ae2039b41a1e98163426cc47b520b4748bce66e5561849e396b",
+        "comparison": "exact-sha256"
+      },
+      {
+        "file": "swallow/續篇場景/common-post.webp",
+        "bytes": 419758,
+        "sha256": "ca2524df45be7d7b78979f02510b904f5cdab014d05d2f628bb0d170b3f56db8",
+        "comparison": "exact-sha256"
+      },
+      {
+        "file": "swallow/續篇場景/han-river-ferry.webp",
+        "bytes": 639510,
+        "sha256": "d076d79893dbeec0cac9012554f376453c43e7eacc86e701c4dd48134a68e466",
+        "comparison": "exact-sha256"
+      },
+      {
+        "file": "swallow/續篇場景/jiangling-harbor.webp",
+        "bytes": 555494,
+        "sha256": "c13effa736665d30954b0424d153c9196041b020939d4454e8b2705d9b57b7c5",
+        "comparison": "exact-sha256"
+      },
+      {
+        "file": "swallow/續篇場景/jianye-gate.webp",
+        "bytes": 585964,
+        "sha256": "900854c54f7bb87f608a5c593af62b662e3d1c514ec541aef64e6a689ab582ac",
+        "comparison": "exact-sha256"
+      },
+      {
+        "file": "swallow/續篇場景/jianye-harbor.webp",
+        "bytes": 622448,
+        "sha256": "8852046c7db1dade8f500979496abbd2d8f85776b6d75cb1330124f20359c901",
+        "comparison": "exact-sha256"
+      },
+      {
+        "file": "swallow/續篇場景/jianye-main.webp",
+        "bytes": 658822,
+        "sha256": "7a3f607e8548dc34feab3aa46c4fed4feb92521a032eba5c45b07d982d50f4a3",
+        "comparison": "exact-sha256"
+      },
+      {
+        "file": "swallow/續篇場景/jianye-market.webp",
+        "bytes": 675418,
+        "sha256": "3f258690bf1cb478e1d1eff85e40284ac1cb48a33e5d810ca0db3da58ffd3bff",
+        "comparison": "exact-sha256"
+      },
+      {
+        "file": "swallow/續篇場景/luoyang-market.webp",
+        "bytes": 651758,
+        "sha256": "dc9f43f73c21db4fa0e1d57f3001dcc515ac8473f11ff9bd1ca0e75dc6f8f186",
+        "comparison": "exact-sha256"
+      },
+      {
+        "file": "swallow/續篇場景/luoyang-outer.webp",
+        "bytes": 636686,
+        "sha256": "e823b698d6837f115154c7d061eb649cbb1d7e64f5529fee7a0cf49bc58e5de8",
+        "comparison": "exact-sha256"
+      },
+      {
+        "file": "swallow/續篇場景/luoyang-palace-court.webp",
+        "bytes": 563752,
+        "sha256": "7403681bf6a35ce49bd91b9da46b7ef47a4475a6f0fb9af25e8d388d2f04cb9d",
+        "comparison": "exact-sha256"
+      },
+      {
+        "file": "swallow/續篇場景/luoyang-palace-hall.webp",
+        "bytes": 233238,
+        "sha256": "60438e31992c8e4a3f611011e1664b9961bf53bfd6d0ccb050dce4a77290096b",
+        "comparison": "exact-sha256"
+      },
+      {
+        "file": "swallow/續篇場景/luoyang-prefecture.webp",
+        "bytes": 274868,
+        "sha256": "ab12e562eebfb13abee715a66f0b38b843fb0cf9f98673ec63c6dc8e590e4efd",
+        "comparison": "exact-sha256"
+      },
+      {
+        "file": "swallow/續篇場景/luoyang-proclamation.webp",
+        "bytes": 587394,
+        "sha256": "741e738be3d5eeaca04d4af3ad145aa9afffd4cedd6e7fc3449dd5224a0c6512",
+        "comparison": "exact-sha256"
+      },
+      {
+        "file": "swallow/續篇場景/ruxu-ferry.webp",
+        "bytes": 551822,
+        "sha256": "efcad0fe8fe3b3452b036eac0829024994a22ce2efd149d3662fb5e1057e3d78",
+        "comparison": "exact-sha256"
+      },
+      {
+        "file": "swallow/續篇場景/ruxu-fort.webp",
+        "bytes": 636144,
+        "sha256": "6e4659452f624fdd6abfad2d3587de05608e5f313c3d504a2e38647530d452ab",
+        "comparison": "exact-sha256"
+      },
+      {
+        "file": "swallow/續篇場景/shared-barracks.webp",
+        "bytes": 585882,
+        "sha256": "9d7faa9b1465eb18ef092aebc54729c0670e8ca26c3b413521c68891e0f79861",
+        "comparison": "exact-sha256"
+      },
+      {
+        "file": "swallow/續篇場景/shared-granary.webp",
+        "bytes": 403782,
+        "sha256": "3c75c1ada2c7744249276b20e8ecc1fe153009f70516dc74198b771538a5daa0",
+        "comparison": "exact-sha256"
+      },
+      {
+        "file": "swallow/續篇場景/shared-shelter.webp",
+        "bytes": 464736,
+        "sha256": "48d957f660bbbe133620aa2bd93a295965c0bf419ce32e48e25bbc1f54e8f96f",
+        "comparison": "exact-sha256"
+      },
+      {
+        "file": "swallow/續篇場景/shared-stable.webp",
+        "bytes": 555396,
+        "sha256": "12a4e93c59f504a54ae83e6430563659a1cfb8600dea6db412cd8f8d5a895bf3",
+        "comparison": "exact-sha256"
+      },
+      {
+        "file": "swallow/續篇場景/tongguan-gate.webp",
+        "bytes": 629174,
+        "sha256": "684767f0136f885bb98c0edfce2cd0638a580a2c721bea514813c72bbc54c38c",
+        "comparison": "exact-sha256"
+      },
+      {
+        "file": "swallow/續篇場景/tongguan-inner.webp",
+        "bytes": 657600,
+        "sha256": "8dc27679bf6d6632283648b4e0944286205f9ab221749c5e38b8711ce10af932",
+        "comparison": "exact-sha256"
+      },
+      {
+        "file": "swallow/續篇場景/tongguan-post.webp",
+        "bytes": 672876,
+        "sha256": "36341b46afdbcbcdedfa416d72b884e957375a21d561ad75e497597951ad4609",
+        "comparison": "exact-sha256"
+      },
+      {
+        "file": "swallow/續篇場景/weiwater-infirmary.webp",
+        "bytes": 369948,
+        "sha256": "ba6d9177d532cb49da060210aca04740c224b1950034c5ea901f21191e34a447",
+        "comparison": "exact-sha256"
+      },
+      {
+        "file": "swallow/續篇場景/xiangfan-outskirts.webp",
+        "bytes": 496690,
+        "sha256": "167a3aa2a4d1d496c61931a6b8c2740eba909da233fa4c4ecef88c5f4e229b37",
+        "comparison": "exact-sha256"
+      },
+      {
+        "file": "swallow/續篇場景/xiangyang-city.webp",
+        "bytes": 636392,
+        "sha256": "f064b7adbcc7cf61894412136acdc747be0886526bf3b665481d4f05b5044192",
+        "comparison": "exact-sha256"
+      },
+      {
+        "file": "swallow/續篇場景/xiangyang-post.webp",
+        "bytes": 633266,
+        "sha256": "4fab03c3551cab17122e0644f037c05c3180b24676c5235a8e4799c26eeeacd8",
+        "comparison": "exact-sha256"
+      },
+      {
+        "file": "swallow/續篇場景/ye-city.webp",
+        "bytes": 666368,
+        "sha256": "3b79935ddda3597e5b2001f48716d16c36251acbb37b12c61ea81a59754f737b",
+        "comparison": "exact-sha256"
+      },
+      {
+        "file": "swallow/續篇場景/ye-post.webp",
+        "bytes": 629408,
+        "sha256": "7e039058105f6967476f366b8f7e0e4237074840d979a791dd96f3ef7877d544",
+        "comparison": "exact-sha256"
+      },
+      {
+        "file": "swallow/game.js",
+        "bytes": 148960,
+        "sha256": "4a53e85bbbd121ce4aa09e14369788a7ce8d98cac49425c279a2d6e0f2f56cbf",
+        "comparison": "identical-text-except-line-endings-and-validated-guide-version"
+      },
+      {
+        "file": "swallow/guide/一統續篇重測.js",
+        "bytes": 9091,
+        "sha256": "9fd9b3857d7f776548b4c761b72226b2d0c0291bb4a19be1a98ebd5339832d38",
+        "comparison": "exact-sha256"
+      },
+      {
+        "file": "swallow/guide/一統續篇資料.js",
+        "bytes": 40245,
+        "sha256": "de4d119a45c4b8a9c4a55398e90e3a7de762fa3c8ed9432cff457cfff62d05a0",
+        "comparison": "exact-sha256"
+      },
+      {
+        "file": "swallow/guide/一統續篇劇情.js",
+        "bytes": 9314,
+        "sha256": "5a0f7f3bb1c7174bf733c3293d6737b6d23ccc1a32d16e715b6f74bec8276038",
+        "comparison": "exact-sha256"
+      },
+      {
+        "file": "swallow/guide/人物字卡樣式.js",
+        "bytes": 2164,
+        "sha256": "34a4359fc82908f8e71363381c86baae14271efb4ef8cffd686d402b2ad8ba29",
+        "comparison": "identical-text-except-line-endings-and-validated-guide-version"
+      },
+      {
+        "file": "swallow/guide/三國大地圖-候選-v1.webp",
+        "bytes": 681970,
+        "sha256": "18dbefd96e7a792f4dd493190ca7e13f3101ce0943ed08ca9e37d451a34cb57f",
+        "comparison": "exact-sha256"
+      },
+      {
+        "file": "swallow/guide/三國大地圖預覽.js",
+        "bytes": 44358,
+        "sha256": "5b7313cab31dadc9305b63a1b0426717ab8f47b9f09f7cc6e71ea3e752e36f44",
+        "comparison": "identical-text-except-line-endings-and-validated-guide-version"
+      },
+      {
+        "file": "swallow/guide/天下輿圖攻略.html",
+        "bytes": 5806,
+        "sha256": "8d88ecce8a4bbc77ae03f7691600402fd2e9b68d0ad31836bba3b230a027ea2a",
+        "comparison": "identical-text-except-line-endings-and-validated-guide-version"
+      },
+      {
+        "file": "swallow/guide/行旅手冊.html",
+        "bytes": 12047,
+        "sha256": "6bb9f64d5e49757a523c4dd1ffa7a7dcd1c0a4c0995200fdb17361475ed0c1f5",
+        "comparison": "identical-text-except-line-endings-and-validated-guide-version"
+      },
+      {
+        "file": "swallow/guide/非劇情城池.html",
+        "bytes": 42873,
+        "sha256": "3104a99042b69617e7419b39533d0347c24fb79420445abea1e0b0571863d118",
+        "comparison": "identical-text-except-line-endings-and-validated-guide-version"
+      },
+      {
+        "file": "swallow/guide/城內關內重測.js",
+        "bytes": 5343,
+        "sha256": "efd68be2d417f730cb9a0ef2751f549ccf7500b1626676a9245d16a29b2e5aba",
+        "comparison": "exact-sha256"
+      },
+      {
+        "file": "swallow/guide/副章節劇情.html",
+        "bytes": 308139,
+        "sha256": "e999f7595541d71842f781b3fc09934311110c948a70b1cc09876fe191ab0e17",
+        "comparison": "identical-text-except-line-endings-and-validated-guide-version"
+      },
+      {
+        "file": "swallow/guide/渭水驛路重測.js",
+        "bytes": 5499,
+        "sha256": "ae77d038f4b0763b66a2a0aa084019a166605cb84a43632a6b6faf9d013e2104",
+        "comparison": "exact-sha256"
+      },
+      {
+        "file": "swallow/guide/蜀線第21章攻略.html",
+        "bytes": 21911,
+        "sha256": "bcba794fa3936cbdfbf3825feb69638bc06c7d8f94ed1eab68fe011c1390dfb7",
+        "comparison": "identical-text-except-line-endings-and-validated-guide-version"
+      },
+      {
+        "file": "swallow/guide/蜀線第22章攻略.html",
+        "bytes": 22859,
+        "sha256": "5a49de2bb15c9004206a103076c8db63458c5017363ac6d368c2655bb398d4fe",
+        "comparison": "identical-text-except-line-endings-and-validated-guide-version"
+      },
+      {
+        "file": "swallow/guide/蜀線第23章攻略.html",
+        "bytes": 20203,
+        "sha256": "2bc6d8508abc9d752250ba48fa1e41ee5ee33cd5c142e216de3063e59614cd67",
+        "comparison": "identical-text-except-line-endings-and-validated-guide-version"
+      },
+      {
+        "file": "swallow/guide/蜀線第24章攻略.html",
+        "bytes": 17192,
+        "sha256": "7e36f3ea8580ae510f62b71578f98cb6a389c881f9603f3f95c6a2cddd977e50",
+        "comparison": "identical-text-except-line-endings-and-validated-guide-version"
+      },
+      {
+        "file": "swallow/guide/蜀線第25章攻略.html",
+        "bytes": 13010,
+        "sha256": "93fdad0c4c13c519b65d56c323f4c4ed9bd3d13037b95e42d61d198f1f0f6bd4",
+        "comparison": "identical-text-except-line-endings-and-validated-guide-version"
+      },
+      {
+        "file": "swallow/guide/劇情場景圖鑑.html",
+        "bytes": 5907,
+        "sha256": "93073cdfa3e99ed15d302d0dff651a2edc75fda2d5166b1d41ca2efb3de7736e",
+        "comparison": "identical-text-except-line-endings-and-validated-guide-version"
+      },
+      {
+        "file": "swallow/guide/product-manifest.json",
+        "bytes": 13380,
+        "sha256": "8adfa8bc08a946adc285878b115f100abc41dcaa290dbc0575282666c6f99a4f",
+        "comparison": "same-catalogue-and-validated-guide-version"
+      },
+      {
+        "file": "swallow/offline-manifest.json",
+        "bytes": 57662,
+        "sha256": "6f8cd9b6824b7b131b03cca793e52585a27a35024d0bb783c375df82c6e1cf3c",
+        "comparison": "same-membership-and-binary-hashes"
+      }
+    ]
+  },
+  "liveBrowser": [
+    {
+      "edition": "guide",
+      "width": 390,
+      "mapNodes": 80,
+      "palaceScenes": 6,
+      "labelsFit": true,
+      "savesUntouched": true,
+      "entryAndEditionIsolated": true
+    },
+    {
+      "edition": "swallow/guide",
+      "width": 390,
+      "mapNodes": 80,
+      "palaceScenes": 6,
+      "labelsFit": true,
+      "savesUntouched": true,
+      "entryAndEditionIsolated": true
+    },
+    {
+      "edition": "guide",
+      "width": 1280,
+      "mapNodes": 80,
+      "palaceScenes": 6,
+      "labelsFit": true,
+      "savesUntouched": true,
+      "entryAndEditionIsolated": true
+    },
+    {
+      "edition": "swallow/guide",
+      "width": 1280,
+      "mapNodes": 80,
+      "palaceScenes": 6,
+      "labelsFit": true,
+      "savesUntouched": true,
+      "entryAndEditionIsolated": true
     }
   ]
 }

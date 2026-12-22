@@ -3,20 +3,13 @@
   "updatedAt": "2026-12-23",
   "timezone": "Asia/Taipei",
   "repository": "https://github.com/YKai-ilm/SGK-PGame",
-  "verifiedRemoteMain": "4ed66e908d024d75b48d17f3353fd3585cd41d92",
+  "verifiedRemoteMain": "56e902d298c5a4b3552548a517f25a974e0a40d6",
   "formalPlayableThrough": {
     "defense": "4-2",
     "swallow": "25-3"
   },
   "coordination": {
-    "activeImplementation": [
-      {
-        "owner": "原 Work",
-        "status": "雲端建置依賴已修正，重新發布中",
-        "baseCommit": "4ed66e908d024d75b48d17f3353fd3585cd41d92",
-        "scope": "全章設施字卡與出口名稱、長字卡寬度；長安與洛陽六張王城場景及三個新轉點；兩版手冊原大地圖、非劇情城池清單與缺件核對。原PNG和存檔識別保留。"
-      }
-    ],
+    "activeImplementation": [],
     "messageDelivery": "2026-12-21兩次嘗試聯絡阿冬來源聊天，分別回報 invalid rate-limit caller identity 與 thread not found，均未送達。以GitHub共用交接表為可靠入口。",
     "requestedFromAdong": [
       "如有其他未提交修改，在本表登記分支、檔案及範圍",
@@ -24,22 +17,22 @@
     ],
     "lastCompleted": {
       "owner": "原 Work",
-      "commit": "8a653c0a2e26e642fbcb6e667789d581a77946b5",
-      "scope": "吞食21-2至25-3正式接續、90場景配置、六城設施、24新原圖及兩版手冊圖鑑與重測；正式站雙路線已驗",
-      "deployment": "https://fb18d38f.sgk-pgame.pages.dev",
+      "commit": "56e902d298c5a4b3552548a517f25a974e0a40d6",
+      "scope": "兩座王城六張底圖、93場景、設施／出口字卡、兩版大地圖與非劇情城池、共用城內重測及入口隔離",
+      "deployment": "https://1f2c56a4.sgk-pgame.pages.dev",
       "verifiedLive": true
     },
     "handoffReady": {
       "date": "2026-12-23",
       "from": "原 Work",
       "to": "阿冬",
-      "status": "原 Work 接回名稱與字卡修正，完成前勿並行改同範圍",
+      "status": "本批已發布驗收，可依共用表接續",
       "records": [
-        "scripts/handoff/接續交接-20261223-一統.txt",
-        "scripts/handoff/驗證-20261223-一統.json"
+        "scripts/handoff/接續交接-20261223-王城與字卡.txt",
+        "scripts/handoff/驗證-20261223-王城與字卡.json"
       ],
-      "next": "先fetch並比較最新main及工作樹；勿重做21至25章。維持城內／關內／設施／往返／圖鑑／重測同批完成的方向。歷史第5章原PNG缺件仍待補交，不擅自重畫。",
-      "releaseCommit": "8a653c0a2e26e642fbcb6e667789d581a77946b5"
+      "next": "周邊城池逐城補底圖、設施、往返及服務，勿把有圖當正式完成。",
+      "releaseCommit": "56e902d298c5a4b3552548a517f25a974e0a40d6"
     },
     "handoffAccepted": {
       "date": "2026-12-20",
@@ -1289,11 +1282,11 @@
     },
     {
       "id": "palace-labels-exploration-20261223",
-      "status": "雲端建置依賴已修正，重新發布中",
+      "status": "已發布並正式站驗收",
       "owner": "原 Work",
       "baseCommit": "4ed66e908d024d75b48d17f3353fd3585cd41d92",
       "scope": "兩座王城六張底圖、93場景、設施／出口字卡、兩版大地圖與非劇情城池、共用城內重測及入口隔離",
-      "commit": null,
+      "commit": "56e902d298c5a4b3552548a517f25a974e0a40d6",
       "files": [
         "scripts/handoff/接續交接-20261223-王城與字卡.txt",
         "scripts/handoff/驗證-20261223-王城與字卡.json",
@@ -1304,7 +1297,10 @@
         "test-unification-release.cjs: 93場景、30張原PNG、同尺寸WebP及離線清單",
         "test-guide-pages.cjs: 頁面歸屬、靜態依賴、隔離",
         "test-handbook-architecture.cjs: 兩版架構與狀態",
-        "git diff --check"
+        "git diff --check",
+        "npm run release: 全部必要測試與建置通過",
+        "test-unification-live.cjs: 正式站檔案及離線內容核對",
+        "test-scene-signs-palace-browser.cjs LIVE: 兩版手機／桌面實點與圖片核對"
       ],
       "missing": [
         {
@@ -1373,7 +1369,8 @@
           ]
         }
       ],
-      "next": "完成正式發布與遠端核對；周邊城池逐城補底圖、設施、往返及服務，勿把有圖當正式完成。"
+      "next": "周邊城池逐城補底圖、設施、往返及服務，勿把有圖當正式完成。",
+      "deployment": "https://1f2c56a4.sgk-pgame.pages.dev"
     }
   ],
   "designDirectionCorrection": {
