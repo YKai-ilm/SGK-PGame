@@ -6,7 +6,8 @@ const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/st
  const c={SWALLOW_CAMPAIGN:true,CityInteriorData:earlyTowns,crypto:require('crypto').webcrypto,localStorage:{getItem:k=>db.get(k)||null,setItem:(k,v)=>db.set(k,v)},FiveVFiveGame:{key:gk,read:()=>JSON.parse(db.get(gk))}};c.window=c;vm.createContext(c);
  for(const f of ['共用錢包.js','武將裝備.js','variants/five-v-five/城內增補.js'])vm.runInContext(fs.readFileSync(f,'utf8'),c);
  vm.runInContext(require('./city-interior-supply.cjs')(fs.readFileSync('城鎮道具店.js','utf8')),c);const shop=c.TownItemShop;
- for(const chapter of [5,7]){
+ // Chapter 21 adds waystations, not a new retail tier or legendary equipment.
+ for(const chapter of [5,7,21]){
   profile.storyEvents.shopSupply.蜀.chapter=chapter;db.set(pk,JSON.stringify(profile));const union=new Set();
   for(const d of earlyTowns.filter(d=>d.chapter<=chapter)){
    const stock=shop.equipmentCatalogue(d.cityId,'weapon');assert(stock.length>=4);assert.equal(stock.length,new Set(stock.map(w=>w.weaponType)).size);stock.forEach(w=>union.add(w.weaponType));assert.equal(shop.shopTier(d.cityId),chapter<7?2:3);

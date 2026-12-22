@@ -1,0 +1,145 @@
+{
+  "date": "2026-12-22",
+  "timezone": "Asia/Taipei",
+  "baseCommit": "a8e4f273f752c8260627a3ad7bd41e4baddd4ea2",
+  "status": "本機驗證通過，待發布完整檢查及正式站點驗",
+  "scope": "吞食21-1渭水驛路；21-2起不宣稱正式實裝",
+  "received": [
+    {
+      "title": "三哥吞食｜第21章「關中開門」",
+      "chapters": [
+        "21-1",
+        "21-2",
+        "21-3"
+      ],
+      "privatePath": ".handoff-originals/續篇設計-20261222/第21章-關中開門-設計正文.md",
+      "bytes": 9667,
+      "sha256": "b878968f012a1c4d5b30ab8e3fe34cbc9a062de3ee0e6da78f5b6b461520675e",
+      "sourceByteIdentityVerified": false
+    },
+    {
+      "title": "《三哥吞食》架空續篇 22／23｜玩法、場景與回條（設計，非實裝）",
+      "chapters": [
+        "22-1",
+        "22-2",
+        "22-3",
+        "23-1",
+        "23-2",
+        "23-3"
+      ],
+      "privatePath": ".handoff-originals/續篇設計-20261222/第22-23章-玩法場景與回條-設計正文.md",
+      "bytes": 3889,
+      "sha256": "fd15aaf4d0ad553b599752ff60f0d580ac329e0656ada8d2102357e60160b404",
+      "sourceByteIdentityVerified": false
+    },
+    {
+      "title": "《三哥吞食》架空續篇 24／25｜建業交割、洛陽復市及一統",
+      "chapters": [
+        "24-1",
+        "24-2",
+        "24-3",
+        "25-1",
+        "25-2",
+        "25-3"
+      ],
+      "privatePath": ".handoff-originals/續篇設計-20261222/第24-25章-建業交割洛陽復市及一統-設計正文.md",
+      "bytes": 5509,
+      "sha256": "e2387e42ae8ba516b3ca9db3efcf2a6d8106cda55d2389cf26751079e8dbf596",
+      "sourceByteIdentityVerified": false
+    }
+  ],
+  "assets": [
+    {
+      "name": "渭水驛路",
+      "original": "scripts/handbook-world-scenes/originals/渭水驛路-v1.png",
+      "sha256": "80b1c41718972cc586db72e5382f36c980fd85cefedfe963e092c2b6367dc1a1",
+      "bytes": 3727065,
+      "width": 1024,
+      "height": 1536,
+      "webp": "scripts/handbook-world-scenes/weiwater-road.webp",
+      "webpSha256": "df9e55c073174db3b8c56f57aae9a373f5d25701da196435a145ad2517427116",
+      "webpBytes": 596538
+    },
+    {
+      "name": "渭水驛站",
+      "original": "scripts/handbook-world-scenes/originals/渭水驛站-v1.png",
+      "sha256": "51efa54aeffb4d68bae5c21ca07c40269e1ab111916e13488d0d40c99d98b459",
+      "bytes": 3829168,
+      "width": 1024,
+      "height": 1536,
+      "webp": "scripts/handbook-world-scenes/weiwater-station.webp",
+      "webpSha256": "d427b9ea1829a5560139e292045eeb90939e14132e865e23a1148d0b9ae327ea",
+      "webpBytes": 613554
+    },
+    {
+      "name": "西廊醫棚",
+      "original": "scripts/handbook-world-scenes/originals/西廊醫棚-v1.png",
+      "sha256": "d1a92e8a0f1ad2e9dcff87c4c1feee89bd4a95975f236b14e55fa397b38d4da8",
+      "bytes": 3024716,
+      "width": 1024,
+      "height": 1536,
+      "webp": "scripts/handbook-world-scenes/weiwater-infirmary.webp",
+      "webpSha256": "ba6d9177d532cb49da060210aca04740c224b1950034c5ea901f21191e34a447",
+      "webpBytes": 369948
+    },
+    {
+      "name": "長安外關",
+      "original": "scripts/handbook-world-scenes/originals/長安外關-v1.png",
+      "sha256": "39a28407c82d480951a6e1fa3ba6bd7762bb1d4a407a7085bb72c1063726581d",
+      "bytes": 3468452,
+      "width": 1024,
+      "height": 1536,
+      "webp": "scripts/handbook-world-scenes/changan-outer-pass.webp",
+      "webpSha256": "92e6420c0d4132d853a639d3ec9ab03d585f1a3fa33e59fc686ff98d0b55d03b",
+      "webpBytes": 511584
+    }
+  ],
+  "tests": {
+    "unit": "test-weiwater.cjs：兩種有效20-5結果、新段防跳步與完整末句、病況互斥、回訪、舊證據保存、錯誤舊回條拒絕",
+    "browser": [
+      {
+        "game": "withdraw",
+        "viewport": "390×844",
+        "roundtrip": true,
+        "medical": "resting",
+        "reload": true
+      },
+      {
+        "game": "hold",
+        "viewport": "390×844",
+        "roundtrip": true,
+        "medical": "deceased",
+        "reload": true
+      },
+      {
+        "guide": 390,
+        "sameMedicalResult": true,
+        "atlasCards": 6,
+        "savesIsolated": true
+      },
+      {
+        "guide": 1280,
+        "sameMedicalResult": true,
+        "atlasCards": 6,
+        "savesIsolated": true
+      }
+    ],
+    "scope": "Edge瀏覽器390×844手機尺寸及1280桌面；不是手機真機。遊戲以合成20-5已結案存檔驗證新段，Wudu前章來源以測試替身提供；實際20-5回條核驗及新段UI使用正式程式。沒有宣稱從第一章一路實打至21-1。",
+    "build": "完整建置及手冊架構、場景頁、發布素材、商店章節檢查已通過；最終發布命令將再次跑必要完整檢查。"
+  },
+  "isolation": {
+    "defenseGameplay": "未改",
+    "archivedGuide": "未改",
+    "originalArt": "永久保留",
+    "formalSave": "攻略模擬用獨立sessionStorage；實際瀏覽器已核正式兩鍵不變",
+    "offline": "新段4張WebP與兩份程式進吞食離線清單；不含原PNG、handoff、私有來源"
+  },
+  "remaining": [
+    "21-2：長安城門、通行議門或接戰、交值守簿與進城；目前只有外關問訊",
+    "21-3：長安主街、糧倉、城署、醫館、店家與設施往返；康復與本人出席核可；東西雙軍令",
+    "22至25：原稿已收，未製作程式與新圖，不能標實裝",
+    "渭水民車支線已接選擇與回訪；原稿提到的日常補給交易未開，未增加物品或金幣獎勵",
+    "第5章北平等原PNG仍待阿冬交付；現有WebP沿用"
+  ],
+  "release": null
+}

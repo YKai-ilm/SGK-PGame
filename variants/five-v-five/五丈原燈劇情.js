@@ -27,7 +27,7 @@
   id:'wuzhangHandover',title:'五丈原燈',origin:'武都山道',front:'五丈原・秋營',image:'五丈原・秋營-v1.webp',start:'beginWuzhangHandover',
   departLabel:'赴五丈原秋營',departPoint:[70,64],departConfirm:'確認赴五丈原秋營',travel:'武都、陰平分冊已覆報。可聽五丈原軍令赴營，也可暫緩；原路可回。',
   back:'原路返武都山道',encounter:'實戰只守當前整軍線。戰果不作交班，也不作一統。',
-  done:'五丈原燈完成：本次交班已按實際簿記封存，北伐蜀線至此收束。',previous,
+  done:'五丈原燈完成：本次交班已按實際簿記封存。可向交班軍吏另問渭水驛路。',previous,
   prepared:p=>!!p&&p.jiang===p.prior.runId&&p.kongming===p.prior.runId,
   receipt:p=>p.last.order===null,
   phase(p,win){
@@ -70,7 +70,7 @@
     return points;
    }
    if(phase==='final')return [['姜維確認交班',53,60,()=>talk(closureKey(p))]];
-   return [['讀封存交班簿',80,48,()=>note('史官',p.decision==='withdraw'?'傷兵、糧戶已點收。軍簿仍保留未完成的事情。':'接令及交哨已核。後軍只接守本營防線，不等同一統。')]];
+   return [...[window.WeiwaterUI?.departurePoint()].filter(Boolean),['讀封存交班簿',80,48,()=>note('史官',p.decision==='withdraw'?'傷兵、糧戶已點收。軍簿仍保留未完成的事情。':'接令及交哨已核。後軍只接守本營防線，不等同一統。')]];
   }
  });
 }

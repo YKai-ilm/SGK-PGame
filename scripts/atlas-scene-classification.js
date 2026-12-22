@@ -92,6 +92,10 @@
  set('wudu-yinping-path-live|wudu-town','武都','20-4');
  set('yinping-town','陰平','20-4');
  set('wuzhang-autumn-camp-live','五丈原','20-5');
+ set('weiwater-road','關中開門','21-1','story');
+ set('weiwater-station|weiwater-office|weiwater-infirmary','渭水驛站','21-1');
+ set('weiwater-home','渭水民居','21-1');
+ set('changan-outer-pass','長安外關','21-1,21-2');
  const regional={桃園:['1-1','1-2','1-3'],徐州:['2-1','2-2','2-3','2-4'],長社:['3・承接'],廣宗:['3・承接','3-3'],宛城:['3-2'],下曲陽:['3-3'],陳留:['4-1','4-2','4-3','4-4','5-1']};
  function classify(s){
   if(s.atlasIllustration)return {group:s.illustrationChapterTitle,stages:[s.illustrationStage],kind:'story'};

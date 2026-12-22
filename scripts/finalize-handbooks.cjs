@@ -38,6 +38,7 @@ for(const edition of ['defense','swallow']){
    if(xiaopei)s=s.replaceAll('小沛借宿',xiaopei[1]);
   }
   if(name==='行旅手冊.html'&&!s.includes('guide-reading-order'))s=s.replace('<h2>場景與劇情</h2>','<h2>場景與劇情</h2><p class="guide-reading-order">主線攻略按章節閱讀流程與分支；主線規劃查看二十章安排與實裝狀態；場景圖鑑看原圖與事件位置，互動模擬用來試走對話。</p>');
+  if(edition==='swallow'&&Number(lastId?.split('-')[0])>20)s=s.replace('主線規劃查看二十章安排與實裝狀態','主線規劃查看各章安排與實裝狀態');
   write(name,s);
  }
  // Version the final guide payload, including overlays, rather than a frozen handoff label.
