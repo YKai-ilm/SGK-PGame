@@ -1,7 +1,11 @@
 'use strict';
 // Both products reuse the original map and scene catalogue; no game storage or unlocks.
 const fs=require('fs'),path=require('path'),vm=require('vm');
-const root=path.resolve(__dirname,'..'),nodes=JSON.parse(fs.readFileSync(path.join(root,'三國大地圖節點配置.json'),'utf8')).nodes;
+const root=path.resolve(__dirname,'..');
+// Use the published map's canonical nodes, not a local editor export absent on the build server.
+const mapSource=fs.readFileSync(path.join(root,'三國大地圖預覽.js'),'utf8'),nodeData=mapSource.match(/const nodes=(\[[\s\S]*?\]);\s*const cities=/);
+if(!nodeData)throw Error('找不到正式大地圖節點資料');
+const nodes=JSON.parse(nodeData[1]);
 const aliases={許昌:'許都',南陽:'宛城',桃源村:'桃園',鄴:'鄴城',白帝城:'白帝',葭萌:'葭萌關'};
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;');
 const audit=[];

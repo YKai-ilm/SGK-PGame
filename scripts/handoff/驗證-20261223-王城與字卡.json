@@ -2,7 +2,7 @@
   "date": "2026-12-23",
   "timezone": "Asia/Taipei",
   "baseCommit": "4ed66e908d024d75b48d17f3353fd3585cd41d92",
-  "status": "本機驗收通過，待發布與正式站核對",
+  "status": "雲端建置依賴已修正，重新發布中",
   "formalPlayableThrough": {
     "swallow": "25-3",
     "defense": "4-2"
@@ -312,5 +312,12 @@
     "周邊城池缺圖尚未全補；清單不是逐城服務／通行驗收。",
     "瀏覽器為Edge桌面引擎390及1280寬，非手機真機。",
     "走防共用城內資料與續篇仍是手冊預覽，正式進度未推進。"
+  ],
+  "deploymentAttempts": [
+    {
+      "commit": "53df88239a87ff57372cc1a4a42089d4c75b121d",
+      "status": "Cloudflare建置失敗，未取代正式站",
+      "fix": "清單原讀取本機未追蹤的地圖編輯JSON，改讀已發布的三國大地圖預覽.js節點；已核80節點完全一致。"
+    }
   ]
 }
