@@ -20,7 +20,7 @@ function route(p,from,to){const q=[[from,[]]],seen=new Set([from]);while(q.lengt
   const walk=async to=>{const q=await progress(),name=await p.evaluate(k=>JSON.parse(localStorage.getItem(k)).scene,ck),from=M.scenes.find(s=>s.name===name)?.id;for(const e of route(q,from,to)){await point(e.label).tap();assert.equal(await p.evaluate(k=>JSON.parse(localStorage.getItem(k)).scene,ck),M.scenes.find(s=>s.id===e.target).name);}};
   const act=async id=>{const a=M.actions.find(a=>a.id===id);await walk(a.scene);await point(a.who).tap();if(await p.locator('#menu[open]').count())await pick(a.label);if(id==='changanHandover'){assert(!M.has(await progress(),id));await p.locator('#closeTalk').tap();await p.reload();}await finish();assert(M.has(await progress(),id),'not recorded '+id);};
   const fight=async(id,outcome)=>{
-   const b=M.battles[id];await walk(b.scene);await point(b.label).tap();await pick('開始作戰');await p.waitForURL(/battle\.html/);await p.waitForFunction(()=>window.FiveVFiveGame?.read().battle?.unification);
+   const b=M.battles[id];await walk(b.scene);await point(b.label).tap();await pick('開始作戰');await p.waitForURL(/battle(?:\.html)?(?:\?|$)/);await p.waitForFunction(()=>window.FiveVFiveGame?.read().battle?.unification);
    const meta=await p.evaluate(()=>{const s=FiveVFiveGame.read();return {coins:s.coins,meta:s.battle.unification,enemies:s.battle.enemies.map(u=>u.name),kind:s.battle.kind,terrain:s.battle.terrain};});assert.equal(meta.enemies.length,5);assert.equal(meta.kind,'story');assert.equal(meta.meta.stage,id);
    if(outcome==='retreat')await p.locator('#retreat').tap();
    else {

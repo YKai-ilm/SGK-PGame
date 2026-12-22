@@ -3,20 +3,13 @@
   "updatedAt": "2026-12-23",
   "timezone": "Asia/Taipei",
   "repository": "https://github.com/YKai-ilm/SGK-PGame",
-  "verifiedRemoteMain": "3c8c99ac984c083277344fde05ec0213ee51b3b6",
+  "verifiedRemoteMain": "8a653c0a2e26e642fbcb6e667789d581a77946b5",
   "formalPlayableThrough": {
     "defense": "4-2",
-    "swallow": "21-1"
+    "swallow": "25-3"
   },
   "coordination": {
-    "activeImplementation": [
-      {
-        "owner": "原 Work",
-        "status": "本機已驗，準備發布",
-        "baseCommit": "3c8c99ac984c083277344fde05ec0213ee51b3b6",
-        "scope": "使用者明確指示直接完成21-2至25-3；同步正式劇情、原生戰鬥、城內關內與設施、原圖、攻略圖鑑與獨立重測、測試、發布及交接，不逐段停手等確認"
-      }
-    ],
+    "activeImplementation": [],
     "messageDelivery": "2026-12-21兩次嘗試聯絡阿冬來源聊天，分別回報 invalid rate-limit caller identity 與 thread not found，均未送達。以GitHub共用交接表為可靠入口。",
     "requestedFromAdong": [
       "如有其他未提交修改，在本表登記分支、檔案及範圍",
@@ -24,22 +17,22 @@
     ],
     "lastCompleted": {
       "owner": "原 Work",
-      "commit": "4741611de1240352a602100fdfbf0bf163d6ccf8",
-      "scope": "吞食21-1渭水驛路、六處可走場景、醫棚及民車分支、圖鑑攻略與獨立重測；21-2起仍待補",
-      "deployment": "https://edbd46ee.sgk-pgame.pages.dev",
+      "commit": "8a653c0a2e26e642fbcb6e667789d581a77946b5",
+      "scope": "吞食21-2至25-3正式接續、90場景配置、六城設施、24新原圖及兩版手冊圖鑑與重測；正式站雙路線已驗",
+      "deployment": "https://fb18d38f.sgk-pgame.pages.dev",
       "verifiedLive": true
     },
     "handoffReady": {
       "date": "2026-12-23",
       "from": "原 Work",
       "to": "阿冬",
-      "status": "原 Work 正在發布前核對；完成後依本表接手，勿並行覆蓋",
+      "status": "本批已完成、發布並驗收，可依使用者新指示接手",
       "records": [
-        "scripts/handoff/接續交接-20261222-渭水.txt",
-        "scripts/handoff/驗證-20261222-渭水.json"
+        "scripts/handoff/接續交接-20261223-一統.txt",
+        "scripts/handoff/驗證-20261223-一統.json"
       ],
-      "next": "21-2至25-3已補齊；等待本表發布與正式站結果。第5章原PNG歷史缺件仍保留。",
-      "releaseCommit": "4741611de1240352a602100fdfbf0bf163d6ccf8"
+      "next": "先fetch並比較最新main及工作樹；勿重做21至25章。維持城內／關內／設施／往返／圖鑑／重測同批完成的方向。歷史第5章原PNG缺件仍待補交，不擅自重畫。",
+      "releaseCommit": "8a653c0a2e26e642fbcb6e667789d581a77946b5"
     },
     "handoffAccepted": {
       "date": "2026-12-20",
@@ -60,9 +53,9 @@
     ],
     "previousCompleted": {
       "owner": "原 Work",
-      "commit": "b95031dc2e0d908466b088b37f8bf762f6759f01",
-      "scope": "三城23設施與下曲陽字卡、現有1至20章資料盤點及第5至20章攻略逐章驗證；21至25章原稿待收",
-      "deployment": "https://fb2c3600.sgk-pgame.pages.dev",
+      "commit": "4741611de1240352a602100fdfbf0bf163d6ccf8",
+      "scope": "吞食21-1渭水驛路、六處可走場景、醫棚及民車分支、圖鑑攻略與獨立重測；21-2起仍待補",
+      "deployment": "https://edbd46ee.sgk-pgame.pages.dev",
       "verifiedLive": true
     },
     "previousHandoffReady": {
@@ -1263,7 +1256,7 @@
       "scope": "先完成21-1渭水驛路：20-5交班承接、驛站與醫棚、民居與外關往返、人物查證分支、圖鑑及獨立攻略重測",
       "received": "21至25章三份設計正文已私有收件；未取得已完成新圖或程式",
       "missing": [],
-      "next": "21-2至25-3及渭水補給已補作，本批發布狀態另見unification-through-25-20261223。",
+      "next": "21-2至25-3及渭水補給已完成發布，見unification-through-25-20261223；本項保留原21-1歷史驗證。",
       "verification": "驗證-20261222-渭水.json：全套release通過；正式站兩路線390×844、攻略390／1280、六卡、重載和存檔隔離；16程式／圖片一致",
       "commit": "4741611de1240352a602100fdfbf0bf163d6ccf8",
       "deployment": "https://edbd46ee.sgk-pgame.pages.dev"
@@ -1271,9 +1264,9 @@
     {
       "id": "unification-through-25-20261223",
       "owner": "原 Work",
-      "status": "本機已驗，準備發布",
+      "status": "已發布並正式站驗收",
       "baseCommit": "3c8c99ac984c083277344fde05ec0213ee51b3b6",
-      "commit": null,
+      "commit": "8a653c0a2e26e642fbcb6e667789d581a77946b5",
       "scope": "21-2至25-3正式劇情、七場原生戰鬥、90場景與六城設施、24原PNG、兩版攻略圖鑑與隔離重測；走防正式仍4-2",
       "files": [
         "variants/five-v-five/一統續篇資料.js",
@@ -1282,9 +1275,10 @@
         "scripts/handoff/接續交接-20261223-一統.txt",
         "scripts/handoff/驗證-20261223-一統.json"
       ],
-      "verification": "本機兩線實點至25-3、七戰勝退敗、兩種尺寸攻略14分節、六城設施及原圖／離線清單；正式站待本次發布後核對。",
+      "verification": "完整release的98組檢查通過；本機90場景字卡與六城整編；正式站西先議門與東先七戰均至25-3，退敗重試及重訪通過；390/1280攻略十四起點與連續流程通過；73份線上產物核對（原圖副本雜湊、正文、章節狀態與離線清單）。手機為Edge模擬、戰鬥採控制生命值測試，非實體手機或序章至25章全程戰力驗證。",
       "missing": [],
-      "next": "發布驗證後更新本項；勿重做或覆蓋阿冬舊成果。"
+      "next": "本批無待補程式或新圖；後續依使用者回饋處理。原圖、已結案及兩線各自交割不得被舊稿覆蓋。",
+      "deployment": "https://fb18d38f.sgk-pgame.pages.dev"
     }
   ],
   "designDirectionCorrection": {
