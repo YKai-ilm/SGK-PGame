@@ -12,9 +12,9 @@ for(const rel of ['guide','swallow/guide']){
  "StoryGuidePoints['雲龍山']=StoryGuidePoints['雲龍山'].filter(p=>p[5]!=='yunlongDaniu').map(p=>p[5]==='yunlongBandits'?['？／大牛',p[1],p[2],18,p[4],'xz-yunlong-encounter']:p);XuzhouGuideNotes['xz-yunlong-encounter']='攔路戰前顯示？；戰勝後同處換成大牛。與大牛完整交談才顯現山頂華陀，之後再回來接大牛救小牛。';XuzhouAtlasConditional.add('xz-yunlong-encounter');\n";
  atlas=atlas.replace('const atlasNavigation=',setup+'const atlasNavigation=');write('劇情場景圖鑑.js',atlas);
  let marker=read('劇情攻略標記.js');
- marker=marker.replace('function tableHTML(id){',"function tableHTML(id){if(window.XuzhouAtlasSceneIDs?.includes(id))return '<p class=\"guide-note\">各階段字卡總覽；虛線字卡依劇情出現或替換，點擊查看條件。</p><table class=\"guide-table\"><tr><th>字卡</th><th>條件／用途</th></tr>'+points(id).map(p=>'<tr><td>'+esc(p[0])+'</td><td>'+esc(window.XuzhouGuideNotes[p[5]])+'</td></tr>').join('')+'</table>';");
+ marker=marker.replace('function tableHTML(id){',"function tableHTML(id){if(window.XuzhouAtlasSceneIDs?.includes(id))return '<p class=\"guide-note\">各階段字卡總覽；虛線字卡依劇情出現或替換，點擊查看條件。</p><table class=\"guide-table\"><tr><th>字卡</th><th>條件／用途</th></tr>'+points(id).map(p=>'<tr><td>'+esc(window.SceneSign.label(p[0]))+'</td><td>'+esc(window.XuzhouGuideNotes[p[5]])+'</td></tr>').join('')+'</table>';");
  assert(marker.includes("key.startsWith('cast')?'conditional '"));marker=marker.replace("key.startsWith('cast')?'conditional '","key.startsWith('cast')||window.XuzhouAtlasConditional?.has(key)?'conditional '");
- assert(marker.includes('(name.length>2?13.5:12)'));marker=marker.replace('(name.length>2?13.5:12)',"(window.XuzhouAtlasSceneIDs?.includes(s.id)||key==='xz-yunlong-encounter'?w:(name.length>2?13.5:12))");
+ assert(marker.includes('SceneSign.style(')); // shared sizing now covers these labels too.
  write('劇情攻略標記.js',marker);
 }
 console.log('Xuzhou chapter atlas: existing mountain cards retained; grain, tea, camp and later road/post labels restored.');

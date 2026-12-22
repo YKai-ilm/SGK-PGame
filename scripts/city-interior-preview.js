@@ -12,10 +12,10 @@ window.CityInteriorPreview=(()=>{
   const style=document.createElement('style');style.textContent='.interior-map{position:relative;max-width:520px;container-type:inline-size}.interior-map img{display:block;width:100%;height:auto}.interior-map button{position:absolute;transform:translate(-50%,-50%);font-size:2.5cqw;white-space:nowrap;padding:.65cqw 1.2cqw;border-radius:.5cqw;background:#f7ecd1;border:1px solid #a78e58;line-height:1.2}.interior-map button:after{content:"";position:absolute;inset:-6px}.interior-choices{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.interior-choices button,select{font:inherit;padding:9px;min-height:44px;max-width:100%}';document.head.append(style);
   let selected=initial,room=null,front=false,won=true,done=false;
   const bases=window.SharedInteriorScenes;
-  function button(label,callback,xy){const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=callback;if(xy){b.style.left=xy[0]+'%';b.style.top=xy[1]+'%';map.append(b);}else choices.append(b);return b;}
+  function button(label,callback,xy){const b=document.createElement('button');b.type='button';b.textContent=SceneSign.text(label);b.onclick=callback;if(xy){SceneSign.apply(b,label,xy[0],xy[1]);map.append(b);}else choices.append(b);return b;}
   function reset(d){selected=d;room=null;front=false;won=true;done=false;message.textContent='';render();}
   function render(){
-   select.value=selected.id;title.textContent=front?selected.front:room?.name||selected.name;
+   select.value=selected.id;title.textContent=SceneSign.text(front?selected.front:room?.name||selected.name);
    status.textContent=selected.formal?'已接正式場景；此頁僅重測進出與交接，不讀寫玩家存檔。':'場景已繪、字卡與往返配置候選；尚未開放正式城鎮及供貨。';
    for(const b of map.querySelectorAll('button'))b.remove();choices.replaceChildren();
    img.src=room?.image||(front?selected.frontImage:'shu-scenes/'+selected.image);img.alt=title.textContent;img.hidden=!img.getAttribute('src');

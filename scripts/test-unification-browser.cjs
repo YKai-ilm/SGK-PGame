@@ -61,7 +61,7 @@ function route(p,from,to){const q=[[from,[]]],seen=new Set([from]);while(q.lengt
   await p.goto(base+'swallow/guide/'+encodeURI('場景重測.html?scene=shu-21-2'));
   await p.getByRole('button',{name:'從21-2重新開始',exact:true}).click();
   if(width===1280)await p.getByLabel('渭水病況',{exact:true}).selectOption('resting');
-  const guideProgress=()=>p.evaluate(()=>UnificationPreviewState.ui.progress()),guidePoint=n=>p.locator('.uni-map').getByRole('button',{name:n,exact:true});
+  const guideProgress=()=>p.evaluate(()=>UnificationPreviewState.ui.progress()),guidePoint=n=>p.locator('.uni-map [data-scene-label='+JSON.stringify(n)+']');
   const guideFinish=async()=>{for(let i=0;i<20&&await p.locator('.uni-dialog').isVisible();i++)await p.locator('.uni-dialog button').last().click();};
   const guideWalk=async to=>{const q=await guideProgress(),name=await p.evaluate(()=>UnificationPreviewState.state.scene),from=M.scenes.find(s=>s.name===name).id;for(const e of route(q,from,to)){await guidePoint(e.label).click();assert.equal(await p.evaluate(()=>UnificationPreviewState.state.scene),M.scenes.find(s=>s.id===e.target).name);}};
   const guideAct=async id=>{const a=M.actions.find(a=>a.id===id);await guideWalk(a.scene);await guidePoint(a.who).click();const option=p.locator('.uni-dialog').getByRole('button',{name:a.label,exact:true});if(await option.count())await option.click();await guideFinish();assert(M.has(await guideProgress(),id),'guide failed '+id);};

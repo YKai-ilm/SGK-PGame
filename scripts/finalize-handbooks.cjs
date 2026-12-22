@@ -1,12 +1,19 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
 const dist=path.resolve(__dirname,'../dist');
+const labelsScope={window:{}};
+const labelSource=fs.readFileSync(path.resolve(__dirname,'../人物字卡樣式.js'),'utf8');
+require('node:vm').runInNewContext(labelSource,labelsScope);
+const displayText=labelsScope.window.SceneSign.text;
+// Normalize visible prose only. Script payloads, IDs, URLs and stored route keys are unchanged.
+const displayHTML=html=>html.replace(/<script\b[^>]*>[\s\S]*?<\/script>|<style\b[^>]*>[\s\S]*?<\/style>|<[^>]+>|[^<]+/gi,part=>part.startsWith('<')?part:displayText(part));
 // Overlay manifests are historical handoff snapshots. Formal status comes from the current edition data.
 const live={window:{}};
 require('node:vm').runInNewContext(fs.readFileSync(path.resolve(__dirname,'../攻略版本資料.js'),'utf8'),live,{timeout:1000});
 for(const edition of ['defense','swallow']){
  const dir=path.join(dist,edition==='defense'?'guide':'swallow/guide');
  const read=n=>fs.readFileSync(path.join(dir,n),'utf8'),write=(n,s)=>fs.writeFileSync(path.join(dir,n),s);
+ write('人物字卡樣式.js',labelSource);
  // Later chapter additions extend the canonical planning page. Preserve old bookmarks too.
  write('蜀陣營主線架構.html',read('劇情進度與規劃.html'));
  const pages=fs.readdirSync(dir).filter(n=>n.endsWith('.html')&&!(edition==='defense'&&n.startsWith('三哥吞食'))).sort();
@@ -18,6 +25,7 @@ for(const edition of ['defense','swallow']){
  write('攻略獨立介面.js',nav);
  for(const name of pages){
   let s=read(name);
+  if(!s.includes('src="人物字卡樣式.js'))s=s.replace(/<head([^>]*)>/i,'<head$1><script src="人物字卡樣式.js"></script>');
   // Native scene pages also use the extended guide route table from the handoff.
   if(edition==='swallow'&&s.includes('src="場景測試設定.js"')&&!s.includes('src="吞食蜀線資料.js"'))s=s.replace('<script src="場景測試設定.js">','<script src="吞食蜀線資料.js"></script><script src="場景測試設定.js">');
   if(!s.includes('<base href="./">'))s=s.replace(/<head([^>]*)>/i,'<head$1><base href="./">');
@@ -39,7 +47,7 @@ for(const edition of ['defense','swallow']){
   }
   if(name==='行旅手冊.html'&&!s.includes('guide-reading-order'))s=s.replace('<h2>場景與劇情</h2>','<h2>場景與劇情</h2><p class="guide-reading-order">主線攻略按章節閱讀流程與分支；主線規劃查看二十章安排與實裝狀態；場景圖鑑看原圖與事件位置，互動模擬用來試走對話。</p>');
   if(edition==='swallow'&&Number(lastId?.split('-')[0])>20)s=s.replace('主線規劃查看二十章安排與實裝狀態','主線規劃查看各章安排與實裝狀態');
-  write(name,s);
+  write(name,displayHTML(s));
  }
  // Version the final guide payload, including overlays, rather than a frozen handoff label.
  const hash=crypto.createHash('sha256');

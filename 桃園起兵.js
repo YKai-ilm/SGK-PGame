@@ -105,7 +105,7 @@
    b.className='hotspot'+(sign?' scene-sign '+(exit?'sign-exit':story?'sign-story':'sign-common'):'')+(!home&&story?' story-npc':'');
    b.style.cssText=`left:${x}%;top:${y}%;width:${sign?(name.length>2?13.5:12):w}%;height:${sign?3.6:h}%`;
    b.setAttribute('aria-label',name);b.dataset.id=id;
-   if(sign){const label=document.createElement('span');label.textContent=name;b.append(label);}
+   if(sign){const label=document.createElement('span');label.textContent=name;b.append(label);SceneSign.apply(b,name,x,y);}
    b.onclick=()=>{origin=b;if(['home','village','east','west','chiefHome','zhangHome','leave','defendVillage'].includes(id)&&window.SceneTest?.holdNavigation(name))return;if(['home','village','east','west','chiefHome','zhangHome'].includes(id)){state.scene=id;state.active=null;save();render();$('place').setAttribute('tabindex','-1');$('place').focus();if(id==='zhangHome'&&npcVisible('banquet')&&!state.seen.includes('banquet')&&!state.seen.includes('oath'))start('banquet');}else start(id);};$('hotspots').append(b);
   }
   clearTimeout(autoTimer);

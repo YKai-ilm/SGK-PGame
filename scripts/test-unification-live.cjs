@@ -7,7 +7,8 @@ const base=process.env.LIVE||'https://sgk-pgame.pages.dev/';
  const files=new Set(['offline-manifest.json','swallow/offline-manifest.json','swallow/主介面流程預覽.html','swallow/吞食主頁.js','swallow/吞食玩家編制.js','swallow/一統續篇資料.js','swallow/一統續篇劇情.js','swallow/game.js','swallow/吞食銜接.js']);
  for(const scene of M.scenes)files.add('swallow/'+scene.image);
  for(const edition of ['guide','swallow/guide']){
-  for(const name of ['行旅手冊.html','副章節劇情.html','劇情場景圖鑑.html','一統續篇資料.js','一統續篇劇情.js','一統續篇重測.js','product-manifest.json'])files.add(edition+'/'+name);
+  for(const name of ['行旅手冊.html','副章節劇情.html','劇情場景圖鑑.html','一統續篇資料.js','一統續篇劇情.js','一統續篇重測.js','product-manifest.json','天下輿圖攻略.html','三國大地圖預覽.js','三國大地圖-候選-v1.webp','非劇情城池.html','人物字卡樣式.js','城內關內重測.js'])files.add(edition+'/'+name);
+  if(edition.startsWith('swallow'))files.add(edition+'/渭水驛路重測.js');
   for(const chapter of [21,22,23,24,25])files.add(edition+'/蜀線第'+chapter+'章攻略.html');
  }
  const rows=[...files],results=[],manifests={};let cursor=0;

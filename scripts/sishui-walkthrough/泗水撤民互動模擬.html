@@ -214,14 +214,14 @@ function allowed(){
  }
 }
 function control(o,pin=false){
- const b=document.createElement('button');b.type='button';b.textContent=o.label;b.dataset.action=o.key;
+ const b=document.createElement('button');b.type='button';b.textContent=SceneSign.text(o.label);b.dataset.action=o.key;
  if(o.task)b.classList.add('task');
- if(pin){b.classList.add('pin');b.style.setProperty('--x',o.x+'%');b.style.setProperty('--y',o.y+'%');}
- b.addEventListener('click',()=>{const prev=s.place, action=allowed().find(k=>k.key===o.key);if(!action)return;els.log.textContent=action.fn();render();if(s.place!==prev)els.where.focus({preventScroll:pin});else (els.choices.querySelector('button[data-action="'+o.key+'"]')??els.where).focus({preventScroll:true});});
+ if(pin){b.classList.add('pin');SceneSign.apply(b,o.label,o.x,o.y);b.style.setProperty('--x',b.style.left);b.style.setProperty('--y',b.style.top);}
+ b.addEventListener('click',()=>{const prev=s.place, action=allowed().find(k=>k.key===o.key);if(!action)return;els.log.textContent=SceneSign.text(action.fn());render();if(s.place!==prev)els.where.focus({preventScroll:pin});else (els.choices.querySelector('button[data-action="'+o.key+'"]')??els.where).focus({preventScroll:true});});
  return b;
 }
 function render(){
- const [name,info]=scenes[s.place];els.where.textContent=name;els.info.textContent=info;
+ const [name,info]=scenes[s.place];els.where.textContent=SceneSign.text(name);els.info.textContent=SceneSign.text(info);
  document.body.dataset.scene=s.place;document.body.dataset.reported=String(s.reported);document.body.dataset.farewell=String(s.farewell);document.body.dataset.relief=String(s.relief);document.body.dataset.ferry=String(s.ferry);document.body.dataset.sealStage=String(s.sealStage);document.body.dataset.sealCount=String(s.sealCount);document.body.dataset.peiStage=String(s.peiStage);document.body.dataset.peiCount=String(s.peiCount);
  els.map.querySelectorAll('button').forEach(b=>b.remove());els.map.hidden=!art[s.place];
  if(art[s.place]){if(els.art.getAttribute('src')!==art[s.place])els.art.src=art[s.place];els.art.alt=name+'場景背景';}

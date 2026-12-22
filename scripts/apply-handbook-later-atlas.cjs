@@ -60,9 +60,9 @@ for(const edition of ['guide','swallow/guide']){
  write('劇情場景圖鑑.js',js);write('劇情場景圖鑑.html',html);
  fs.copyFileSync(path.join(__dirname,'later-atlas-runtime.js'),path.join(dir,'後段場景標記.js'));
  let marker=read('劇情攻略標記.js');
- marker=marker.replace('function tableHTML(id){',"function tableHTML(id){if(window.LaterAtlasSceneIDs?.includes(id))return '<p class=\"guide-note\">'+esc(window.LaterAtlasSummaries[id])+'</p><p class=\"guide-note\">帶 … 的字卡合併顯示同處或鄰近位置的各階段，點擊可讀完整名稱與說明。</p><table class=\"guide-table later-table\"><tr><th>字卡</th><th>條件／用途</th></tr>'+points(id).map(p=>'<tr><td>'+esc(p[0])+'</td><td>'+esc(window.XuzhouGuideNotes[p[5]])+'</td></tr>').join('')+'</table>';");
+ marker=marker.replace('function tableHTML(id){',"function tableHTML(id){if(window.LaterAtlasSceneIDs?.includes(id))return '<p class=\"guide-note\">'+esc(window.LaterAtlasSummaries[id])+'</p><p class=\"guide-note\">帶 … 的字卡合併顯示同處或鄰近位置的各階段，點擊可讀完整名稱與說明。</p><table class=\"guide-table later-table\"><tr><th>字卡</th><th>條件／用途</th></tr>'+points(id).map(p=>'<tr><td>'+esc(SceneSign.label(p[0]))+'</td><td>'+esc(window.XuzhouGuideNotes[p[5]])+'</td></tr>').join('')+'</table>';");
  marker=marker.replace("p.textContent='尚無正式遊戲字卡配置；此圖保留純底圖。'","p.textContent=(s.atlasIllustration||s.atlasEventImage)?'原事件圖；不作可行走場景或字卡位置依據。':'尚無正式遊戲字卡配置；此圖保留純底圖。'");
  write('劇情攻略標記.js',marker);
- write('劇情場景圖鑑.css',read('劇情場景圖鑑.css')+'\n.later-table td,.guide-info{white-space:pre-line}.guide-marker[data-mark^="later:"]{padding:2px 1px;min-width:0;max-width:none;height:2.8%}.guide-marker[data-mark^="later:"] span{font-size:clamp(8px,2.5cqi,14px);line-height:1.25;white-space:normal;overflow-wrap:anywhere}\n');
+ write('劇情場景圖鑑.css',read('劇情場景圖鑑.css')+'\n.later-table td,.guide-info{white-space:pre-line}.guide-marker[data-mark^="later:"]{padding:2px 1px;min-width:0;max-width:none;height:2.8%}.guide-marker[data-mark^="later:"] span{font-size:2.7cqw;line-height:1.25;white-space:nowrap}\n');
 }
 console.log('Later chapter atlas: preserved scenes, story illustrations, source-backed markers and chapter groups aligned.');

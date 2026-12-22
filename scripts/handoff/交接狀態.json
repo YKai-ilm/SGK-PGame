@@ -3,13 +3,20 @@
   "updatedAt": "2026-12-23",
   "timezone": "Asia/Taipei",
   "repository": "https://github.com/YKai-ilm/SGK-PGame",
-  "verifiedRemoteMain": "8a653c0a2e26e642fbcb6e667789d581a77946b5",
+  "verifiedRemoteMain": "4ed66e908d024d75b48d17f3353fd3585cd41d92",
   "formalPlayableThrough": {
     "defense": "4-2",
     "swallow": "25-3"
   },
   "coordination": {
-    "activeImplementation": [],
+    "activeImplementation": [
+      {
+        "owner": "原 Work",
+        "status": "本機已驗，準備發布",
+        "baseCommit": "4ed66e908d024d75b48d17f3353fd3585cd41d92",
+        "scope": "全章設施字卡與出口名稱、長字卡寬度；長安與洛陽六張王城場景及三個新轉點；兩版手冊原大地圖、非劇情城池清單與缺件核對。原PNG和存檔識別保留。"
+      }
+    ],
     "messageDelivery": "2026-12-21兩次嘗試聯絡阿冬來源聊天，分別回報 invalid rate-limit caller identity 與 thread not found，均未送達。以GitHub共用交接表為可靠入口。",
     "requestedFromAdong": [
       "如有其他未提交修改，在本表登記分支、檔案及範圍",
@@ -26,7 +33,7 @@
       "date": "2026-12-23",
       "from": "原 Work",
       "to": "阿冬",
-      "status": "本批已完成、發布並驗收，可依使用者新指示接手",
+      "status": "原 Work 接回名稱與字卡修正，完成前勿並行改同範圍",
       "records": [
         "scripts/handoff/接續交接-20261223-一統.txt",
         "scripts/handoff/驗證-20261223-一統.json"
@@ -1279,6 +1286,94 @@
       "missing": [],
       "next": "本批無待補程式或新圖；後續依使用者回饋處理。原圖、已結案及兩線各自交割不得被舊稿覆蓋。",
       "deployment": "https://fb18d38f.sgk-pgame.pages.dev"
+    },
+    {
+      "id": "palace-labels-exploration-20261223",
+      "status": "本機驗收通過，待發布與正式站核對",
+      "owner": "原 Work",
+      "baseCommit": "4ed66e908d024d75b48d17f3353fd3585cd41d92",
+      "scope": "兩座王城六張底圖、93場景、設施／出口字卡、兩版大地圖與非劇情城池、共用城內重測及入口隔離",
+      "commit": null,
+      "files": [
+        "scripts/handoff/接續交接-20261223-王城與字卡.txt",
+        "scripts/handoff/驗證-20261223-王城與字卡.json",
+        "scripts/handbook-world-scenes/續篇場景素材來源.json"
+      ],
+      "verification": [
+        "npm run build",
+        "test-unification-release.cjs: 93場景、30張原PNG、同尺寸WebP及離線清單",
+        "test-guide-pages.cjs: 頁面歸屬、靜態依賴、隔離",
+        "test-handbook-architecture.cjs: 兩版架構與狀態",
+        "git diff --check"
+      ],
+      "missing": [
+        {
+          "edition": "defense",
+          "source": "實際地圖節點與本版場景圖鑑；有圖不代表大地圖入口已接妥",
+          "missing": [
+            "北海",
+            "江夏",
+            "南海",
+            "建寧",
+            "武威",
+            "合肥",
+            "雲南",
+            "會稽",
+            "廬江",
+            "弘農",
+            "安定",
+            "豫章",
+            "壽春",
+            "武陵",
+            "零陵",
+            "江州",
+            "樊城",
+            "夷陵",
+            "陳倉",
+            "宜陽",
+            "雁門",
+            "金城",
+            "江陽",
+            "建安",
+            "天水",
+            "朔方",
+            "朱提",
+            "綿虒"
+          ]
+        },
+        {
+          "edition": "swallow",
+          "source": "實際地圖節點與本版場景圖鑑；有圖不代表大地圖入口已接妥",
+          "missing": [
+            "北海",
+            "江夏",
+            "南海",
+            "建寧",
+            "武威",
+            "合肥",
+            "雲南",
+            "會稽",
+            "廬江",
+            "弘農",
+            "安定",
+            "豫章",
+            "壽春",
+            "武陵",
+            "零陵",
+            "江州",
+            "宜陽",
+            "雁門",
+            "金城",
+            "江陽",
+            "建安",
+            "天水",
+            "朔方",
+            "朱提",
+            "綿虒"
+          ]
+        }
+      ],
+      "next": "完成正式發布與遠端核對；周邊城池逐城補底圖、設施、往返及服務，勿把有圖當正式完成。"
     }
   ],
   "designDirectionCorrection": {

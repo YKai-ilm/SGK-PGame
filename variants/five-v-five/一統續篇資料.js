@@ -106,7 +106,7 @@
  S('gate','長安城門',art('changan-gate'),21,'長安',['outerSeal']);
  S('changan','長安主街',art('changan-main'),21,'長安',['changanHandover']);
  S('grain','長安・糧倉',art('shared-granary'),21,'長安',['changanHandover']);
- S('council','長安・城署',room('城主府大堂一-v2-側通道'),21,'長安',['changanHandover']);
+ S('council','長安・城署',art('changan-prefecture'),21,'長安',['changanHandover']);
  S('clinic','長安・醫館',art('weiwater-infirmary'),21,'長安',['changanHandover']);
  S('tongPost','潼關外驛',art('tongguan-post'),22,'潼關',['departWest']);
  S('tongGate','潼關關門',art('tongguan-gate'),22,'潼關',['tongLetter']);
@@ -114,7 +114,7 @@
  Object.assign(S('tongOffice','潼關・守備署',room('縣衙-v1'),22,'潼關',['tongLetter']),{any:['tongParley','battle:tongguan']});
  S('luoOuter','洛陽外廓',art('luoyang-outer'),22,'洛陽',['tongHandover']);
  Object.assign(S('luoyang','洛陽東市',art('luoyang-market'),22,'洛陽',['luoRegister']),{any:['luoParley','battle:luoyang']});
- Object.assign(S('luoOffice','洛陽・城署',room('城主府大堂二-v2-側通道'),22,'洛陽',['luoRegister']),{any:['luoParley','battle:luoyang']});
+ Object.assign(S('luoOffice','洛陽・城署',art('luoyang-prefecture'),22,'洛陽',['luoRegister']),{any:['luoParley','battle:luoyang']});
  Object.assign(S('luoGrain','洛陽・倉署',art('shared-granary'),22,'洛陽',['luoRegister']),{any:['luoParley','battle:luoyang']});
  S('yePost','鄴城外驛',art('ye-post'),22,'鄴城',['luoGrain']);
  Object.assign(S('ye','鄴城內城',art('ye-city'),22,'鄴城',['yeArrival']),{any:['yeParley','battle:ye']});
@@ -138,15 +138,22 @@
  S('jianPort','建業・港務署',room('役所'),24,'建業',['jianGateBook']);
  S('jianCouncil','建業・城署',room('城主府大堂三-v2-方正議事廳'),24,'建業',['jianGateBook']);
  S('luoShelter','洛陽・安置所',art('shared-shelter'),25,'洛陽',['reopenEntry']);
- S('luoCouncil','洛陽・議事署',room('城主府大堂一-v2-側通道'),25,'洛陽',['reopenEntry']);
+ S('luoCouncil','洛陽・議事署',art('luoyang-palace-hall'),25,'洛陽',['reopenEntry']);
  S('luoHouse','洛陽・歸途民居',art('common-house'),25,'洛陽',['reopenEntry']);
  S('proclamation','洛陽宣詔臺',art('luoyang-proclamation'),25,'洛陽',['finalCouncil']);
+ // Palace wings keep the old municipal/action identifiers for existing saves.
+ S('changanCourt','長安宮城前庭',art('changan-palace-court'),21,'長安',['changanHandover']);
+ S('changanHall','長安王宮大殿',art('changan-palace-hall'),21,'長安',['changanHandover']);
+ Object.assign(S('luoyangCourt','洛陽宮城前庭',art('luoyang-palace-court'),22,'洛陽',['luoRegister']),{any:['luoParley','battle:luoyang']});
+ scenes.find(s=>s.id==='changanCourt').actors.push({who:'宮門衛',x:28,y:74,note:'由前庭石階登殿，出宮仍從南門。軍民簿冊與兩道軍令在太守府城署辦理。'});
+ scenes.find(s=>s.id==='changanHall').actors.push({who:'典儀吏',x:29,y:42,note:'殿中兩列矮案為議事席位，中央留作通行。地方糧冊請到太守府核對，日常差役另在役所。'});
+ scenes.find(s=>s.id==='luoyangCourt').actors.push({who:'宮門衛',x:72,y:73,note:'宮城與東市可往返。大殿待洛陽復市後開議，魏吳雙印與安置簿仍須逐項核實。'});
  const link=(a,b,la,lb,x=50,y=91,bx=50,by=91)=>{E(a,b,la,x,y);E(b,a,lb,bx,by);};
  E('outer','@渭水驛站','返回渭水驛站',50,92);
  link('outer','gate','往長安城門','返回外關',50,22);
  link('gate','changan','進長安主街','回城門',50,31);
  link('changan','grain','糧倉','回長安主街',85,38);
- link('changan','council','城署','回長安主街',50,19);
+ link('changan','council','太守府','回長安主街',50,19);
  link('changan','clinic','醫館','回長安主街',20,20);
  link('gate','tongPost','西行潼關外驛','回長安城門',26,74);
  link('gate','xiangPost','東行襄陽南驛','回長安城門',73,74);
@@ -155,7 +162,7 @@
  link('tongInner','tongOffice','守備署','回關內石街',75,23);
  link('tongInner','luoOuter','東門往洛陽','回潼關東門',28,21);
  link('luoOuter','luoyang','進洛陽東市','回洛陽外廓',50,30);
- link('luoyang','luoOffice','城署','回東市',24,20);
+ link('luoyang','luoOffice','太守府','回東市',24,20);
  link('luoyang','luoGrain','倉署','回東市',80,25);
  link('luoOuter','yePost','往鄴城外驛','回洛陽外廓',76,74);
  link('yePost','ye','進鄴城','回外驛',50,25);
@@ -180,7 +187,10 @@
  link('jianye','jianPort','港務署','回主街',78,39);
  link('jianye','jianCouncil','城署','回主街',50,20);
  link('luoyang','luoShelter','安置所','回東市',78,40);
- link('luoOffice','luoCouncil','內堂議事署','回城署',76,44);
+ link('changan','changanCourt','宮城','離開',64,5);
+ link('changanCourt','changanHall','大殿','離開',50,16);
+ link('luoyang','luoyangCourt','宮城','離開',69,7);
+ link('luoyangCourt','luoCouncil','大殿','離開',50,17);
  link('luoOuter','luoHouse','歸途民居','回外廓',24,65);
  link('luoyang','proclamation','往宣詔臺','回東市',50,14);
  // Fixed facilities share accepted interior art, but each has its own city, return point and stock.

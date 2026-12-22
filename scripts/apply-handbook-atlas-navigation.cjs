@@ -48,7 +48,7 @@ for(const rel of ['guide','swallow/guide']){
  js=js.replace('function render(){',"function render(){\n atlasNavigation.refresh();\n for(const b of statusBar.querySelectorAll('button')){const active=b.textContent===statusFilter;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active));}");
  assert(js.includes('shown=scenes.filter(s=>'));js=js.replace('shown=scenes.filter(s=>','shown=scenes.filter(s=>atlasNavigation.matches(s)&&');
  js=js.replace('captions[g]+','atlasNavigation.caption(g)+');
- const desc="<p>'+esc(s.desc)+'</p>";assert(js.includes(desc));
+ const desc="<p>'+esc(SceneSign.text(s.desc))+'</p>";assert(js.includes(desc));
  js=js.replace(desc,desc+"'+(s.atlasStages.length?'<p class=\"atlas-stage-note\">劇情關聯：'+esc(atlasNavigation.stageLabel(s))+'</p>':'')+'");
  assert(js.includes('render();\n})();'));js=js.replace('render();\n})();',"atlasNavigation.bind(render,()=>{filter='全部';});\nrender();\n})();");
  write('劇情場景圖鑑.js',js);

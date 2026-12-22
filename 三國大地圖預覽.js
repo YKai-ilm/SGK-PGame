@@ -6,7 +6,7 @@
  const layout=nodes.map(n=>[0,0,n.type,n.name]);
  const artAnchors=Object.fromEntries(nodes.map(n=>[n.name,n.artPosition]));
  const featured=new Set(nodes.filter(n=>n.featured).map(n=>n.name));
- const handbook=!!window.HANDBOOK_MAP;const game=!!window.WorldTravel;const fastMap=game&&typeof WorldTravel.mapSnapshot==='function';const initialMap=fastMap?WorldTravel.mapSnapshot():null;const currentIndex=nodes.findIndex(n=>n.name===(game?(initialMap?.here??WorldTravel.current()):handbook?'下曲陽':'宛城'));
+ const handbook=!!window.HANDBOOK_MAP;const game=!!window.WorldTravel;const fastMap=game&&typeof WorldTravel.mapSnapshot==='function';const initialMap=fastMap?WorldTravel.mapSnapshot():null;const currentIndex=nodes.findIndex(n=>n.name===(game?(initialMap?.here??WorldTravel.current()):handbook?(new URLSearchParams(location.search).get('place')||'下曲陽'):'宛城'));
  if(game){$('returnTown').hidden=!WorldTravel.hasScene(initialMap?.here??WorldTravel.current());$('returnTown').onclick=()=>WorldTravel.back();$('locate').textContent='◎ 所在位置';}
  const ns='http://www.w3.org/2000/svg',terrain=document.createElementNS(ns,'svg');terrain.id='layoutTerrain';terrain.setAttribute('viewBox','0 0 1536 1024');
  terrain.innerHTML='<g id="cityBuildings"></g>';

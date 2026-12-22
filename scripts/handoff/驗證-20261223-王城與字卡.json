@@ -1,0 +1,316 @@
+{
+  "date": "2026-12-23",
+  "timezone": "Asia/Taipei",
+  "baseCommit": "4ed66e908d024d75b48d17f3353fd3585cd41d92",
+  "status": "本機驗收通過，待發布與正式站核對",
+  "formalPlayableThrough": {
+    "swallow": "25-3",
+    "defense": "4-2"
+  },
+  "scenes": 93,
+  "art": [
+    {
+      "id": "changan-palace-court",
+      "original": "originals/長安宮城前庭-v1.png",
+      "image": "changan-palace-court.webp",
+      "sha256": "5111d24519be89050c37aa9f889e36fb0f550991565aba2a52fe6dd31186e1d0",
+      "webpSha256": "5ea3759a1f833681bdd970372c39aa24346f8ff48944133a968b7c0e6c6f17c8",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 3609012,
+      "webpBytes": 586708,
+      "preservedVersions": []
+    },
+    {
+      "id": "luoyang-palace-court",
+      "original": "originals/洛陽宮城前庭-v1.png",
+      "image": "luoyang-palace-court.webp",
+      "sha256": "3e05924320303c924206741f01b43a725646cf53bd5b86f24112e852c74951c8",
+      "webpSha256": "7403681bf6a35ce49bd91b9da46b7ef47a4475a6f0fb9af25e8d388d2f04cb9d",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 3584635,
+      "webpBytes": 563752,
+      "preservedVersions": []
+    },
+    {
+      "id": "changan-palace-hall",
+      "original": "originals/長安王宮大殿-v3.png",
+      "image": "changan-palace-hall.webp",
+      "sha256": "8a268847285b6bae3a32243280bd8e3755101c29b16ba2dcd4127ef52bb66a01",
+      "webpSha256": "25628263b129111d79b79fd3e3131faac596905ecabe1e1bc16c10b390bf4b5f",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 2675718,
+      "webpBytes": 309110,
+      "preservedVersions": [
+        {
+          "original": "originals/長安王宮大殿-v1-保留.png",
+          "sha256": "7cf2d96855c8bfaf375c2474074651aa6c1fd4270f0fa72fda624609d6d0bb0b",
+          "status": "原候選保留，未採用"
+        },
+        {
+          "original": "originals/長安王宮大殿-v2-保留.png",
+          "sha256": "629c197442848fb91db26574f6de3b5e727f0df9c1ac562b7c98e1ac9ebe29e6",
+          "status": "修正前版本保留，未採用"
+        }
+      ]
+    },
+    {
+      "id": "luoyang-palace-hall",
+      "original": "originals/洛陽王宮大殿-v3.png",
+      "image": "luoyang-palace-hall.webp",
+      "sha256": "b8b120588ff8a2aee7004f7be6120bf690bde879d63ba572865974eb25c5b160",
+      "webpSha256": "60438e31992c8e4a3f611011e1664b9961bf53bfd6d0ccb050dce4a77290096b",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 2470620,
+      "webpBytes": 233238,
+      "preservedVersions": [
+        {
+          "original": "originals/洛陽王宮大殿-v1-保留.png",
+          "sha256": "5ac8ee72637d630230d35ed2b3e6af233c413acdf206db7670933b905317ec62",
+          "status": "原候選保留，未採用"
+        },
+        {
+          "original": "originals/洛陽王宮大殿-v2-保留.png",
+          "sha256": "efed98a44aba5863204e102b41ac50c14ec9225b0a570383fdb1673b7e8a5a02",
+          "status": "修正前版本保留，未採用"
+        }
+      ]
+    },
+    {
+      "id": "changan-prefecture",
+      "original": "originals/長安太守府-v1.png",
+      "image": "changan-prefecture.webp",
+      "sha256": "ea36918bf3fc1ba2f2cf520e0d2768954a18b0fafef9dd6102597c2f1e9aef26",
+      "webpSha256": "40c93868189c407f6614d309b2146e4b1428751d92c7428f7244237bb9248f06",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 2849991,
+      "webpBytes": 311698,
+      "preservedVersions": []
+    },
+    {
+      "id": "luoyang-prefecture",
+      "original": "originals/洛陽太守府-v2.png",
+      "image": "luoyang-prefecture.webp",
+      "sha256": "13a694cef1d85fe21dab6b3ff58ef83e2c380333f1a51ae56328ef6268be2909",
+      "webpSha256": "ab12e562eebfb13abee715a66f0b38b843fb0cf9f98673ec63c6dc8e590e4efd",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 2623017,
+      "webpBytes": 274868,
+      "preservedVersions": [
+        {
+          "original": "originals/洛陽太守府-v1-保留.png",
+          "sha256": "26104efd7df137d54899414c44307b244ea2591b5085b02ab1a0c4cd67384bfa",
+          "status": "原候選保留，未採用"
+        }
+      ]
+    }
+  ],
+  "browser": [
+    {
+      "game": "west",
+      "completed": "25-3",
+      "scenesWalked": 91,
+      "viewport": "390×844",
+      "defenseUnchanged": true
+    },
+    {
+      "battle": "changan",
+      "outcome": "retreat",
+      "nativeEngine": true,
+      "returned": true
+    },
+    {
+      "battle": "changan",
+      "outcome": "defeat",
+      "nativeEngine": true,
+      "returned": true
+    },
+    {
+      "battle": "changan",
+      "outcome": "victory",
+      "nativeEngine": true,
+      "returned": true
+    },
+    {
+      "battle": "river",
+      "outcome": "victory",
+      "nativeEngine": true,
+      "returned": true
+    },
+    {
+      "battle": "ruxu",
+      "outcome": "victory",
+      "nativeEngine": true,
+      "returned": true
+    },
+    {
+      "battle": "jianye",
+      "outcome": "victory",
+      "nativeEngine": true,
+      "returned": true
+    },
+    {
+      "battle": "tongguan",
+      "outcome": "victory",
+      "nativeEngine": true,
+      "returned": true
+    },
+    {
+      "battle": "luoyang",
+      "outcome": "victory",
+      "nativeEngine": true,
+      "returned": true
+    },
+    {
+      "battle": "ye",
+      "outcome": "victory",
+      "nativeEngine": true,
+      "returned": true
+    },
+    {
+      "game": "east",
+      "completed": "25-3",
+      "scenesWalked": 91,
+      "viewport": "390×844",
+      "defenseUnchanged": true
+    },
+    {
+      "guide": 390,
+      "all14SectionStarts": true,
+      "reload": true,
+      "isolated": true
+    },
+    {
+      "guide": 1280,
+      "all14SectionStarts": true,
+      "reload": true,
+      "isolated": true
+    }
+  ],
+  "palaceAndHandbooks": [
+    {
+      "edition": "guide",
+      "width": 390,
+      "mapNodes": 80,
+      "palaceScenes": 6,
+      "labelsFit": true,
+      "savesUntouched": true,
+      "entryAndEditionIsolated": true
+    },
+    {
+      "edition": "swallow/guide",
+      "width": 390,
+      "mapNodes": 80,
+      "palaceScenes": 6,
+      "labelsFit": true,
+      "savesUntouched": true,
+      "entryAndEditionIsolated": true
+    },
+    {
+      "edition": "guide",
+      "width": 1280,
+      "mapNodes": 80,
+      "palaceScenes": 6,
+      "labelsFit": true,
+      "savesUntouched": true,
+      "entryAndEditionIsolated": true
+    },
+    {
+      "edition": "swallow/guide",
+      "width": 1280,
+      "mapNodes": 80,
+      "palaceScenes": 6,
+      "labelsFit": true,
+      "savesUntouched": true,
+      "entryAndEditionIsolated": true
+    }
+  ],
+  "overlaps": {
+    "west": [],
+    "east": []
+  },
+  "coverage": [
+    {
+      "edition": "defense",
+      "source": "實際地圖節點與本版場景圖鑑；有圖不代表大地圖入口已接妥",
+      "missing": [
+        "北海",
+        "江夏",
+        "南海",
+        "建寧",
+        "武威",
+        "合肥",
+        "雲南",
+        "會稽",
+        "廬江",
+        "弘農",
+        "安定",
+        "豫章",
+        "壽春",
+        "武陵",
+        "零陵",
+        "江州",
+        "樊城",
+        "夷陵",
+        "陳倉",
+        "宜陽",
+        "雁門",
+        "金城",
+        "江陽",
+        "建安",
+        "天水",
+        "朔方",
+        "朱提",
+        "綿虒"
+      ]
+    },
+    {
+      "edition": "swallow",
+      "source": "實際地圖節點與本版場景圖鑑；有圖不代表大地圖入口已接妥",
+      "missing": [
+        "北海",
+        "江夏",
+        "南海",
+        "建寧",
+        "武威",
+        "合肥",
+        "雲南",
+        "會稽",
+        "廬江",
+        "弘農",
+        "安定",
+        "豫章",
+        "壽春",
+        "武陵",
+        "零陵",
+        "江州",
+        "宜陽",
+        "雁門",
+        "金城",
+        "江陽",
+        "建安",
+        "天水",
+        "朔方",
+        "朱提",
+        "綿虒"
+      ]
+    }
+  ],
+  "checks": [
+    "npm run build",
+    "test-unification-release.cjs: 93場景、30張原PNG、同尺寸WebP及離線清單",
+    "test-guide-pages.cjs: 頁面歸屬、靜態依賴、隔離",
+    "test-handbook-architecture.cjs: 兩版架構與狀態",
+    "git diff --check"
+  ],
+  "limitations": [
+    "周邊城池缺圖尚未全補；清單不是逐城服務／通行驗收。",
+    "瀏覽器為Edge桌面引擎390及1280寬，非手機真機。",
+    "走防共用城內資料與續篇仍是手冊預覽，正式進度未推進。"
+  ]
+}
