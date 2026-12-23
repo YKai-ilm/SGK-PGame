@@ -3,7 +3,7 @@
   "updatedAt": "2026-12-24",
   "timezone": "Asia/Taipei",
   "repository": "https://github.com/YKai-ilm/SGK-PGame",
-  "verifiedRemoteMain": "e6579e653681725248171af2c4cd02e64f50cffe",
+  "verifiedRemoteMain": "666dedd1e48d143794e5e11353db303964c9d8f8",
   "formalPlayableThrough": {
     "defense": "4-2",
     "swallow": "25-3"
@@ -13,9 +13,9 @@
       {
         "owner": "原 Work",
         "date": "2026-12-24",
-        "baseCommit": "e6579e6",
-        "scope": "轅門射戟九段、議和轅門與中軍帳、兩版攻略與舊重測入口；測試後發布，續補三英等經典",
-        "status": "實作中"
+        "baseCommit": "666dedd1e48d143794e5e11353db303964c9d8f8",
+        "scope": "轅門／長坂獨立戰鬥入口補正先發布；三英內容另存待續作，不混入此批",
+        "status": "戰鬥入口本機已驗，準備發布"
       }
     ],
     "messageDelivery": "2026-12-21兩次嘗試聯絡阿冬來源聊天，分別回報 invalid rate-limit caller identity 與 thread not found，均未送達。以GitHub共用交接表為可靠入口。",
@@ -1445,7 +1445,7 @@
     {
       "id": "yuanmen-classic-20261224",
       "owner": "原 Work",
-      "status": "本機已驗，待發布",
+      "status": "轅門666dedd已部署；戰鬥入口補正已驗，待本次更新",
       "baseline": "e6579e6",
       "scope": "小沛求援至轅門議和／射戟／紀靈退兵／回城覆命，九段末句記錄。正式舊檔不強迫補跑，不增獎勵或改人物命運。",
       "originals": "scripts/yuanmen-episode/originals",
@@ -1460,7 +1460,16 @@
       "remaining": [
         "發布與正式站核對"
       ],
-      "verification": "scripts/handoff/驗證-20261224-轅門經典.json"
+      "verification": {
+        "state": "九段順序與末句／場景；五種舊階段保留；不變更其他獎勵、物品與人物命運",
+        "native": "Edge390×844觸控，正式首頁入小沛、原求宿、九段轅門、回城及交界；舊檔briefed接續",
+        "offline": "Service Worker完全斷網同流程通過",
+        "guides": "兩版390及1280：圖鑑第7章、轅門與中軍帳字卡、完整往返、引弓中戟、重載與正式存檔隔離",
+        "oldGuide": "第5／6章累積試走保留；館舍軍報後接孫乾轅門，不能直接略過到陳登；六設施及原入口通過",
+        "assets": "4張PNG保留，同尺寸q88 WebP1.74MiB，三份發布檔一致、原圖與交接不入離線包",
+        "battleEntry": "補齊獨立戰鬥頁的轅門及長坂資料，避免下邳／赤壁結算讀前置時失敗；390觸控，連線舊檔與完全離線新版完成進度均真戰通過"
+      },
+      "commit": "666dedd1e48d143794e5e11353db303964c9d8f8"
     }
   ],
   "designDirectionCorrection": {

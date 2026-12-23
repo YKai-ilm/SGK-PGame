@@ -4,6 +4,18 @@ for(const file of ['雲龍山場景預覽.html','雲龍山縱向場景-v4.webp',
 const mountain=fs.readFileSync('dist/swallow/雲龍山遭遇.js','utf8');assert(mountain.includes('FiveVFiveGame.beginYunlong()'));assert(!mountain.includes('three-kingdoms-'));assert(!mountain.includes('戰場直版.html'));assert(fs.readFileSync('dist/swallow/主介面流程預覽.html','utf8').includes('data-page="achievements"'));
 console.log('PASS mountain offline package, isolated save keys, battle entry and achievement page');
 
+// Story modules are evaluated in both the walking page and the independent battle
+// page. A later battle settles by reading earlier chapter completion, so its
+// prerequisites must be loaded even when that chapter has already been cleared.
+for(const page of ['徐州劇情.html','battle.html']){
+ const scripts=[...fs.readFileSync(path.join('dist/swallow',page),'utf8').matchAll(/<script\b[^>]*\bsrc="([^"]+)"/g)].map(x=>x[1]);
+ for(const [data,owner] of [['轅門經典資料.js','小沛求宿劇情.js'],['長坂經典資料.js','橋頭點名劇情.js']]){
+  assert(scripts.includes(data),page+' missing '+data);
+  assert(scripts.indexOf(data)<scripts.indexOf(owner),page+' loads prerequisite after '+owner);
+ }
+}
+console.log('PASS walking and battle pages load classic story prerequisites before chapter gates');
+
 assert(m.assets.some(a=>a.file==='桃園結義插畫-v1.webp'));assert(JSON.parse(fs.readFileSync('dist/offline-manifest.json')).assets.some(a=>a.file==='桃園結義插畫-v1.webp'&&a.pack==='taoyuan'));
 
 assert(m.assets.some(a=>a.file==='黃巾將領鬆綁插畫-v1.webp'));assert(m.assets.some(a=>a.file==='黃巾釋放插畫.js'));assert(JSON.parse(fs.readFileSync('dist/offline-manifest.json')).assets.some(a=>a.file==='黃巾將領鬆綁插畫-v1.webp'&&a.pack==='yellow-turban'));
