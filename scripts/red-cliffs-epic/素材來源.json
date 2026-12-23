@@ -1,0 +1,85 @@
+{
+  "created": "2026-12-24",
+  "source": "OpenAI image generation; original PNG retained; publish same-size WebP quality 88",
+  "style": "沿用徐州城內、柴桑城內的細緻手繪寫實斜俯視。江面採1536×1024橫向可滑動全景；七星壇1024×1536。無文字、介面或烘焙人物，字卡另疊。",
+  "reused": [
+    "共用室內場景/城主府大堂三-v2-方正議事廳.png",
+    "scripts/handbook-world-scenes/chaisang-river-camp.webp"
+  ],
+  "images": [
+    {
+      "name": "赤壁江面對峙-v1",
+      "sourceFile": "exec-52aaf44c-99d6-4804-b95f-24ea04eb3f94.png",
+      "promptSummary": "壯闊大江兩軍對峙；遠方北岸曹軍樓船密集成陣，南岸近景碼頭、木亭、乾地通道、土色山崖，船艦層次豐富，暖日光，手繪斜俯視，不將小型水寨當主戰場。",
+      "original": "originals/赤壁江面對峙-v1.png",
+      "sha256": "e0bca446b3880d68a7cccfc612a628c62c241fc66d6927be332aa96694ffa4e0",
+      "bytes": 3568832,
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "name": "草船借箭-v1",
+      "sourceFile": "exec-924c41f6-af31-4b46-bd68-c524aa2a2f6b.png",
+      "promptSummary": "晨霧中二十艘草船靠近北軍艦隊，近景主船有可站立甲板、草人、青布幔與鼓，左側草人插箭，另一側待受箭；保持同一畫風，前景留字卡空間。",
+      "original": "originals/草船借箭-v1.png",
+      "sha256": "be9de09594d32645719d0057b82a0f048f0e23bf78c4e3bfea3acfd2fcb8444f",
+      "bytes": 2936219,
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "name": "火燒連環船-v1",
+      "sourceFile": "exec-3f605cb6-b3c6-48cf-9ebc-1180b3a8236d.png",
+      "reference": "赤壁江面對峙-v1.png",
+      "promptSummary": "編輯戰船對峙圖，嚴格保留同一鏡頭與南岸地形；傍晚火船順風衝入北岸連環樓船，大片火光與煙，接應的南岸碼頭保持安全，並非全畫面無路可走。",
+      "original": "originals/火燒連環船-v1.png",
+      "sha256": "e592c661f5d63c625f7abc8cf402c3866bad403e7f96a8012cd400e3705b4e8f",
+      "bytes": 3338259,
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "name": "七星壇-v1",
+      "sourceFile": "exec-3b5937fd-fc9c-4b3b-93db-f505d28f3278.png",
+      "promptSummary": "直幅斜俯視石壇、七盞燈、紅黑風旗，遠景可見大江艦隊；右下明確階梯接回江岸，明亮能辨認石路，不畫文字或孔明人物。",
+      "original": "originals/七星壇-v1.png",
+      "sha256": "0f6a016cb9ea8f7f2dfbea5363fc29f3aaa9fb941023d5ac14c053a0aae7713a",
+      "bytes": 3462301,
+      "width": 1024,
+      "height": 1536
+    },
+    {
+      "name": "戰後江岸-v1",
+      "sourceFile": "exec-3ce172db-28f1-468e-b8ee-fd6264174b2e.png",
+      "reference": "赤壁江面對峙-v1.png",
+      "promptSummary": "戰後清晨版本，與對峙圖完全相同地理構圖；北岸殘船、遠煙，南岸醫糧物資與安全接應小舟，保留可走通道。",
+      "original": "originals/戰後江岸-v1.png",
+      "sha256": "5bbb5638932b3845337660b2f285179ad42bc7266e5cc191c7f769a4f0830bbd",
+      "bytes": 3303129,
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "name": "草船待箭-v1",
+      "sourceFile": "exec-8890a661-9369-45d9-88ae-6f01e2cbcee0.png",
+      "reference": "草船借箭-v1.png",
+      "prompt": "Edit the supplied 1536×1024 landscape Three Kingdoms painterly game scene to an earlier BEFORE receiving arrows state. Preserve identical camera, dimensions, every boat, fog, fleet, straw figures, light, palette and all geometry. Remove ALL arrows from straw figures and rails on ALL ships, including foreground left side. Both sides' straw figures must be empty and intact, ready to receive arrows. No new people, no text, no UI, no composition changes. Crisp matching hand-painted realism.",
+      "original": "originals/草船待箭-v1.png",
+      "sha256": "b71ee49a055cefa34975af25bb04aaba5260f5dc5b18da5e32efb244af850a94",
+      "bytes": 2716492,
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "name": "草船滿箭-v1",
+      "sourceFile": "exec-d13cb946-6626-40f5-adc1-81eddf5d7217.png",
+      "reference": "草船借箭-v1.png",
+      "prompt": "Edit this exact 1536×1024 landscape hand-painted realistic Three Kingdoms game scene, keep every shape, camera, composition, boats, drum, hut and fog unchanged. This is the AFTER both sides received arrows state. Existing screen-left straw figures already have many arrows: KEEP those. ADD dense visible feather-fletched wooden arrows stuck into the screen-right row of foreground straw figures and rails too. Both sides now visibly bristle with captured arrows, full load. Do the same on nearby straw boats. Arrows lodged in straw, not floating. No text, no UI, no new people. Exact same art style and lighting, preserve surroundings.",
+      "original": "originals/草船滿箭-v1.png",
+      "sha256": "0d07434c1b3ec9249ac80ea892cb0746bf73fdff8f06205e204014251334403a",
+      "bytes": 2927311,
+      "width": 1536,
+      "height": 1024
+    }
+  ]
+}

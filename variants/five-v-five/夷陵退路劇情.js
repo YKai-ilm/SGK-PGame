@@ -144,7 +144,7 @@ window.YilingRetreatUI=(()=>{
    ['參軍','護送隊已返營，吳方沒有交回荊州。'],
    ['參軍','白帝養傷留待另行；依麥城三人紀錄與這次實際接應，另立查俘案。']
   ],'closed')]);
-  else points.push(['參軍',36,42,()=>say('參軍','退報已記。查俘另案，白帝還不在這一段開路。')]);
+  else points.push(['參軍',36,42,()=>say('參軍','退報已記，查俘仍另案。可自行確認前往白帝，或沿原路回閬中；不以這場撤退改寫俘冊。')]);
   const baidi=window.BaidiTestamentUI?.departurePoint();if(baidi)points.push(baidi);
   return {image:'夷陵山林-v1.webp',points};
  }
@@ -153,7 +153,7 @@ window.YilingRetreatUI=(()=>{
   const a=api.state.active,flag=action.slice(prefix.length);
   if(!ownsScene(api.state.scene)||a?.action!==action||a.index!==a.lines.length-1||!m.advance(flag))throw Error('請先完成夷陵山林當前撤線與名帖查證。');
   api.end();api.render();
-  if(flag==='closed')api.notice('夷陵退路完成：護送隊已核，沒有重奪荊州，也未開白帝。');
+  if(flag==='closed')api.notice('夷陵退路完成：護送隊已核。可自行前往白帝接續，亦可原路返回；荊州與俘冊狀態保留。');
   return true;
  }
  return {install:c=>api=c,ownsScene,departurePoint,scene,finish,completed,result:m.result};

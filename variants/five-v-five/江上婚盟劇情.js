@@ -56,7 +56,7 @@ window.JiangkouAllianceUI=(()=>{
     ['荊南書吏','郡籍已定，婚盟另冊。'],
     ['荊南書吏','益州來信說漢中張魯壓境，請派人赴涪城議事。']
    ],'recorded')]);break;
-   case 'recorded':points.push(['荊南書吏',60,61,()=>say('荊南書吏','婚盟已另冊，盟信不重封；益州邀議已記作口信，此處沒有涪城的入口。')]);break;
+   case 'recorded':points.push(['荊南書吏',60,61,()=>say('荊南書吏','婚盟已另冊，盟信不重封。益州邀議已記，可自行確認啟程赴涪城，或先原路回桂陽整備。')]);break;
   }
   return {image:'江口迎使亭-v1.webp',points};
  }

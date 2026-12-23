@@ -24,7 +24,7 @@ window.ChaisangCouncilUI=(()=>{
  function medicalSupply(){
   if(api.state.scene!==camp||!completed())return;
   const g=window.FiveVFiveGame,q=g?.chaisangSupplyQuote?.();
-  const route='接應舟已備妥。可沿岸赴赤壁水寨，不必登舟；也可回長坂橋頭。';
+  const route=window.RedCliffsEpic&&!RedCliffsEpic.legacy()?'接應舟已備妥。請先進議盟廳聽孫權定奪，再赴江岸；也可回長坂橋頭。':'接應舟已備妥。可沿岸赴赤壁水寨，不必登舟；也可回長坂橋頭。';
   if(!q?.ok){
    const reason={spent:'這份醫糧已領過。',full:'現在不必補，先把這份醫糧留著。',empty:'這份醫糧不能救醒倒下的武將，請先復活一名隊員。',busy:'請先結束眼前的對話、戰鬥或移動。'};
    say('軍需',route+(reason[q?.reason]||''));return;
@@ -63,7 +63,7 @@ window.ChaisangCouncilUI=(()=>{
   const a=api.state.active,s=read(),next=action.slice(prefix.length),i=phases.indexOf(phase(s));
   if(!ownsScene(api.state.scene)||a?.action!==action||a.index!==a.lines.length-1||i<0||phases[i+1]!==next)throw Error('請先完成江營目前的交代。');
   save(s,next);api.end();api.render();
-  if(next==='ready')api.notice('江上會議完成。可向軍需整備、沿岸赴赤壁水寨，或原路回長坂橋頭。');
+  if(next==='ready')api.notice(window.RedCliffsEpic&&!RedCliffsEpic.legacy()?'江營整備完成。可向軍需整備，再進議盟廳接續軍議，或原路回長坂橋頭。':'江上會議完成。可向軍需整備、沿岸赴赤壁水寨，或原路回長坂橋頭。');
   return true;
  }
  return {install:c=>api=c,ownsScene,departurePoint,scene,finish,completed};

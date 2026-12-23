@@ -60,7 +60,7 @@ window.HuarongReliefUI=(()=>{
  }
  function leavePassage(){
   if(!ownsScene(road)||api.state.scene!==road)return;
-  if(completed())return say('前哨','這段退路已留給逃難者。遠處道路未開放，可循原路回水寨。');
+  if(completed())return say('前哨','這段退路已留給逃難者。可循原路回水寨，也能由南渡方向前往江陵；先去歇腳棚探望鄉親也無妨。');
   if(phase()!=='cleared')return;
   api.menu('確認留出退路','讓已辨認的逃難車通行，不追截、不判誰被放走、被俘或陣亡。',[
    ['確認留路',()=>{if(ownsScene(road)&&api.state.scene===road&&phase()==='cleared')talk([

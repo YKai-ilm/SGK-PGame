@@ -84,12 +84,12 @@ async function run(browser,offline){
  await seed({scene:front,storyEvents:{...prior,chaisangCouncil:{phase:'listed'},redCliffsEscort:{arrived:true}}});await enter('徐州城');await no('黃蓋');
  await seed({scene:camp,storyEvents:{...prior,chaisangCouncil:{phase:'listed'}}});await enter(camp);await no('赴水寨');
  await speak('軍需');await page.locator('#nextLine').tap();await page.reload();await stage(camp);await no('赴水寨');
- await finish();await dismiss();await point('赴水寨').waitFor();
- const size=offline?5:4,storyEvents={...prior,chaisangCouncil:{phase:'ready'}};
+ await finish();await dismiss();await point('議盟廳').waitFor();
+ const size=offline?5:4,storyEvents={...prior,chaisangCouncil:{phase:'ready'},redCliffsEpic:{version:1,receipts:require('../variants/five-v-five/赤壁經典資料.js').steps.map(s=>s[0])}};
  await seed({scene:camp,size,storyEvents});await enter(camp);
  const game=await continuity(),before=await profile();assert.equal(game.party.length,size);
  await speak('赴水寨');await pick('稍後再去');await stage(camp);assert.deepEqual(await progress(),{});
- await depart();await asset('赤壁水寨-v1.webp');await shot('赤壁水寨-初到手機驗證.png');await no('周瑜');await no('迎敵');await no('魯肅');
+ await depart();await asset('赤壁經典/火燒連環船-v1.webp');await shot('赤壁水寨-初到手機驗證.png');await no('周瑜');await no('迎敵');await no('魯肅');
  await speak('黃蓋');assert.match(await page.locator('#line').textContent(),/發燈兩次/);await page.locator('#nextLine').tap();assert.match(await page.locator('#line').textContent(),/風變/);
  await page.reload();await stage(front);assert.equal((await progress()).briefed,undefined);await finish();
  assert.equal((await progress()).briefed,true);await no('迎敵');

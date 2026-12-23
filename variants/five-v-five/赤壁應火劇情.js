@@ -16,8 +16,8 @@ window.RedCliffsEscort=(()=>{
   const allowed={briefed:p.arrived===true,prepared:p.briefed===true,checked:won(p),reported:won(p)&&p.checked===true};
   if(!Object.hasOwn(allowed,flag)||!allowed[flag]||p[flag])return false;p[flag]=true;return true;
  });}
- const matches=id=>{const p=progress();return eligible()&&p.prepared===true&&!p.wonRun&&typeof id==='string'&&id!==''&&p.pending?.runId===id;};
- function begin(){return edit((_,p)=>{if(!p.prepared||p.wonRun||locationState().scene!==front)throw Error('先問黃蓋燈號並聽周瑜部署。');p.pending??={runId:crypto.randomUUID()};return p.pending.runId;});}
+ const matches=id=>{const p=progress();return eligible()&&(!window.RedCliffsEpic||RedCliffsEpic.readyForBattle())&&p.prepared===true&&!p.wonRun&&typeof id==='string'&&id!==''&&p.pending?.runId===id;};
+ function begin(){return edit((_,p)=>{if(window.RedCliffsEpic&&!RedCliffsEpic.readyForBattle())throw Error('請先完成借箭、連環設局與火攻號令。');if(!p.prepared||p.wonRun||locationState().scene!==front)throw Error('先問黃蓋燈號並聽周瑜部署。');p.pending??={runId:crypto.randomUUID()};return p.pending.runId;});}
  function cancel(id){return edit((_,p)=>{if(!id||p.pending?.runId!==id||p.wonRun)return false;delete p.pending;return true;});}
  function settle(id,outcome,coins){
   if(!eligible()||!id||!['victory','retreat','defeat'].includes(outcome)||!Number.isSafeInteger(coins)||coins<0)return false;
