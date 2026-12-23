@@ -3,21 +3,13 @@
   "updatedAt": "2026-12-24",
   "timezone": "Asia/Taipei",
   "repository": "https://github.com/YKai-ilm/SGK-PGame",
-  "verifiedRemoteMain": "87fb6ccdf6995269cb7c526c94cd7b032a0a9578",
+  "verifiedRemoteMain": "a90c9b47d50f07cdd260876280fc051a628ec3ad",
   "formalPlayableThrough": {
     "defense": "4-2",
     "swallow": "25-3"
   },
   "coordination": {
-    "activeImplementation": [
-      {
-        "owner": "原 Work",
-        "date": "2026-12-24",
-        "baseCommit": "87fb6ccdf6995269cb7c526c94cd7b032a0a9578",
-        "scope": "華容義釋曹操、軍帳與山口、保留民車故事及兩版重測",
-        "status": "本機線上/完整離線、兩版390/1280與赤壁連續接續已驗，準備發布"
-      }
-    ],
+    "activeImplementation": [],
     "messageDelivery": "2026-12-21兩次嘗試聯絡阿冬來源聊天，分別回報 invalid rate-limit caller identity 與 thread not found，均未送達。以GitHub共用交接表為可靠入口。",
     "requestedFromAdong": [
       "如有其他未提交修改，在本表登記分支、檔案及範圍",
@@ -25,24 +17,29 @@
     ],
     "lastCompleted": {
       "owner": "原 Work",
-      "commit": "87fb6ccdf6995269cb7c526c94cd7b032a0a9578",
-      "scope": "西城空城、九處室內及街亭至陳倉",
-      "deployment": "https://a356f001.sgk-pgame.pages.dev",
+      "commit": "a90c9b47d50f07cdd260876280fc051a628ec3ad",
+      "scope": "華容十段及江陵接續；六批經典增補與小遊戲設計交接",
+      "deployment": "https://b9685c80.sgk-pgame.pages.dev",
       "verifiedLive": true
     },
     "handoffReady": {
       "date": "2026-12-24",
       "from": "原 Work",
       "to": "阿冬",
-      "status": "原 Work自主接續經典補作中，勿並行覆寫",
-      "releaseCommit": "d023ec04d528f4dc622fd5da72ed23bb823926b8",
+      "status": "本輪已發布並正式站驗證，無進行中寫入；先同步最新main再接續",
+      "releaseCommit": "a90c9b47d50f07cdd260876280fc051a628ec3ad",
       "records": [
-        "scripts/handoff/接續交接-20261224-赤壁經典.txt",
-        "scripts/handoff/驗證-20261224-赤壁經典.json",
+        "scripts/handoff/接續交接-20261224-經典補充總結.txt",
         "scripts/handoff/經典橋段全章核對-20261224.md",
-        "scripts/handoff/小遊戲設計-20261224.md"
+        "scripts/handoff/小遊戲設計-20261224.md",
+        "scripts/handoff/驗證-20261224-赤壁經典.json",
+        "scripts/handoff/驗證-20261224-長坂經典.json",
+        "scripts/handoff/驗證-20261224-轅門經典.json",
+        "scripts/handoff/驗證-20261224-虎牢經典.json",
+        "scripts/handoff/驗證-20261224-空城經典.json",
+        "scripts/handoff/驗證-20261224-華容經典.json"
       ],
-      "next": "先讀赤壁交接與全章核對，避免再用舊第12章簡化試走繞過新增劇情；後續優先長坂橋與轅門射戟。小遊戲僅設計待指定用途，保留城內關內、原圖、前置及人物分案。"
+      "next": "六批經典均已完成，勿重做；餘項按全章核對表逐段接續，保留實際城內/關內、前置、人物分案、圖鑑與重測。四款小遊戲僅設計，使用位置與獎勵待後續定案。"
     },
     "handoffAccepted": {
       "date": "2026-12-20",
@@ -1420,7 +1417,7 @@
         "scripts/handoff/小遊戲設計-20261224.md"
       ],
       "limitations": [
-        "其餘經典橋段為盤點，未全數新增場景；小遊戲僅設計",
+        "長坂、轅門、三英、空城、華容已另批完成；全章其他缺口仍保留待補，小遊戲僅設計。",
         "Edge手機尺寸測試，非iPhone真機",
         "保留舊人物命運與原接應已開始存檔，不強迫回做新增橋段"
       ],
@@ -1438,7 +1435,7 @@
         "variants/five-v-five/長坂經典資料.js",
         "scripts/handoff/驗證-20261224-長坂經典.json"
       ],
-      "next": "發布點驗後續作轅門射戟；兩張新轅門底圖先保存在 scripts/yuanmen-episode/originals，尚未實裝。",
+      "next": "本段及後續轅門/三英/空城/華容均已完成；不要依舊交接重做，見本日經典補充總結。",
       "commit": "e6579e653681725248171af2c4cd02e64f50cffe",
       "liveVerification": "正式站38檔比對；兩版手冊390與1280完整實點通過"
     },
@@ -1489,7 +1486,7 @@
         "release": "遊戲／兩版攻略素材與條件對齊，離線不含PNG原稿或交接文件",
         "live": "45檔比對與兩版390/1280完整連續重測通過"
       },
-      "next": "發布後正式站點驗，再續空城等經典；勿把事件插畫代替城內或改寫舊人物命運。",
+      "next": "本段及後續轅門/三英/空城/華容均已完成；不要依舊交接重做，見本日經典補充總結。",
       "commit": "807c73707149ec67a82ae6c9856246a1ba277284",
       "deployment": "https://b7b218f1.sgk-pgame.pages.dev",
       "verifiedLive": true
@@ -1503,7 +1500,7 @@
       "files": [
         "scripts/empty-city-episode"
       ],
-      "next": "接續華容經典，勿重做西城",
+      "next": "本段及後續轅門/三英/空城/華容均已完成；不要依舊交接重做，見本日經典補充總結。",
       "tests": [
         "test-empty-city-classic.cjs",
         "test-empty-city-shops.cjs",
@@ -1520,7 +1517,7 @@
     {
       "id": "huarong-classic-20261224",
       "owner": "原 Work",
-      "status": "本機已驗，準備發布",
+      "status": "已發布並正式站核對",
       "baseCommit": "87fb6ccdf6995269cb7c526c94cd7b032a0a9578",
       "scope": "華容軍帳受令、山口義釋、回帳請罪及江陵銜接；保留民車與歇腳棚",
       "files": [
@@ -1529,7 +1526,11 @@
         "variants/five-v-five/華容經典劇情.js"
       ],
       "evidence": "scripts/handoff/驗證-20261224-華容經典.json",
-      "next": "發布後核正式檔案、兩版互動入口，接續全章缺口"
+      "next": "本段完成，不重開原民車或義釋流程；後續按全章缺口表接續。",
+      "commit": "a90c9b47d50f07cdd260876280fc051a628ec3ad",
+      "deployment": "https://b9685c80.sgk-pgame.pages.dev",
+      "verifiedLive": true,
+      "live": "51檔比對；兩版390/1280完整十段、原入口、江陵往返、圖鑑字卡及正式存檔隔離通過"
     }
   ],
   "designDirectionCorrection": {

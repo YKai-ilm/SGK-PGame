@@ -1,7 +1,7 @@
 {
   "at": "2026-12-24",
   "baseCommit": "87fb6cc",
-  "status": "本機已驗；待發布及正式站複核",
+  "status": "已發布；正式站51檔比對與兩版390/1280實點通過",
   "scope": [
     "保留原華容民車與避難歇腳處",
     "軍議帳受令、山口義釋、回帳請罪十段",
@@ -28,5 +28,333 @@
     "前置為合成既有存檔，非從第一章重新全程通關",
     "本段義釋不另造戰勝、獎勵或人物死亡"
   ],
-  "publication": null
+  "publication": {
+    "commit": "a90c9b47d50f07cdd260876280fc051a628ec3ad",
+    "deployment": "https://b9685c80.sgk-pgame.pages.dev",
+    "cloudflare": "success",
+    "live": {
+      "at": "2026-12-23T19:11:13.250Z",
+      "base": "https://sgk-pgame.pages.dev/",
+      "gameVersion": "825235ea595a",
+      "guideVersions": {
+        "guide": "49d323a73ee52370",
+        "swallow/guide": "e031c8c021e89bd8"
+      },
+      "matched": 51,
+      "files": [
+        {
+          "file": "人物字卡樣式.js",
+          "bytes": 2305,
+          "sha256": "3a64a642fd81e53e40659ac2318c2d5791b255dc264d46c799d79de9f9b77da3",
+          "mode": "same text after line endings and validated guide version"
+        },
+        {
+          "file": "guide/人物字卡樣式.js",
+          "bytes": 2305,
+          "sha256": "3a64a642fd81e53e40659ac2318c2d5791b255dc264d46c799d79de9f9b77da3",
+          "mode": "same text after line endings and validated guide version"
+        },
+        {
+          "file": "guide/江陵議盟劇情.js",
+          "bytes": 5075,
+          "sha256": "77596b0afebde2ab92b0329306f6c5b246796ddd91ab3f8385c2312835298991",
+          "mode": "same text after line endings and validated guide version"
+        },
+        {
+          "file": "guide/赤壁重測.js",
+          "bytes": 4078,
+          "sha256": "026f0870b5e2525bedb4edf02d0ae013085ed0417a82b7e7eebfcd2ffedce8b0",
+          "mode": "exact"
+        },
+        {
+          "file": "guide/副章節劇情.html",
+          "bytes": 98182,
+          "sha256": "b4569f167bcf7368fe5cdecc9613bb26319f6a8aa03ef86ccc1b33899285d70e",
+          "mode": "same text after line endings and validated guide version"
+        },
+        {
+          "file": "guide/場景重測.html",
+          "bytes": 7027,
+          "sha256": "2674a7903feb5e92a83489e8ce3e76822ffbe19b6f460bc63b40b934f8fca85c",
+          "mode": "same text after line endings and validated guide version"
+        },
+        {
+          "file": "guide/華容重測.js",
+          "bytes": 3260,
+          "sha256": "a4c9a7dc08780e032694635411d58af2c3fdab9a9953c46d158d21cf3ec4eb92",
+          "mode": "exact"
+        },
+        {
+          "file": "guide/華容重測隔離.js",
+          "bytes": 654,
+          "sha256": "b8528a5f6be6752e50538046d1bd6d5e5d35f999e26583089bbacc329c039689",
+          "mode": "exact"
+        },
+        {
+          "file": "guide/華容經典/華容山口-v1.webp",
+          "bytes": 495552,
+          "sha256": "2d85a8b75f91f44f6cfca8aecb2d5f42651d163a374198d0cd9aee7915dffacc",
+          "mode": "exact"
+        },
+        {
+          "file": "guide/華容經典/華容義釋-v1.webp",
+          "bytes": 526004,
+          "sha256": "4fa8e9a24e3de8368628706903b37356e3971af8d27bc1b66d127496db206db5",
+          "mode": "exact"
+        },
+        {
+          "file": "guide/華容經典/華容攔道-v1.webp",
+          "bytes": 532758,
+          "sha256": "9481152d805296102e537cbf98b2a5caa06e45f7ce6c7ee96af6d56a2551f19d",
+          "mode": "exact"
+        },
+        {
+          "file": "guide/華容經典互動模擬.html",
+          "bytes": 2360,
+          "sha256": "cd3ab9aca47f2880a5fd3981c08680b635e029ed917bede971d09c805cbe02ce",
+          "mode": "exact"
+        },
+        {
+          "file": "guide/華容經典資料.js",
+          "bytes": 3699,
+          "sha256": "2c543211e719a1cd69908c5116669abf91befa1776aa6878f172256a581a73da",
+          "mode": "exact"
+        },
+        {
+          "file": "guide/華容經典劇情.js",
+          "bytes": 3673,
+          "sha256": "ab2c85f5102dee2e88b6301460d2f4027d4e44b4a58a218874bd1d452a1dabee",
+          "mode": "exact"
+        },
+        {
+          "file": "guide/華容餘路劇情.js",
+          "bytes": 6687,
+          "sha256": "856bb70d44eb81bdb8fd7d0fd619b8a5ba0b706a11196631d0de02218689a763",
+          "mode": "same text after line endings and validated guide version"
+        },
+        {
+          "file": "guide/經典事件演出.js",
+          "bytes": 1432,
+          "sha256": "00419ca92cfcb986cf537e1fee816409cc56cb4e826cff4078dde4c2b23e7046",
+          "mode": "exact"
+        },
+        {
+          "file": "guide/蜀線第12章攻略.html",
+          "bytes": 5628,
+          "sha256": "0ea7221ce4858082555589ab06fec3872e537aa3ae7f8d718d62b20b05889028",
+          "mode": "exact"
+        },
+        {
+          "file": "guide/劇情場景圖鑑.html",
+          "bytes": 7086,
+          "sha256": "d777b229227994195380be87451dc3f8302d69ea8dc75a916100e2c19b11443a",
+          "mode": "same text after line endings and validated guide version"
+        },
+        {
+          "file": "guide/劇情場景圖鑑.js",
+          "bytes": 451911,
+          "sha256": "c215d65cea83b5c2c01cdfaf553efab0b8b5f943d1e94543b06c40b4ecb52d6f",
+          "mode": "exact"
+        },
+        {
+          "file": "guide/轅門經典/小沛議和中軍帳-v1.webp",
+          "bytes": 371666,
+          "sha256": "8d07cfa0a5529bb78cb6a5c6620034f5505da464cf12fd786470715ad7363adf",
+          "mode": "exact"
+        },
+        {
+          "file": "swallow/人物字卡樣式.js",
+          "bytes": 2305,
+          "sha256": "3a64a642fd81e53e40659ac2318c2d5791b255dc264d46c799d79de9f9b77da3",
+          "mode": "same text after line endings and validated guide version"
+        },
+        {
+          "file": "swallow/江陵議盟劇情.js",
+          "bytes": 5075,
+          "sha256": "77596b0afebde2ab92b0329306f6c5b246796ddd91ab3f8385c2312835298991",
+          "mode": "same text after line endings and validated guide version"
+        },
+        {
+          "file": "swallow/徐州劇情.html",
+          "bytes": 8674,
+          "sha256": "e62854ce6b0abd9428780f00484678deab705742bc8dee03ee4ff3b8bb7797c6",
+          "mode": "exact"
+        },
+        {
+          "file": "swallow/華容經典/華容山口-v1.webp",
+          "bytes": 495552,
+          "sha256": "2d85a8b75f91f44f6cfca8aecb2d5f42651d163a374198d0cd9aee7915dffacc",
+          "mode": "exact"
+        },
+        {
+          "file": "swallow/華容經典/華容義釋-v1.webp",
+          "bytes": 526004,
+          "sha256": "4fa8e9a24e3de8368628706903b37356e3971af8d27bc1b66d127496db206db5",
+          "mode": "exact"
+        },
+        {
+          "file": "swallow/華容經典/華容攔道-v1.webp",
+          "bytes": 532758,
+          "sha256": "9481152d805296102e537cbf98b2a5caa06e45f7ce6c7ee96af6d56a2551f19d",
+          "mode": "exact"
+        },
+        {
+          "file": "swallow/華容經典資料.js",
+          "bytes": 3699,
+          "sha256": "2c543211e719a1cd69908c5116669abf91befa1776aa6878f172256a581a73da",
+          "mode": "exact"
+        },
+        {
+          "file": "swallow/華容經典劇情.js",
+          "bytes": 3673,
+          "sha256": "ab2c85f5102dee2e88b6301460d2f4027d4e44b4a58a218874bd1d452a1dabee",
+          "mode": "exact"
+        },
+        {
+          "file": "swallow/華容餘路劇情.js",
+          "bytes": 6687,
+          "sha256": "856bb70d44eb81bdb8fd7d0fd619b8a5ba0b706a11196631d0de02218689a763",
+          "mode": "same text after line endings and validated guide version"
+        },
+        {
+          "file": "swallow/經典事件演出.js",
+          "bytes": 1432,
+          "sha256": "00419ca92cfcb986cf537e1fee816409cc56cb4e826cff4078dde4c2b23e7046",
+          "mode": "exact"
+        },
+        {
+          "file": "swallow/轅門經典/小沛議和中軍帳-v1.webp",
+          "bytes": 371666,
+          "sha256": "8d07cfa0a5529bb78cb6a5c6620034f5505da464cf12fd786470715ad7363adf",
+          "mode": "exact"
+        },
+        {
+          "file": "swallow/battle.html",
+          "bytes": 7952,
+          "sha256": "a5ed4219432f2434e4d39d0a406c6ed53bc37fd100eab6b363ed9974b75856f3",
+          "mode": "same text after line endings and validated guide version"
+        },
+        {
+          "file": "swallow/guide/人物字卡樣式.js",
+          "bytes": 2305,
+          "sha256": "3a64a642fd81e53e40659ac2318c2d5791b255dc264d46c799d79de9f9b77da3",
+          "mode": "same text after line endings and validated guide version"
+        },
+        {
+          "file": "swallow/guide/江陵議盟劇情.js",
+          "bytes": 5075,
+          "sha256": "77596b0afebde2ab92b0329306f6c5b246796ddd91ab3f8385c2312835298991",
+          "mode": "same text after line endings and validated guide version"
+        },
+        {
+          "file": "swallow/guide/赤壁重測.js",
+          "bytes": 4078,
+          "sha256": "026f0870b5e2525bedb4edf02d0ae013085ed0417a82b7e7eebfcd2ffedce8b0",
+          "mode": "exact"
+        },
+        {
+          "file": "swallow/guide/副章節劇情.html",
+          "bytes": 314633,
+          "sha256": "298ad971918ce8643944e89a7e1b8317317e117652ad5dd164afa4c9c45be3ec",
+          "mode": "same text after line endings and validated guide version"
+        },
+        {
+          "file": "swallow/guide/場景重測.html",
+          "bytes": 8364,
+          "sha256": "eb5e1ba38c7dd04ba749d644559b55d63524d48b319743838e75a002604a83d2",
+          "mode": "same text after line endings and validated guide version"
+        },
+        {
+          "file": "swallow/guide/華容重測.js",
+          "bytes": 3260,
+          "sha256": "a4c9a7dc08780e032694635411d58af2c3fdab9a9953c46d158d21cf3ec4eb92",
+          "mode": "exact"
+        },
+        {
+          "file": "swallow/guide/華容重測隔離.js",
+          "bytes": 654,
+          "sha256": "b8528a5f6be6752e50538046d1bd6d5e5d35f999e26583089bbacc329c039689",
+          "mode": "exact"
+        },
+        {
+          "file": "swallow/guide/華容經典/華容山口-v1.webp",
+          "bytes": 495552,
+          "sha256": "2d85a8b75f91f44f6cfca8aecb2d5f42651d163a374198d0cd9aee7915dffacc",
+          "mode": "exact"
+        },
+        {
+          "file": "swallow/guide/華容經典/華容義釋-v1.webp",
+          "bytes": 526004,
+          "sha256": "4fa8e9a24e3de8368628706903b37356e3971af8d27bc1b66d127496db206db5",
+          "mode": "exact"
+        },
+        {
+          "file": "swallow/guide/華容經典/華容攔道-v1.webp",
+          "bytes": 532758,
+          "sha256": "9481152d805296102e537cbf98b2a5caa06e45f7ce6c7ee96af6d56a2551f19d",
+          "mode": "exact"
+        },
+        {
+          "file": "swallow/guide/華容經典互動模擬.html",
+          "bytes": 2360,
+          "sha256": "393af95fcf54e4578c57cbe081128bcb2b3a6da35dc94112c6758d6e7fb4ee84",
+          "mode": "exact"
+        },
+        {
+          "file": "swallow/guide/華容經典資料.js",
+          "bytes": 3699,
+          "sha256": "2c543211e719a1cd69908c5116669abf91befa1776aa6878f172256a581a73da",
+          "mode": "exact"
+        },
+        {
+          "file": "swallow/guide/華容經典劇情.js",
+          "bytes": 3673,
+          "sha256": "ab2c85f5102dee2e88b6301460d2f4027d4e44b4a58a218874bd1d452a1dabee",
+          "mode": "exact"
+        },
+        {
+          "file": "swallow/guide/華容餘路劇情.js",
+          "bytes": 6687,
+          "sha256": "856bb70d44eb81bdb8fd7d0fd619b8a5ba0b706a11196631d0de02218689a763",
+          "mode": "same text after line endings and validated guide version"
+        },
+        {
+          "file": "swallow/guide/經典事件演出.js",
+          "bytes": 1432,
+          "sha256": "00419ca92cfcb986cf537e1fee816409cc56cb4e826cff4078dde4c2b23e7046",
+          "mode": "exact"
+        },
+        {
+          "file": "swallow/guide/蜀線第12章攻略.html",
+          "bytes": 12849,
+          "sha256": "c7f468fc228378fb7ce8900c5bd7068b6d03394523a865bdb864c351bfe5a9a9",
+          "mode": "same text after line endings and validated guide version"
+        },
+        {
+          "file": "swallow/guide/劇情場景圖鑑.html",
+          "bytes": 6171,
+          "sha256": "6fb4f3a047b2c74e1e29bb898be3d3068158b8e43966382d4520079f937988af",
+          "mode": "same text after line endings and validated guide version"
+        },
+        {
+          "file": "swallow/guide/劇情場景圖鑑.js",
+          "bytes": 639391,
+          "sha256": "8fa4d25129e9fc0a5e1d4d892b4ae57b1ce2fc468f937ba0428bde52c64b6606",
+          "mode": "exact"
+        },
+        {
+          "file": "swallow/guide/轅門經典/小沛議和中軍帳-v1.webp",
+          "bytes": 371666,
+          "sha256": "8d07cfa0a5529bb78cb6a5c6620034f5505da464cf12fd786470715ad7363adf",
+          "mode": "exact"
+        }
+      ]
+    },
+    "browser": [
+      "PASS guide 390: atlas labels/status, full Huarong route, event art, room exits, Jiangling and isolated saves",
+      "PASS swallow/guide 390: atlas labels/status, full Huarong route, event art, room exits, Jiangling and isolated saves",
+      "PASS guide 1280: atlas labels/status, full Huarong route, event art, room exits, Jiangling and isolated saves",
+      "PASS swallow/guide 1280: atlas labels/status, full Huarong route, event art, room exits, Jiangling and isolated saves"
+    ]
+  }
 }
