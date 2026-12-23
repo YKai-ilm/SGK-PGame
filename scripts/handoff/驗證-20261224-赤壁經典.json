@@ -1,7 +1,7 @@
 {
   "date": "2026-12-24",
   "baseCommit": "2697961d2ad3580bcc86f0041c5b7240eb3e8813",
-  "status": "本機通過，待發布後核對",
+  "status": "已發布，正式站49檔比對與兩款390／1280瀏覽器點驗通過",
   "tests": {
     "state": "14動作順序、錯誤場所／跳步／提早結算阻擋、重複與舊檔保留",
     "browser": "Edge390×844：兩款獨立重測；吞食原生14動作＋勝利；完整下載後離線14動作＋勝利",
@@ -14,5 +14,332 @@
     "第1至25章本次全程實戰重跑",
     "iPhone真機實測",
     "其餘經典橋段或小遊戲已實裝"
-  ]
+  ],
+  "releaseCommit": "d023ec04d528f4dc622fd5da72ed23bb823926b8",
+  "deployment": "https://84232849.sgk-pgame.pages.dev",
+  "live": {
+    "at": "2026-12-23T16:38:57.627Z",
+    "base": "https://sgk-pgame.pages.dev/",
+    "gameVersion": "6742b6edfb99",
+    "guideVersions": {
+      "guide": "cb13b2ace9a32b8e",
+      "swallow/guide": "2a90a58edf401483"
+    },
+    "matched": 49,
+    "files": [
+      {
+        "file": "guide/赤壁重測.js",
+        "bytes": 3988,
+        "sha256": "e97abfb8f357d4b598eba368038c7ee7055c48b602db7aeafdafeb1d7e5df5e9",
+        "mode": "exact"
+      },
+      {
+        "file": "guide/赤壁重測隔離.js",
+        "bytes": 607,
+        "sha256": "0c5a6a513faf4a6b039cf10c645cc3963569affef1e238253bf48564c84c7089",
+        "mode": "exact"
+      },
+      {
+        "file": "guide/赤壁經典.css",
+        "bytes": 833,
+        "sha256": "726fd2470e42a96dc7cec71d5e10d7ed5745810694c60760edeb069dbff967a2",
+        "mode": "exact"
+      },
+      {
+        "file": "guide/赤壁經典/七星壇-v1.webp",
+        "bytes": 531726,
+        "sha256": "14df5f2f9141fee12bfcc9dd38f8b2b6041921452ba96a57bff42bf94b453f80",
+        "mode": "exact"
+      },
+      {
+        "file": "guide/赤壁經典/火燒連環船-v1.webp",
+        "bytes": 562478,
+        "sha256": "fe780e23d3a5b21d15b632e4d9e4625cacdfbd9c988ab9ace84e92d4388b195a",
+        "mode": "exact"
+      },
+      {
+        "file": "guide/赤壁經典/赤壁江面對峙-v1.webp",
+        "bytes": 575880,
+        "sha256": "5e82444d9f08bc5c2bfc19704313f819d3d16b6d458c06eefe5cb2052715bf2e",
+        "mode": "exact"
+      },
+      {
+        "file": "guide/赤壁經典/草船待箭-v1.webp",
+        "bytes": 340670,
+        "sha256": "b348d7b864aa79456e344b81fc316d69b606ed72acb3c19078256669b4e660f1",
+        "mode": "exact"
+      },
+      {
+        "file": "guide/赤壁經典/草船借箭-v1.webp",
+        "bytes": 377354,
+        "sha256": "be31011b2df73662697840c6c57e3d2f2897210acd1254efcf2d8e284d6d2831",
+        "mode": "exact"
+      },
+      {
+        "file": "guide/赤壁經典/草船滿箭-v1.webp",
+        "bytes": 406350,
+        "sha256": "549a3e2a46f45bb2e4ea7f41bccd5df1d5ddd8b54283e0b74eb3549f4e482afb",
+        "mode": "exact"
+      },
+      {
+        "file": "guide/赤壁經典/戰後江岸-v1.webp",
+        "bytes": 519740,
+        "sha256": "93d9df8ba43f77a6ae7a5462477ed4f4aa5ba71dbf774ad010e75aa888fb525f",
+        "mode": "exact"
+      },
+      {
+        "file": "guide/赤壁經典互動模擬.html",
+        "bytes": 2183,
+        "sha256": "4d284c037ef38f67b4dad9443101984cafb2fc0d0374d2198c3b172fd3dcc074",
+        "mode": "exact"
+      },
+      {
+        "file": "guide/赤壁經典資料.js",
+        "bytes": 5540,
+        "sha256": "9c1849c4b5623d2370609c8fedcee1042bfb7e35085075b0c4a4ac51c7dd19a0",
+        "mode": "exact"
+      },
+      {
+        "file": "guide/赤壁經典劇情.js",
+        "bytes": 3891,
+        "sha256": "aa0ac8aa2cab3b4b12c7b82778b8f2e4e3b273b34f56ef910eb1238611a2068f",
+        "mode": "exact"
+      },
+      {
+        "file": "guide/副章節劇情.html",
+        "bytes": 95159,
+        "sha256": "fc341d12f1e6c22e7be8537f3b44bd805e95fb6a385d2028629f1a2791cef1c3",
+        "mode": "same text after line endings and validated guide version"
+      },
+      {
+        "file": "guide/場景重測.html",
+        "bytes": 5757,
+        "sha256": "c2239384e3414e2a423e59c304737f92eccc57e9895d29d1bd25fccddd7737d4",
+        "mode": "same text after line endings and validated guide version"
+      },
+      {
+        "file": "guide/蜀線第12章攻略.html",
+        "bytes": 3618,
+        "sha256": "78e51a88fedb10b3b3e708c87b4baba6e237fc942eed31231f2eeb0356a5d811",
+        "mode": "exact"
+      },
+      {
+        "file": "guide/劇情場景圖鑑.html",
+        "bytes": 6790,
+        "sha256": "c383440741233219c3085d256bd0c6d81cf1b74bf2ef829793692c90dc728203",
+        "mode": "same text after line endings and validated guide version"
+      },
+      {
+        "file": "guide/劇情場景圖鑑.js",
+        "bytes": 412075,
+        "sha256": "ec62ff7f9cfa1d18b2e9c733c7b7aedee79102c4217a18b4f17cae5afd044965",
+        "mode": "exact"
+      },
+      {
+        "file": "swallow/主介面流程預覽.html",
+        "bytes": 3492,
+        "sha256": "cb6da56227c7b80611bfab2b1f00528f901cec11d2514ae09cda1cac26acb496",
+        "mode": "same text after line endings and validated guide version"
+      },
+      {
+        "file": "swallow/江上會議劇情.js",
+        "bytes": 4403,
+        "sha256": "f502edd68c8d0724a156373981c880f8dc9aaf3418aaee2963d26dcf975a2abe",
+        "mode": "same text after line endings and validated guide version"
+      },
+      {
+        "file": "swallow/赤壁經典.css",
+        "bytes": 833,
+        "sha256": "726fd2470e42a96dc7cec71d5e10d7ed5745810694c60760edeb069dbff967a2",
+        "mode": "exact"
+      },
+      {
+        "file": "swallow/赤壁經典/七星壇-v1.webp",
+        "bytes": 531726,
+        "sha256": "14df5f2f9141fee12bfcc9dd38f8b2b6041921452ba96a57bff42bf94b453f80",
+        "mode": "exact"
+      },
+      {
+        "file": "swallow/赤壁經典/火燒連環船-v1.webp",
+        "bytes": 562478,
+        "sha256": "fe780e23d3a5b21d15b632e4d9e4625cacdfbd9c988ab9ace84e92d4388b195a",
+        "mode": "exact"
+      },
+      {
+        "file": "swallow/赤壁經典/赤壁江面對峙-v1.webp",
+        "bytes": 575880,
+        "sha256": "5e82444d9f08bc5c2bfc19704313f819d3d16b6d458c06eefe5cb2052715bf2e",
+        "mode": "exact"
+      },
+      {
+        "file": "swallow/赤壁經典/草船待箭-v1.webp",
+        "bytes": 340670,
+        "sha256": "b348d7b864aa79456e344b81fc316d69b606ed72acb3c19078256669b4e660f1",
+        "mode": "exact"
+      },
+      {
+        "file": "swallow/赤壁經典/草船借箭-v1.webp",
+        "bytes": 377354,
+        "sha256": "be31011b2df73662697840c6c57e3d2f2897210acd1254efcf2d8e284d6d2831",
+        "mode": "exact"
+      },
+      {
+        "file": "swallow/赤壁經典/草船滿箭-v1.webp",
+        "bytes": 406350,
+        "sha256": "549a3e2a46f45bb2e4ea7f41bccd5df1d5ddd8b54283e0b74eb3549f4e482afb",
+        "mode": "exact"
+      },
+      {
+        "file": "swallow/赤壁經典/戰後江岸-v1.webp",
+        "bytes": 519740,
+        "sha256": "93d9df8ba43f77a6ae7a5462477ed4f4aa5ba71dbf774ad010e75aa888fb525f",
+        "mode": "exact"
+      },
+      {
+        "file": "swallow/赤壁經典資料.js",
+        "bytes": 5540,
+        "sha256": "9c1849c4b5623d2370609c8fedcee1042bfb7e35085075b0c4a4ac51c7dd19a0",
+        "mode": "exact"
+      },
+      {
+        "file": "swallow/赤壁經典劇情.js",
+        "bytes": 3891,
+        "sha256": "aa0ac8aa2cab3b4b12c7b82778b8f2e4e3b273b34f56ef910eb1238611a2068f",
+        "mode": "exact"
+      },
+      {
+        "file": "swallow/赤壁應火劇情.js",
+        "bytes": 6405,
+        "sha256": "3376ccb6b9d48f56eaaa9a54131bf6c223c337402e9f8f8e0f600b878bd0f752",
+        "mode": "same text after line endings and validated guide version"
+      },
+      {
+        "file": "swallow/guide/赤壁重測.js",
+        "bytes": 3988,
+        "sha256": "e97abfb8f357d4b598eba368038c7ee7055c48b602db7aeafdafeb1d7e5df5e9",
+        "mode": "exact"
+      },
+      {
+        "file": "swallow/guide/赤壁重測隔離.js",
+        "bytes": 607,
+        "sha256": "0c5a6a513faf4a6b039cf10c645cc3963569affef1e238253bf48564c84c7089",
+        "mode": "exact"
+      },
+      {
+        "file": "swallow/guide/赤壁經典.css",
+        "bytes": 833,
+        "sha256": "726fd2470e42a96dc7cec71d5e10d7ed5745810694c60760edeb069dbff967a2",
+        "mode": "exact"
+      },
+      {
+        "file": "swallow/guide/赤壁經典/七星壇-v1.webp",
+        "bytes": 531726,
+        "sha256": "14df5f2f9141fee12bfcc9dd38f8b2b6041921452ba96a57bff42bf94b453f80",
+        "mode": "exact"
+      },
+      {
+        "file": "swallow/guide/赤壁經典/火燒連環船-v1.webp",
+        "bytes": 562478,
+        "sha256": "fe780e23d3a5b21d15b632e4d9e4625cacdfbd9c988ab9ace84e92d4388b195a",
+        "mode": "exact"
+      },
+      {
+        "file": "swallow/guide/赤壁經典/赤壁江面對峙-v1.webp",
+        "bytes": 575880,
+        "sha256": "5e82444d9f08bc5c2bfc19704313f819d3d16b6d458c06eefe5cb2052715bf2e",
+        "mode": "exact"
+      },
+      {
+        "file": "swallow/guide/赤壁經典/草船待箭-v1.webp",
+        "bytes": 340670,
+        "sha256": "b348d7b864aa79456e344b81fc316d69b606ed72acb3c19078256669b4e660f1",
+        "mode": "exact"
+      },
+      {
+        "file": "swallow/guide/赤壁經典/草船借箭-v1.webp",
+        "bytes": 377354,
+        "sha256": "be31011b2df73662697840c6c57e3d2f2897210acd1254efcf2d8e284d6d2831",
+        "mode": "exact"
+      },
+      {
+        "file": "swallow/guide/赤壁經典/草船滿箭-v1.webp",
+        "bytes": 406350,
+        "sha256": "549a3e2a46f45bb2e4ea7f41bccd5df1d5ddd8b54283e0b74eb3549f4e482afb",
+        "mode": "exact"
+      },
+      {
+        "file": "swallow/guide/赤壁經典/戰後江岸-v1.webp",
+        "bytes": 519740,
+        "sha256": "93d9df8ba43f77a6ae7a5462477ed4f4aa5ba71dbf774ad010e75aa888fb525f",
+        "mode": "exact"
+      },
+      {
+        "file": "swallow/guide/赤壁經典互動模擬.html",
+        "bytes": 2183,
+        "sha256": "83ce07f6f4e86f6b0fa28ebe1fa7f9ef2943a8f3d35ae848cea7579c3a60eb48",
+        "mode": "exact"
+      },
+      {
+        "file": "swallow/guide/赤壁經典資料.js",
+        "bytes": 5540,
+        "sha256": "9c1849c4b5623d2370609c8fedcee1042bfb7e35085075b0c4a4ac51c7dd19a0",
+        "mode": "exact"
+      },
+      {
+        "file": "swallow/guide/赤壁經典劇情.js",
+        "bytes": 3891,
+        "sha256": "aa0ac8aa2cab3b4b12c7b82778b8f2e4e3b273b34f56ef910eb1238611a2068f",
+        "mode": "exact"
+      },
+      {
+        "file": "swallow/guide/副章節劇情.html",
+        "bytes": 309021,
+        "sha256": "302c59225fddd1243e7145fff57889e9b2e8bf93e073c5e70595b20f2336e196",
+        "mode": "same text after line endings and validated guide version"
+      },
+      {
+        "file": "swallow/guide/場景重測.html",
+        "bytes": 7162,
+        "sha256": "43c8a34a0bfb109601c3ac5b75b9e86fb00afa1902f6c597257fd66a4e322f71",
+        "mode": "same text after line endings and validated guide version"
+      },
+      {
+        "file": "swallow/guide/蜀線第12章攻略.html",
+        "bytes": 10677,
+        "sha256": "501de199d7747a68f6a33c097cd12a7be0156c20eb2a340ce739a1d80e8718a7",
+        "mode": "same text after line endings and validated guide version"
+      },
+      {
+        "file": "swallow/guide/劇情場景圖鑑.html",
+        "bytes": 5985,
+        "sha256": "9a223776d5a00abb574e0b82998c394cec5f69a9675aa7b44801f3faba4b45b4",
+        "mode": "same text after line endings and validated guide version"
+      },
+      {
+        "file": "swallow/guide/劇情場景圖鑑.js",
+        "bytes": 598677,
+        "sha256": "7ce458adedf30eda63979fdead6d8d66281455ce8e1ca58f296f8ca29654f54d",
+        "mode": "exact"
+      }
+    ]
+  },
+  "liveBrowser": {
+    "browser": "Microsoft Edge",
+    "widths": [
+      390,
+      1280
+    ],
+    "editions": [
+      "defense",
+      "swallow"
+    ],
+    "passed": true,
+    "checks": [
+      "第12章分類、六字卡、列印版不重複顯示",
+      "火攻前／戰後各五字卡及華容前置標示",
+      "兩款實裝狀態分開",
+      "圖鑑及舊重測連結進入新流程",
+      "第12章攻略入口與無橫向頁面溢出"
+    ]
+  }
 }

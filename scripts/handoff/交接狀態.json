@@ -3,21 +3,13 @@
   "updatedAt": "2026-12-24",
   "timezone": "Asia/Taipei",
   "repository": "https://github.com/YKai-ilm/SGK-PGame",
-  "verifiedRemoteMain": "2697961d2ad3580bcc86f0041c5b7240eb3e8813",
+  "verifiedRemoteMain": "d023ec04d528f4dc622fd5da72ed23bb823926b8",
   "formalPlayableThrough": {
     "defense": "4-2",
     "swallow": "25-3"
   },
   "coordination": {
-    "activeImplementation": [
-      {
-        "owner": "原 Work",
-        "date": "2026-12-24",
-        "baseCommit": "2697961d2ad3580bcc86f0041c5b7240eb3e8813",
-        "scope": "完整赤壁必經劇情：議盟、江面對峙、借箭、連環設局、祭風、縱火、戰後；原圖與舊檔保留，兩版圖鑑／隔離模擬，後續章節經典橋段總檢",
-        "status": "本機驗證完成，發布準備中"
-      }
-    ],
+    "activeImplementation": [],
     "messageDelivery": "2026-12-21兩次嘗試聯絡阿冬來源聊天，分別回報 invalid rate-limit caller identity 與 thread not found，均未送達。以GitHub共用交接表為可靠入口。",
     "requestedFromAdong": [
       "如有其他未提交修改，在本表登記分支、檔案及範圍",
@@ -25,22 +17,24 @@
     ],
     "lastCompleted": {
       "owner": "原 Work",
-      "commit": "22625e8c9e5a29fa1f4b6a76e4cbab3b1ae0374c",
-      "scope": "25座周邊城池、兩版9類室內設施、250張圖鑑卡與獨立試走、真正進出及離線下載",
-      "deployment": "https://290c9cb5.sgk-pgame.pages.dev",
+      "commit": "d023ec04d528f4dc622fd5da72ed23bb823926b8",
+      "scope": "赤壁14項必經劇情、7張原圖、遊戲及兩版圖鑑／獨立重測、4處後續指路修正；經典核對與四款小遊戲備案",
+      "deployment": "https://84232849.sgk-pgame.pages.dev",
       "verifiedLive": true
     },
     "handoffReady": {
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "from": "原 Work",
       "to": "阿冬",
-      "status": "原 Work發布與正式站核對中，勿並行覆寫",
-      "releaseCommit": "22625e8c9e5a29fa1f4b6a76e4cbab3b1ae0374c",
+      "status": "本批已發布並核對完成；其餘經典缺項與小遊戲設計備案另列，接續依阿凱指示",
+      "releaseCommit": "d023ec04d528f4dc622fd5da72ed23bb823926b8",
       "records": [
-        "scripts/handoff/接續交接-20261223-周邊城池.txt",
-        "scripts/handoff/驗證-20261223-周邊城池.json"
+        "scripts/handoff/接續交接-20261224-赤壁經典.txt",
+        "scripts/handoff/驗證-20261224-赤壁經典.json",
+        "scripts/handoff/經典橋段全章核對-20261224.md",
+        "scripts/handoff/小遊戲設計-20261224.md"
       ],
-      "next": "本批25城已完成，不重畫或重做；走防樊城／夷陵／陳倉仍屬後段主線待補，原缺件沿既有紀錄處理。後續依阿凱指示接續。"
+      "next": "先讀赤壁交接與全章核對，避免再用舊第12章簡化試走繞過新增劇情；後續優先長坂橋與轅門射戟。小遊戲僅設計待指定用途，保留城內關內、原圖、前置及人物分案。"
     },
     "handoffAccepted": {
       "date": "2026-12-20",
@@ -61,9 +55,9 @@
     ],
     "previousCompleted": {
       "owner": "原 Work",
-      "commit": "56e902d298c5a4b3552548a517f25a974e0a40d6",
-      "scope": "兩座王城六張底圖、93場景、設施／出口字卡、兩版大地圖與非劇情城池、共用城內重測及入口隔離",
-      "deployment": "https://1f2c56a4.sgk-pgame.pages.dev",
+      "commit": "22625e8c9e5a29fa1f4b6a76e4cbab3b1ae0374c",
+      "scope": "25座周邊城池、兩版9類室內設施、250張圖鑑卡與獨立試走、真正進出及離線下載",
+      "deployment": "https://290c9cb5.sgk-pgame.pages.dev",
       "verifiedLive": true
     },
     "previousHandoffReady": {
@@ -1405,7 +1399,7 @@
     {
       "id": "red-cliffs-classics-20261224",
       "owner": "原 Work",
-      "status": "本機已驗、待發布",
+      "status": "已發布並完成正式站核對",
       "scope": "赤壁14項必經動作、7張保留原圖、6處互動場景與兩版圖鑑／隔離重測；4處後續指路舊文字；全章經典核對與4款小遊戲設計備案",
       "formalPlayableThrough": {
         "swallow": "25-3",
@@ -1421,7 +1415,9 @@
         "其餘經典橋段為盤點，未全數新增場景；小遊戲僅設計",
         "Edge手機尺寸測試，非iPhone真機",
         "保留舊人物命運與原接應已開始存檔，不強迫回做新增橋段"
-      ]
+      ],
+      "commit": "d023ec04d528f4dc622fd5da72ed23bb823926b8",
+      "deployment": "https://84232849.sgk-pgame.pages.dev"
     }
   ],
   "designDirectionCorrection": {
