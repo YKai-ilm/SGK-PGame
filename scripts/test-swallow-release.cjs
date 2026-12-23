@@ -9,7 +9,7 @@ console.log('PASS mountain offline package, isolated save keys, battle entry and
 // prerequisites must be loaded even when that chapter has already been cleared.
 for(const page of ['徐州劇情.html','battle.html']){
  const scripts=[...fs.readFileSync(path.join('dist/swallow',page),'utf8').matchAll(/<script\b[^>]*\bsrc="([^"]+)"/g)].map(x=>x[1]);
- for(const [data,owner] of [['轅門經典資料.js','小沛求宿劇情.js'],['長坂經典資料.js','橋頭點名劇情.js']]){
+ for(const [data,owner] of [['虎牢經典資料.js','虎牢鏖戰進度.js'],['轅門經典資料.js','小沛求宿劇情.js'],['長坂經典資料.js','橋頭點名劇情.js']]){
   assert(scripts.includes(data),page+' missing '+data);
   assert(scripts.indexOf(data)<scripts.indexOf(owner),page+' loads prerequisite after '+owner);
  }

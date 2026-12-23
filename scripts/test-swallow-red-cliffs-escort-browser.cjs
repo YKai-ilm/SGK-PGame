@@ -74,7 +74,7 @@ async function run(browser,offline){
 
 
  const gate='樊城南門外',bridge='長坂橋頭',camp='柴桑江營',front='赤壁水寨';
- const prior={...flags,xinyeRetreat:{arrived:true,briefed:true,prepared:true,wonRun:'old-103',last:{runId:'old-103',outcome:'victory'},escorted:true,reported:true},fanchengEvacuation:{phase:'missing'},changbanRescue:{arrived:true,scattered:true,detour:true,fence:true,checked:true,wonRun:'old-112',last:{runId:'old-112',outcome:'victory'},reached:true,childDelivered:true},changbanRollCall:{phase:'heard'}};
+ const prior={...flags,xinyeRetreat:{arrived:true,briefed:true,prepared:true,wonRun:'old-103',last:{runId:'old-103',outcome:'victory'},escorted:true,reported:true},fanchengEvacuation:{phase:'missing'},changbanRescue:{arrived:true,scattered:true,detour:true,fence:true,checked:true,wonRun:'old-112',last:{runId:'old-112',outcome:'victory'},reached:true,childDelivered:true},changbanRollCall:{phase:'heard',...(offline?{standVersion:1,standReceipts:require('../variants/five-v-five/長坂經典資料.js').steps.map(x=>x.id)}:{})}};
  const depart=async()=>{await speak('赴水寨');assert.match(await page.locator('#menu[open]').textContent(),/沿岸.*不上船/);await pick('確認赴赤壁水寨');await stage(front);};
  const battle=()=>page.evaluate(()=>FiveVFiveGame.read().battle);
  const open=async()=>{await speak('迎敵');await pick('開始作戰');await page.waitForURL('**/battle.html?campaign=1');await page.waitForFunction(()=>!!window.FiveVFiveGame?.read().battle?.redCliffsEscort);return battle();};

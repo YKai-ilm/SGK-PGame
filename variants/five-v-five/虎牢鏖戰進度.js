@@ -10,18 +10,19 @@ window.DongHulao=(()=>{
   const p=s.storyEvents.dongHulao??={};
   const result=fn(s,p);if(result!==false)write(s);return result;
  }
- function advance(flag){return change((s,p)=>{
-  const gates={ordered:true,briefed:p.ordered===true,challenged:p.briefed===true,checked:typeof p.wonRun==='string',reported:p.checked===true};
+ const D=window.HulaoClassicData;
+ function advance(flag,cast){return change((s,p)=>{
+  const gates={ordered:true,briefed:p.ordered===true,challenged:p.briefed===true,duelRetreated:typeof p.wonRun==='string'&&D.required(p)&&D.done(p),checked:typeof p.wonRun==='string'&&D.entered(p),reported:p.checked===true};
   if(!Object.hasOwn(gates,flag)||!gates[flag]||p[flag])return false;
-  p[flag]=true;return true;
+  p[flag]=true;if(flag==='ordered'&&Array.isArray(cast)){p.duelVersion=1;p.duelCast=['關羽','張飛'].filter(n=>cast.includes(n));p.duelReceipts=[];}return true;
  });}
  function matches(runId){
   const s=read(),p=s.storyEvents?.dongHulao;
-  return !!(eligible(s)&&typeof runId==='string'&&runId&&p?.ordered&&p.briefed&&p.challenged&&!p.wonRun&&p.pending?.runId===runId);
+  return !!(eligible(s)&&typeof runId==='string'&&runId&&p?.ordered&&p.briefed&&p.challenged&&D.done(p)&&!p.wonRun&&p.pending?.runId===runId);
  }
  function begin(){
   const result=change((s,p)=>{
-   if(!p.ordered||!p.briefed||!p.challenged||p.wonRun)throw Error('請先向虎牢斥候問訊並完成關前對話。');
+   if(!p.ordered||!p.briefed||!p.challenged||!D.done(p)||p.wonRun)throw Error('請先向虎牢斥候問訊並完成關前對話。');
    p.pending??={runId:crypto.randomUUID()};return p.pending.runId;
   });
   if(!result)throw Error('須先向袁紹完成汜水覆命。');return result;
@@ -39,5 +40,6 @@ window.DongHulao=(()=>{
    SharedWallet.init(s).coins=coins;return true;
   });
  }
- return {key,progress,eligible,advance,matches,begin,cancel,settle};
+ function duel(id){return change((s,p)=>{const steps=D.steps(p);if(!D.required(p)||!p.challenged||p.wonRun||steps[D.index(p)]?.id!==id)return false;p.duelReceipts=steps.slice(0,D.index(p)+1).map(s=>s.id);return true;});}
+ return {key,progress,eligible,advance,duel,matches,begin,cancel,settle};
 })();

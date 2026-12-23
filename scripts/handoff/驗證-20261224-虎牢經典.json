@@ -1,0 +1,28 @@
+{
+  "date": "2026-12-24",
+  "baseline": "4b2020a",
+  "status": "本機已驗，準備發布",
+  "scope": "虎牢三英對陣與實戰後退兵，沿用關內及守備署，兩版圖鑑與隔離重測",
+  "checks": {
+    "state": "四種同行組合；順序、末句、所在場景、真正勝利後才入關；重複結算與舊進度保留",
+    "native": "Edge390×844：正式入口、撤退／敗北／重試、原生戰勝、關前戰況、關內守備署及回營；收藏名單不作劇情同行",
+    "offline": "完整SW斷網，三兄弟實際同行、三段對陣與實戰、對話中重載、關內交接及回營",
+    "guides": "兩款390／1280：章4圖鑑、關前卡與三英事件畫面、結果選擇、兵舍／糧庫／軍械所／馬廄、室內往返與隔離存檔",
+    "assets": "三張採用PNG與一張退陣候選永久保留；三張原尺寸q88 WebP共1.55MiB；既有關前、關內底圖不變",
+    "release": "遊戲／兩版攻略素材與條件對齊，離線不含PNG原稿或交接文件"
+  },
+  "tests": [
+    "scripts/test-hulao-classic.cjs",
+    "scripts/test-swallow-hulao-browser.cjs",
+    "scripts/test-hulao-guide-browser.cjs",
+    "scripts/test-hulao-release.cjs",
+    "scripts/test-guide-pages.cjs",
+    "scripts/test-handbook-architecture.cjs",
+    "scripts/test-town-item-shop.cjs"
+  ],
+  "limitations": [
+    "不是手機真機",
+    "三英之前已領令的舊檔不強制補跑；新內容可由獨立重測補看",
+    "其他經典仍依全章核對表續補"
+  ]
+}

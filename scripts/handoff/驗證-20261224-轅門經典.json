@@ -1,7 +1,7 @@
 {
   "date": "2026-12-24",
   "baseline": "e6579e6",
-  "status": "轅門666dedd已部署；戰鬥入口補正已驗，待本次更新",
+  "status": "已發布並正式站核對",
   "checks": {
     "state": "九段順序與末句／場景；五種舊階段保留；不變更其他獎勵、物品與人物命運",
     "native": "Edge390×844觸控，正式首頁入小沛、原求宿、九段轅門、回城及交界；舊檔briefed接續",
@@ -9,7 +9,8 @@
     "guides": "兩版390及1280：圖鑑第7章、轅門與中軍帳字卡、完整往返、引弓中戟、重載與正式存檔隔離",
     "oldGuide": "第5／6章累積試走保留；館舍軍報後接孫乾轅門，不能直接略過到陳登；六設施及原入口通過",
     "assets": "4張PNG保留，同尺寸q88 WebP1.74MiB，三份發布檔一致、原圖與交接不入離線包",
-    "battleEntry": "補齊獨立戰鬥頁的轅門及長坂資料，避免下邳／赤壁結算讀前置時失敗；390觸控，連線舊檔與完全離線新版完成進度均真戰通過"
+    "battleEntry": "補齊獨立戰鬥頁的轅門及長坂資料，避免下邳／赤壁結算讀前置時失敗；390觸控，連線舊檔與完全離線新版完成進度均真戰通過",
+    "liveBrowser": "正式站兩版390／1280完整九段、室內往返、事件圖與重載、獨立存檔皆通過"
   },
   "tests": [
     "scripts/test-yuanmen-classic.cjs",
@@ -29,5 +30,270 @@
     "其餘經典橋段仍依全章核對表補作"
   ],
   "releaseCommit": "666dedd1e48d143794e5e11353db303964c9d8f8",
-  "deployment": "https://1d3780e8.sgk-pgame.pages.dev"
+  "deployment": "https://1d3780e8.sgk-pgame.pages.dev",
+  "battleEntryCommit": "4b2020a",
+  "live": {
+    "at": "2026-12-23T18:06:42.247Z",
+    "base": "https://sgk-pgame.pages.dev/",
+    "gameVersion": "fed3e677f443",
+    "guideVersions": {
+      "guide": "932429c444311a5d",
+      "swallow/guide": "9060b31c0f63321e"
+    },
+    "matched": 42,
+    "files": [
+      {
+        "file": "guide/小沛求宿劇情.js",
+        "bytes": 7486,
+        "sha256": "5d5ba7e4db6e650abd43c6b101e6c0b882b6f6057069b8ecc6029781ae761f8b",
+        "mode": "same text after line endings and validated guide version"
+      },
+      {
+        "file": "guide/副章節劇情.html",
+        "bytes": 95904,
+        "sha256": "b09349c1e953643e3130e225fd48853dd32ae3803769e18b8cfb62e8ca7a514c",
+        "mode": "same text after line endings and validated guide version"
+      },
+      {
+        "file": "guide/場景重測.html",
+        "bytes": 6323,
+        "sha256": "78bbb425da4158298af85a195ae6315e928dc3d742ddc4e2daf7d1152aa3c2dc",
+        "mode": "same text after line endings and validated guide version"
+      },
+      {
+        "file": "guide/經典事件演出.css",
+        "bytes": 716,
+        "sha256": "6e39eb22befb088786a3930b2918a6bb33fd224d412931b69e1284ccf52028a7",
+        "mode": "exact"
+      },
+      {
+        "file": "guide/經典事件演出.js",
+        "bytes": 1432,
+        "sha256": "00419ca92cfcb986cf537e1fee816409cc56cb4e826cff4078dde4c2b23e7046",
+        "mode": "exact"
+      },
+      {
+        "file": "guide/蜀線第7章攻略.html",
+        "bytes": 1901,
+        "sha256": "24e063e9399a6140cd3266cd0132703f68baa708888177c88fbbeb565f713685",
+        "mode": "exact"
+      },
+      {
+        "file": "guide/劇情場景圖鑑.html",
+        "bytes": 6935,
+        "sha256": "f0f5f7f67f63f3ba98046c5c4db2e2fcc56215c87c0aa98bb6c493f366e5e550",
+        "mode": "same text after line endings and validated guide version"
+      },
+      {
+        "file": "guide/劇情場景圖鑑.js",
+        "bytes": 426228,
+        "sha256": "6d39476b485700d3153574b131a2aeea6757eb9df6431652942698e29d8031ef",
+        "mode": "exact"
+      },
+      {
+        "file": "guide/轅門重測.js",
+        "bytes": 3310,
+        "sha256": "c18a02877cf6f5490a7be9b985227d32eb3662358624fc55a083fe8eb89971f9",
+        "mode": "exact"
+      },
+      {
+        "file": "guide/轅門重測隔離.js",
+        "bytes": 566,
+        "sha256": "e90c9835cdf82550abc1d4d68c4b20589a5f9b72755f0219893eca8e7ba267fa",
+        "mode": "exact"
+      },
+      {
+        "file": "guide/轅門經典/小沛議和中軍帳-v1.webp",
+        "bytes": 371666,
+        "sha256": "8d07cfa0a5529bb78cb6a5c6620034f5505da464cf12fd786470715ad7363adf",
+        "mode": "exact"
+      },
+      {
+        "file": "guide/轅門經典/小沛議和轅門-v1.webp",
+        "bytes": 516452,
+        "sha256": "1a4fbf19611883980d874b990b1add68ffa666051d2865339910799bf032f756",
+        "mode": "exact"
+      },
+      {
+        "file": "guide/轅門經典/轅門中戟-v1.webp",
+        "bytes": 443250,
+        "sha256": "70a0281c50357ecb056b155ad82d6e6cbaa5683fb56fa34ffc9a166543f5aa0f",
+        "mode": "exact"
+      },
+      {
+        "file": "guide/轅門經典/轅門引弓-v1.webp",
+        "bytes": 497028,
+        "sha256": "9f59d40dc5fd06f624c178e2871f643bdd60d547f1d78a3cbb579d87197377d8",
+        "mode": "exact"
+      },
+      {
+        "file": "guide/轅門經典互動模擬.html",
+        "bytes": 2238,
+        "sha256": "915aef3ff9c54287b4fcce9122f18c3e3dc881885e38a530cbf7c8891067d17d",
+        "mode": "exact"
+      },
+      {
+        "file": "guide/轅門經典資料.js",
+        "bytes": 3748,
+        "sha256": "3c7b91d216626d5286c59caab3531969595a91dbfb4bec10d4eaf8d60726fdbf",
+        "mode": "exact"
+      },
+      {
+        "file": "swallow/小沛求宿劇情.js",
+        "bytes": 7486,
+        "sha256": "5d5ba7e4db6e650abd43c6b101e6c0b882b6f6057069b8ecc6029781ae761f8b",
+        "mode": "same text after line endings and validated guide version"
+      },
+      {
+        "file": "swallow/主介面流程預覽.html",
+        "bytes": 3492,
+        "sha256": "cb6da56227c7b80611bfab2b1f00528f901cec11d2514ae09cda1cac26acb496",
+        "mode": "same text after line endings and validated guide version"
+      },
+      {
+        "file": "swallow/經典事件演出.css",
+        "bytes": 716,
+        "sha256": "6e39eb22befb088786a3930b2918a6bb33fd224d412931b69e1284ccf52028a7",
+        "mode": "exact"
+      },
+      {
+        "file": "swallow/經典事件演出.js",
+        "bytes": 1432,
+        "sha256": "00419ca92cfcb986cf537e1fee816409cc56cb4e826cff4078dde4c2b23e7046",
+        "mode": "exact"
+      },
+      {
+        "file": "swallow/轅門經典/小沛議和中軍帳-v1.webp",
+        "bytes": 371666,
+        "sha256": "8d07cfa0a5529bb78cb6a5c6620034f5505da464cf12fd786470715ad7363adf",
+        "mode": "exact"
+      },
+      {
+        "file": "swallow/轅門經典/小沛議和轅門-v1.webp",
+        "bytes": 516452,
+        "sha256": "1a4fbf19611883980d874b990b1add68ffa666051d2865339910799bf032f756",
+        "mode": "exact"
+      },
+      {
+        "file": "swallow/轅門經典/轅門中戟-v1.webp",
+        "bytes": 443250,
+        "sha256": "70a0281c50357ecb056b155ad82d6e6cbaa5683fb56fa34ffc9a166543f5aa0f",
+        "mode": "exact"
+      },
+      {
+        "file": "swallow/轅門經典/轅門引弓-v1.webp",
+        "bytes": 497028,
+        "sha256": "9f59d40dc5fd06f624c178e2871f643bdd60d547f1d78a3cbb579d87197377d8",
+        "mode": "exact"
+      },
+      {
+        "file": "swallow/轅門經典資料.js",
+        "bytes": 3748,
+        "sha256": "3c7b91d216626d5286c59caab3531969595a91dbfb4bec10d4eaf8d60726fdbf",
+        "mode": "exact"
+      },
+      {
+        "file": "swallow/battle.html",
+        "bytes": 7727,
+        "sha256": "44528b47d59df7d1de35051c1d5db1fd8fba172e4809a852d81595db61663fad",
+        "mode": "same text after line endings and validated guide version"
+      },
+      {
+        "file": "swallow/guide/小沛求宿劇情.js",
+        "bytes": 7486,
+        "sha256": "5d5ba7e4db6e650abd43c6b101e6c0b882b6f6057069b8ecc6029781ae761f8b",
+        "mode": "same text after line endings and validated guide version"
+      },
+      {
+        "file": "swallow/guide/副章節劇情.html",
+        "bytes": 309945,
+        "sha256": "325c3b5f2f1cdf7c8bcef42931932a9a21256d8edc4720b2aa192a403eb8d6cc",
+        "mode": "same text after line endings and validated guide version"
+      },
+      {
+        "file": "swallow/guide/場景重測.html",
+        "bytes": 7715,
+        "sha256": "d241a1351cc861c604f775518a764a838bb558afdbfd31cb8af995e5aaa6b209",
+        "mode": "same text after line endings and validated guide version"
+      },
+      {
+        "file": "swallow/guide/經典事件演出.css",
+        "bytes": 716,
+        "sha256": "6e39eb22befb088786a3930b2918a6bb33fd224d412931b69e1284ccf52028a7",
+        "mode": "exact"
+      },
+      {
+        "file": "swallow/guide/經典事件演出.js",
+        "bytes": 1432,
+        "sha256": "00419ca92cfcb986cf537e1fee816409cc56cb4e826cff4078dde4c2b23e7046",
+        "mode": "exact"
+      },
+      {
+        "file": "swallow/guide/蜀線第7章攻略.html",
+        "bytes": 30522,
+        "sha256": "8494962d7815cc8f11f675dc3c4b46a6d59a2d13e4db0ac40ef9fbe4d48e3d9f",
+        "mode": "same text after line endings and validated guide version"
+      },
+      {
+        "file": "swallow/guide/劇情場景圖鑑.html",
+        "bytes": 6075,
+        "sha256": "a97a6df5ab81ca236e619446f23746757dcf3e0c61c608d490a4cbb9b30515df",
+        "mode": "same text after line endings and validated guide version"
+      },
+      {
+        "file": "swallow/guide/劇情場景圖鑑.js",
+        "bytes": 612654,
+        "sha256": "e9dccbc7571221a78ca61cbcb22074c7910c6da98fa5b55ecceca6fb18174d33",
+        "mode": "exact"
+      },
+      {
+        "file": "swallow/guide/轅門重測.js",
+        "bytes": 3310,
+        "sha256": "c18a02877cf6f5490a7be9b985227d32eb3662358624fc55a083fe8eb89971f9",
+        "mode": "exact"
+      },
+      {
+        "file": "swallow/guide/轅門重測隔離.js",
+        "bytes": 566,
+        "sha256": "e90c9835cdf82550abc1d4d68c4b20589a5f9b72755f0219893eca8e7ba267fa",
+        "mode": "exact"
+      },
+      {
+        "file": "swallow/guide/轅門經典/小沛議和中軍帳-v1.webp",
+        "bytes": 371666,
+        "sha256": "8d07cfa0a5529bb78cb6a5c6620034f5505da464cf12fd786470715ad7363adf",
+        "mode": "exact"
+      },
+      {
+        "file": "swallow/guide/轅門經典/小沛議和轅門-v1.webp",
+        "bytes": 516452,
+        "sha256": "1a4fbf19611883980d874b990b1add68ffa666051d2865339910799bf032f756",
+        "mode": "exact"
+      },
+      {
+        "file": "swallow/guide/轅門經典/轅門中戟-v1.webp",
+        "bytes": 443250,
+        "sha256": "70a0281c50357ecb056b155ad82d6e6cbaa5683fb56fa34ffc9a166543f5aa0f",
+        "mode": "exact"
+      },
+      {
+        "file": "swallow/guide/轅門經典/轅門引弓-v1.webp",
+        "bytes": 497028,
+        "sha256": "9f59d40dc5fd06f624c178e2871f643bdd60d547f1d78a3cbb579d87197377d8",
+        "mode": "exact"
+      },
+      {
+        "file": "swallow/guide/轅門經典互動模擬.html",
+        "bytes": 2238,
+        "sha256": "09adb49cff848e24b7d5677e95113474a18ff16b793a453c214c003b962fa6da",
+        "mode": "exact"
+      },
+      {
+        "file": "swallow/guide/轅門經典資料.js",
+        "bytes": 3748,
+        "sha256": "3c7b91d216626d5286c59caab3531969595a91dbfb4bec10d4eaf8d60726fdbf",
+        "mode": "exact"
+      }
+    ]
+  }
 }

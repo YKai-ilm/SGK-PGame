@@ -78,7 +78,18 @@ async function run(browser,offline){
  await speak('斥候');await finish();await speak('呂布');
  const speakers=await page.evaluate(key=>JSON.parse(localStorage.getItem(key)).active.lines.map(l=>l[0]),city);
  assert.equal(speakers.includes('關羽'),offline,'script companion only, not owned/active battle card');assert.equal(speakers.includes('張飛'),offline);
- await finish();await pick('稍作準備');await speak('返回聯軍營地');await stage('聯軍營地');
+ await finish();
+ assert.equal((await read()).duelVersion,1);
+ const steps=await page.evaluate(()=>HulaoClassicData.steps(DongHulao.progress()));
+ assert.deepEqual(steps.map(s=>s.id),offline?['zhang','guan','liu']:['hold']);
+ for(const step of steps){
+  await speak(step.label);
+  assert.equal(await page.evaluate(()=>{try{const a=JSON.parse(localStorage.getItem('sgk-swallow-xuzhou-story-v1')).active;DongHulaoUI.finish(a.action);return false;}catch{return true;}}),true);
+  if(step.art){await page.locator('#classicStoryArt img').evaluate(i=>i.decode());await page.locator('#nextLine').tap();await page.reload();await page.locator('#classicStoryArt').waitFor();}
+  await finish();
+ }
+ assert.equal((await read()).duelReceipts.length,steps.length);
+ await pick('稍作準備');await speak('返回聯軍營地');await stage('聯軍營地');
  await speak('離開');await pick('前往虎牢關前陣');await page.reload();await stage('虎牢關前陣');
  const open=async()=>{await speak('呂布');await pick('開始作戰');await page.waitForURL('**/battle.html?campaign=1');await page.waitForFunction(()=>!!window.FiveVFiveGame?.read().battle?.dongHulao);return battle();};
  const back=async()=>{await page.reload();await page.locator('#returnBattle').tap();await page.waitForURL(u=>decodeURI(u.pathname).endsWith('/討董會盟.html'));await stage('虎牢關前陣');};
@@ -108,7 +119,9 @@ async function run(browser,offline){
    return DongHulao.settle(p.storyEvents.dongHulao.wonRun,'victory',123456)&&was===localStorage.getItem(k);
  },main),true,'duplicate report keeps same wallet');
  await speak('返回聯軍營地');await speak('袁紹');await finish();assert(!(await read()).reported);
- await speak('離開');await pick('前往虎牢關前陣');await speak('進入虎牢關');await speak('守備署');await page.reload();await speak('斥候');await finish();await hide();assert((await read()).checked);
+ await speak('離開');await pick('前往虎牢關前陣');assert.equal(await point('進入虎牢關').count(),0);
+ await speak('關前戰況');await page.locator('#classicStoryArt img').evaluate(i=>i.decode());await page.locator('#nextLine').tap();await page.reload();assert(!(await read()).duelRetreated);await finish();assert((await read()).duelRetreated);
+ await speak('進入虎牢關');await speak('守備署');await page.reload();await speak('斥候');await finish();await hide();assert((await read()).checked);
  await speak('回關內');await speak('返回關外');
 
  await speak('返回聯軍營地');await speak('袁紹');await finish();await hide();

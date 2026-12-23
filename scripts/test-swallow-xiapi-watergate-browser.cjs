@@ -50,7 +50,9 @@ async function run(browser,offline){
  const sishui={ordered:true,briefed:true,challenged:true,wonRun:'old-43',checked:true,reported:true};
  const hulao={ordered:true,briefed:true,challenged:true,wonRun:'old-44',last:{runId:'old-44',outcome:'victory'},checked:true,reported:true};
  const rewards={wallet:{coins:43210,diamonds:32},history:[{unique:'old-achievement'}]};
+ const completedPei={phase:'routed',yuanmenVersion:1,yuanmenReceipts:require('../variants/five-v-five/轅門經典資料.js').steps.map(x=>x.id)};
  const seed=async (change={})=>{
+  if(offline)change={...change,storyEvents:{...change.storyEvents,xiaopeiStay:completedPei}};
   await page.evaluate(({main,city,party,peach,defense,coal,relief,sishui,hulao,rewards,change})=>{
    localStorage.setItem(defense,JSON.stringify({sentinel:'other edition'}));
    localStorage.setItem(main,JSON.stringify({version:1,mode:'story',storyFaction:change.faction===undefined?'蜀':change.faction,tutorial:{status:'skipped'},teams:{},unlocks:{story:{heroes:['劉備','關羽','張飛'],letters:[]},battle:{heroes:[],letters:[]}},storyEvents:{dongCoalition:coal,dongRelief:relief,dongSishui:sishui,dongHulao:{...hulao,...change.hulao},existing:{keep:true},dongFinale:{phase:change.finale===undefined?"departed":change.finale},northLetter:{phase:'routed'},northEscort:{wonRun:'old-52',checked:true,reported:true,...change.escort},pingyuanFarewell:{phase:change.phase||'heard'},xuzhouRelief:{phase:change.reliefPhase||'listed'},xuzhouEvacuation:{handed:true,placed:true,scouted:true,checked:true,wonRun:'old-62',last:{runId:'old-62',outcome:'victory'},...change.evac},xuzhouSeal:{phase:change.seal||'news'},xiaopeiStay:{phase:change.pei||'routed'},...change.storyEvents},rewards,chests:{story:{trainingXP:120}}}));
@@ -147,7 +149,7 @@ async function run(browser,offline){
  assert.equal(await battle(),null);await speak('回城內');await stage(town);
  await speak('回城外');await stage(outside);await enterWater();await speak('陳登');await finish();assert((await progress()).checked);
  const p=await profile();assert.deepEqual(p.rewards,{...rewards,wallet:{...rewards.wallet,coins:won.coins}});
- assert.deepEqual(p.storyEvents.xiaopeiStay,{phase:'routed'});assert.deepEqual(p.storyEvents.xuzhouSeal,{phase:'news'});
+ assert.deepEqual(p.storyEvents.xiaopeiStay,offline?completedPei:{phase:'routed'});assert.deepEqual(p.storyEvents.xuzhouSeal,{phase:'news'});
  assert.deepEqual(p.unlocks.story.heroes,['劉備','關羽','張飛']);assert.deepEqual(p.chests,{story:{trainingXP:120}});
  assert.deepEqual(Object.keys(p.storyEvents).sort(),['dongCoalition','dongFinale','dongHulao','dongRelief','dongSishui','existing','northEscort','northLetter','pingyuanFarewell','xiaopeiStay','xiapiHandover','xiapiWatergate','xuzhouEvacuation','xuzhouRelief','xuzhouSeal']);
  assert.equal(await page.evaluate(k=>localStorage.getItem(k),defense),'{"sentinel":"other edition"}');

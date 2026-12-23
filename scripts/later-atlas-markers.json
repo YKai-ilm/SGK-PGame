@@ -347,7 +347,7 @@
       ]
     },
     "hulao-approach-atlas": {
-      "summary": "戰前斥候與呂布在關外；獲勝後進關內守備署核對道路，再回聯軍營地。",
+      "summary": "斥候與呂布問訊後，依實際同行安排張飛、關羽、劉備先後接戰；勝後確認退兵，才進關內守備署勘路，再回營覆命。",
       "points": [
         {
           "name": "進入虎牢關",
@@ -399,6 +399,54 @@
             "file": "variants/five-v-five/虎牢鏖戰劇情.js",
             "line": 57,
             "anchor": "['呂布',76,45"
+          }
+        },
+        {
+          "name": "張飛",
+          "x": 38,
+          "y": 59,
+          "note": "張飛：三姓家奴休走！燕人張飛在此！／旁白：張飛挺丈八蛇矛，縱馬迎住呂布。兩匹馬在關前盤旋，矛戟相交，兩軍鼓聲齊起。／劉備：翼德已迎住他。後隊守住山道，不得亂了接應陣地。",
+          "conditional": true,
+          "kind": "event",
+          "source": {
+            "file": "variants/five-v-five/虎牢經典資料.js",
+            "anchor": "id:'zhang'"
+          }
+        },
+        {
+          "name": "關羽",
+          "x": 28,
+          "y": 49,
+          "note": "關羽：三弟，我來助你！／旁白：關羽舞青龍偃月刀加入戰圈。刀、矛分從兩側進逼，呂布揮畫戟接住，仍無退意。／劉備：雲長與翼德都在陣中，備亦上前！",
+          "conditional": true,
+          "kind": "event",
+          "source": {
+            "file": "variants/five-v-five/虎牢經典資料.js",
+            "anchor": "id:'guan'"
+          }
+        },
+        {
+          "name": "劉備",
+          "x": 52,
+          "y": 69,
+          "note": "旁白：劉備掣雙股劍縱馬而入。三兄弟圍住呂布輪番進擊，關前塵土四起。／呂布：一齊來又有何懼！／斥候：關前騎隊亦已壓來！接應軍準備迎敵，守住本陣與回營山道。",
+          "conditional": true,
+          "kind": "event",
+          "source": {
+            "file": "variants/five-v-five/虎牢經典資料.js",
+            "anchor": "id:'liu'"
+          }
+        },
+        {
+          "name": "關前戰況",
+          "x": 52,
+          "y": 48,
+          "note": "實戰獲勝後見證呂布退兵，讀完才開前門；再入關內守備署勘查。",
+          "conditional": true,
+          "kind": "event",
+          "source": {
+            "file": "variants/five-v-five/虎牢鏖戰劇情.js",
+            "anchor": "['關前戰況',52,48"
           }
         }
       ]
