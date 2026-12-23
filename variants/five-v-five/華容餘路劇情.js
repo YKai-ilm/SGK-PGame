@@ -53,7 +53,7 @@ window.HuarongReliefUI=(()=>{
   return ['赴華容',42,63,()=>{
    if(!eligible()||api.state.scene!==camp)return;
    api.menu('赴華容道','沿陸路去華容道查問逃難車，可暫留水寨，也能原路往返。',[
-    ['確認赴華容道',()=>{if(!eligible()||api.state.scene!==camp)return;const s=read();if(!phases.includes(phase(s)))save(s,'arrived');api.go(road);}],
+    ['確認赴華容道',()=>{if(!eligible()||api.state.scene!==camp)return;const s=read();if(!phases.includes(phase(s))){s.storyEvents??={};s.storyEvents.huarongRelief={classicVersion:1};save(s,'arrived');}api.go(road);}],
     ['稍後再去',()=>{}]
    ]);
   }];

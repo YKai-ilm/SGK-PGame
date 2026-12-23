@@ -41,7 +41,7 @@ module.exports=async function(out){
   }
   fs.mkdirSync(path.dirname(path.join(out,name)),{recursive:true});fs.writeFileSync(path.join(out,name),text);
  }
- const passScripts=['汜水交鋒進度.js','汜水交鋒劇情.js','虎牢經典資料.js','虎牢鏖戰進度.js','虎牢鏖戰劇情.js','討董章末劇情.js','白馬軍書劇情.js','白狼護民劇情.js','平原話別劇情.js','故城新難劇情.js','泗水撤民劇情.js','徐州交印劇情.js','轅門經典資料.js','小沛求宿劇情.js','下邳水門劇情.js','青梅聞雷劇情.js','衣帶出關劇情.js','徐州分道劇情.js','前路有故人劇情.js','城門三聲劇情.js','汝南再結援劇情.js','新野安民劇情.js','茅廬三訪劇情.js','新野退路劇情.js','樊城改旗劇情.js','坡下找車劇情.js','經典事件演出.js','長坂經典資料.js','橋頭點名劇情.js','江上會議劇情.js','赤壁應火劇情.js','赤壁經典資料.js','赤壁經典劇情.js','華容餘路劇情.js','江陵議盟劇情.js','武陵零陵劇情.js','長沙兩將劇情.js','桂陽安民劇情.js','江上婚盟劇情.js','涪城接印劇情.js','葭萌迎援劇情.js','雒城雁信劇情.js','雒城會報劇情.js','巴郡釋嚴顏劇情.js','馬超來書劇情.js','成都交印劇情.js','陽平守糧劇情.js','定軍山令劇情.js','漢水迴營劇情.js','襄樊軍報劇情.js','江口失守劇情.js','麥城三路劇情.js','成都即位劇情.js','閬中更鼓劇情.js','夷陵退路劇情.js','白帝夜燈劇情.js','兩道詔書劇情.js','瀘水採診劇情.js','營門兩縱劇情.js','山寨再會劇情.js','七縱定盟劇情.js','出師與祁山劇情.js','北伐關卡共用.js','街亭兩策劇情.js','空城經典資料.js','空城經典劇情.js','陳倉回策劇情.js','武都陰平劇情.js','五丈原燈劇情.js','渭水驛路資料.js','渭水驛路劇情.js','一統續篇資料.js','一統續篇劇情.js'];for(const name of passScripts)fs.copyFileSync(path.join(variant,name),path.join(out,name));
+ const passScripts=['汜水交鋒進度.js','汜水交鋒劇情.js','虎牢經典資料.js','虎牢鏖戰進度.js','虎牢鏖戰劇情.js','討董章末劇情.js','白馬軍書劇情.js','白狼護民劇情.js','平原話別劇情.js','故城新難劇情.js','泗水撤民劇情.js','徐州交印劇情.js','轅門經典資料.js','小沛求宿劇情.js','下邳水門劇情.js','青梅聞雷劇情.js','衣帶出關劇情.js','徐州分道劇情.js','前路有故人劇情.js','城門三聲劇情.js','汝南再結援劇情.js','新野安民劇情.js','茅廬三訪劇情.js','新野退路劇情.js','樊城改旗劇情.js','坡下找車劇情.js','經典事件演出.js','長坂經典資料.js','橋頭點名劇情.js','江上會議劇情.js','赤壁應火劇情.js','赤壁經典資料.js','赤壁經典劇情.js','華容餘路劇情.js','華容經典資料.js','華容經典劇情.js','江陵議盟劇情.js','武陵零陵劇情.js','長沙兩將劇情.js','桂陽安民劇情.js','江上婚盟劇情.js','涪城接印劇情.js','葭萌迎援劇情.js','雒城雁信劇情.js','雒城會報劇情.js','巴郡釋嚴顏劇情.js','馬超來書劇情.js','成都交印劇情.js','陽平守糧劇情.js','定軍山令劇情.js','漢水迴營劇情.js','襄樊軍報劇情.js','江口失守劇情.js','麥城三路劇情.js','成都即位劇情.js','閬中更鼓劇情.js','夷陵退路劇情.js','白帝夜燈劇情.js','兩道詔書劇情.js','瀘水採診劇情.js','營門兩縱劇情.js','山寨再會劇情.js','七縱定盟劇情.js','出師與祁山劇情.js','北伐關卡共用.js','街亭兩策劇情.js','空城經典資料.js','空城經典劇情.js','陳倉回策劇情.js','武都陰平劇情.js','五丈原燈劇情.js','渭水驛路資料.js','渭水驛路劇情.js','一統續篇資料.js','一統續篇劇情.js'];for(const name of passScripts)fs.copyFileSync(path.join(variant,name),path.join(out,name));
  passScripts.unshift('關城內景.js','城內增補資料.js','城內增補.js');for(const name of ['關城內景.js','城內增補.js'])fs.copyFileSync(path.join(variant,name),path.join(out,name));
  fs.writeFileSync(path.join(out,'城內增補資料.js'),'window.CityInteriorData='+JSON.stringify([...interiors.towns,...interiors.earlyTowns].filter(d=>d.formal))+';\n');
  await require('./prepare-red-cliffs-assets.cjs').publish(out);
@@ -49,6 +49,7 @@ module.exports=async function(out){
  await require('./prepare-yuanmen-assets.cjs').publish(out);
  await require('./prepare-hulao-assets.cjs').publish(out);
  await require('./prepare-empty-city-assets.cjs').publish(out);
+ await require('./prepare-huarong-assets.cjs').publish(out);
  fs.copyFileSync(path.join(variant,'經典事件演出.css'),path.join(out,'經典事件演出.css'));
  fs.copyFileSync(path.join(variant,'赤壁經典.css'),path.join(out,'赤壁經典.css'));
  const deps=['人物評定草案.js','武將品質草案.js','測試角色.js','武將戰鬥能力資料.js','武將戰鬥換算.js','武將裝備.js','裝備戰鬥.js','武將升星需求資料.js','軍師計策值.js','吞食養成.js','吞食驛路資料.js','game.js','吞食行旅計策.js'];

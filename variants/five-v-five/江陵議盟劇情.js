@@ -7,7 +7,7 @@ window.JianglingCouncilUI=(()=>{
  const read=()=>JSON.parse(localStorage.getItem(key)||'{}');
  const progress=(s=read())=>s.storyEvents?.jianglingCouncil||{};
  const allRead=d=>counties.every(n=>d.readReplies?.[n]===true);
- const eligible=()=>window.SWALLOW_CAMPAIGN===true&&window.HuarongReliefUI?.completed()===true;
+ const eligible=()=>window.SWALLOW_CAMPAIGN===true&&window.HuarongReliefUI?.completed()===true&&window.HuarongClassic?.readyForJiangling()!==false;
  const ownsScene=name=>name===landing&&eligible()&&phases.includes(progress().phase);
  const completed=()=>{const p=progress();return ownsScene(landing)&&p.phase==='filed'&&allRead(p);};
  const say=(who,line)=>api.talk([[who,line]]);

@@ -3,7 +3,7 @@
   "updatedAt": "2026-12-24",
   "timezone": "Asia/Taipei",
   "repository": "https://github.com/YKai-ilm/SGK-PGame",
-  "verifiedRemoteMain": "807c73707149ec67a82ae6c9856246a1ba277284",
+  "verifiedRemoteMain": "87fb6ccdf6995269cb7c526c94cd7b032a0a9578",
   "formalPlayableThrough": {
     "defense": "4-2",
     "swallow": "25-3"
@@ -13,9 +13,9 @@
       {
         "owner": "原 Work",
         "date": "2026-12-24",
-        "baseCommit": "807c73707149ec67a82ae6c9856246a1ba277284",
-        "scope": "空城計：西城內外、城樓、日常設施與街亭至陳倉銜接，兩版圖鑑及隔離重測",
-        "status": "本機線上/完全離線與兩版390/1280通過，準備發布"
+        "baseCommit": "87fb6ccdf6995269cb7c526c94cd7b032a0a9578",
+        "scope": "華容義釋曹操、軍帳與山口、保留民車故事及兩版重測",
+        "status": "本機線上/完整離線、兩版390/1280與赤壁連續接續已驗，準備發布"
       }
     ],
     "messageDelivery": "2026-12-21兩次嘗試聯絡阿冬來源聊天，分別回報 invalid rate-limit caller identity 與 thread not found，均未送達。以GitHub共用交接表為可靠入口。",
@@ -25,9 +25,9 @@
     ],
     "lastCompleted": {
       "owner": "原 Work",
-      "commit": "807c73707149ec67a82ae6c9856246a1ba277284",
-      "scope": "虎牢三英、實戰後退兵與關內交接",
-      "deployment": "https://b7b218f1.sgk-pgame.pages.dev",
+      "commit": "87fb6ccdf6995269cb7c526c94cd7b032a0a9578",
+      "scope": "西城空城、九處室內及街亭至陳倉",
+      "deployment": "https://a356f001.sgk-pgame.pages.dev",
       "verifiedLive": true
     },
     "handoffReady": {
@@ -1497,13 +1497,13 @@
     {
       "id": "empty-city-classic-20261224",
       "owner": "原 Work",
-      "status": "本機已驗，準備發布",
+      "status": "已發布，正式站核對通過",
       "baseCommit": "807c73707149ec67a82ae6c9856246a1ba277284",
       "scope": "空城計：西城內外、城樓、日常設施與街亭至陳倉銜接，兩版圖鑑及隔離重測",
       "files": [
         "scripts/empty-city-episode"
       ],
-      "next": "完成release全套檢查與正式站逐檔/瀏覽器複核",
+      "next": "接續華容經典，勿重做西城",
       "tests": [
         "test-empty-city-classic.cjs",
         "test-empty-city-shops.cjs",
@@ -1511,7 +1511,25 @@
         "test-empty-city-journey.cjs",
         "test-empty-city-browser.cjs"
       ],
-      "evidence": "scripts/handoff/驗證-20261224-空城經典.json"
+      "evidence": "scripts/handoff/驗證-20261224-空城經典.json",
+      "commit": "87fb6ccdf6995269cb7c526c94cd7b032a0a9578",
+      "deployment": "https://a356f001.sgk-pgame.pages.dev",
+      "verifiedLive": true,
+      "live": "正式52檔及兩版390/1280實點通過"
+    },
+    {
+      "id": "huarong-classic-20261224",
+      "owner": "原 Work",
+      "status": "本機已驗，準備發布",
+      "baseCommit": "87fb6ccdf6995269cb7c526c94cd7b032a0a9578",
+      "scope": "華容軍帳受令、山口義釋、回帳請罪及江陵銜接；保留民車與歇腳棚",
+      "files": [
+        "scripts/huarong-episode",
+        "variants/five-v-five/華容經典資料.js",
+        "variants/five-v-five/華容經典劇情.js"
+      ],
+      "evidence": "scripts/handoff/驗證-20261224-華容經典.json",
+      "next": "發布後核正式檔案、兩版互動入口，接續全章缺口"
     }
   ],
   "designDirectionCorrection": {

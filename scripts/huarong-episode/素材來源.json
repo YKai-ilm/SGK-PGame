@@ -1,0 +1,38 @@
+{
+  "created": "2026-12-24",
+  "retainedOriginals": true,
+  "compression": {
+    "quality": 88,
+    "resize": false
+  },
+  "sharedInterior": "scripts/yuanmen-episode/originals/小沛議和中軍帳-v1.png",
+  "assets": [
+    {
+      "name": "華容山口-v1",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 3438108,
+      "sha256": "de56672ff12ec42c45a1da30d69a5a6b9f4b7a0b09ce7c9e8c4d94b21f0b565e",
+      "source": "imagegen",
+      "prompt": "製作提示.json"
+    },
+    {
+      "name": "華容攔道-v1",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 3514036,
+      "sha256": "bb8503f4ab826473c71c05e857e0fe561cd5e436f5fb8dc4169212d68135f94d",
+      "source": "imagegen",
+      "prompt": "攔道提示.txt"
+    },
+    {
+      "name": "華容義釋-v1",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 3489789,
+      "sha256": "abe15130662a1dd344102866d81338b7d8479b437825628545ff53898823c0c9",
+      "source": "imagegen",
+      "prompt": "義釋提示.txt"
+    }
+  ]
+}

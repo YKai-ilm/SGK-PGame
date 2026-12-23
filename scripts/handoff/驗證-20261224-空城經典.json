@@ -1,7 +1,7 @@
 {
   "at": "2026-12-23T18:43:33.624Z",
   "baseCommit": "807c73707149ec67a82ae6c9856246a1ba277284",
-  "status": "本機已驗，尚未發布",
+  "status": "已發布，正式站複核通過",
   "scope": [
     "西城城外/城內/城樓3張可走場景",
     "九處室內與實際商店/客棧/編輯所服務",
@@ -27,5 +27,333 @@
     "前置使用合成測試存檔；當批實際模組與原生戰鬥使用發布程式",
     "未重新從第一章一路玩到第二十章"
   ],
-  "publication": null
+  "publication": {
+    "commit": "87fb6ccdf6995269cb7c526c94cd7b032a0a9578",
+    "deployment": "https://a356f001.sgk-pgame.pages.dev",
+    "live": {
+      "at": "2026-12-23T18:50:09.976Z",
+      "base": "https://sgk-pgame.pages.dev/",
+      "gameVersion": "b3103271095c",
+      "guideVersions": {
+        "guide": "5014c6816d5e8037",
+        "swallow/guide": "5737ad3565eff16d"
+      },
+      "matched": 52,
+      "files": [
+        {
+          "file": "guide/北伐關卡共用.js",
+          "bytes": 5410,
+          "sha256": "f6274a41efa09474a14a23aa6541900265ed747835e874da3854e4424470cff7",
+          "mode": "same text after line endings and validated guide version"
+        },
+        {
+          "file": "guide/空城重測.js",
+          "bytes": 4205,
+          "sha256": "f5cbeeb2d944884094301cd8554c37b5ebff72dfcf1f120577cbcf94d4165321",
+          "mode": "exact"
+        },
+        {
+          "file": "guide/空城重測隔離.js",
+          "bytes": 719,
+          "sha256": "5d4796ef64153c23d916f7bae95aa8de4e0f98bf4cbdf8dde60db32bcb056029",
+          "mode": "exact"
+        },
+        {
+          "file": "guide/空城經典/孔明空城撫琴-v1.webp",
+          "bytes": 604390,
+          "sha256": "0dba423ea9984e2f4a21f047f175a103f6c6dc2f60b8e4b6c08089bdade6251d",
+          "mode": "exact"
+        },
+        {
+          "file": "guide/空城經典/西城城內-v1.webp",
+          "bytes": 680374,
+          "sha256": "e56ff39a2a2f22e9bf01967103cc8d0c08af4b8d76b3671ddcb60fdd49ed1222",
+          "mode": "exact"
+        },
+        {
+          "file": "guide/空城經典/西城城外-v1.webp",
+          "bytes": 569320,
+          "sha256": "36e9c119992ae09d26ce7efe2d560599d1de916d297d571ee90694b71ea148f0",
+          "mode": "exact"
+        },
+        {
+          "file": "guide/空城經典/西城城樓-v1.webp",
+          "bytes": 411194,
+          "sha256": "849d153a1ea936fc12ea74de9a80856595874bc1fbedbfb620e3915a2e27dc34",
+          "mode": "exact"
+        },
+        {
+          "file": "guide/空城經典互動模擬.html",
+          "bytes": 2696,
+          "sha256": "759c9f84472160e2125fecaf6c80facd5953a5c2abd8faf58a2699648ef390c6",
+          "mode": "exact"
+        },
+        {
+          "file": "guide/空城經典資料.js",
+          "bytes": 4159,
+          "sha256": "5ddf5c4228663c7d8ad014ec24fbfc18c068a44a88b8e99324e9d2b6ce176c87",
+          "mode": "exact"
+        },
+        {
+          "file": "guide/空城經典劇情.js",
+          "bytes": 5913,
+          "sha256": "be193af6ff8182a717b0e8000bb0c87ba43c40477833371e6386721639740d5f",
+          "mode": "exact"
+        },
+        {
+          "file": "guide/副章節劇情.html",
+          "bytes": 96305,
+          "sha256": "40be46838234d2e51fb235e2068572a32fac253cffdf9468bd7f46fd6d834d18",
+          "mode": "same text after line endings and validated guide version"
+        },
+        {
+          "file": "guide/陳倉回策劇情.js",
+          "bytes": 3664,
+          "sha256": "a70678dbf30b0e101b711bc14e0a77d5e8a71ee852650a33e2b3bc5fded349ea",
+          "mode": "same text after line endings and validated guide version"
+        },
+        {
+          "file": "guide/場景重測.html",
+          "bytes": 6772,
+          "sha256": "33656ba4e08dd48f31b380c503e2d8814439679ca251d4429ef272655bbf0fc2",
+          "mode": "same text after line endings and validated guide version"
+        },
+        {
+          "file": "guide/街亭兩策劇情.js",
+          "bytes": 4046,
+          "sha256": "29a53b42e2779aff91e2e1c5c768de5e878a34f9dbc711618add816f71386f99",
+          "mode": "same text after line endings and validated guide version"
+        },
+        {
+          "file": "guide/經典事件演出.css",
+          "bytes": 716,
+          "sha256": "6e39eb22befb088786a3930b2918a6bb33fd224d412931b69e1284ccf52028a7",
+          "mode": "exact"
+        },
+        {
+          "file": "guide/經典事件演出.js",
+          "bytes": 1432,
+          "sha256": "00419ca92cfcb986cf537e1fee816409cc56cb4e826cff4078dde4c2b23e7046",
+          "mode": "exact"
+        },
+        {
+          "file": "guide/蜀線第20章攻略.html",
+          "bytes": 1952,
+          "sha256": "2d14d20b857c8325f08ade5e18047aa51fa18d6d7adc1e1a7722405d8cd083ad",
+          "mode": "exact"
+        },
+        {
+          "file": "guide/劇情場景圖鑑.html",
+          "bytes": 7054,
+          "sha256": "97c207a78e938345b02e3806c0700af17d8d5c56b1aa55199c90b03d88311d71",
+          "mode": "same text after line endings and validated guide version"
+        },
+        {
+          "file": "guide/劇情場景圖鑑.js",
+          "bytes": 446079,
+          "sha256": "07e7aa467f4752417b3b721efea123e58c1fbdee6eeeb8cbdeb913d023843d10",
+          "mode": "exact"
+        },
+        {
+          "file": "swallow/北伐關卡共用.js",
+          "bytes": 5410,
+          "sha256": "f6274a41efa09474a14a23aa6541900265ed747835e874da3854e4424470cff7",
+          "mode": "same text after line endings and validated guide version"
+        },
+        {
+          "file": "swallow/空城經典/孔明空城撫琴-v1.webp",
+          "bytes": 604390,
+          "sha256": "0dba423ea9984e2f4a21f047f175a103f6c6dc2f60b8e4b6c08089bdade6251d",
+          "mode": "exact"
+        },
+        {
+          "file": "swallow/空城經典/西城城內-v1.webp",
+          "bytes": 680374,
+          "sha256": "e56ff39a2a2f22e9bf01967103cc8d0c08af4b8d76b3671ddcb60fdd49ed1222",
+          "mode": "exact"
+        },
+        {
+          "file": "swallow/空城經典/西城城外-v1.webp",
+          "bytes": 569320,
+          "sha256": "36e9c119992ae09d26ce7efe2d560599d1de916d297d571ee90694b71ea148f0",
+          "mode": "exact"
+        },
+        {
+          "file": "swallow/空城經典/西城城樓-v1.webp",
+          "bytes": 411194,
+          "sha256": "849d153a1ea936fc12ea74de9a80856595874bc1fbedbfb620e3915a2e27dc34",
+          "mode": "exact"
+        },
+        {
+          "file": "swallow/空城經典資料.js",
+          "bytes": 4159,
+          "sha256": "5ddf5c4228663c7d8ad014ec24fbfc18c068a44a88b8e99324e9d2b6ce176c87",
+          "mode": "exact"
+        },
+        {
+          "file": "swallow/空城經典劇情.js",
+          "bytes": 5913,
+          "sha256": "be193af6ff8182a717b0e8000bb0c87ba43c40477833371e6386721639740d5f",
+          "mode": "exact"
+        },
+        {
+          "file": "swallow/城鎮道具店.js",
+          "bytes": 17076,
+          "sha256": "e3821a941ead18b9cb25a3eccc39d1a6047c2ee84e516cb779b379a9c66fb6ea",
+          "mode": "same text after line endings and validated guide version"
+        },
+        {
+          "file": "swallow/徐州劇情.html",
+          "bytes": 8584,
+          "sha256": "fc8539f2a4c9e84410af7b68a4a40d28c3e86403543bb0019f3e1f001eeccb14",
+          "mode": "exact"
+        },
+        {
+          "file": "swallow/陳倉回策劇情.js",
+          "bytes": 3664,
+          "sha256": "a70678dbf30b0e101b711bc14e0a77d5e8a71ee852650a33e2b3bc5fded349ea",
+          "mode": "same text after line endings and validated guide version"
+        },
+        {
+          "file": "swallow/街亭兩策劇情.js",
+          "bytes": 4046,
+          "sha256": "29a53b42e2779aff91e2e1c5c768de5e878a34f9dbc711618add816f71386f99",
+          "mode": "same text after line endings and validated guide version"
+        },
+        {
+          "file": "swallow/經典事件演出.css",
+          "bytes": 716,
+          "sha256": "6e39eb22befb088786a3930b2918a6bb33fd224d412931b69e1284ccf52028a7",
+          "mode": "exact"
+        },
+        {
+          "file": "swallow/經典事件演出.js",
+          "bytes": 1432,
+          "sha256": "00419ca92cfcb986cf537e1fee816409cc56cb4e826cff4078dde4c2b23e7046",
+          "mode": "exact"
+        },
+        {
+          "file": "swallow/battle.html",
+          "bytes": 7862,
+          "sha256": "670dbdd6ef9886382e94fbdabd2a733f5f9b7f767fa35195ec396d807c21a1cc",
+          "mode": "same text after line endings and validated guide version"
+        },
+        {
+          "file": "swallow/guide/北伐關卡共用.js",
+          "bytes": 5410,
+          "sha256": "f6274a41efa09474a14a23aa6541900265ed747835e874da3854e4424470cff7",
+          "mode": "same text after line endings and validated guide version"
+        },
+        {
+          "file": "swallow/guide/空城重測.js",
+          "bytes": 4205,
+          "sha256": "f5cbeeb2d944884094301cd8554c37b5ebff72dfcf1f120577cbcf94d4165321",
+          "mode": "exact"
+        },
+        {
+          "file": "swallow/guide/空城重測隔離.js",
+          "bytes": 719,
+          "sha256": "5d4796ef64153c23d916f7bae95aa8de4e0f98bf4cbdf8dde60db32bcb056029",
+          "mode": "exact"
+        },
+        {
+          "file": "swallow/guide/空城經典/孔明空城撫琴-v1.webp",
+          "bytes": 604390,
+          "sha256": "0dba423ea9984e2f4a21f047f175a103f6c6dc2f60b8e4b6c08089bdade6251d",
+          "mode": "exact"
+        },
+        {
+          "file": "swallow/guide/空城經典/西城城內-v1.webp",
+          "bytes": 680374,
+          "sha256": "e56ff39a2a2f22e9bf01967103cc8d0c08af4b8d76b3671ddcb60fdd49ed1222",
+          "mode": "exact"
+        },
+        {
+          "file": "swallow/guide/空城經典/西城城外-v1.webp",
+          "bytes": 569320,
+          "sha256": "36e9c119992ae09d26ce7efe2d560599d1de916d297d571ee90694b71ea148f0",
+          "mode": "exact"
+        },
+        {
+          "file": "swallow/guide/空城經典/西城城樓-v1.webp",
+          "bytes": 411194,
+          "sha256": "849d153a1ea936fc12ea74de9a80856595874bc1fbedbfb620e3915a2e27dc34",
+          "mode": "exact"
+        },
+        {
+          "file": "swallow/guide/空城經典互動模擬.html",
+          "bytes": 2696,
+          "sha256": "abd1526a4bb60e555111414b73f603382ba37f9cfab362404cc576a4b7764140",
+          "mode": "exact"
+        },
+        {
+          "file": "swallow/guide/空城經典資料.js",
+          "bytes": 4159,
+          "sha256": "5ddf5c4228663c7d8ad014ec24fbfc18c068a44a88b8e99324e9d2b6ce176c87",
+          "mode": "exact"
+        },
+        {
+          "file": "swallow/guide/空城經典劇情.js",
+          "bytes": 5913,
+          "sha256": "be193af6ff8182a717b0e8000bb0c87ba43c40477833371e6386721639740d5f",
+          "mode": "exact"
+        },
+        {
+          "file": "swallow/guide/副章節劇情.html",
+          "bytes": 312285,
+          "sha256": "bed557c043acf48f159c966e1c7a8d45fdcf21b6804f6ae35d60e71521a01b22",
+          "mode": "same text after line endings and validated guide version"
+        },
+        {
+          "file": "swallow/guide/陳倉回策劇情.js",
+          "bytes": 3664,
+          "sha256": "a70678dbf30b0e101b711bc14e0a77d5e8a71ee852650a33e2b3bc5fded349ea",
+          "mode": "same text after line endings and validated guide version"
+        },
+        {
+          "file": "swallow/guide/場景重測.html",
+          "bytes": 8109,
+          "sha256": "6dea29787bc1188634047714f82408b08614d3e30b4c54c9b99224a221117beb",
+          "mode": "same text after line endings and validated guide version"
+        },
+        {
+          "file": "swallow/guide/街亭兩策劇情.js",
+          "bytes": 4046,
+          "sha256": "29a53b42e2779aff91e2e1c5c768de5e878a34f9dbc711618add816f71386f99",
+          "mode": "same text after line endings and validated guide version"
+        },
+        {
+          "file": "swallow/guide/經典事件演出.css",
+          "bytes": 716,
+          "sha256": "6e39eb22befb088786a3930b2918a6bb33fd224d412931b69e1284ccf52028a7",
+          "mode": "exact"
+        },
+        {
+          "file": "swallow/guide/經典事件演出.js",
+          "bytes": 1432,
+          "sha256": "00419ca92cfcb986cf537e1fee816409cc56cb4e826cff4078dde4c2b23e7046",
+          "mode": "exact"
+        },
+        {
+          "file": "swallow/guide/蜀線第20章攻略.html",
+          "bytes": 45118,
+          "sha256": "6513ef87de245951c4957916c3e4726d155a9a2763f4ede513f51522efbb3c79",
+          "mode": "same text after line endings and validated guide version"
+        },
+        {
+          "file": "swallow/guide/劇情場景圖鑑.html",
+          "bytes": 6139,
+          "sha256": "898f731f4b129ca4ce637616609dd22989956d104edfe2bfe74844029dcc40e9",
+          "mode": "same text after line endings and validated guide version"
+        },
+        {
+          "file": "swallow/guide/劇情場景圖鑑.js",
+          "bytes": 633643,
+          "sha256": "ae94587a8ef7a651c0858af59b282236fe715baa5a02a5e51cf513b262da3e53",
+          "mode": "exact"
+        }
+      ]
+    },
+    "browser": "兩版390及1280，兩種街亭結果、13圖卡及完整往返通過"
+  }
 }

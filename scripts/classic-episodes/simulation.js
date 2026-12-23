@@ -15,7 +15,7 @@
   if(!s){state.scene='坡下後隊';s={image:'坡下後隊接應處-v1.webp',points:[ChangbanRollCallUI.departurePoint()]};save();}
   if(state.scene==='長坂橋頭'&&ChangbanRollCallUI.completed())s.points.push(['赴柴桑',69,66,()=>menu('沿江赴柴桑','橋頭口信已記下。下一段沿江赴柴桑江營，再進議盟廳。',[['前往赤壁重測',()=>{location.href='赤壁經典互動模擬.html';}],['暫留橋頭',()=>{}]])]);
   $('place').textContent=state.scene;$('backdrop').src=s.image;$('backdrop').alt=state.scene;$('hotspots').replaceChildren();
-  for(const[label,x,y,fn]of s.points){const b=document.createElement('button');b.className='hotspot scene-sign sign-common';b.dataset.name=label;b.style.left=x+'%';b.style.top=y+'%';const t=document.createElement('span');t.textContent=label;b.append(t);SceneSign.apply(b,label,x,y);b.onclick=fn;$('hotspots').append(b);}
+  for(const[label,x,y,fn]of s.points){const b=document.createElement('button');b.className='hotspot scene-sign '+(CharacterCardStyle.isHistorical(label)?'sign-story':SceneSign.isExit(label)?'sign-exit':'sign-common');b.dataset.name=label;b.style.left=x+'%';b.style.top=y+'%';const t=document.createElement('span');t.textContent=label;b.append(t);SceneSign.apply(b,label,x,y);b.onclick=fn;$('hotspots').append(b);}
   const r=JSON.parse(localStorage.getItem(key)).storyEvents.changbanRollCall;
   $('status').textContent='長坂斷後 '+D.index(r)+' / '+D.steps.length+'；'+(ChangbanRollCallUI.completed()?'點名與口信已完成':'點名與口信尚未完成');$('resume').hidden=!state.active;
  }

@@ -1,0 +1,11 @@
+{
+  "assets": [
+    {
+      "name": "華容山口-v1",
+      "source": "imagegen",
+      "reference": "scripts/handbook-world-scenes/huarong-road.webp",
+      "prompt": "Create a new playable map scene derived from the supplied Huarong road reference, matching its exact warm detailed painterly semi-realistic Three Kingdoms RPG art, muddy ochre ground, russet winter foliage and misty gray hills. NEW vertical 1024x1536 map: 華容山口, a narrow open-air mountain defile farther along that same road. High oblique game-map view, clearly traversable muddy path starts broad at bottom center, bends through a central clearing and narrows between dark rock walls into top-center mist. Tall russet tree on upper left, sparse reeds and wet wheel ruts, puddles, modest broken discarded spear shaft at rocky edge. The geography must be continuous and plausible, no cutaway floors. Central open ground reserved for later NPC text cards; bottom entrance clearly returns to previous road. The distant north path is scenery, not an extra gameplay exit; keep it visibly narrow. NO people, NO horses, NO corpses, no buildings/city/waterfall/bridge, no text or UI. This supplements the existing Huarong road, do not replace or copy it exactly. Bright overcast morning with readable warm earth, not dark night. Preserve the reference illustration texture and scale.",
+      "sha256": "de56672ff12ec42c45a1da30d69a5a6b9f4b7a0b09ce7c9e8c4d94b21f0b565e"
+    }
+  ]
+}

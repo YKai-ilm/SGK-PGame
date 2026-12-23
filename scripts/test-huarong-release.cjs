@@ -1,0 +1,10 @@
+'use strict';
+const fs=require('fs'),path=require('path'),assert=require('assert/strict'),sharp=require('sharp'),crypto=require('crypto'),{names}=require('./prepare-huarong-assets.cjs');
+(async()=>{
+ const src=JSON.parse(fs.readFileSync('scripts/huarong-episode/素材來源.json')),manifest=JSON.parse(fs.readFileSync('dist/swallow/offline-manifest.json'));
+ let bytes=0;for(const n of names){const a=src.assets.find(a=>a.name===n),p=fs.readFileSync('scripts/huarong-episode/originals/'+n+'.png');assert.equal(crypto.createHash('sha256').update(p).digest('hex'),a.sha256);const b=fs.readFileSync('dist/swallow/華容經典/'+n+'.webp'),m=await sharp(b).metadata();assert.equal(m.width,a.width);assert.equal(m.height,a.height);bytes+=b.length;assert(manifest.assets.some(a=>a.file==='華容經典/'+n+'.webp'));for(const guide of ['guide','swallow/guide'])assert.deepEqual(fs.readFileSync('dist/'+guide+'/華容經典/'+n+'.webp'),b);}
+ for(const p of ['battle.html','徐州劇情.html']){const h=fs.readFileSync('dist/swallow/'+p,'utf8');const files=['華容餘路劇情.js','華容經典資料.js','華容經典劇情.js','江陵議盟劇情.js'];assert(files.every((n,i)=>h.includes(n)&&(!i||h.indexOf(files[i-1])<h.indexOf(n))));}
+ assert(!manifest.assets.some(a=>/huarong-episode|handoff|\.png$/.test(a.file)&&a.file.includes('華容')));
+ for(const guide of ['guide','swallow/guide']){const dir='dist/'+guide+'/';for(const n of ['華容經典互動模擬.html','華容重測.js','華容重測隔離.js'])assert(fs.existsSync(dir+n));const h=fs.readFileSync(dir+'蜀線第12章攻略.html','utf8');assert(h.includes('華容經典互動模擬.html'));assert(!h.includes('不判曹操被俘、被放走'));const t=fs.readFileSync(dir+'場景重測.html','utf8');assert(t.includes("==='shu-12-3')location.replace('華容經典互動模擬.html')"));const d=fs.readFileSync(dir+'副章節劇情.html','utf8');assert(d.includes('軍帳受令'));assert(!d.includes('此節不開戰、不發獎，不判曹操被俘、被放走'));}
+ console.log('PASS Huarong release: three preserved PNGs, q88 same-size WebP '+(bytes/1048576).toFixed(2)+'MiB, offline manifest, both battle/walking dependencies, atlas and isolated simulators.');
+})().catch(e=>{console.error(e);process.exitCode=1;});

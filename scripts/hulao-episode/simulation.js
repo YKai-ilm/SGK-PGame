@@ -20,7 +20,7 @@
   save();const p=DongHulao.progress();let s=state.scene===camp?{image:'討董聯軍營地-v1.webp',points:[['袁紹',53,30,()=>DongHulaoUI.yuan()],['離開',50,91,()=>menu('離開聯軍營地','沿原路往返關前。',[[...(DongHulaoUI.campOption()||['虎牢軍令尚未領取',()=>{},true])],['留下',()=>{}]])]]}:DongHulaoUI.scene(state.scene);
   if(!s){state.scene=camp;save();return render();}
   $('place').textContent=state.scene;$('backdrop').src=s.image;$('backdrop').alt=state.scene;$('hotspots').replaceChildren();
-  for(const[label,x,y,fn]of s.points){const b=document.createElement('button');b.className='hotspot scene-sign sign-common';b.dataset.name=label;b.style.left=x+'%';b.style.top=y+'%';const t=document.createElement('span');t.textContent=label;b.append(t);SceneSign.apply(b,label,x,y);b.onclick=fn;$('hotspots').append(b);}
+  for(const[label,x,y,fn]of s.points){const b=document.createElement('button');b.className='hotspot scene-sign '+(CharacterCardStyle.isHistorical(label)?'sign-story':SceneSign.isExit(label)?'sign-exit':'sign-common');b.dataset.name=label;b.style.left=x+'%';b.style.top=y+'%';const t=document.createElement('span');t.textContent=label;b.append(t);SceneSign.apply(b,label,x,y);b.onclick=fn;$('hotspots').append(b);}
   $('status').textContent=p.reported?'虎牢關內勘查、回營覆命完成':p.checked?'關內已勘查，尚待回營覆命':p.wonRun?'實戰已勝，確認戰況後入關勘查':'關前對陣 '+D.index(p)+' / '+D.steps(p).length+'；勝後還須入關交接';$('resume').hidden=!state.active;
  }
  DongHulaoUI.install({state,save,end,render,menu,notice,go,talk});
