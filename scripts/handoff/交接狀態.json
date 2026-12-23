@@ -3,13 +3,21 @@
   "updatedAt": "2026-12-24",
   "timezone": "Asia/Taipei",
   "repository": "https://github.com/YKai-ilm/SGK-PGame",
-  "verifiedRemoteMain": "d023ec04d528f4dc622fd5da72ed23bb823926b8",
+  "verifiedRemoteMain": "eb5e9dc1b749957f38f7f6a43fd069879b9ea59f",
   "formalPlayableThrough": {
     "defense": "4-2",
     "swallow": "25-3"
   },
   "coordination": {
-    "activeImplementation": [],
+    "activeImplementation": [
+      {
+        "owner": "原 Work",
+        "date": "2026-12-24",
+        "baseCommit": "eb5e9dc1b749957f38f7f6a43fd069879b9ea59f",
+        "scope": "依經典清單連續補作：先長坂橋張飛，再轅門射戟；場景、前置、字卡、往返、圖鑑、隔離重測及發布驗證同批",
+        "status": "實作中"
+      }
+    ],
     "messageDelivery": "2026-12-21兩次嘗試聯絡阿冬來源聊天，分別回報 invalid rate-limit caller identity 與 thread not found，均未送達。以GitHub共用交接表為可靠入口。",
     "requestedFromAdong": [
       "如有其他未提交修改，在本表登記分支、檔案及範圍",
@@ -26,7 +34,7 @@
       "date": "2026-12-24",
       "from": "原 Work",
       "to": "阿冬",
-      "status": "本批已發布並核對完成；其餘經典缺項與小遊戲設計備案另列，接續依阿凱指示",
+      "status": "原 Work自主接續經典補作中，勿並行覆寫",
       "releaseCommit": "d023ec04d528f4dc622fd5da72ed23bb823926b8",
       "records": [
         "scripts/handoff/接續交接-20261224-赤壁經典.txt",
@@ -1418,6 +1426,19 @@
       ],
       "commit": "d023ec04d528f4dc622fd5da72ed23bb823926b8",
       "deployment": "https://84232849.sgk-pgame.pages.dev"
+    },
+    {
+      "id": "changban-classic-20261224",
+      "owner": "原 Work",
+      "status": "本機已驗，待發布",
+      "baseCommit": "eb5e9dc",
+      "scope": "11-3 張飛橫矛、佯伏三喝、斷橋，原圖與兩版圖鑑／隔離重測",
+      "files": [
+        "scripts/classic-episodes",
+        "variants/five-v-five/長坂經典資料.js",
+        "scripts/handoff/驗證-20261224-長坂經典.json"
+      ],
+      "next": "發布點驗後續作轅門射戟；兩張新轅門底圖先保存在 scripts/yuanmen-episode/originals，尚未實裝。"
     }
   ],
   "designDirectionCorrection": {

@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-24",
+  "baseline": "eb5e9dc",
+  "status": "本機已驗，待發布",
+  "checks": {
+    "state": "六段次序、末句及所在場景驗證、舊四階段保留、不改獎勵及人物命運",
+    "native": "Edge390×844觸控，正式首頁完整進場、三喝／斷橋／名冊／口信／原路往返",
+    "offline": "Service Worker完全斷網完成同流程與舊檔接續",
+    "guide": "走防與吞食390及1280，圖鑑分類、字卡、連結、共享流程重測、正式存檔隔離",
+    "assets": "3張PNG保留，原尺寸q88 WebP共1.64MiB，遊戲及兩版攻略檔案一致，離線清單不含原圖及交接"
+  },
+  "testFiles": [
+    "scripts/test-changban-classic.cjs",
+    "scripts/test-swallow-changban-roll-call-browser.cjs",
+    "scripts/test-classic-guide-browser.cjs",
+    "scripts/test-classic-release.cjs",
+    "scripts/test-guide-pages.cjs"
+  ],
+  "limitations": [
+    "不是iPhone真機",
+    "其他章節經典缺口仍依全章核對清單續作；未宣稱已全部完成"
+  ]
+}

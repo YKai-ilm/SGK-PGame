@@ -1,0 +1,44 @@
+[
+  {
+    "name": "長坂橫矛-v1",
+    "original": "originals/長坂橫矛-v1.png",
+    "sha256": "2364fa3a64ea6e271df9fa7cefcc3cb3af50806aaa11079e1622de735515d16b",
+    "width": 1536,
+    "height": 1024,
+    "kind": "事件插畫",
+    "reference": "scripts/handbook-world-scenes/changban-bridgehead.webp",
+    "generator": "image_gen",
+    "date": "2026-12-24",
+    "prompt": "以現有秋日長坂橋頭為參考，暖色寫實手繪，1536×1024。張飛騎黑馬、雙手橫持蛇矛在近岸橋頭喝問；對岸曹軍旗海停步，近岸林中騎兵揚塵。保留河流、木橋、秋林地理。全馬四腿正確，無文字、無血腥、無介面。事件插畫，不替代行走底圖。",
+    "promptNote": "完整構圖與編修約束的中文紀錄；英文工具提示留於本次chat。",
+    "storyReference": "https://zh.wikisource.org/wiki/三國演義/第042回"
+  },
+  {
+    "name": "長坂退兵-v1",
+    "original": "originals/長坂退兵-v1.png",
+    "sha256": "6d33213ec26c163a9f4b378e9034fdabb573d31b2521ef9113a286543b9e1a9c",
+    "width": 1536,
+    "height": 1024,
+    "kind": "事件插畫",
+    "reference": "originals/長坂橫矛-v1.png",
+    "generator": "image_gen",
+    "date": "2026-12-24",
+    "prompt": "以長坂橫矛原圖編修為緊接的下一瞬間，保留同視角、張飛盔甲與黑馬、蛇矛、完整木橋、秋林與河流；遠岸曹軍朝遠方道路轉身撤退，馬背與旗號明確背離橋頭，少量蹄塵。張飛守近岸、不追過河，無血腥、屍體或文字。",
+    "promptNote": "完整構圖與編修約束的中文紀錄；英文工具提示留於本次chat。",
+    "storyReference": "https://zh.wikisource.org/wiki/三國演義/第042回"
+  },
+  {
+    "name": "長坂斷橋-v1",
+    "original": "originals/長坂斷橋-v1.png",
+    "sha256": "4d696a65bf1acc6e4da49ee5fae80b4364e7b85fe87d040642a300d874f39d1a",
+    "width": 1024,
+    "height": 1536,
+    "kind": "可走場景狀態圖",
+    "reference": "scripts/handbook-world-scenes/changban-bridgehead.webp",
+    "generator": "image_gen",
+    "date": "2026-12-24",
+    "prompt": "編修原長坂橋頭成斷橋後狀態，保留1024×1536構圖、斜俯視、明亮秋林、道路、長凳、河岸、所有位置。只拆中段木橋，使河水缺口明顯；兩端殘橋與短欄杆保留。近岸左柱旁放拆下的木板，不擋前景。無人物、動物、戰鬥、字卡或文字。",
+    "promptNote": "完整構圖與編修約束的中文紀錄；英文工具提示留於本次chat。",
+    "storyReference": "https://zh.wikisource.org/wiki/三國演義/第042回"
+  }
+]

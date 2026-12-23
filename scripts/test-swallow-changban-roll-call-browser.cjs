@@ -6,11 +6,12 @@ const server=require('./serve.cjs');
 const main='sgk-swallow-interface-preview-v1',city='sgk-swallow-xuzhou-story-v1',party='sgk-swallow-party-v1',peach='sgk-swallow-taoyuan-dialogue-v1',defense='three-kingdoms-interface-preview-v1';
 const prefix='http://127.0.0.1:'+PORT+'/swallow/';
 const bin=process.env.BROWSER_EXECUTABLE;
+const D=require('../variants/five-v-five/長坂經典資料.js');
 const hash=b=>crypto.createHash('sha256').update(b).digest('hex');
 function verifyPack(){
  const dist=path.resolve(__dirname,'../dist'),game=path.join(dist,'swallow'),source=path.join(__dirname,'handbook-world-scenes');
  const assets=JSON.parse(fs.readFileSync(path.join(game,'offline-manifest.json'))).assets;
- const scenes={'長坂橋頭-v1.webp':'changban-bridgehead.webp','橋頭點名劇情.js':null};
+ const scenes={'長坂橋頭-v1.webp':'changban-bridgehead.webp','橋頭點名劇情.js':null,'長坂經典資料.js':null,'經典事件演出.js':null,'經典事件演出.css':null,...Object.fromEntries(require('./prepare-classic-assets.cjs').names.map(n=>['經典場景/'+n+'.webp',null]))};
  for(const [name,src] of Object.entries(scenes)){
   const data=fs.readFileSync(path.join(game,name)),entry=assets.find(a=>a.file===name);
   assert.equal(entry.bytes,data.length);assert.equal(entry.hash,hash(data));if(src)assert.equal(entry.hash,hash(fs.readFileSync(path.join(source,src))));
@@ -30,6 +31,7 @@ async function run(browser,offline){
  const absent=async n=>assert.equal(await menu(n).count(),0,'unexpected option '+n);
  const speak=n=>point(n).tap(),pick=n=>menu(n).tap();
  const stage=name=>page.locator('#place').getByText(name,{exact:true}).waitFor({state:'visible'});
+ let receipts=[];const rec=phase=>({phase,standVersion:1,standReceipts:[...receipts]});
  const progress=async()=> ((await profile()).storyEvents.changbanRollCall||{});
 
  const profile=()=>page.evaluate(k=>JSON.parse(localStorage.getItem(k)),main);
@@ -92,26 +94,39 @@ async function run(browser,offline){
  await depart();await asset('長坂橋頭-v1.webp');await shot('長坂橋頭-初到手機驗證.png');
  await no('劉備');await no('驛使');await no('看木板');
  await speak('橋頭軍士');assert.match(await page.locator('#line').textContent(),/鄉民已出了橋/);
- await page.locator('#nextLine').tap();await page.reload();await stage(bridge);assert.deepEqual(await progress(),{phase:'arrived'});
+ await page.locator('#nextLine').tap();await page.reload();await stage(bridge);assert.deepEqual(await progress(),rec('arrived'));
  if(await page.locator('#resume').isVisible())await page.locator('#resume').tap();
  await page.locator('#closeTalk').tap();await travel('回後隊',rear);await depart();
- await speak('橋頭軍士');await finish();assert.deepEqual(await progress(),{phase:'warned'});await no('驛使');
- await speak('看木板');await finish();await stage(bridge);assert.deepEqual(await progress(),{phase:'warned'});
- await speak('劉備');await page.locator('#nextLine').tap();assert.match(await page.locator('#line').textContent(),/失聯.*不能寫成沒救/);await finish();
- assert.deepEqual(await progress(),{phase:'listed'});await speak('看名冊');assert.match(await page.locator('#line').textContent(),/失聯/);await finish();
- await travel('回後隊',rear);await depart();assert.deepEqual(await progress(),{phase:'listed'});
+ await speak('橋頭軍士');await finish();assert.deepEqual(await progress(),rec('warned'));await no('驛使');
+ await speak('看木板');await finish();await stage(bridge);assert.deepEqual(await progress(),rec('warned'));
+ await no('劉備');
+ for(const step of D.steps){
+  await speak(step.label);
+  if(step.art){await page.locator('#classicStoryArt').waitFor({state:'visible'});await page.locator('#classicStoryArt img').evaluate(i=>i.decode());const rect=await page.evaluate(()=>({art:document.getElementById('classicStoryArt').getBoundingClientRect().toJSON(),dialogue:document.getElementById('dialogue').getBoundingClientRect().toJSON()}));assert(rect.art.bottom<=rect.dialogue.top);}
+  if(step.id==='second'){await page.locator('#nextLine').tap();await page.reload();await stage(bridge);if(await page.locator('#resume').isVisible())await page.locator('#resume').tap();await page.locator('#classicStoryArt').waitFor({state:'visible'});assert.equal((await progress()).standReceipts.length,3);}
+  if(step.id==='third'){await page.locator('#nextLine').tap();await page.locator('#nextLine').tap();await page.waitForFunction(()=>document.querySelector('#classicStoryArt img').getAttribute('src').includes('長坂退兵'));await shot('長坂退兵-手機驗證.png');}
+  await finish();receipts.push(step.id);assert.deepEqual(await progress(),rec('warned'));await page.locator('#classicStoryArt').waitFor({state:'hidden'});
+ }
+ await asset(D.broken);
+ await speak('劉備');await page.locator('#nextLine').tap();await page.locator('#nextLine').tap();await page.locator('#nextLine').tap();assert.match(await page.locator('#line').textContent(),/失聯.*不能寫成沒救/);await finish();
+ assert.deepEqual(await progress(),rec('listed'));await speak('看名冊');assert.match(await page.locator('#line').textContent(),/失聯/);await finish();
+ await travel('回後隊',rear);await depart();assert.deepEqual(await progress(),rec('listed'));
  await speak('驛使');assert.match(await page.locator('#line').textContent(),/江夏可收容/);await page.locator('#nextLine').tap();assert.match(await page.locator('#line').textContent(),/魯子敬.*過江/);
  await page.reload();await stage(bridge);await no('赴柴桑');assert.equal(await page.evaluate(()=>ChangbanRollCallUI.completed()),false);
  await finish();await dismiss();assert.equal(await page.evaluate(()=>ChangbanRollCallUI.completed()),true);
  await speak('赴柴桑');await pick('稍後再去');await stage(bridge);assert.equal((await profile()).storyEvents.chaisangCouncil,undefined);
  await shot('長坂橋頭-完成後手機驗證.png');
  for(const n of ['過橋','渡江','赴江夏','江夏','柴桑','張飛','糜夫人','迎敵','領獎'])await no(n);
- await travel('回後隊',rear);await depart();assert.deepEqual(await progress(),{phase:'heard'});await speak('驛使');await finish();
+ await travel('回後隊',rear);await depart();assert.deepEqual(await progress(),rec('heard'));await speak('驛使');await finish();
  await travel('回後隊',rear);await travel('回坡下',slope);await travel('回樊城南門',gate);
- const after=await profile();assert.deepEqual(after.storyEvents,{...before.storyEvents,changbanRollCall:{phase:'heard'}});
+ const after=await profile();assert.deepEqual(after.storyEvents,{...before.storyEvents,changbanRollCall:rec('heard')});
  for(const k of ['unlocks','rewards','chests','storyFaction'])assert.deepEqual(after[k],before[k]);
  assert.deepEqual(await continuity(),game);assert.deepEqual(bad,[]);
  assert.equal(await page.evaluate(k=>localStorage.getItem(k),defense),'{"sentinel":"other edition"}');
- await context.close();console.log('PASS '+(offline?'SW完全斷網':'真首頁390×844觸控')+'：未交接不開橋／舊檔可暫緩／軍士→劉備失聯名冊→驛使口信才結／可回樊城／無渡橋、戰鬥、獎、新章和人物異動。');
+ for(const oldPhase of ['warned','heard']){
+  await seed({scene:bridge,storyEvents:{...prior,changbanRescue:{...rescued,childDelivered:true},changbanRollCall:{phase:oldPhase,legacy:true}}});await enter(bridge);await asset('長坂橋頭-v1.webp');await no('張飛');assert.deepEqual(await progress(),{phase:oldPhase,legacy:true});
+  if(oldPhase==='warned'){await speak('劉備');await finish();assert.deepEqual(await progress(),{phase:'listed',legacy:true});}
+ }
+ assert.deepEqual(bad,[]);await context.close();console.log('PASS '+(offline?'SW完全斷網':'真首頁390×844觸控')+'：未交接不開橋／舊檔可暫緩／軍士→佯伏／三喝／斷橋→失聯名冊→口信；舊檔延續／可回樊城／無渡橋、戰鬥、獎、新章和人物異動。');
 }
 (async()=>{try{verifyPack();for(const offline of [false,true]){const b=await playwright.chromium.launch(bin?{executablePath:bin,args:['--no-sandbox']}:{channel:'msedge'});try{await run(b,offline);}finally{await b.close();}}}finally{server.close();}})().catch(e=>{console.error(e);process.exitCode=1;});
