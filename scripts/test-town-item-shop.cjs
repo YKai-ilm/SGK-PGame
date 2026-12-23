@@ -244,3 +244,6 @@ console.log('PASS swallow-only SP supplies, chapter stock, purchase prices and s
 
 // Newly reachable peripheral towns use the same shops and progression.
 require('./test-peripheral-towns.cjs');
+
+// Xicheng is a real accessible Chapter 20 service town.
+require('./test-empty-city-shops.cjs');

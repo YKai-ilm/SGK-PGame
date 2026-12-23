@@ -2,6 +2,7 @@
 {
  const records={supply:'water-route-holds',rescue:'ridge-recovered-water-unsettled'};
  const previous=()=>{
+  if(window.EmptyCityEpisode?.readyForChencang()===false)return null;
   const p=window.JietingPlansUI?.result();
   return p?.runId&&p.qishanRun&&Object.hasOwn(records,p.order)&&records[p.order]===p.supplyRecord?{runId:p.runId,qishanRun:p.qishanRun,order:p.order,supplyRecord:p.supplyRecord}:null;
  };

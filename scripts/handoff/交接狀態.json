@@ -3,7 +3,7 @@
   "updatedAt": "2026-12-24",
   "timezone": "Asia/Taipei",
   "repository": "https://github.com/YKai-ilm/SGK-PGame",
-  "verifiedRemoteMain": "666dedd1e48d143794e5e11353db303964c9d8f8",
+  "verifiedRemoteMain": "807c73707149ec67a82ae6c9856246a1ba277284",
   "formalPlayableThrough": {
     "defense": "4-2",
     "swallow": "25-3"
@@ -13,9 +13,9 @@
       {
         "owner": "原 Work",
         "date": "2026-12-24",
-        "baseCommit": "4b2020a",
-        "scope": "虎牢關三英：三段對陣、實戰後退兵、永久關內及守備署；兩版圖鑑與隔離重測；經典全章續查",
-        "status": "虎牢本機已驗，準備發布；後續經典仍持續補作"
+        "baseCommit": "807c73707149ec67a82ae6c9856246a1ba277284",
+        "scope": "空城計：西城內外、城樓、日常設施與街亭至陳倉銜接，兩版圖鑑及隔離重測",
+        "status": "本機線上/完全離線與兩版390/1280通過，準備發布"
       }
     ],
     "messageDelivery": "2026-12-21兩次嘗試聯絡阿冬來源聊天，分別回報 invalid rate-limit caller identity 與 thread not found，均未送達。以GitHub共用交接表為可靠入口。",
@@ -25,9 +25,9 @@
     ],
     "lastCompleted": {
       "owner": "原 Work",
-      "commit": "4b2020a",
-      "scope": "轅門九段與獨立戰鬥入口補正",
-      "deployment": "https://sgk-pgame.pages.dev",
+      "commit": "807c73707149ec67a82ae6c9856246a1ba277284",
+      "scope": "虎牢三英、實戰後退兵與關內交接",
+      "deployment": "https://b7b218f1.sgk-pgame.pages.dev",
       "verifiedLive": true
     },
     "handoffReady": {
@@ -1457,9 +1457,7 @@
         "4張PNG保留，同尺寸q88 WebP1.74MiB",
         "第5／6章累積舊重測接轅門、六設施與存檔隔離通過"
       ],
-      "remaining": [
-        "發布與正式站核對"
-      ],
+      "remaining": [],
       "verification": {
         "state": "九段順序與末句／場景；五種舊階段保留；不變更其他獎勵、物品與人物命運",
         "native": "Edge390×844觸控，正式首頁入小沛、原求宿、九段轅門、回城及交界；舊檔briefed接續",
@@ -1475,7 +1473,7 @@
     {
       "id": "hulao-classic-20261224",
       "owner": "原 Work",
-      "status": "本機已驗，準備發布",
+      "status": "已發布，正式站核對通過",
       "scope": "虎牢三英對陣與實戰後退兵，沿用關內及守備署，兩版圖鑑與隔離重測",
       "files": [
         "scripts/hulao-episode",
@@ -1488,9 +1486,32 @@
         "offline": "完整SW斷網，三兄弟實際同行、三段對陣與實戰、對話中重載、關內交接及回營",
         "guides": "兩款390／1280：章4圖鑑、關前卡與三英事件畫面、結果選擇、兵舍／糧庫／軍械所／馬廄、室內往返與隔離存檔",
         "assets": "三張採用PNG與一張退陣候選永久保留；三張原尺寸q88 WebP共1.55MiB；既有關前、關內底圖不變",
-        "release": "遊戲／兩版攻略素材與條件對齊，離線不含PNG原稿或交接文件"
+        "release": "遊戲／兩版攻略素材與條件對齊，離線不含PNG原稿或交接文件",
+        "live": "45檔比對與兩版390/1280完整連續重測通過"
       },
-      "next": "發布後正式站點驗，再續空城等經典；勿把事件插畫代替城內或改寫舊人物命運。"
+      "next": "發布後正式站點驗，再續空城等經典；勿把事件插畫代替城內或改寫舊人物命運。",
+      "commit": "807c73707149ec67a82ae6c9856246a1ba277284",
+      "deployment": "https://b7b218f1.sgk-pgame.pages.dev",
+      "verifiedLive": true
+    },
+    {
+      "id": "empty-city-classic-20261224",
+      "owner": "原 Work",
+      "status": "本機已驗，準備發布",
+      "baseCommit": "807c73707149ec67a82ae6c9856246a1ba277284",
+      "scope": "空城計：西城內外、城樓、日常設施與街亭至陳倉銜接，兩版圖鑑及隔離重測",
+      "files": [
+        "scripts/empty-city-episode"
+      ],
+      "next": "完成release全套檢查與正式站逐檔/瀏覽器複核",
+      "tests": [
+        "test-empty-city-classic.cjs",
+        "test-empty-city-shops.cjs",
+        "test-empty-city-release.cjs",
+        "test-empty-city-journey.cjs",
+        "test-empty-city-browser.cjs"
+      ],
+      "evidence": "scripts/handoff/驗證-20261224-空城經典.json"
     }
   ],
   "designDirectionCorrection": {

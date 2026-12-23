@@ -1,0 +1,65 @@
+{
+  "date": "2026-12-24",
+  "tool": "built-in image_gen",
+  "storySource": "https://zh.wikisource.org/wiki/三國演義/第095回",
+  "notes": "演義橋段改編，保留原街亭護路結果；PNG全數保留，q88同尺寸WebP發布。城樓／城內／城外為實際場景，撫琴為另行顯示的事件畫面。",
+  "assets": [
+    {
+      "name": "西城城內-v1",
+      "source": "exec-6fbb5be9-83fd-40f0-a598-e7f3ef30b3c4.png",
+      "prompt": "Use case: historical-scene. Create a NEW portrait 1024x1536 playable Three Kingdoms game town background, NOT an event illustration. Use the reference ONLY for warm bright daylight, detailed hand-painted miniature 3D-like high oblique overhead view, timber gray tiles, earthy plaster and human building proportions. NEW location Xicheng, a SMALL fortified mountain county grain town near the western Shu supply route, nestled between wooded slopes; distinctive terraced stone streets, a large gnarled elm by a well in the middle, two separate long raised grain storehouses upper center. The quiet town still has civilian life objects but NO PEOPLE. One open SOUTH gate at bottom center with continuous visible road leading out, heavy masonry wall and gray tile gate tower; stone stairs along inner right wall visibly ascend to its wall-top tower platform, no ladder. Natural compact streets reach ALL buildings: separate county hall upper left, records office upper right, one family home near upper middle, blacksmith mid-left with cold forge, armor shop left-center with small rack, inn mid-right with awning, registry office lower left, horse station lower right with stable, provisions store left near south entrance. Clear separate doors and enough empty ground in front for UI labels. Not a palace, not tents, not symmetrical nine identical houses, coherent urban scale. Landscape extends to distant mountain slopes upper frame; local low tiled roofs, stone retaining walls, restrained greenery. Daylight is bright with soft shadows, no ominous dark grading. Keep central street open. Absolutely no lettering, signs, numbers, interface, people or fixed character art. No disconnected scene inset, no flat horizon beneath a foreground floor.",
+      "references": [
+        "周邊城池場景/天水城內-v1.png"
+      ],
+      "file": "originals/西城城內-v1.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 3991410,
+      "sha256": "604fa8e750731c0bf1af9b5734e8bcf1d36b67156b25e72f4f31ec7c4f493094",
+      "status": "採用可走場景"
+    },
+    {
+      "name": "西城城外-v1",
+      "source": "exec-c8898ee4-2c15-40fe-9aeb-dc3db6021772.png",
+      "prompt": "Use case: historical-scene. NEW portrait 1024x1536 playable Xicheng south-gate exterior background matching the attached Xicheng town art EXACTLY in masonry color, warm bright daylight, roof style and high oblique miniature hand-painted game style. Show the SOUTH gate seen from OUTSIDE facing inward, gate and gray tile tower in upper middle at about x50 y30, thick permanent stone/earth fortified walls stretch to both sides and small watchtowers. Gate doors are OPEN, an unobstructed road visibly continues through the real opening into the same quiet mountain town and uphill tiled houses. Foreground is a broad dirt and worn stone approach descending toward bottom edge, a clearly recognizable road out at bottom center, one narrow logistics road branches to left through wooded rocky slope. Sparse willow/elm trees at margins, realistic low mountain ridges behind town. A modest county fortress not an imperial palace, not tents/camp, no huge cathedral. Leave empty ground near gate and on road for character labels. No people, army, flags, text, signage, UI, closed gate, inset or cutaway image. Same consistent perspective and coherent continuous ground throughout. This is the ordinary walkable exterior used before and after the empty-city stratagem; the army event will be a separate illustration.",
+      "references": [
+        "scripts/empty-city-episode/originals/西城城內-v1.png"
+      ],
+      "file": "originals/西城城外-v1.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 3553287,
+      "sha256": "38251c26bdbc1ab18d14045dd378c37b5600593d218895fd94fddb45509d9df8",
+      "status": "採用可走場景"
+    },
+    {
+      "name": "西城城樓-v1",
+      "source": "exec-ebca827d-dd35-46b4-81c2-41c0a907eb36.png",
+      "prompt": "Use case historical-scene. NEW portrait 1024x1536 playable interior of Xicheng SOUTH city gate tower, matching reference warm bright daytime semi-realistic detailed painted miniature style, human-scale dark timber columns, gray roof and gray stone masonry. Camera high oblique from the INNER rear corner looking across a spacious OPEN-SIDED gate pavilion toward the outside road and mountain valley. Foreground and lower half: continuous stone/wood floor at ONE perspective, a clearly visible stair opening descending along inner wall at bottom RIGHT, with solid guardrail and safe visible steps, the only exit. Upper middle is wide exterior-facing balcony with thick stone parapet, opening in timber facade, through which the curving approach road and distant foothills can be seen naturally. On the balcony a simple low wooden table bearing ONE horizontal seven-string guqin (long slender Chinese zither, not a piano), with a floor cushion directly behind the table, a small bronze incense burner to the SIDE. Plenty of clear standing floor between staircase and instrument for NPC labels. One pair of unlit hanging lanterns under roof, no theatrical clutter. No ornate imperial throne, no throne or chair on a tabletop, no dangling platform. Bright open daylight from balcony illuminates entire room; NOT dark or secret chamber. No people, letters, UI or flags. Preserve coherent gravity and floor perspective; the outdoor view is beyond the parapet, not a rectangular scene inserted below the floor. This is a walkable everyday gate-tower background; the character performance will use separate event art.",
+      "references": [
+        "scripts/empty-city-episode/originals/西城城外-v1.png"
+      ],
+      "file": "originals/西城城樓-v1.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 3078527,
+      "sha256": "65ed266e70f4d9c32f70356392becef5619e1114367cbb7353efdc4d58811dbc",
+      "status": "採用可走場景"
+    },
+    {
+      "name": "孔明空城撫琴-v1",
+      "source": "exec-285f09fe-9fec-4473-a43c-13f27f5b5140.png",
+      "prompt": "Use case historical-scene, cinematic event illustration. NEW LANDSCAPE 1536x1024 large-scale Three Kingdoms EMPTY CITY STRATAGEM. Match these two reference maps' bright warm detailed hand-painted semi-realistic game style and gray stone small mountain county gate, NOT modern photorealism, no dark grading. Camera is OUTSIDE and slightly above the side of Xicheng south gate, a wide three-quarter angle. At upper LEFT, on the gate tower balcony, clearly identifiable adult Zhuge Liang in pale crane-feather cloak and traditional scholar cap calmly sits on a floor cushion, BOTH hands naturally playing a long horizontal Chinese seven-string guqin on a LOW table. Two young male attendants stand BEHIND to his sides, one holding a sheathed sword vertically, the other a feather whisk. Bronze incense burner sits beside the table. Human anatomy coherent, no extra arms, chair not atop table. Directly below at left lower midground the GATE IS OPEN and a few ordinary-clothed sweepers quietly sweep the continuous approach street. No soldiers crowded in the gate, no hidden ambush visible. RIGHT half opens across the broad mountain road into a distant, MASSIVE Wei army: organized ranks of many infantry, cavalry, standards and dust extending toward mountain valley, readable receding scale, not tiny few men. Mounted middle-aged Sima Yi in dark officer robes and helmet is prominent at far right foreground, paused and turned to look suspiciously up at Zhuge Liang; two guards behind. Strong composition contrasts calm quiet tower against the imposing army, generous clear space between armies and gate. No fight or gore, no magic, no victory text, no UI, no Chinese characters or logos. One coherent continuous landscape, not collage or split panels. Building, gates, figures and instruments must obey gravity, consistent scale and perspective. This is a story illustration, not a playable navigation map.",
+      "references": [
+        "scripts/empty-city-episode/originals/西城城外-v1.png",
+        "scripts/empty-city-episode/originals/西城城樓-v1.png"
+      ],
+      "file": "originals/孔明空城撫琴-v1.png",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 3639316,
+      "sha256": "b58b93a4aabec70d276f2359b961121ab368b1fe352a42c1eca6a70ad270b336",
+      "status": "採用事件插畫"
+    }
+  ]
+}

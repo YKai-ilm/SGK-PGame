@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-24",
+  "tool": "built-in image_gen",
+  "prompts": [
+    {
+      "name": "西城城內-v1",
+      "source": "exec-6fbb5be9-83fd-40f0-a598-e7f3ef30b3c4.png",
+      "prompt": "Use case: historical-scene. Create a NEW portrait 1024x1536 playable Three Kingdoms game town background, NOT an event illustration. Use the reference ONLY for warm bright daylight, detailed hand-painted miniature 3D-like high oblique overhead view, timber gray tiles, earthy plaster and human building proportions. NEW location Xicheng, a SMALL fortified mountain county grain town near the western Shu supply route, nestled between wooded slopes; distinctive terraced stone streets, a large gnarled elm by a well in the middle, two separate long raised grain storehouses upper center. The quiet town still has civilian life objects but NO PEOPLE. One open SOUTH gate at bottom center with continuous visible road leading out, heavy masonry wall and gray tile gate tower; stone stairs along inner right wall visibly ascend to its wall-top tower platform, no ladder. Natural compact streets reach ALL buildings: separate county hall upper left, records office upper right, one family home near upper middle, blacksmith mid-left with cold forge, armor shop left-center with small rack, inn mid-right with awning, registry office lower left, horse station lower right with stable, provisions store left near south entrance. Clear separate doors and enough empty ground in front for UI labels. Not a palace, not tents, not symmetrical nine identical houses, coherent urban scale. Landscape extends to distant mountain slopes upper frame; local low tiled roofs, stone retaining walls, restrained greenery. Daylight is bright with soft shadows, no ominous dark grading. Keep central street open. Absolutely no lettering, signs, numbers, interface, people or fixed character art. No disconnected scene inset, no flat horizon beneath a foreground floor.",
+      "references": [
+        "周邊城池場景/天水城內-v1.png"
+      ]
+    }
+  ]
+}

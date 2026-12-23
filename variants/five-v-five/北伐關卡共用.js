@@ -44,7 +44,7 @@ window.createNorthernPass=cfg=>{
    api.menu(cfg.front,cfg.travel,[[cfg.departConfirm,()=>{
     const s=read(pk),r=current(s);
     if(!here(cfg.origin)||s.mode==='battle'||!fields(prior,r)||s.storyEvents?.[cfg.id]&&!progress(s))return;
-    if(!progress(s)){(s.storyEvents??={})[cfg.id]={prior:r};write(pk,s);}
+    if(!progress(s)){(s.storyEvents??={})[cfg.id]={...(cfg.initial||{}),prior:r};write(pk,s);}
     api.go(cfg.front);
    }],['稍後再去',()=>{}]]);
   }];

@@ -17,7 +17,7 @@
  };
  const verified=p=>p.confirmed?.runId===p.wonRun&&p.confirmed?.order===p.order;
  window.JietingPlans=window.JietingPlansUI=createNorthernPass({
-  id:'jietingPlans',title:'街亭兩策',origin:'祁山南口',front:'街亭石口',image:'街亭石口-v1.webp',start:'beginJietingPlans',
+  id:'jietingPlans',title:'街亭兩策',origin:'祁山南口',front:'街亭石口',image:'街亭石口-v1.webp',start:'beginJietingPlans',initial:{emptyCityVersion:1},
   departLabel:'赴街亭',departPoint:[74,47],departConfirm:'確認赴街亭',travel:'祁山軍籍已核，沿山道去街亭石口，也可稍後，不重新改動姜維編隊。',
   back:'原路回祁山',encounter:'按本次選定路線接戰；普通撤退或落敗只回祁山，回來還可重新部署。',
   done:'街亭兩策完成：已核本次護路與補給會報。陳倉是後續另議，不在這裡直接出征。',previous,

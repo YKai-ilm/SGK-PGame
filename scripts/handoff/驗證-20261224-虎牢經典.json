@@ -1,7 +1,7 @@
 {
   "date": "2026-12-24",
   "baseline": "4b2020a",
-  "status": "本機已驗，準備發布",
+  "status": "已發布並正式站核對",
   "scope": "虎牢三英對陣與實戰後退兵，沿用關內及守備署，兩版圖鑑與隔離重測",
   "checks": {
     "state": "四種同行組合；順序、末句、所在場景、真正勝利後才入關；重複結算與舊進度保留",
@@ -24,5 +24,290 @@
     "不是手機真機",
     "三英之前已領令的舊檔不強制補跑；新內容可由獨立重測補看",
     "其他經典仍依全章核對表續補"
-  ]
+  ],
+  "commit": "807c73707149ec67a82ae6c9856246a1ba277284",
+  "deployment": "https://b7b218f1.sgk-pgame.pages.dev",
+  "live": {
+    "at": "2026-12-23T18:18:03.199Z",
+    "base": "https://sgk-pgame.pages.dev/",
+    "gameVersion": "d1db8891ef0d",
+    "guideVersions": {
+      "guide": "66487eb8e9ce4a7a",
+      "swallow/guide": "e5e08f1205fd7811"
+    },
+    "matched": 45,
+    "files": [
+      {
+        "file": "guide/虎牢重測.js",
+        "bytes": 4157,
+        "sha256": "c9b199d3600a98d9033ee386b9f914ff790563f234ea8fad3dec2eba2996df94",
+        "mode": "exact"
+      },
+      {
+        "file": "guide/虎牢重測隔離.js",
+        "bytes": 609,
+        "sha256": "6054f68892ad898bdac4ab0ab55adfbbc82869a106cb49035820b0629159501a",
+        "mode": "exact"
+      },
+      {
+        "file": "guide/虎牢經典/虎牢三英合戰-v1.webp",
+        "bytes": 643462,
+        "sha256": "3dfe454ffd66526170a8c8a0c21b46f9af36eaf6ba8c94a9e0c59c22186c1943",
+        "mode": "exact"
+      },
+      {
+        "file": "guide/虎牢經典/虎牢呂布退陣-v2.webp",
+        "bytes": 376922,
+        "sha256": "e0e88f7b98360abb71330d2dcc03193bebce887b9896d3f77e962ff24eb1e99f",
+        "mode": "exact"
+      },
+      {
+        "file": "guide/虎牢經典/虎牢張飛迎戰-v1.webp",
+        "bytes": 599826,
+        "sha256": "fedc533f4f48d902f6e12bac0169eda0a5681accca55be6eb3f59545abc1422a",
+        "mode": "exact"
+      },
+      {
+        "file": "guide/虎牢經典互動模擬.html",
+        "bytes": 2352,
+        "sha256": "94c17983c0ddd31e2a738d3c97702215719cf0acffff31fab13c39a941a15b75",
+        "mode": "exact"
+      },
+      {
+        "file": "guide/虎牢經典資料.js",
+        "bytes": 2214,
+        "sha256": "3383264317800206eaed5dc22ec4254178ca6b84e22a679f1e4d046fc6b2bb86",
+        "mode": "exact"
+      },
+      {
+        "file": "guide/虎牢鏖戰進度.js",
+        "bytes": 2713,
+        "sha256": "4248f37664d6735c4b1094aef7570aee4a42e91170f4b7232daa323ec9b36b4d",
+        "mode": "same text after line endings and validated guide version"
+      },
+      {
+        "file": "guide/虎牢鏖戰劇情.js",
+        "bytes": 7157,
+        "sha256": "3f9f17e37def288deea13d279b7e9320b8b7896d88e93e28b25f9d11f1c684aa",
+        "mode": "same text after line endings and validated guide version"
+      },
+      {
+        "file": "guide/副章節劇情.html",
+        "bytes": 95963,
+        "sha256": "da2ccb2dff73fd9c7447c4151f4aa7a5a188e6c2c46939f87b4107f5d97dc59a",
+        "mode": "same text after line endings and validated guide version"
+      },
+      {
+        "file": "guide/場景重測.html",
+        "bytes": 6604,
+        "sha256": "fbe2f9d6663d5e654262e86119d2869e376eb9b5706ac83e101905ab0716fa10",
+        "mode": "same text after line endings and validated guide version"
+      },
+      {
+        "file": "guide/經典事件演出.css",
+        "bytes": 716,
+        "sha256": "6e39eb22befb088786a3930b2918a6bb33fd224d412931b69e1284ccf52028a7",
+        "mode": "exact"
+      },
+      {
+        "file": "guide/經典事件演出.js",
+        "bytes": 1432,
+        "sha256": "00419ca92cfcb986cf537e1fee816409cc56cb4e826cff4078dde4c2b23e7046",
+        "mode": "exact"
+      },
+      {
+        "file": "guide/蜀線第4章攻略.html",
+        "bytes": 2399,
+        "sha256": "bb31c1e40dd315a346286f1691fd12b9a0aa25cda38ebe89e4692c81097947d6",
+        "mode": "exact"
+      },
+      {
+        "file": "guide/劇情場景圖鑑.html",
+        "bytes": 6994,
+        "sha256": "dac2ed7da18707ca2cddc5712ffae152fbc0a0cec5e4189c45cac2075e67a729",
+        "mode": "same text after line endings and validated guide version"
+      },
+      {
+        "file": "guide/劇情場景圖鑑.js",
+        "bytes": 432029,
+        "sha256": "1ed0e35e7eea64339de26bb6e1d989743da9ec4d1e80bca552dfc34b5136d64c",
+        "mode": "exact"
+      },
+      {
+        "file": "guide/關城內景.js",
+        "bytes": 1657,
+        "sha256": "fcb156537681ad53f33981d00d40f147da10c58aeb1c0ffc3d627ca2e31e9b0a",
+        "mode": "exact"
+      },
+      {
+        "file": "swallow/主介面流程預覽.html",
+        "bytes": 3492,
+        "sha256": "cb6da56227c7b80611bfab2b1f00528f901cec11d2514ae09cda1cac26acb496",
+        "mode": "same text after line endings and validated guide version"
+      },
+      {
+        "file": "swallow/虎牢經典/虎牢三英合戰-v1.webp",
+        "bytes": 643462,
+        "sha256": "3dfe454ffd66526170a8c8a0c21b46f9af36eaf6ba8c94a9e0c59c22186c1943",
+        "mode": "exact"
+      },
+      {
+        "file": "swallow/虎牢經典/虎牢呂布退陣-v2.webp",
+        "bytes": 376922,
+        "sha256": "e0e88f7b98360abb71330d2dcc03193bebce887b9896d3f77e962ff24eb1e99f",
+        "mode": "exact"
+      },
+      {
+        "file": "swallow/虎牢經典/虎牢張飛迎戰-v1.webp",
+        "bytes": 599826,
+        "sha256": "fedc533f4f48d902f6e12bac0169eda0a5681accca55be6eb3f59545abc1422a",
+        "mode": "exact"
+      },
+      {
+        "file": "swallow/虎牢經典資料.js",
+        "bytes": 2214,
+        "sha256": "3383264317800206eaed5dc22ec4254178ca6b84e22a679f1e4d046fc6b2bb86",
+        "mode": "exact"
+      },
+      {
+        "file": "swallow/虎牢鏖戰進度.js",
+        "bytes": 2713,
+        "sha256": "4248f37664d6735c4b1094aef7570aee4a42e91170f4b7232daa323ec9b36b4d",
+        "mode": "same text after line endings and validated guide version"
+      },
+      {
+        "file": "swallow/虎牢鏖戰劇情.js",
+        "bytes": 7157,
+        "sha256": "3f9f17e37def288deea13d279b7e9320b8b7896d88e93e28b25f9d11f1c684aa",
+        "mode": "same text after line endings and validated guide version"
+      },
+      {
+        "file": "swallow/經典事件演出.css",
+        "bytes": 716,
+        "sha256": "6e39eb22befb088786a3930b2918a6bb33fd224d412931b69e1284ccf52028a7",
+        "mode": "exact"
+      },
+      {
+        "file": "swallow/經典事件演出.js",
+        "bytes": 1432,
+        "sha256": "00419ca92cfcb986cf537e1fee816409cc56cb4e826cff4078dde4c2b23e7046",
+        "mode": "exact"
+      },
+      {
+        "file": "swallow/關城內景.js",
+        "bytes": 1657,
+        "sha256": "fcb156537681ad53f33981d00d40f147da10c58aeb1c0ffc3d627ca2e31e9b0a",
+        "mode": "exact"
+      },
+      {
+        "file": "swallow/battle.html",
+        "bytes": 7772,
+        "sha256": "08ab48435dc63c038cfc14b279dab44ea1c1c7ed3321409db9f6a615a32c635e",
+        "mode": "same text after line endings and validated guide version"
+      },
+      {
+        "file": "swallow/guide/虎牢重測.js",
+        "bytes": 4157,
+        "sha256": "c9b199d3600a98d9033ee386b9f914ff790563f234ea8fad3dec2eba2996df94",
+        "mode": "exact"
+      },
+      {
+        "file": "swallow/guide/虎牢重測隔離.js",
+        "bytes": 609,
+        "sha256": "6054f68892ad898bdac4ab0ab55adfbbc82869a106cb49035820b0629159501a",
+        "mode": "exact"
+      },
+      {
+        "file": "swallow/guide/虎牢經典/虎牢三英合戰-v1.webp",
+        "bytes": 643462,
+        "sha256": "3dfe454ffd66526170a8c8a0c21b46f9af36eaf6ba8c94a9e0c59c22186c1943",
+        "mode": "exact"
+      },
+      {
+        "file": "swallow/guide/虎牢經典/虎牢呂布退陣-v2.webp",
+        "bytes": 376922,
+        "sha256": "e0e88f7b98360abb71330d2dcc03193bebce887b9896d3f77e962ff24eb1e99f",
+        "mode": "exact"
+      },
+      {
+        "file": "swallow/guide/虎牢經典/虎牢張飛迎戰-v1.webp",
+        "bytes": 599826,
+        "sha256": "fedc533f4f48d902f6e12bac0169eda0a5681accca55be6eb3f59545abc1422a",
+        "mode": "exact"
+      },
+      {
+        "file": "swallow/guide/虎牢經典互動模擬.html",
+        "bytes": 2352,
+        "sha256": "e1184d75a9ad8974f113c786a836c990deba8d9f03a74b8284900a426e249c90",
+        "mode": "exact"
+      },
+      {
+        "file": "swallow/guide/虎牢經典資料.js",
+        "bytes": 2214,
+        "sha256": "3383264317800206eaed5dc22ec4254178ca6b84e22a679f1e4d046fc6b2bb86",
+        "mode": "exact"
+      },
+      {
+        "file": "swallow/guide/虎牢鏖戰進度.js",
+        "bytes": 2713,
+        "sha256": "4248f37664d6735c4b1094aef7570aee4a42e91170f4b7232daa323ec9b36b4d",
+        "mode": "same text after line endings and validated guide version"
+      },
+      {
+        "file": "swallow/guide/虎牢鏖戰劇情.js",
+        "bytes": 7157,
+        "sha256": "3f9f17e37def288deea13d279b7e9320b8b7896d88e93e28b25f9d11f1c684aa",
+        "mode": "same text after line endings and validated guide version"
+      },
+      {
+        "file": "swallow/guide/副章節劇情.html",
+        "bytes": 311542,
+        "sha256": "d4b44e41e014aaecefae091bcd15fa3c65c6da7b55a1aea7c04b774b95ce4cf9",
+        "mode": "same text after line endings and validated guide version"
+      },
+      {
+        "file": "swallow/guide/場景重測.html",
+        "bytes": 7969,
+        "sha256": "11f7644eca1f934822be5b67cded24ecfae201244b0d1f8d9d96b6cfa3ca7521",
+        "mode": "same text after line endings and validated guide version"
+      },
+      {
+        "file": "swallow/guide/經典事件演出.css",
+        "bytes": 716,
+        "sha256": "6e39eb22befb088786a3930b2918a6bb33fd224d412931b69e1284ccf52028a7",
+        "mode": "exact"
+      },
+      {
+        "file": "swallow/guide/經典事件演出.js",
+        "bytes": 1432,
+        "sha256": "00419ca92cfcb986cf537e1fee816409cc56cb4e826cff4078dde4c2b23e7046",
+        "mode": "exact"
+      },
+      {
+        "file": "swallow/guide/蜀線第4章攻略.html",
+        "bytes": 12790,
+        "sha256": "ce777550d913aa6b6e971291ca79a6d729fd4aa8d16549fe9c6cbaae23a7de23",
+        "mode": "same text after line endings and validated guide version"
+      },
+      {
+        "file": "swallow/guide/劇情場景圖鑑.html",
+        "bytes": 6107,
+        "sha256": "23fa45efb6215f342d8d9c19b9db501def3062a816f0620823ea89000f479a31",
+        "mode": "same text after line endings and validated guide version"
+      },
+      {
+        "file": "swallow/guide/劇情場景圖鑑.js",
+        "bytes": 619866,
+        "sha256": "362a903bb86b8ef2783c8eb4154f4b8594302a33540348423a590a9c8e8461d4",
+        "mode": "exact"
+      },
+      {
+        "file": "swallow/guide/關城內景.js",
+        "bytes": 1657,
+        "sha256": "fcb156537681ad53f33981d00d40f147da10c58aeb1c0ffc3d627ca2e31e9b0a",
+        "mode": "exact"
+      }
+    ]
+  },
+  "liveBrowser": "兩版390/1280完整三英、撤退敗退重試、關內設施與守備署、回營覆命及正式存檔隔離通過"
 }
