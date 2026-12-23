@@ -22,7 +22,7 @@ const binary=process.env.BROWSER_EXECUTABLE||(['/usr/bin/chromium','/usr/bin/goo
   const absent=async k=>assert.equal(await action(k).count(),0,'not available: '+k);
   const body=async (key,value)=>assert.equal(await page.locator('body').getAttribute('data-'+key),String(value));
   const image=async re=>{const el=page.locator('#art');assert.match(await el.getAttribute('src'),re);assert(await el.evaluate(async i=>{await i.decode();return i.naturalWidth>0&&i.naturalHeight>0;}));};
-  const snapshot=()=>page.evaluate(()=>({local:Object.fromEntries(Object.entries(localStorage)),session:Object.fromEntries(Object.entries(sessionStorage))}));
+  const snapshot=()=>page.evaluate(()=>({local:Object.fromEntries(Object.entries(localStorage).filter(([k])=>!k.startsWith("sgk-guide-yuanmen-"))),session:Object.fromEntries(Object.entries(sessionStorage))}));
   await go();
   await page.evaluate(()=>{localStorage.setItem('sgk-swallow-interface-preview-v1',JSON.stringify({storyEvents:{dongRelief:{completed:true}},guard:'unchanged'}));localStorage.setItem('three-kingdoms-interface-preview-v1','safe');sessionStorage.setItem('guide-guard','safe');});
   const before=await snapshot();
@@ -56,15 +56,9 @@ const binary=process.env.BROWSER_EXECUTABLE||(['/usr/bin/chromium','/usr/bin/goo
   await body('scene','peiRoad');await tap('pei-road-town');await tap('pei-town-inn');await body('pei-stage',1);
   const duplicate=await action('pei-consent').elementHandle();await tap('pei-consent');await duplicate.evaluate(e=>e.click());await body('pei-count',1);
   await absent('pei-chen');await tap('pei-mi');await body('pei-stage',3);await tap('pei-inn-exit');await absent('pei-town-east');
-  await tap('pei-town-inn');await tap('pei-chen');await body('pei-stage',4);await body('scene','lodge');await absent('pei-consent');
-  await tap('pei-revisit');assert.match(await page.locator('#log').innerText(),/一次暫借/);
-  await tap('pei-inn-exit');await tap('pei-town-east');await body('scene','peiEast');await image(/xiapi\.webp/);
-  await tap('pei-east-lantern');assert.match(await page.locator('#log').innerText(),/本頁未替玩家完成/);
-  await absent('water');await absent('win');await tap('pei-east-return');await body('scene','xiaopei');
-  await tap('pei-town-peiPost');await tap('pei-facility-exit');await body('pei-stage',4);
-  await tap('pei-town-inn');await body('pei-stage',4);await body('pei-count',1);
-  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
-  if(process.env.XIAOPEI_SCREENSHOT)await page.locator('#map').screenshot({path:process.env.XIAOPEI_SCREENSHOT});
+  await tap('pei-town-inn');await absent('pei-chen');await tap('pei-revisit');assert.match(await page.locator('#log').innerText(),/一次暫借/);await tap('pei-yuanmen');await page.waitForURL(u=>decodeURI(u.pathname).includes('轅門經典互動模擬'));
+  await page.locator('#hotspots [data-name="孫乾"]').waitFor();assert.equal(await page.locator('#hotspots [data-name="陳登"]').count(),0);
+  await go('泗水撤民互動模擬.html?start=7-1');
   await page.locator('#reset').tap();await body('scene','xuzhou');await body('seal-stage',3);await body('pei-stage',0);await absent('xu-pei-route');
   await go('場景重測.html');await page.evaluate(()=>SceneTest.start('shu-7-1'));await page.waitForURL('**/*start=7-1');
   await go('蜀線第7章攻略.html');await page.locator('#world-route').waitFor();await page.locator('#xiaopei-walkthrough a[href$="start=7-1"]').waitFor();

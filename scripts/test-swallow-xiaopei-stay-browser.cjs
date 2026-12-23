@@ -35,6 +35,7 @@ async function run(browser,offline){
  const speak=n=>point(n).tap(),pick=n=>menu(n).tap();
  const stage=name=>page.locator('#place').getByText(name,{exact:true}).waitFor({state:'visible'});
  const progress=()=>page.evaluate(()=>XiaopeiStayUI.progress());
+ const Y=require('../variants/five-v-five/轅門經典資料.js');let expectedReceipts=[];const expected=phase=>({phase,yuanmenVersion:1,yuanmenReceipts:expectedReceipts});
 
  const profile=()=>page.evaluate(k=>JSON.parse(localStorage.getItem(k)),main);
  async function finish(){
@@ -100,30 +101,40 @@ async function run(browser,offline){
  await speak('赴小沛');await pick('稍後再去');await stage(x);assert.deepEqual(await progress(),{});
  await speak('赴小沛');await pick('確認赴小沛');await page.locator('#nextLine').tap();await page.reload();await stage(x);
  assert.deepEqual(await progress(),{});await finish();await stage(road);await asset('平原驛道-v1.webp');
- assert.deepEqual(await progress(),{phase:'traveled'});
+ assert.deepEqual(await progress(),expected('traveled'));
  await speak('回徐州');await stage(x);await entry();await enterTown();await asset('小沛城內-v1.webp');await capture('小沛城內-手機驗證.png');
  assert.equal(await point('往交界').count(),0);await enterLodge();await asset('共用室內場景/客棧-v1.webp');await capture('小沛館舍-手機驗證.png');
  assert.equal(await point('糜竺').count(),0);assert.equal(await point('陳登').count(),0);
  await speak('呂布');await page.locator('#nextLine').tap();await page.locator('#closeTalk').tap();await returnTown();await enterLodge();
- assert.deepEqual(await progress(),{phase:'traveled'});
- await speak('呂布');await finish();assert.deepEqual(await progress(),{phase:'heard'});
+ assert.deepEqual(await progress(),expected('traveled'));
+ await speak('呂布');await finish();assert.deepEqual(await progress(),expected('heard'));
  await speak('呂布');await pick('稍候再議');await returnTown();await speak('回驛路');await stage(road);await speak('回徐州');await stage(x);
- await entry();await enterTown();await enterLodge();assert.deepEqual(await progress(),{phase:'heard'});
+ await entry();await enterTown();await enterLodge();assert.deepEqual(await progress(),expected('heard'));
  await speak('呂布');await pick('准暫借館舍，不交城防');await page.locator('#nextLine').tap();await page.reload();await stage(lodge);
- assert.deepEqual(await progress(),{phase:'heard'});await finish();assert.deepEqual(await progress(),{phase:'lent'});assert.equal(await point('呂布').count(),0);
+ assert.deepEqual(await progress(),expected('heard'));await finish();assert.deepEqual(await progress(),expected('lent'));assert.equal(await point('呂布').count(),0);
  await speak('查登記');assert.match(await page.locator('#line').textContent(),/一次暫借.*府印與城防未交/);await finish();
- await speak('糜竺');await page.locator('#nextLine').tap();await page.reload();assert.deepEqual(await progress(),{phase:'lent'});await finish();
- assert.deepEqual(await progress(),{phase:'briefed'});assert.equal(await point('陳登').count(),1);
+ await speak('糜竺');await page.locator('#nextLine').tap();await page.reload();assert.deepEqual(await progress(),expected('lent'));await finish();
+ assert.deepEqual(await progress(),expected('briefed'));assert.equal(await point('陳登').count(),0);
  await returnTown();assert.equal(await point('往交界').count(),0);await enterLodge();
- await speak('陳登');await page.locator('#nextLine').tap();await page.reload();assert.deepEqual(await progress(),{phase:'briefed'});await finish();await stage(lodge);await pick('關閉');
- assert.deepEqual(await progress(),{phase:'routed'});assert.equal(await point('陳登').count(),0);
+ for(const step of Y.steps){
+  const here=await page.locator('#place').textContent();
+  if(step.scene===Y.field&&!here.includes(Y.field)){if(here.includes(lodge))await returnTown();if(here.includes(Y.tent))await speak('離開');else await speak('議和轅門');await stage(Y.field);}
+  if(step.scene===Y.tent&&!here.includes(Y.tent)){await speak('中軍帳');await stage(Y.tent);}
+  if(step.scene===lodge&&!here.includes(lodge)){if(here.includes(Y.tent)){await speak('離開');await stage(Y.field);}await speak('離開');await stage(town);await enterLodge();}
+  await speak(step.label);
+  if(step.art){await page.locator('#classicStoryArt').waitFor();await page.locator('#classicStoryArt img').evaluate(i=>i.decode());}
+  await page.locator('#nextLine').tap();await page.reload();await stage(step.scene);assert.deepEqual(await progress(),expected('briefed'));
+  await finish();expectedReceipts.push(step.id);assert.deepEqual(await progress(),expected('briefed'));assert.equal(await point('陳登').count(),step.id==='returned'?1:0);
+ }
+ await speak('陳登');await page.locator('#nextLine').tap();await page.reload();assert.deepEqual(await progress(),expected('briefed'));await finish();await stage(lodge);await pick('關閉');
+ assert.deepEqual(await progress(),expected('routed'));assert.equal(await point('陳登').count(),0);
  await go('index.html');await page.locator('[data-page="journey"]').first().tap();await page.locator('#depart').tap();await stage(lodge);
  await returnTown();await speak('往交界');await stage(edge);await asset('小沛至下邳交界-v1.webp');
  await speak('看去向');assert.match(await page.locator('#menu[open]').textContent(),/尚未抵達水門.*前往下邳城外/);await capture('下邳交界-手機驗證.png');await pick('關閉');
  await page.reload();await stage(edge);await returnTown();await enterLodge();
  for(const n of ['呂布','糜竺','陳登'])assert.equal(await point(n).count(),0);
  const p=await profile();assert.deepEqual(p.rewards,claims.rewards);assert.deepEqual(p.chests,claims.chests);assert.equal(p.playerOfficer.fragments,40);
- assert.deepEqual(p.storyEvents.xuzhouSeal,{phase:'news'});assert.deepEqual(p.storyEvents.xiaopeiStay,{phase:'routed'});
+ assert.deepEqual(p.storyEvents.xuzhouSeal,{phase:'news'});assert.deepEqual(p.storyEvents.xiaopeiStay,expected('routed'));
  assert.deepEqual(p.storyEvents.xuzhouEvacuation,{handed:true,placed:true,scouted:true,checked:true,wonRun:'old-62',last:{runId:'old-62',outcome:'victory'}});
  assert.deepEqual(p.unlocks.story.heroes,['劉備','關羽','張飛']);assert.equal(p.storyItems?.seal,undefined);
  assert.deepEqual(Object.keys(p.storyEvents).sort(),['dongCoalition','dongFinale','dongHulao','dongRelief','dongSishui','existing','northEscort','northLetter','pingyuanFarewell','xiaopeiStay','xuzhouEvacuation','xuzhouRelief','xuzhouSeal']);
@@ -132,6 +143,7 @@ async function run(browser,offline){
  assert.equal(await page.evaluate(k=>localStorage.getItem(k),defense),'{"sentinel":"other edition"}');
  assert.equal(await page.evaluate(k=>JSON.parse(localStorage.getItem(k)).flags.oldQuest,city),true);
  assert.deepEqual(bad,[]);
+ if(!offline){await seed({scene:lodge,expected:lodge,storyEvents:{xiaopeiStay:{phase:'briefed',legacy:'keep'}}});assert.equal(await point('孫乾').count(),0);await speak('陳登');await finish();await pick('關閉');assert.deepEqual(await progress(),{phase:'routed',legacy:'keep'});}
  await context.close();console.log('PASS '+(offline?'completely offline service worker':'390×844 true Swallow home and old save')+' 7-1 voluntary/defer/return/confirmed lodging once, no real rest, no roster/reward or 7-2');
 }
 (async()=>{let b;try{verifyPack();b=await playwright.chromium.launch(bin?{executablePath:bin,args:['--no-sandbox']}:{channel:'msedge'});await run(b,false);await run(b,true);}finally{await b?.close();server.close();}})().catch(e=>{console.error(e);process.exitCode=1;});

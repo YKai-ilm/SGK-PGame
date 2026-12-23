@@ -1,7 +1,7 @@
 {
   "date": "2026-12-24",
   "baseline": "eb5e9dc",
-  "status": "本機已驗，待發布",
+  "status": "已發布，正式站已驗",
   "checks": {
     "state": "六段次序、末句及所在場景驗證、舊四階段保留、不改獎勵及人物命運",
     "native": "Edge390×844觸控，正式首頁完整進場、三喝／斷橋／名冊／口信／原路往返",
@@ -19,5 +19,12 @@
   "limitations": [
     "不是iPhone真機",
     "其他章節經典缺口仍依全章核對清單續作；未宣稱已全部完成"
-  ]
+  ],
+  "commit": "e6579e653681725248171af2c4cd02e64f50cffe",
+  "live": {
+    "base": "https://sgk-pgame.pages.dev",
+    "matchedFiles": 38,
+    "browser": "兩版390及1280完整流程、圖鑑、圖片、回訪與正式存檔隔離通過",
+    "evidence": ".classic-live.json"
+  }
 }

@@ -3,7 +3,7 @@
   "updatedAt": "2026-12-24",
   "timezone": "Asia/Taipei",
   "repository": "https://github.com/YKai-ilm/SGK-PGame",
-  "verifiedRemoteMain": "eb5e9dc1b749957f38f7f6a43fd069879b9ea59f",
+  "verifiedRemoteMain": "e6579e653681725248171af2c4cd02e64f50cffe",
   "formalPlayableThrough": {
     "defense": "4-2",
     "swallow": "25-3"
@@ -13,8 +13,8 @@
       {
         "owner": "原 Work",
         "date": "2026-12-24",
-        "baseCommit": "eb5e9dc1b749957f38f7f6a43fd069879b9ea59f",
-        "scope": "依經典清單連續補作：先長坂橋張飛，再轅門射戟；場景、前置、字卡、往返、圖鑑、隔離重測及發布驗證同批",
+        "baseCommit": "e6579e6",
+        "scope": "轅門射戟九段、議和轅門與中軍帳、兩版攻略與舊重測入口；測試後發布，續補三英等經典",
         "status": "實作中"
       }
     ],
@@ -25,9 +25,9 @@
     ],
     "lastCompleted": {
       "owner": "原 Work",
-      "commit": "d023ec04d528f4dc622fd5da72ed23bb823926b8",
-      "scope": "赤壁14項必經劇情、7張原圖、遊戲及兩版圖鑑／獨立重測、4處後續指路修正；經典核對與四款小遊戲備案",
-      "deployment": "https://84232849.sgk-pgame.pages.dev",
+      "commit": "e6579e653681725248171af2c4cd02e64f50cffe",
+      "scope": "長坂橋張飛六段斷後、三喝與斷橋，遊戲／兩版圖鑑與隔離重測",
+      "deployment": "https://sgk-pgame.pages.dev",
       "verifiedLive": true
     },
     "handoffReady": {
@@ -1430,7 +1430,7 @@
     {
       "id": "changban-classic-20261224",
       "owner": "原 Work",
-      "status": "本機已驗，待發布",
+      "status": "已發布，正式站已驗",
       "baseCommit": "eb5e9dc",
       "scope": "11-3 張飛橫矛、佯伏三喝、斷橋，原圖與兩版圖鑑／隔離重測",
       "files": [
@@ -1438,7 +1438,29 @@
         "variants/five-v-five/長坂經典資料.js",
         "scripts/handoff/驗證-20261224-長坂經典.json"
       ],
-      "next": "發布點驗後續作轅門射戟；兩張新轅門底圖先保存在 scripts/yuanmen-episode/originals，尚未實裝。"
+      "next": "發布點驗後續作轅門射戟；兩張新轅門底圖先保存在 scripts/yuanmen-episode/originals，尚未實裝。",
+      "commit": "e6579e653681725248171af2c4cd02e64f50cffe",
+      "liveVerification": "正式站38檔比對；兩版手冊390與1280完整實點通過"
+    },
+    {
+      "id": "yuanmen-classic-20261224",
+      "owner": "原 Work",
+      "status": "本機已驗，待發布",
+      "baseline": "e6579e6",
+      "scope": "小沛求援至轅門議和／射戟／紀靈退兵／回城覆命，九段末句記錄。正式舊檔不強迫補跑，不增獎勵或改人物命運。",
+      "originals": "scripts/yuanmen-episode/originals",
+      "provenance": "scripts/yuanmen-episode/素材來源.json",
+      "checks": [
+        "九段順序及末句／場景驗證",
+        "正式首頁手機與完全離線",
+        "兩版圖鑑及390／1280隔離重測",
+        "4張PNG保留，同尺寸q88 WebP1.74MiB",
+        "第5／6章累積舊重測接轅門、六設施與存檔隔離通過"
+      ],
+      "remaining": [
+        "發布與正式站核對"
+      ],
+      "verification": "scripts/handoff/驗證-20261224-轅門經典.json"
     }
   ],
   "designDirectionCorrection": {

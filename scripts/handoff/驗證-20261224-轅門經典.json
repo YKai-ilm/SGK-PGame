@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-24",
+  "baseline": "e6579e6",
+  "status": "本機已驗，待發布",
+  "checks": {
+    "state": "九段順序與末句／場景；五種舊階段保留；不變更其他獎勵、物品與人物命運",
+    "native": "Edge390×844觸控，正式首頁入小沛、原求宿、九段轅門、回城及交界；舊檔briefed接續",
+    "offline": "Service Worker完全斷網同流程通過",
+    "guides": "兩版390及1280：圖鑑第7章、轅門與中軍帳字卡、完整往返、引弓中戟、重載與正式存檔隔離",
+    "oldGuide": "第5／6章累積試走保留；館舍軍報後接孫乾轅門，不能直接略過到陳登；六設施及原入口通過",
+    "assets": "4張PNG保留，同尺寸q88 WebP1.74MiB，三份發布檔一致、原圖與交接不入離線包"
+  },
+  "tests": [
+    "scripts/test-yuanmen-classic.cjs",
+    "scripts/test-yuanmen-release.cjs",
+    "scripts/test-yuanmen-guide-browser.cjs",
+    "scripts/test-swallow-xiaopei-stay-browser.cjs",
+    "scripts/test-xiaopei-walkthrough-browser.cjs",
+    "scripts/test-guide-pages.cjs",
+    "scripts/test-handbook-architecture.cjs",
+    "scripts/test-town-item-shop.cjs"
+  ],
+  "limitations": [
+    "不是手機真機",
+    "其餘經典橋段仍依全章核對表補作"
+  ]
+}
