@@ -33,7 +33,9 @@
       "width": 1536,
       "height": 1024,
       "kind": "事件插畫",
-      "prompt": "1536×1024橫幅轅門引弓事件圖。與議和轅門相同射道、帳篷與柳林。呂布在近左側引弓，左手持弓右手拉弦到面頰，一支箭瞄準遠處畫戟小枝；劉備、關羽、張飛、紀靈皆在射線後側兩旁。明亮日光、不含文字、魔法或戰鬥傷亡，不作可走地圖。"
+      "prompt": "1536×1024橫幅轅門引弓事件圖。與議和轅門相同射道、帳篷與柳林。呂布在近左側引弓，左手持弓右手拉弦到面頰，一支箭瞄準遠處畫戟小枝；劉備、關羽、張飛、紀靈皆在射線後側兩旁。明亮日光、不含文字、魔法或戰鬥傷亡，不作可走地圖。",
+      "status": "保留舊版原圖，不再發布",
+      "replacedBy": "轅門引弓-黑影直版-v1"
     },
     {
       "file": "originals/轅門中戟-v1.png",
@@ -42,7 +44,44 @@
       "width": 1536,
       "height": 1024,
       "kind": "事件插畫",
-      "prompt": "1536×1024橫幅轅門中戟事件圖。反向鏡位，近處右方畫戟小枝中一箭，遠後方呂布已放箭，兩旁觀者遠離射道。沿用木轅門、柳林、明亮繪畫風格。另修正箭向：箭尾朝後左射手方向，箭頭在右方戟小枝，不射中木桿或人物；保留原構圖、單箭、不加文字。"
+      "prompt": "1536×1024橫幅轅門中戟事件圖。反向鏡位，近處右方畫戟小枝中一箭，遠後方呂布已放箭，兩旁觀者遠離射道。沿用木轅門、柳林、明亮繪畫風格。另修正箭向：箭尾朝後左射手方向，箭頭在右方戟小枝，不射中木桿或人物；保留原構圖、單箭、不加文字。",
+      "status": "保留舊版原圖，不再發布",
+      "replacedBy": "轅門中戟-黑影直版-v1"
+    },
+    {
+      "name": "轅門引弓-黑影直版-v1",
+      "file": "originals/轅門引弓-黑影直版-v1.png",
+      "original": "originals/轅門引弓-黑影直版-v1.png",
+      "source": "exec-c7cc8174-e3d0-4e3c-b97e-e99a68122d3e.png",
+      "prompt": "Edit reference1 into PHONE PORTRAIT 1024x1536 full vertical recomposition. Reference2 only provides black-shadow character style, do not import its scenery. Show Lu Bu taking aim at distant halberd under the wooden camp gate, a very long clear straight archery lane receding vertically from foreground to upper center. Lu Bu lower-left in rear three-quarter view, two long feather outlines, draws original simple recurved bow with right hand to cheek and left hand holds grip, ONE straight arrow properly nocked/aiming toward gate. Entire bow, hands, arrow and feathers inside frame, no cut bow tips. The distant ji halberd is planted upright, upright spear point with small crescent side blade; it must be visible at upper-center with empty safe target lane. Liu Bei group behind rope fence on left, Ji Ling group behind right fence, all well clear of arrow path. Every HUMAN is near ink-black charcoal silhouette with subtle dark value planes and slim warm rim light, faces NO eyes/skin/features, no detailed golden armor or borrowed fantasy costumes. The robe and feather crown silhouettes differentiate Lu Bu; spectators simple original Han robes/armor. Keep bright painted field, willows, camp palisade, beige command tent and wheat fields, not a stone fortress. Painterly detail remains in environment. Strong portrait depth, no text/logos/UI/border, no deaths.",
+      "reference": [
+        "scripts/yuanmen-episode/originals/轅門引弓-v1.png",
+        "scripts/hulao-episode/originals/虎牢張飛迎戰-黑影直版-v1.png"
+      ],
+      "width": 1024,
+      "height": 1536,
+      "bytes": 2771670,
+      "sha256": "8652c4994b43af43cd92b9e7306567e556f59ed354b97ec58feaf6c32e41b878",
+      "kind": "事件插畫",
+      "date": "2026-12-25",
+      "status": "採用手機直版；人物黑影（有人物時）"
+    },
+    {
+      "name": "轅門中戟-黑影直版-v1",
+      "file": "originals/轅門中戟-黑影直版-v1.png",
+      "original": "originals/轅門中戟-黑影直版-v1.png",
+      "source": "exec-0c1b91e3-ebf6-41f5-816a-add79a80370b.png",
+      "prompt": "Make ONE precise correction to this 1024x1536 portrait illustration. The arrow currently has duplicated white fletching near its middle close to the halberd. REMOVE ONLY the central duplicate white feathers immediately beside the halberd socket. Retain the ONE set of white tail feathers at the far LEFT end of the arrow, retain the single straight wooden shaft continuing from that tail across to the existing metal arrowhead at the RIGHT, striking the halberd side blade. Result is exactly ONE arrow with exactly ONE fletched tail at far left and ONE metal tip at right, no feathers halfway along its shaft. Reconstruct only background/shaft exposed by removing middle feathers. Preserve all other pixels/composition as closely as possible: portrait framing, wooden gate, central ji halberd, planted pole, long lane, distant black silhouettes, original sunlight/color/style. No new arrows, text or objects.",
+      "reference": [
+        "scripts/classic-portrait-revision/originals/轅門中戟-雙箭候選.png"
+      ],
+      "width": 1024,
+      "height": 1536,
+      "bytes": 2621064,
+      "sha256": "5824ea5b4baff2124ece5c423db524e87d0987e904ac714b64a6d8482e75f0e5",
+      "kind": "事件插畫",
+      "date": "2026-12-25",
+      "status": "採用手機直版；人物黑影（有人物時）"
     }
   ]
 }

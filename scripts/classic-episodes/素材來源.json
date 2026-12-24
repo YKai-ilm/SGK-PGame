@@ -11,7 +11,9 @@
     "date": "2026-12-24",
     "prompt": "以現有秋日長坂橋頭為參考，暖色寫實手繪，1536×1024。張飛騎黑馬、雙手橫持蛇矛在近岸橋頭喝問；對岸曹軍旗海停步，近岸林中騎兵揚塵。保留河流、木橋、秋林地理。全馬四腿正確，無文字、無血腥、無介面。事件插畫，不替代行走底圖。",
     "promptNote": "完整構圖與編修約束的中文紀錄；英文工具提示留於本次chat。",
-    "storyReference": "https://zh.wikisource.org/wiki/三國演義/第042回"
+    "storyReference": "https://zh.wikisource.org/wiki/三國演義/第042回",
+    "status": "保留舊版原圖，不再發布",
+    "replacedBy": "長坂橫矛-黑影直版-v1"
   },
   {
     "name": "長坂退兵-v1",
@@ -25,7 +27,9 @@
     "date": "2026-12-24",
     "prompt": "以長坂橫矛原圖編修為緊接的下一瞬間，保留同視角、張飛盔甲與黑馬、蛇矛、完整木橋、秋林與河流；遠岸曹軍朝遠方道路轉身撤退，馬背與旗號明確背離橋頭，少量蹄塵。張飛守近岸、不追過河，無血腥、屍體或文字。",
     "promptNote": "完整構圖與編修約束的中文紀錄；英文工具提示留於本次chat。",
-    "storyReference": "https://zh.wikisource.org/wiki/三國演義/第042回"
+    "storyReference": "https://zh.wikisource.org/wiki/三國演義/第042回",
+    "status": "保留舊版原圖，不再發布",
+    "replacedBy": "長坂退兵-黑影直版-v1"
   },
   {
     "name": "長坂斷橋-v1",
@@ -40,5 +44,37 @@
     "prompt": "編修原長坂橋頭成斷橋後狀態，保留1024×1536構圖、斜俯視、明亮秋林、道路、長凳、河岸、所有位置。只拆中段木橋，使河水缺口明顯；兩端殘橋與短欄杆保留。近岸左柱旁放拆下的木板，不擋前景。無人物、動物、戰鬥、字卡或文字。",
     "promptNote": "完整構圖與編修約束的中文紀錄；英文工具提示留於本次chat。",
     "storyReference": "https://zh.wikisource.org/wiki/三國演義/第042回"
+  },
+  {
+    "name": "長坂橫矛-黑影直版-v1",
+    "file": "originals/長坂橫矛-黑影直版-v1.png",
+    "original": "originals/長坂橫矛-黑影直版-v1.png",
+    "source": "exec-614da426-dd4e-4b6c-90b4-bd4e472121db.png",
+    "prompt": "Edit reference1 into a finished PHONE PORTRAIT 1024x1536 game event, full vertical recomposition, not a crop. Reference2 ONLY shows our approved human silhouette treatment, do not import its scenery or warriors. Preserve reference1's AUTUMN river, intact wooden bridge, red-leaf trees and Zhang Fei guarding near bank as Cao army halts on far bank. Put the entire mounted Zhang Fei in near lower-middle, bridge recedes to upper middle, far army and flags follow road into distant hills. Zhang Fei is a powerful bristly-bearded silhouette, simple original cloth-and-lamellar costume, headcloth/topknot; both hands hold a long straight shaft serpent spear across the bridge, swordlike wavy spear point not an enormous zigzag pole. ALL people, distant armies and horse are deep ink-black/charcoal silhouettes with subtle dark broad volume planes and slim warm rimlight. No visible face, eyes, skin, armor engraving. His shouting is conveyed by strong pose and beard profile, not a lit mouth. Realistic painted environment remains bright russet and warm gold, river and bridge physically coherent. Include near-bank dust of a few hidden supporting cavalry between tree trunks. No extra named heroes, no attacking/crossing Cao army, no deaths. Keep whole horse, hands, weapons readable within margins; no captions, border, UI or watermark.",
+    "reference": "長坂橫矛-v1.png",
+    "width": 1024,
+    "height": 1536,
+    "bytes": 3167235,
+    "sha256": "888f669d7f82be3a965243cdb41c89e000b72da4a58d995cebc879f616804520",
+    "kind": "事件插畫",
+    "date": "2026-12-25",
+    "status": "採用手機直版；人物黑影（有人物時）"
+  },
+  {
+    "name": "長坂退兵-黑影直版-v1",
+    "file": "originals/長坂退兵-黑影直版-v1.png",
+    "original": "originals/長坂退兵-黑影直版-v1.png",
+    "source": "exec-83672038-f89c-4dc6-9686-ff91ab0a902b.png",
+    "prompt": "Edit this exact 1024x1536 PORTRAIT black-silhouette Changban bridge illustration into the NEXT moment. Keep EXACT camera, near-bank Zhang Fei, his black horse and serpent spear, intact wooden bridge, river, autumn trees and golden light. Change only the distant Cao army: it has TURNED AWAY from the bridge and is retreating up the distant road into the upper background; show backs of horses/riders, turning standards and light retreat dust. The front ranks clearly move away, not advance toward Zhang Fei. Zhang Fei keeps holding near bank and does not pursue. All people and horses remain ink-black/charcoal silhouettes with subtle dark planes and fine rim light, unreadable faces, simple original costume. No engraved armor, no eyes or skin. No new characters, deaths, broken bridge, text or UI. Preserve full portrait aspect and exact bridge geographical layout, no crop.",
+    "reference": [
+      "scripts/classic-episodes/originals/長坂橫矛-黑影直版-v1.png"
+    ],
+    "width": 1024,
+    "height": 1536,
+    "bytes": 2979870,
+    "sha256": "102a6bcedf5a753755c653dd6e31da9ce707a0796d70c091861bbdb669ba45b6",
+    "kind": "事件插畫",
+    "date": "2026-12-25",
+    "status": "採用手機直版；人物黑影（有人物時）"
   }
 ]

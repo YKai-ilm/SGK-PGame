@@ -1,4 +1,5 @@
 'use strict';
+const checkPortrait=require('./check-classic-portrait-layout.cjs');
 const assert=require('assert/strict'),fs=require('fs'),path=require('path'),os=require('os');
 const {chromium}=require(path.join(os.homedir(),'.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright'));
 const D=require('../variants/five-v-five/轅門經典資料.js');process.env.PORT='43167';const server=process.env.LIVE?null:require('./serve.cjs'),base=process.env.LIVE||'http://127.0.0.1:43167/';
@@ -21,9 +22,9 @@ const out=path.resolve('.yuanmen-verification');fs.mkdirSync(out,{recursive:true
   await page.locator('#backdrop').evaluate(i=>i.decode());
   if(step.id==='council')await page.screenshot({path:path.join(out,edition.replace('/','-')+'-'+width+'-中軍帳.png')});
   await click(step.label);
-  if(step.art){await page.locator('#classicStoryArt').waitFor();await page.locator('#classicStoryArt img').evaluate(i=>i.decode());await page.locator('#closeTalk').click();assert(await page.locator('#classicStoryArt').isHidden());await page.locator('#resume').click();}
+  if(step.art){await page.locator('#classicStoryArt').waitFor();await checkPortrait(page);await page.locator('#closeTalk').click();assert(await page.locator('#classicStoryArt').isHidden());await page.locator('#resume').click();}
   await page.locator('#nextLine').click();await page.reload();
-  if(step.id==='hit'){await page.locator('#classicStoryArt').waitFor();assert.equal(await page.locator('#classicStoryArt img').getAttribute('src'),step.afterArt);await page.locator('#classicStoryArt img').evaluate(i=>i.decode());await page.screenshot({path:path.join(out,edition.replace('/','-')+'-'+width+'-中戟.png')});}
+  if(step.id==='hit'){await page.locator('#classicStoryArt').waitFor();assert.equal(await page.locator('#classicStoryArt img').getAttribute('src'),step.afterArt);await checkPortrait(page);await page.screenshot({path:path.join(out,edition.replace('/','-')+'-'+width+'-中戟.png')});}
   await finish();
  }
  await click('陳登');await finish();await pick('關閉');await click('回小沛');assert(await point('往交界').isVisible());await click('議和轅門');await click('中軍帳');await click('軍吏');assert.match(await page.locator('#line').textContent(),/不重簽/);await finish();await click('離開');await click('離開');

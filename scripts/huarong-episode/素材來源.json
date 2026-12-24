@@ -23,7 +23,9 @@
       "bytes": 3514036,
       "sha256": "bb8503f4ab826473c71c05e857e0fe561cd5e436f5fb8dc4169212d68135f94d",
       "source": "imagegen",
-      "prompt": "攔道提示.txt"
+      "prompt": "攔道提示.txt",
+      "status": "保留舊版原圖，不再發布",
+      "replacedBy": "華容攔道-黑影直版-v1"
     },
     {
       "name": "華容義釋-v1",
@@ -32,7 +34,44 @@
       "bytes": 3489789,
       "sha256": "abe15130662a1dd344102866d81338b7d8479b437825628545ff53898823c0c9",
       "source": "imagegen",
-      "prompt": "義釋提示.txt"
+      "prompt": "義釋提示.txt",
+      "status": "保留舊版原圖，不再發布",
+      "replacedBy": "華容義釋-黑影直版-v1"
+    },
+    {
+      "name": "華容攔道-黑影直版-v1",
+      "file": "originals/華容攔道-黑影直版-v1.png",
+      "original": "originals/華容攔道-黑影直版-v1.png",
+      "source": "exec-a6553ed2-4874-4756-96e3-666e1e2d9036.png",
+      "prompt": "Recompose image1 as PHONE PORTRAIT 1024x1536, full vertical scene not a crop. Image2 ONLY references black silhouette treatment, no scene/costume copying. Preserve Huarong muddy autumn gorge and tired retreating army; no fortress or flowers. Guan Yu near left on horse, long beard and tied headcloth outline, original simple long robe, crescent pole blade held UPRIGHT non-threatening. Cao Cao farther right facing him on exhausted horse, simple tall cap and weathered cape outline, short beard shape, hands at reins. Both entire horses fit, staggered in depth so they face each other without overlapping. Background tired soldiers and torn standards wind into misty gorge above them. ALL people and horses rendered near ink-black/charcoal with subtle dark broad volume planes and restrained warm edge light, NO visible skin, eyes, facial anatomy or gold engraved armor. Identity from outline and gesture; original costume language. Environment maintains bright readable detailed painterly gray rocks, russet foliage, mud and overcast glow, not gold sunny Hulao. A tense conversation not a duel; nobody attacks or dies. No text/UI/border.",
+      "reference": [
+        "scripts/huarong-episode/originals/華容攔道-v1.png",
+        "scripts/hulao-episode/originals/虎牢張飛迎戰-黑影直版-v1.png"
+      ],
+      "width": 1024,
+      "height": 1536,
+      "bytes": 2843612,
+      "sha256": "57e7024e211ebf4fe3021deac632491bd4e8945c625bd69112c4bd52f244fb58",
+      "kind": "事件插畫",
+      "date": "2026-12-25",
+      "status": "採用手機直版；人物黑影（有人物時）"
+    },
+    {
+      "name": "華容義釋-黑影直版-v1",
+      "file": "originals/華容義釋-黑影直版-v1.png",
+      "original": "originals/華容義釋-黑影直版-v1.png",
+      "source": "exec-fbd29fdc-d736-4c02-8d87-fc331873da0f.png",
+      "prompt": "Edit this exact 1024x1536 PORTRAIT Huarong scene into the next event: Guan Yu has LET CAO CAO PASS. Keep the same muddy russet autumn gorge, overcast mist, rocks, original simple silhouette costume and readable long beard/headcloth/guandao identity. Guan Yu and horse move a little to the far LEFT roadside in foreground, standing aside, pole blade upright, NOT pursuing. Cao Cao and his exhausted horse are now center-midground seen from BACK riding AWAY up the open winding road into mist, head/cap turned slightly in silent acknowledgement. His soldiers and ragged standards also move away along road. Middle of foreground roadway clearly OPEN to show release, no blocked cavalry wall. All people AND horses remain deep ink-black charcoal silhouettes with subtle broad dark volume planes and restrained narrow edge light, no visible facial features or ornate gold armor. Keep bright readable painted environment rather than black whole picture. No duel, blood, dead characters, handshakes, new heroes, text or UI. Entire main horses and weapons fit safely in tall frame; distinct composition from facing-each-other previous moment.",
+      "reference": [
+        "scripts/huarong-episode/originals/華容攔道-黑影直版-v1.png"
+      ],
+      "width": 1024,
+      "height": 1536,
+      "bytes": 2885779,
+      "sha256": "6c093794a11fd2537904d3c76e97a98465ec573fe6b9a12e5817bbccd945caf3",
+      "kind": "事件插畫",
+      "date": "2026-12-25",
+      "status": "採用手機直版；人物黑影（有人物時）"
     }
   ]
 }

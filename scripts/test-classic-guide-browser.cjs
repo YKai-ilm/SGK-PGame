@@ -1,4 +1,5 @@
 'use strict';
+const checkPortrait=require('./check-classic-portrait-layout.cjs');
 const assert=require('assert/strict'),fs=require('fs'),path=require('path'),os=require('os');
 const {chromium}=require(path.join(os.homedir(),'.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright'));
 const D=require('../variants/five-v-five/長坂經典資料.js');
@@ -16,7 +17,7 @@ const out=path.resolve('.classic-verification');fs.mkdirSync(out,{recursive:true
  const finish=async()=>{for(let i=0;i<12;i++){if(await page.locator('#dialogue').isHidden())return;await page.locator('#nextLine').click();}throw Error('stuck');};
  await click('赴長坂橋頭');await pick('確認赴長坂橋頭');await click('橋頭軍士');await finish();
  for(const step of D.steps){await click(step.label);
-  if(step.id==='first'){await page.locator('#classicStoryArt').waitFor();await page.locator('#classicStoryArt img').evaluate(i=>i.decode());await page.screenshot({path:path.join(out,edition.replace('/','-')+'-'+width+'-橫矛.png')});await page.locator('#closeTalk').click();assert(await page.locator('#classicStoryArt').isHidden());await page.locator('#resume').click();await page.locator('#nextLine').click();await page.reload();await page.locator('#classicStoryArt').waitFor();}
+  if(step.id==='first'){await page.locator('#classicStoryArt').waitFor();await checkPortrait(page);await page.screenshot({path:path.join(out,edition.replace('/','-')+'-'+width+'-橫矛.png')});await page.locator('#closeTalk').click();assert(await page.locator('#classicStoryArt').isHidden());await page.locator('#resume').click();await page.locator('#nextLine').click();await page.reload();await page.locator('#classicStoryArt').waitFor();}
   await finish();}
  assert.equal(await page.locator('#backdrop').getAttribute('src'),D.broken);await click('劉備');await finish();await click('驛使');await finish();await pick('關閉');assert(await point('赴柴桑').isVisible());
  await page.reload();await page.locator('#backdrop').evaluate(i=>i.decode());await page.screenshot({path:path.join(out,edition.replace('/','-')+'-'+width+'-斷橋.png')});

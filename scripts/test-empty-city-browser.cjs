@@ -1,4 +1,5 @@
 'use strict';
+const checkPortrait=require('./check-classic-portrait-layout.cjs');
 const fs=require('fs'),path=require('path'),os=require('os'),assert=require('assert/strict');
 const {chromium}=require(path.join(os.homedir(),'.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright'));
 const D=require('../variants/five-v-five/空城經典資料.js'),pk='sgk-swallow-interface-preview-v1',ck='sgk-swallow-xuzhou-story-v1';
@@ -20,7 +21,7 @@ async function walk(p,label){
  for(const n of D.rooms){await click(n);await place('西城・'+n);await map();await p.reload();await place('西城・'+n);await click('離開');await place(D.town);}
  await click('糧吏');const lines=await p.evaluate(k=>JSON.parse(localStorage.getItem(k)).active.lines,ck);assert(lines.flat().some(x=>/井口|前哨/.test(x)));await finish();
  await click('縣衙');await click('諸葛亮');await finish();await click('離開');await click('離開');await click('守門軍士');await finish();await click('西城城內');await click('老者');await finish();
- await click('城樓');await place(D.tower);await map();await click('諸葛亮');await p.locator('#classicStoryArt img').evaluate(i=>i.decode());await p.screenshot({path:path.join(out,label+'-qin.png')});
+ await click('城樓');await place(D.tower);await map();await click('諸葛亮');await checkPortrait(p);await p.screenshot({path:path.join(out,label+'-qin.png')});
  await p.locator('#nextLine').click();await p.locator('#closeTalk').click();assert(await p.locator('#classicStoryArt').isHidden());await p.reload();if(await p.locator('#dialogue').isHidden())await p.locator('#resume').click();await p.locator('#classicStoryArt').waitFor();await finish();
  await click('瞭望軍士');await finish();await click('離開');await click('縣衙');await click('軍吏');await finish();await close();assert(await p.evaluate(()=>EmptyCityEpisode.complete()));
  await p.reload();await place(D.hall);await click('離開');await click('離開');await click('離開');await place('街亭石口');assert.equal(await point('改道赴陳倉').count(),1);

@@ -23,7 +23,12 @@ async function run(browser,edition,real=false,offline=false){
  },{key,city,party,p:fixture()});
  const before=await page.evaluate(()=>Object.fromEntries(Object.entries(localStorage).filter(([k])=>!k.startsWith('sgk-guide-'))));errors.length=0;
  const point=n=>page.locator('#hotspots [data-name="'+n+'"]');
- const click=async n=>{try{await point(n).scrollIntoViewIfNeeded();await point(n).tap();}catch(e){await page.screenshot({path:path.join(dir,'failure.png'),fullPage:true});console.error(n,await page.evaluate(()=>[...document.querySelectorAll('.stage,.map,#hotspots button')].map(x=>({name:x.dataset.name||x.className,rect:x.getBoundingClientRect().toJSON(),scroll:x.scrollLeft,width:x.scrollWidth}))));throw e;}};
+ const click=async n=>{try{
+  if(await page.evaluate(()=>document.body.dataset.redCliffsPortrait==='true')){
+   const v=await page.evaluate(()=>{const m=document.querySelector('.map').getBoundingClientRect(),ps=[...document.querySelectorAll('#hotspots [data-name]')].map(e=>({name:e.dataset.name,r:e.getBoundingClientRect()})),overlap=[];for(let i=0;i<ps.length;i++)for(let j=i+1;j<ps.length;j++)if(Math.min(ps[i].r.right,ps[j].r.right)-Math.max(ps[i].r.left,ps[j].r.left)>2&&Math.min(ps[i].r.bottom,ps[j].r.bottom)-Math.max(ps[i].r.top,ps[j].r.top)>2)overlap.push([ps[i].name,ps[j].name]);return {ratio:m.width/m.height,wide:document.documentElement.scrollWidth>innerWidth+1,overlap};});
+   assert(Math.abs(v.ratio-2/3)<.01);assert.equal(v.wide,false);assert.deepEqual(v.overlap,[],'portrait cards overlap');
+  }
+await point(n).scrollIntoViewIfNeeded();await point(n).tap();}catch(e){await page.screenshot({path:path.join(dir,'failure.png'),fullPage:true});console.error(n,await page.evaluate(()=>[...document.querySelectorAll('.stage,.map,#hotspots button')].map(x=>({name:x.dataset.name||x.className,rect:x.getBoundingClientRect().toJSON(),scroll:x.scrollLeft,width:x.scrollWidth}))));throw e;}};
  const place=()=>page.locator('#place').innerText();
  const finish=async()=>{for(let i=0;i<12;i++){if(await page.locator('#dialogue').isHidden())return;await page.locator('#nextLine').tap();}throw Error('stuck dialogue');};
  const menu=n=>page.locator('#menu[open] button').getByText(n,{exact:true});
@@ -41,7 +46,7 @@ async function run(browser,edition,real=false,offline=false){
   await click(step[2]);
   if(i===3||i===10){await page.locator('#nextLine').tap();await page.reload();await page.locator('#nextLine').waitFor();}
   await finish();assert.equal(await page.evaluate(()=>RedCliffsEpicData.index(RedCliffsEpic.progress())),i+1);
-  if([1,4,13].includes(i)){await page.screenshot({path:path.join(dir,(real?'game':edition)+'-step-'+i+'.png'),fullPage:true});}
+  if([1,4,13].includes(i)){await page.locator('#backdrop').evaluate(i=>i.decode());await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));await page.screenshot({path:path.join(dir,(real?'game':edition)+'-step-'+i+'.png'),fullPage:true});}
  }
  await click('接應水寨');await click('黃蓋');await finish();await click('周瑜');await finish();await click('迎敵');await menu('開始作戰').tap();
  if(real){

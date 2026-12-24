@@ -17,7 +17,8 @@
       "height": 1024,
       "bytes": 3682085,
       "sha256": "2486502ee5629871a9bc048eee6efed53d06c2498c2a5ac366589947a85da567",
-      "status": "採用事件插畫"
+      "status": "保留舊版原圖，不再發布",
+      "replacedBy": "虎牢張飛迎戰-黑影直版-v1"
     },
     {
       "name": "虎牢三英合戰-v1",
@@ -28,7 +29,8 @@
       "height": 1024,
       "bytes": 3809887,
       "sha256": "53306bfb4bd800f0899e503a60ba5f774937dbfc78b7f4640d74aee6531b7033",
-      "status": "採用事件插畫"
+      "status": "保留舊版原圖，不再發布",
+      "replacedBy": "虎牢三英合戰-黑影直版-v1"
     },
     {
       "name": "虎牢呂布退陣-候選-v1",
@@ -50,7 +52,53 @@
       "height": 1024,
       "bytes": 2831153,
       "sha256": "a2376e38493c59162e4790896551a595622b61528bc772b62a47da03007a4244",
-      "status": "採用事件插畫"
+      "status": "保留舊版原圖，不再發布",
+      "replacedBy": "虎牢呂布退陣-黑影直版-v3"
+    },
+    {
+      "name": "虎牢張飛迎戰-黑影直版-v1",
+      "file": "originals/虎牢張飛迎戰-黑影直版-v1.png",
+      "original": "originals/虎牢張飛迎戰-黑影直版-v1.png",
+      "source": "exec-00d054fb-c9d1-431c-a90d-25371170e0a4.png",
+      "prompt": "Use case: style-transfer. Edit target image 1: Zhang Fei challenges Lu Bu at Hulao Pass. Style reference image 2: our APPROVED portrait peach-garden black silhouette painting. Recompose image1 as a finished PHONE PORTRAIT 1024x1536 (2:3), not a crop, not a landscape scene in a portrait border. Keep the recognizable sunlit rocky pass, stone gate and tiled tower in upper middle background and armies receding in depth. Exactly TWO mounted warriors dueling in central middle/lower area, both entire horses clearly fit with safe margins. Zhang Fei nearer lower left, broad powerful shape, bristly beard/topknot outline, long straight shaft ending in serpentine spear point; Lu Bu slightly farther upper right, slim tall feathered crown outline with two long feathers, recognizable symmetrical crescent ji halberd. Weapons cross between them at believable reach; exactly two hands per rider, straight continuous shafts, horses distinct not fused. Use ENTIRELY ORIGINAL SIMPLE HISTORICAL COSTUME SHAPES, remove ornate black-gold fantasy armor and detailed engraved costume. ALL people including armies are INK-BLACK/DEEP CHARCOAL silhouettes, horses substantially shadowed too. Faces have NO eyes, skin or readable features. Subtle broad charcoal value planes and thin warm edge light show volume like reference2, never a normally lit face or detailed armor. Weapon edge a subtle glint, no magic. Environment remains warmly lit detailed painterly scenery, dust and distant troops give grand scale, no darkening whole background. Main action inside central80% width, moderate top/bottom breathing room, no giant empty sky. Preserve the story but rebuild vertical perspective. No words, logo, UI, frame or watermark.",
+      "reference": "虎牢張飛迎戰-v1.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 2627935,
+      "sha256": "32c75bb3bb722baba5dac32ffa71fd3337c3527da8fecb0f9c6a4183545878fa",
+      "kind": "事件插畫",
+      "date": "2026-12-25",
+      "status": "採用手機直版；人物黑影（有人物時）"
+    },
+    {
+      "name": "虎牢三英合戰-黑影直版-v1",
+      "file": "originals/虎牢三英合戰-黑影直版-v1.png",
+      "original": "originals/虎牢三英合戰-黑影直版-v1.png",
+      "source": "exec-f24e3e70-e702-4c12-90a0-88d43cd136ca.png",
+      "prompt": "PHONE PORTRAIT 1024x1536. Recompose fully, never crop landscape or add borders. ALL human figures and horses are deep ink-black/charcoal silhouettes with only subtle broad dark value planes and narrow warm edge light, NO legible facial features, skin, eyes or ornate armor details. Use ORIGINAL SIMPLE Han-inspired costume shapes, not existing game character designs. Maintain recognizable weapon/crown/beard outlines. Bright detailed painterly environment and atmospheric depth, not a dark overall painting, not flat vector/cartoon. No lettering, logos, UI, magical effects, blood or bodies. Main figures fit within safe margins. Reference2 establishes the corrected silhouette rendering and same rocky Hulao setting; reference1 supplies the narrative. Do not copy any peach blossoms. Scene: Three Heroes fighting Lu Bu on the open ground before Hulao gate. Exactly FOUR separate mounted warriors arranged along vertical depth with clear negative space, all four horses separate and anatomically coherent. Lu Bu center-right, long twin feathers and a straight long shaft with symmetric crescent ji head. Zhang Fei left-middle with bristling beard and serpentine spear. Guan Yu upper-left, long beard/headcloth and broad crescent pole blade. Liu Bei lower-left modest headcloth, TWO straight swords one in each hand. They exchange blows, none killed. Large distant armies and flags flank the canyon, gate upper-center, foreground dust. Reduce fighters' size enough to fit their entire horses and readable weapons. No cloned riders or fused legs.",
+      "reference": "虎牢三英合戰-v1.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 3134789,
+      "sha256": "d0137849da5ad3df7ee84a6dbf05a9566a11b93e8b3758228d64566fb6a6c754",
+      "kind": "事件插畫",
+      "date": "2026-12-25",
+      "status": "採用手機直版；人物黑影（有人物時）"
+    },
+    {
+      "name": "虎牢呂布退陣-黑影直版-v3",
+      "file": "originals/虎牢呂布退陣-黑影直版-v3.png",
+      "original": "originals/虎牢呂布退陣-黑影直版-v3.png",
+      "source": "exec-b43791ad-97e8-4620-b730-df68fdcdf191.png",
+      "prompt": "PHONE PORTRAIT 1024x1536. Recompose fully, never crop landscape or add borders. ALL human figures and horses are deep ink-black/charcoal silhouettes with only subtle broad dark value planes and narrow warm edge light, NO legible facial features, skin, eyes or ornate armor details. Use ORIGINAL SIMPLE Han-inspired costume shapes, not existing game character designs. Maintain recognizable weapon/crown/beard outlines. Bright detailed painterly environment and atmospheric depth, not a dark overall painting, not flat vector/cartoon. No lettering, logos, UI, magical effects, blood or bodies. Main figures fit within safe margins. Reference2 establishes the corrected silhouette rendering and same rocky Hulao setting; reference1 supplies the narrative. Do not copy any peach blossoms. Scene: Lu Bu WITHDRAWS ALIVE after the battle, seen three-quarter BACK riding away on his shadowed horse toward OPEN Hulao gate in upper-middle. Twin long feathers outline, a clearly traditional ji halberd carried diagonally at side: straight narrow spear point aligned to shaft, two small symmetric crescent side blades. A long line of surviving cavalry recedes through gate into hills. Foreground anonymous coalition soldiers hold position at bottom edges, no named brothers required, no pursuit beyond gate. Keep vertical stone gate, cliffs, golden dust and clear road with strong foreground-to-background depth. No triumph pose by the retreating rider.",
+      "reference": "虎牢呂布退陣-v2.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 2671626,
+      "sha256": "918f44e4ed547cfe371d07d9bcd893d8846fc77f5fe02a261466efa82b3fe7f2",
+      "kind": "事件插畫",
+      "date": "2026-12-25",
+      "status": "採用手機直版；人物黑影（有人物時）"
     }
   ]
 }

@@ -1,0 +1,191 @@
+{
+  "date": "2026-12-25",
+  "assets": [
+    {
+      "old": "虎牢張飛迎戰-v1",
+      "name": "虎牢張飛迎戰-黑影直版-v1",
+      "episode": "hulao-episode",
+      "file": "scripts/hulao-episode/originals/虎牢張飛迎戰-黑影直版-v1.png",
+      "width": 1024,
+      "height": 1536,
+      "sha256": "32c75bb3bb722baba5dac32ffa71fd3337c3527da8fecb0f9c6a4183545878fa",
+      "oldFile": "scripts/hulao-episode/originals/虎牢張飛迎戰-v1.png",
+      "oldSha256": "2486502ee5629871a9bc048eee6efed53d06c2498c2a5ac366589947a85da567"
+    },
+    {
+      "old": "虎牢三英合戰-v1",
+      "name": "虎牢三英合戰-黑影直版-v1",
+      "episode": "hulao-episode",
+      "file": "scripts/hulao-episode/originals/虎牢三英合戰-黑影直版-v1.png",
+      "width": 1024,
+      "height": 1536,
+      "sha256": "d0137849da5ad3df7ee84a6dbf05a9566a11b93e8b3758228d64566fb6a6c754",
+      "oldFile": "scripts/hulao-episode/originals/虎牢三英合戰-v1.png",
+      "oldSha256": "53306bfb4bd800f0899e503a60ba5f774937dbfc78b7f4640d74aee6531b7033"
+    },
+    {
+      "old": "虎牢呂布退陣-v2",
+      "name": "虎牢呂布退陣-黑影直版-v3",
+      "episode": "hulao-episode",
+      "file": "scripts/hulao-episode/originals/虎牢呂布退陣-黑影直版-v3.png",
+      "width": 1024,
+      "height": 1536,
+      "sha256": "918f44e4ed547cfe371d07d9bcd893d8846fc77f5fe02a261466efa82b3fe7f2",
+      "oldFile": "scripts/hulao-episode/originals/虎牢呂布退陣-v2.png",
+      "oldSha256": "a2376e38493c59162e4790896551a595622b61528bc772b62a47da03007a4244"
+    },
+    {
+      "old": "長坂橫矛-v1",
+      "name": "長坂橫矛-黑影直版-v1",
+      "episode": "classic-episodes",
+      "file": "scripts/classic-episodes/originals/長坂橫矛-黑影直版-v1.png",
+      "width": 1024,
+      "height": 1536,
+      "sha256": "888f669d7f82be3a965243cdb41c89e000b72da4a58d995cebc879f616804520",
+      "oldFile": "scripts/classic-episodes/originals/長坂橫矛-v1.png",
+      "oldSha256": "2364fa3a64ea6e271df9fa7cefcc3cb3af50806aaa11079e1622de735515d16b"
+    },
+    {
+      "old": "孔明空城撫琴-v1",
+      "name": "孔明空城撫琴-黑影直版-v1",
+      "episode": "empty-city-episode",
+      "file": "scripts/empty-city-episode/originals/孔明空城撫琴-黑影直版-v1.png",
+      "width": 1024,
+      "height": 1536,
+      "sha256": "0540457ff3f074327b0c7a9d4487141a5e18383db0730896765e8d3ebd2d7be5",
+      "oldFile": "scripts/empty-city-episode/originals/孔明空城撫琴-v1.png",
+      "oldSha256": "b58b93a4aabec70d276f2359b961121ab368b1fe352a42c1eca6a70ad270b336"
+    },
+    {
+      "old": "長坂退兵-v1",
+      "name": "長坂退兵-黑影直版-v1",
+      "episode": "classic-episodes",
+      "file": "scripts/classic-episodes/originals/長坂退兵-黑影直版-v1.png",
+      "width": 1024,
+      "height": 1536,
+      "sha256": "102a6bcedf5a753755c653dd6e31da9ce707a0796d70c091861bbdb669ba45b6",
+      "oldFile": "scripts/classic-episodes/originals/長坂退兵-v1.png",
+      "oldSha256": "6d33213ec26c163a9f4b378e9034fdabb573d31b2521ef9113a286543b9e1a9c"
+    },
+    {
+      "old": "轅門引弓-v1",
+      "name": "轅門引弓-黑影直版-v1",
+      "episode": "yuanmen-episode",
+      "file": "scripts/yuanmen-episode/originals/轅門引弓-黑影直版-v1.png",
+      "width": 1024,
+      "height": 1536,
+      "sha256": "8652c4994b43af43cd92b9e7306567e556f59ed354b97ec58feaf6c32e41b878",
+      "oldFile": "scripts/yuanmen-episode/originals/轅門引弓-v1.png",
+      "oldSha256": "61738dda346ee4e00d9a440c45a8af2c0bddf2a06b121458bb029a4ee953bc49"
+    },
+    {
+      "old": "華容攔道-v1",
+      "name": "華容攔道-黑影直版-v1",
+      "episode": "huarong-episode",
+      "file": "scripts/huarong-episode/originals/華容攔道-黑影直版-v1.png",
+      "width": 1024,
+      "height": 1536,
+      "sha256": "57e7024e211ebf4fe3021deac632491bd4e8945c625bd69112c4bd52f244fb58",
+      "oldFile": "scripts/huarong-episode/originals/華容攔道-v1.png",
+      "oldSha256": "bb8503f4ab826473c71c05e857e0fe561cd5e436f5fb8dc4169212d68135f94d"
+    },
+    {
+      "old": "轅門中戟-v1",
+      "name": "轅門中戟-黑影直版-v1",
+      "episode": "yuanmen-episode",
+      "file": "scripts/yuanmen-episode/originals/轅門中戟-黑影直版-v1.png",
+      "width": 1024,
+      "height": 1536,
+      "sha256": "5824ea5b4baff2124ece5c423db524e87d0987e904ac714b64a6d8482e75f0e5",
+      "oldFile": "scripts/yuanmen-episode/originals/轅門中戟-v1.png",
+      "oldSha256": "f93594a290dfdb54eae7bd51bbfe7d530a3a717b19f272494dc89cbebd93a19c"
+    },
+    {
+      "old": "華容義釋-v1",
+      "name": "華容義釋-黑影直版-v1",
+      "episode": "huarong-episode",
+      "file": "scripts/huarong-episode/originals/華容義釋-黑影直版-v1.png",
+      "width": 1024,
+      "height": 1536,
+      "sha256": "6c093794a11fd2537904d3c76e97a98465ec573fe6b9a12e5817bbccd945caf3",
+      "oldFile": "scripts/huarong-episode/originals/華容義釋-v1.png",
+      "oldSha256": "abe15130662a1dd344102866d81338b7d8479b437825628545ff53898823c0c9"
+    },
+    {
+      "old": "赤壁江面對峙-v1",
+      "name": "赤壁江面對峙-直版-v2",
+      "episode": "red-cliffs-epic",
+      "file": "scripts/red-cliffs-epic/originals/赤壁江面對峙-直版-v2.png",
+      "width": 1024,
+      "height": 1536,
+      "sha256": "6a8b1268eaf5334fd5bbeb989daf51b729a0e9552a6066182b8df33ff0183c6d",
+      "oldFile": "scripts/red-cliffs-epic/originals/赤壁江面對峙-v1.png",
+      "oldSha256": "e0bca446b3880d68a7cccfc612a628c62c241fc66d6927be332aa96694ffa4e0"
+    },
+    {
+      "old": "草船待箭-v1",
+      "name": "草船待箭-直版-v2",
+      "episode": "red-cliffs-epic",
+      "file": "scripts/red-cliffs-epic/originals/草船待箭-直版-v2.png",
+      "width": 1024,
+      "height": 1536,
+      "sha256": "c9d52dcfe6ca18c10b80681a37fca5b0fac74972e516e0e98f15ec2f7eaa3431",
+      "oldFile": "scripts/red-cliffs-epic/originals/草船待箭-v1.png",
+      "oldSha256": "b71ee49a055cefa34975af25bb04aaba5260f5dc5b18da5e32efb244af850a94"
+    },
+    {
+      "old": "火燒連環船-v1",
+      "name": "火燒連環船-直版-v2",
+      "episode": "red-cliffs-epic",
+      "file": "scripts/red-cliffs-epic/originals/火燒連環船-直版-v2.png",
+      "width": 1024,
+      "height": 1536,
+      "sha256": "eac2d9414f9ee1b652e4190126785173c51ad22ea21a4ea7503706b27e3a8043",
+      "oldFile": "scripts/red-cliffs-epic/originals/火燒連環船-v1.png",
+      "oldSha256": "e592c661f5d63c625f7abc8cf402c3866bad403e7f96a8012cd400e3705b4e8f"
+    },
+    {
+      "old": "草船借箭-v1",
+      "name": "草船借箭-直版-v2",
+      "episode": "red-cliffs-epic",
+      "file": "scripts/red-cliffs-epic/originals/草船借箭-直版-v2.png",
+      "width": 1024,
+      "height": 1536,
+      "sha256": "a57e72b1602d2e9c56ac24ac4dbec15fab61e7edd68f466b3280c1efab13e293",
+      "oldFile": "scripts/red-cliffs-epic/originals/草船借箭-v1.png",
+      "oldSha256": "be9de09594d32645719d0057b82a0f048f0e23bf78c4e3bfea3acfd2fcb8444f"
+    },
+    {
+      "old": "戰後江岸-v1",
+      "name": "戰後江岸-直版-v2",
+      "episode": "red-cliffs-epic",
+      "file": "scripts/red-cliffs-epic/originals/戰後江岸-直版-v2.png",
+      "width": 1024,
+      "height": 1536,
+      "sha256": "c7173a142d882d54126073d44ec18b8e93b5ef5293b69fd0ee6a480b20a9249e",
+      "oldFile": "scripts/red-cliffs-epic/originals/戰後江岸-v1.png",
+      "oldSha256": "5bbb5638932b3845337660b2f285179ad42bc7266e5cc191c7f769a4f0830bbd"
+    },
+    {
+      "old": "草船滿箭-v1",
+      "name": "草船滿箭-直版-v2",
+      "episode": "red-cliffs-epic",
+      "file": "scripts/red-cliffs-epic/originals/草船滿箭-直版-v2.png",
+      "width": 1024,
+      "height": 1536,
+      "sha256": "f5f121c356851bf7a06e0d7b85fd579c4468aa38e8f4ab6c385d1cc6c3def7dd",
+      "oldFile": "scripts/red-cliffs-epic/originals/草船滿箭-v1.png",
+      "oldSha256": "0d07434c1b3ec9249ac80ea892cb0746bf73fdff8f06205e204014251334403a"
+    }
+  ],
+  "unchanged": [
+    "七星壇-v1",
+    "長坂斷橋-v1",
+    "小沛議和轅門-v1",
+    "小沛議和中軍帳-v1",
+    "西城城內-v1",
+    "西城城外-v1",
+    "西城城樓-v1",
+    "華容山口-v1"
+  ]
+}

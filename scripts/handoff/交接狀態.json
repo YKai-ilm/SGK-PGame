@@ -1,15 +1,23 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-24",
+  "updatedAt": "2026-12-25",
   "timezone": "Asia/Taipei",
   "repository": "https://github.com/YKai-ilm/SGK-PGame",
-  "verifiedRemoteMain": "a90c9b47d50f07cdd260876280fc051a628ec3ad",
+  "verifiedRemoteMain": "7958007fce02e3290bd5137b1e5da29637c773fc",
   "formalPlayableThrough": {
     "defense": "4-2",
     "swallow": "25-3"
   },
   "coordination": {
-    "activeImplementation": [],
+    "activeImplementation": [
+      {
+        "owner": "原 Work",
+        "date": "2026-12-25",
+        "baseCommit": "7958007fce02e3290bd5137b1e5da29637c773fc",
+        "scope": "六批經典圖改手機直版與有明暗層次的人物黑影；保留舊原圖，兩版圖鑑與重測同步",
+        "status": "16張新直版完成；本機手機與離線已驗，發布檢查中"
+      }
+    ],
     "messageDelivery": "2026-12-21兩次嘗試聯絡阿冬來源聊天，分別回報 invalid rate-limit caller identity 與 thread not found，均未送達。以GitHub共用交接表為可靠入口。",
     "requestedFromAdong": [
       "如有其他未提交修改，在本表登記分支、檔案及範圍",
@@ -26,7 +34,7 @@
       "date": "2026-12-24",
       "from": "原 Work",
       "to": "阿冬",
-      "status": "本輪已發布並正式站驗證，無進行中寫入；先同步最新main再接續",
+      "status": "原 Work正在發布直版黑影修正，阿冬接續前以本表最新結果為準",
       "releaseCommit": "a90c9b47d50f07cdd260876280fc051a628ec3ad",
       "records": [
         "scripts/handoff/接續交接-20261224-經典補充總結.txt",
@@ -37,7 +45,9 @@
         "scripts/handoff/驗證-20261224-轅門經典.json",
         "scripts/handoff/驗證-20261224-虎牢經典.json",
         "scripts/handoff/驗證-20261224-空城經典.json",
-        "scripts/handoff/驗證-20261224-華容經典.json"
+        "scripts/handoff/驗證-20261224-華容經典.json",
+        "scripts/handoff/接續交接-20261225-直版黑影.txt",
+        "scripts/handoff/驗證-20261225-直版黑影.json"
       ],
       "next": "六批經典均已完成，勿重做；餘項按全章核對表逐段接續，保留實際城內/關內、前置、人物分案、圖鑑與重測。四款小遊戲僅設計，使用位置與獎勵待後續定案。"
     },

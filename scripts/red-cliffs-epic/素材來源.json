@@ -1,7 +1,7 @@
 {
   "created": "2026-12-24",
   "source": "OpenAI image generation; original PNG retained; publish same-size WebP quality 88",
-  "style": "沿用徐州城內、柴桑城內的細緻手繪寫實斜俯視。江面採1536×1024橫向可滑動全景；七星壇1024×1536。無文字、介面或烘焙人物，字卡另疊。",
+  "style": "沿用細緻寫實手繪，1024×1536手機直版；同地點狀態共用構圖，字卡另疊。原橫幅PNG保留但不發布。",
   "reused": [
     "共用室內場景/城主府大堂三-v2-方正議事廳.png",
     "scripts/handbook-world-scenes/chaisang-river-camp.webp"
@@ -15,7 +15,9 @@
       "sha256": "e0bca446b3880d68a7cccfc612a628c62c241fc66d6927be332aa96694ffa4e0",
       "bytes": 3568832,
       "width": 1536,
-      "height": 1024
+      "height": 1024,
+      "status": "保留舊版原圖，不再發布",
+      "replacedBy": "赤壁江面對峙-直版-v2"
     },
     {
       "name": "草船借箭-v1",
@@ -25,7 +27,9 @@
       "sha256": "be9de09594d32645719d0057b82a0f048f0e23bf78c4e3bfea3acfd2fcb8444f",
       "bytes": 2936219,
       "width": 1536,
-      "height": 1024
+      "height": 1024,
+      "status": "保留舊版原圖，不再發布",
+      "replacedBy": "草船借箭-直版-v2"
     },
     {
       "name": "火燒連環船-v1",
@@ -36,7 +40,9 @@
       "sha256": "e592c661f5d63c625f7abc8cf402c3866bad403e7f96a8012cd400e3705b4e8f",
       "bytes": 3338259,
       "width": 1536,
-      "height": 1024
+      "height": 1024,
+      "status": "保留舊版原圖，不再發布",
+      "replacedBy": "火燒連環船-直版-v2"
     },
     {
       "name": "七星壇-v1",
@@ -57,7 +63,9 @@
       "sha256": "5bbb5638932b3845337660b2f285179ad42bc7266e5cc191c7f769a4f0830bbd",
       "bytes": 3303129,
       "width": 1536,
-      "height": 1024
+      "height": 1024,
+      "status": "保留舊版原圖，不再發布",
+      "replacedBy": "戰後江岸-直版-v2"
     },
     {
       "name": "草船待箭-v1",
@@ -68,7 +76,9 @@
       "sha256": "b71ee49a055cefa34975af25bb04aaba5260f5dc5b18da5e32efb244af850a94",
       "bytes": 2716492,
       "width": 1536,
-      "height": 1024
+      "height": 1024,
+      "status": "保留舊版原圖，不再發布",
+      "replacedBy": "草船待箭-直版-v2"
     },
     {
       "name": "草船滿箭-v1",
@@ -79,7 +89,99 @@
       "sha256": "0d07434c1b3ec9249ac80ea892cb0746bf73fdff8f06205e204014251334403a",
       "bytes": 2927311,
       "width": 1536,
-      "height": 1024
+      "height": 1024,
+      "status": "保留舊版原圖，不再發布",
+      "replacedBy": "草船滿箭-直版-v2"
+    },
+    {
+      "name": "赤壁江面對峙-直版-v2",
+      "file": "originals/赤壁江面對峙-直版-v2.png",
+      "original": "originals/赤壁江面對峙-直版-v2.png",
+      "source": "exec-716e4a2c-fc5f-4e4d-8485-415ba1cdba78.png",
+      "prompt": "Edit this existing painted Red Cliffs game map into a complete PHONE PORTRAIT 1024x1536. Recompose entirely, NOT crop, stretch or frame a landscape picture. Maintain the original detailed warm realistic painterly style and blue river, distant cliffs and immense opposing navies. NO human closeups; if tiny crew are present make them original deep charcoal silhouettes with no faces. Broad river battlefield fills upper two-thirds in layered depth: many huge linked Cao warships across distant upper river; southern fleet and small preparation boats midwater, sense of impending grand battle. The near southern landing is a calm safe reachable place in bottom third: large dry stone/earth viewing terrace, small tiled wooden pavilion on left at about x18% y68%, timber jetty extending from right shoreline around x65% y65%, clear walkable foreground with a road exiting lower-right. Enough foreground space for separate UI character labels later, but draw NO words/cards/personages. Clear coherent bank/river geometry. Daylight bright blue water and warm ochre terrain, original red banners, ship rigging believable. Preserve grand scale using foreground/midground/distant layers in vertical composition, no panorama bands. No UI, text, logo, border. This is the baseline camera which fire and aftermath state images will preserve.",
+      "reference": "scripts/red-cliffs-epic/originals/赤壁江面對峙-v1.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 3176889,
+      "sha256": "6a8b1268eaf5334fd5bbeb989daf51b729a0e9552a6066182b8df33ff0183c6d",
+      "kind": "可走場景狀態",
+      "date": "2026-12-25",
+      "status": "採用手機直版；人物黑影（有人物時）"
+    },
+    {
+      "name": "草船待箭-直版-v2",
+      "file": "originals/草船待箭-直版-v2.png",
+      "original": "originals/草船待箭-直版-v2.png",
+      "source": "exec-bc93cd89-27a7-4814-85c1-ad2fb7fcf759.png",
+      "prompt": "Edit this existing painted straw-boat game scene as a complete PHONE PORTRAIT 1024x1536, full vertical recomposition not a crop or stretched panorama. Keep original detailed painterly believable river boats and mist, NO text or UI. Main straw boat entirely fits the tall frame: bow in lower middle, long open central wooden deck recedes up to a modest covered cabin around upper-middle (x50% y40%), drum before cabin, warm lantern, muted red flag. Clearly visible rows of straw dummies bundled along BOTH port and starboard rails; these are straw objects and stay natural straw brown, not black people. Main boat large enough to clearly see deck, rail dummies and controls; both rails and full bow safely inside picture. Multiple supporting straw boats recede through pale blue river fog above it; imposing enemy sailing fleet visible far upper distance. Main open central deck lower-middle has space for interactive labels later; NO drawn people needed, NO arrows yet, no visible warriors' faces. Bright atmospheric cool dawn with warm wood/lantern contrast, no excessively dark scene. Exaggeration-free boat construction and consistent perspective. This will be the same exact composition used for one-side arrows and full arrows states. No frame/logo/lettering.",
+      "reference": "scripts/red-cliffs-epic/originals/草船待箭-v1.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 2598517,
+      "sha256": "c9d52dcfe6ca18c10b80681a37fca5b0fac74972e516e0e98f15ec2f7eaa3431",
+      "kind": "可走場景狀態",
+      "date": "2026-12-25",
+      "status": "採用手機直版；人物黑影（有人物時）"
+    },
+    {
+      "name": "火燒連環船-直版-v2",
+      "file": "originals/火燒連環船-直版-v2.png",
+      "original": "originals/火燒連環船-直版-v2.png",
+      "source": "exec-61435511-be1c-43b1-bbc2-274c06a68d12.png",
+      "prompt": "Edit this EXACT portrait 1024x1536 Red Cliffs river view into the fire-attack moment. Preserve the EXACT camera, landscape, foreground terrace/pavilion, jetty, road, nearby boats and all positions. Only change battle state and lighting: the distant linked enemy warships across upper river now engulfed in large sweeping flames and towering smoke, massive connected fleet fire stretches far into distance. A few small fireboats approach north fleet through central water; southern landing/foreground pavilion and dock remain SAFE INTACT NOT BURNING and empty of large characters, usable for game interaction. Evening golden-orange reflected light but still bright readable foreground and river, dramatic grand battle, not pitch black. Clouds and flames modeled in same detailed painterly style. Tiny crew only anonymous black silhouettes, no faces or new closeup characters. No blood, bodies, words, labels, UI, crop, change of perspective. Keep portrait dimensions and terrain continuity exactly.",
+      "reference": "scripts/red-cliffs-epic/originals/赤壁江面對峙-直版-v2.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 3106603,
+      "sha256": "eac2d9414f9ee1b652e4190126785173c51ad22ea21a4ea7503706b27e3a8043",
+      "kind": "可走場景狀態",
+      "date": "2026-12-25",
+      "status": "採用手機直版；人物黑影（有人物時）"
+    },
+    {
+      "name": "草船借箭-直版-v2",
+      "file": "originals/草船借箭-直版-v2.png",
+      "original": "originals/草船借箭-直版-v2.png",
+      "source": "exec-09bdfca8-4049-46de-8040-7c5fa3ee6159.png",
+      "prompt": "Edit this EXACT 1024x1536 portrait straw boat into first arrow-collection state. Preserve EXACT viewpoint, main boat, cabin/drum/lantern, straw dummy placement, follower boats, fleet, mist and light. Add dozens of believable small arrows lodged in straw dummies ONLY along the LEFT rail as viewed by camera. Arrow shafts protrude mainly outward over river from left dummies, scale appropriate to 1m straw dummy; not giant spears. RIGHT row of straw dummies remains completely clean with NO arrows yet. Clear central wooden deck and drum remain unobstructed and no arrows in air or deck. Foreground straw remains natural beige-brown; not human. No new people, no faces, no hands, no labels/UI/text. Do not reposition or distort boat, no fire, no crop. The next state will fill both rails; this one must show obvious asymmetric left-only arrows.",
+      "reference": "scripts/red-cliffs-epic/originals/草船待箭-直版-v2.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 2531135,
+      "sha256": "a57e72b1602d2e9c56ac24ac4dbec15fab61e7edd68f466b3280c1efab13e293",
+      "kind": "可走場景狀態",
+      "date": "2026-12-25",
+      "status": "採用手機直版；人物黑影（有人物時）"
+    },
+    {
+      "name": "戰後江岸-直版-v2",
+      "file": "originals/戰後江岸-直版-v2.png",
+      "original": "originals/戰後江岸-直版-v2.png",
+      "source": "exec-63e9476e-25a3-42fa-93d1-564618b58d34.png",
+      "prompt": "Edit this EXACT 1024x1536 portrait game scene into the MORNING AFTER Red Cliffs fire attack. EXACT SAME camera, cliffs, pavilion, intact safe foreground road/terrace/jetty, same shoreline shape. Distant Cao fleet that was along upper river is now burned wrecks, damaged half-submerged hulls and broken masts, lingering thin gray smoke, some distant flames dying; no intact wall of enemy sails. Dawn pale warm daylight clear and bright. Southern smaller boats in central water shift to retrieval/rescue task, nearby jetty boats still safe. Preserve all architectural positions and road for existing game click targets. No foreground people or faces, tiny crew only charcoal silhouettes. No bodies, blood, new land bridges or buildings. Grand long river depth with readable ruined fleet, not darkness. Same detailed warm painted environmental style, no text/UI/crop/border.",
+      "reference": "scripts/red-cliffs-epic/originals/赤壁江面對峙-直版-v2.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 3000807,
+      "sha256": "c7173a142d882d54126073d44ec18b8e93b5ef5293b69fd0ee6a480b20a9249e",
+      "kind": "可走場景狀態",
+      "date": "2026-12-25",
+      "status": "採用手機直版；人物黑影（有人物時）"
+    },
+    {
+      "name": "草船滿箭-直版-v2",
+      "file": "originals/草船滿箭-直版-v2.png",
+      "original": "originals/草船滿箭-直版-v2.png",
+      "source": "exec-9fbb5f78-9aa6-4bfe-8d9d-476cfb09b189.png",
+      "prompt": "Edit this EXACT 1024x1536 portrait straw-boat scene into FULL arrow collection after the boat's second side has received arrows. Preserve EXACT camera, boat, cabin/drum/lantern, all straw dummies, clear central wood deck, followers and mist. Keep all existing arrows embedded in the LEFT row of straw dummies. Add similarly plentiful short realistically sized arrows to the RIGHT row of straw dummies, projecting outward over river at right; BOTH rows visibly full of arrows. These should match left arrows' physical length, tails outside straw, shaft heads embedded, no giant spears. Keep central deck and drum clear, no floating arrows or arrows through rails or boat hull. Do NOT rotate/reposition boat in picture, no fire, no human characters, faces, words, UI. Natural beige straw, cool dawn water and warm painted wood remain. Entire bow and both rails inside frame. Only add right side arrows.",
+      "reference": "scripts/red-cliffs-epic/originals/草船借箭-直版-v2.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 2566807,
+      "sha256": "f5f121c356851bf7a06e0d7b85fd579c4468aa38e8f4ab6c385d1cc6c3def7dd",
+      "kind": "可走場景狀態",
+      "date": "2026-12-25",
+      "status": "採用手機直版；人物黑影（有人物時）"
     }
   ]
 }

@@ -22,17 +22,17 @@ window.RedCliffsEpic=(()=>{
   return ['議盟廳',69,65,()=>{if(api.state.scene!=='柴桑江營')return;M.begin();RedCliffsEscort.arrive();api.go(D.hall);}];
  };
  U.scene=n=>{
-  const p=M.progress(),i=D.index(p),wide=!!D.scenes[n]?.wide||(n==='赤壁水寨'&&!M.legacy()&&M.readyForBattle());
-  if(typeof document==='object')document.body.dataset.redCliffsWide=wide?'true':'false';
+  const p=M.progress(),i=D.index(p),portrait=!!D.scenes[n]||(n==='赤壁水寨'&&!M.legacy()&&M.readyForBattle());
+  if(typeof document==='object')document.body.dataset.redCliffsPortrait=portrait?'true':'false';
   if(!owns(n)){
    const s=old.scene(n);
    if(s&&!M.legacy()){
     if(!M.readyForBattle())return {image:'赤壁水寨-v1.webp',points:[['離開',50,91,()=>api.go(D.hall)],['軍士',42,39,()=>api.talk([['軍士','借箭、連環與風信尚未備齊，請回議盟廳接續。']])]]};
-    s.image=RedCliffsEscort.won()?'赤壁經典/戰後江岸-v1.webp':'赤壁經典/火燒連環船-v1.webp';
-    // These positions belong to the panorama, not the original portrait landing.
-    const positions={'回柴桑':[88,78],'黃蓋':[58,74],'周瑜':[35,79],'迎敵':[35,79],'看接應舟':[62,58],'清點舟':[62,58],'魯肅':[47,78],'赴華容':[83,90]};
+    s.image=RedCliffsEscort.won()?'赤壁經典/戰後江岸-直版-v2.webp':'赤壁經典/火燒連環船-直版-v2.webp';
+    // Shared portrait landing coordinates also drive both handbook atlases.
+    const positions=D.shorePositions;
     for(const point of s.points)if(positions[point[0]])[point[1],point[2]]=positions[point[0]];
-    s.points.push(['觀江臺',20,74,()=>api.go(D.fire)]);
+    s.points.push(['觀江臺',...D.shorePositions['觀江臺'],()=>api.go(D.fire)]);
    }
    return s;
   }
@@ -42,8 +42,8 @@ window.RedCliffsEpic=(()=>{
   }]);
   const step=D.steps[i];
   if(step&&step[1]===n)points.push([step[2],step[3],step[4],()=>api.talk(step[5],'red-cliffs-epic:'+step[0])]);
-  else {const at=({[D.hall]:[49,65],[D.fleet]:[36,78],[D.fire]:[28,75],[D.boat]:[64,46],[D.dock]:[43,41],[D.altar]:[48,43]})[n];points.push(['軍情回顧',...at,()=>api.talk([['軍士',step?'接著請往'+step[1]+'，找'+step[2]+'。':'火攻號令已發，接應戰與清點仍在水寨。已完成的安排不再重領。']])]);}
-  const image=n===D.boat?(i<4?'赤壁經典/草船待箭-v1.webp':i<5?'赤壁經典/草船借箭-v1.webp':'赤壁經典/草船滿箭-v1.webp'):n===D.fire&&i>=14?'赤壁經典/火燒連環船-v1.webp':d.image;
+  else {const at=({[D.hall]:[49,65],[D.fleet]:[36,78],[D.fire]:[35,76],[D.boat]:[60,39],[D.dock]:[43,41],[D.altar]:[48,43]})[n];points.push(['軍情回顧',...at,()=>api.talk([['軍士',step?'接著請往'+step[1]+'，找'+step[2]+'。':'火攻號令已發，接應戰與清點仍在水寨。已完成的安排不再重領。']])]);}
+  const image=n===D.boat?(i<4?'赤壁經典/草船待箭-直版-v2.webp':i<5?'赤壁經典/草船借箭-直版-v2.webp':'赤壁經典/草船滿箭-直版-v2.webp'):n===D.fire&&i>=14?'赤壁經典/火燒連環船-直版-v2.webp':d.image;
   return {image,points};
  };
  U.finish=action=>{

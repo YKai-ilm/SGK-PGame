@@ -1,7 +1,4 @@
-body[data-red-cliffs-wide="true"] .story{max-width:1100px}
-body[data-red-cliffs-wide="true"] .stage{display:block;overflow:auto;overscroll-behavior-x:contain}
-body[data-red-cliffs-wide="true"] .map{width:max(100%,840px);aspect-ratio:3/2;margin:0;left:0;transform:none;justify-self:start}
-body[data-red-cliffs-wide="true"] #backdrop{object-fit:contain}
-body[data-red-cliffs-wide="true"] .hotspot.scene-sign{font-size:20px;height:38px;max-width:calc(100% - 16px)}
-body[data-red-cliffs-wide="true"] .dialogue{position:fixed;bottom:max(12px,env(safe-area-inset-bottom));left:12px;right:12px;max-width:650px;margin:auto}
-body[data-red-cliffs-wide="true"] .stage::before{content:'左右滑動查看江面與字卡';display:block;position:sticky;left:0;padding:6px 12px;color:#f8efd7;background:#30483d;font-size:14px;width:100%;z-index:1}
+/* Portrait composition: use the same 2:3 map and legible cards as other towns. */
+body[data-red-cliffs-portrait="true"] .stage{overflow-x:clip}
+body[data-red-cliffs-portrait="true"] .map{aspect-ratio:2/3}
+body[data-red-cliffs-portrait="true"] #backdrop{object-fit:contain}

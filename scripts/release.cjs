@@ -15,6 +15,8 @@ run(process.execPath,['scripts/test-hulao-release.cjs']);
 run(process.execPath,['scripts/test-empty-city-release.cjs']);
 run(process.execPath,['scripts/test-empty-city-journey.cjs']);
 run(process.execPath,['scripts/test-huarong-release.cjs']);
+run(process.execPath,['scripts/test-classic-portrait-assets.cjs']);
+run('git',['add','--','scripts/prune-classic-webp.cjs','scripts/check-classic-portrait-layout.cjs','scripts/test-classic-portrait-assets.cjs','scripts/test-classic-portrait-live.cjs','scripts/classic-portrait-revision/製作進度.json','scripts/classic-portrait-revision/素材對照.json','scripts/classic-portrait-revision/originals']);
 run('git',['add','--','scripts/test-huarong-live.cjs','人物字卡樣式.js','scripts/red-cliffs-epic/simulation.js','scripts/classic-episodes/simulation.js','scripts/yuanmen-episode/simulation.js','scripts/hulao-episode/simulation.js','scripts/empty-city-episode/simulation.js','scripts/test-red-cliffs-epic-browser.cjs']);
 run('git',['add','--','scripts/prepare-huarong-assets.cjs','scripts/apply-handbook-huarong.cjs','scripts/test-huarong-classic.cjs','scripts/test-huarong-release.cjs','scripts/test-huarong-browser.cjs','scripts/huarong-episode','variants/five-v-five/華容經典資料.js','variants/five-v-five/華容經典劇情.js','variants/five-v-five/華容餘路劇情.js','variants/five-v-five/江陵議盟劇情.js']);
 run('git',['add','--','scripts/test-empty-city-live.cjs','scripts/test-empty-city-journey.cjs','scripts/apply-handbook-world-journey.cjs']);

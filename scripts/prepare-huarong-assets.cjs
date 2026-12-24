@@ -1,7 +1,8 @@
 'use strict';
 const fs=require('fs'),path=require('path'),sharp=require('sharp'),crypto=require('crypto');
-const names=['華容山口-v1','華容攔道-v1','華容義釋-v1'];
+const names=['華容山口-v1','華容攔道-黑影直版-v1','華容義釋-黑影直版-v1'];
 async function publish(out){
+ require('./prune-classic-webp.cjs')(out,'華容經典',names);
  const dir=path.join(__dirname,'huarong-episode'),sources=JSON.parse(fs.readFileSync(path.join(dir,'素材來源.json')));
  fs.mkdirSync(path.join(out,'華容經典'),{recursive:true});
  for(const name of names){

@@ -1,4 +1,5 @@
 'use strict';
+const checkPortrait=require('./check-classic-portrait-layout.cjs');
 const fs=require('fs'),path=require('path'),os=require('os'),assert=require('assert/strict');
 const {chromium}=require(path.join(os.homedir(),'.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright'));
 const D=require('../variants/five-v-five/華容經典資料.js'),pk='sgk-swallow-interface-preview-v1',ck='sgk-swallow-xuzhou-story-v1';
@@ -18,8 +19,8 @@ async function walk(p,label){
  for(const n of ['前哨','看軍盔','問逃難者','劉備']){await click(n);await finish();}await click('確認留路');await pick('確認留路');await finish();await close();assert.equal(await point('赴南渡').count(),0);
  await click('往歇腳棚');await pick('確認往歇腳棚');await place('華容避難歇腳處');await click('逃難者');await finish();await click('前哨');await finish();await click('離開');await place(D.road);
  await click('探路軍士');await finish();await click('華容山口');await place(D.pass);await map();await p.screenshot({path:path.join(out,label+'-pass.png')});
- await click('曹操');await p.locator('#classicStoryArt img').evaluate(i=>i.decode());await p.screenshot({path:path.join(out,label+'-block.png')});await p.locator('#nextLine').click();await p.locator('#closeTalk').click();await p.reload();await place(D.pass);if(await p.locator('#dialogue').isHidden())await p.locator('#resume').click();await p.locator('#classicStoryArt img').evaluate(i=>i.decode());await finish();
- await click('關羽');await finish();await click('讓開道路');await p.locator('#classicStoryArt img').evaluate(i=>i.decode());await p.screenshot({path:path.join(out,label+'-release.png')});await finish();assert.equal(await point('曹操').count(),0);await click('巡路軍士');await finish();await click('離開');await place(D.road);
+ await click('曹操');await checkPortrait(p);await p.screenshot({path:path.join(out,label+'-block.png')});await p.locator('#nextLine').click();await p.locator('#closeTalk').click();await p.reload();await place(D.pass);if(await p.locator('#dialogue').isHidden())await p.locator('#resume').click();await checkPortrait(p);await finish();
+ await click('關羽');await finish();await click('讓開道路');await checkPortrait(p);await p.screenshot({path:path.join(out,label+'-release.png')});await finish();assert.equal(await point('曹操').count(),0);await click('巡路軍士');await finish();await click('離開');await place(D.road);
  await click('軍議帳');await place(D.hall);await click('關羽');await finish();await click('離開');await p.reload();await place(D.road);assert.equal(await point('赴南渡').count(),0);await click('軍議帳');await click('劉備');await finish();await click('諸葛亮');await finish();await close();assert(await p.evaluate(()=>HuarongClassic.complete()));
  await click('離開');await place(D.road);await click('赴南渡');await pick('確認赴江陵南渡');await place('江陵南渡');await map();await click('離開');await place(D.road);await click('離開');await place('赤壁水寨');
  const s=await p.evaluate(k=>JSON.parse(localStorage.getItem(k)),pk);assert.equal(s.storyEvents.huarongRelief.phase,'closed');assert.equal(s.storyEvents.huarongClassic.receipts.length,10);assert.deepEqual(s.storyEvents.huarongRefuge,{civilians:true,scout:true});

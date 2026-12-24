@@ -17,10 +17,10 @@ for(const edition of ['defense','swallow']){
   const ps=[...d.exits.map(e=>[e[0],e[1],e[2],'前往'+e[3]+'；完成第'+e[4]+'項安排後開放。']),...D.steps.filter(s=>s[1]===name).map(s=>[s[2],s[3],s[4],s[5].map(l=>l.join('：')).join('／')])];
   points[id]=ps.map(([label,x,y,note],i)=>{const key=id+':'+i;notes[key]=note;return[label,x,y,Math.max(12,label.length*2.7+3),d.wide?5.7:3.6,key];});
  }
- for(const[name,image]of [['火燒連環船','火燒連環船-v1'],['戰後江岸','戰後江岸-v1']]){
+ for(const[name,image]of [['火燒連環船','火燒連環船-直版-v2'],['戰後江岸','戰後江岸-直版-v2']]){
   const id='red-cliffs-epic-'+name;rows.push({id,name,image:'赤壁經典/'+image+'.webp',group:'赤壁聯盟',status,continuationStages:['12-2'],continuationKind:'story',desc:name==='戰後江岸'?'接應戰勝利後回到此處，清點舟隻，再向魯肅回報。':'火船引燃北岸船陣，隨後步行到接應水寨迎敵。',guide:'與觀江臺共用地理配置，保留戰前、火攻與戰後三張原圖。',preview:'赤壁經典互動模擬.html',peripheral:true});
   const shore=name==='戰後江岸'?[['清點舟',62,58,'接應戰勝利後清點；清點後仍須找魯肅回報。'],['魯肅',47,78,'勝利且完成清點才可結案。'],['赴華容',83,90,'魯肅完成回報後才出現。']]:[['黃蓋',58,74,'先聽黃蓋交代接應燈號。'],['周瑜',35,79,'聽完部署後，此處改為迎敵字卡，進入原生接應戰。'],['看接應舟',62,58,'未勝利時只能察看，不能提前結算清點。']];
-  points[id]=[...shore,['離開',88,78,'返回柴桑江營；保留本段進度。'],['觀江臺',20,74,'返回火攻觀江臺。']].map(([label,x,y,note],i)=>{const key=id+':'+i;notes[key]=note;return[label,x,y,Math.max(12,label.length*2.7+3),5.7,key];});
+  points[id]=[...shore,['離開',88,78,'返回柴桑江營；保留本段進度。'],['觀江臺',20,74,'返回火攻觀江臺。']].map(([label,x,y,note],i)=>{const key=id+':'+i;notes[key]=note;const at=D.shorePositions[label==='離開'?'回柴桑':label];return[label,...(at||[x,y]),Math.max(12,label.length*2.7+3),3.6,key];});
  }
  for(const row of rows){delete row.peripheral;row.epicPreview=true;row.npc=D.steps.filter(s=>s[1]===row.name).map(s=>s[2]).join('、')||'黃蓋、周瑜、魯肅';}
  let atlas=read('劇情場景圖鑑.js');
@@ -33,7 +33,7 @@ for(const edition of ['defense','swallow']){
  const chapterPath=path.join(dir,'蜀線第12章攻略.html');
  const chapter=fs.existsSync(chapterPath)?read('蜀線第12章攻略.html'):null;
  const imageHTML=(file,label)=>'<figure><img loading="lazy" src="'+file+'" alt="'+label+'" style="width:100%;max-width:800px;height:auto;border-radius:8px"><figcaption>'+label+'</figcaption></figure>';
- const enhanced=sections.replace('</h2>', '</h2>'+imageHTML('柴桑江營-v1.webp','柴桑江營・整備與醫糧仍保留')).replace('<h2>12-2 赤壁應火</h2>','<h2>12-2 赤壁應火</h2>'+imageHTML('赤壁經典/赤壁江面對峙-v1.webp','戰船對峙')+imageHTML('赤壁經典/草船借箭-v1.webp','霧江借箭')+imageHTML('赤壁經典/火燒連環船-v1.webp','火燒連環船'));
+ const enhanced=sections.replace('</h2>', '</h2>'+imageHTML('柴桑江營-v1.webp','柴桑江營・整備與醫糧仍保留')).replace('<h2>12-2 赤壁應火</h2>','<h2>12-2 赤壁應火</h2>'+imageHTML('赤壁經典/赤壁江面對峙-直版-v2.webp','戰船對峙')+imageHTML('赤壁經典/草船借箭-直版-v2.webp','霧江借箭')+imageHTML('赤壁經典/火燒連環船-直版-v2.webp','火燒連環船'));
  if(chapter){
   // Retain the chapter layout and original art; point to the same current simulation instead of the obsolete shortcut route.
   const replacement=Object.fromEntries([...enhanced.matchAll(/<section id="stage-(12-[123])">([\s\S]*?)<\/section>/g)].map(m=>[m[1],m[0]]));

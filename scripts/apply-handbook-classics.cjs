@@ -28,7 +28,7 @@ for(const edition of ['defense','swallow']){
  const chapterFile=path.join(dir,'蜀線第11章攻略.html');
  if(fs.existsSync(chapterFile)){
   let chapter=read('蜀線第11章攻略.html');
-  chapter=chapter.replace(/<section id="stage-11-3">[\s\S]*?<\/section>/,old=>'<section id="stage-11-3">'+body+image('長坂橫矛-v1','事件畫面・張飛橫矛')+image('長坂退兵-v1','事件畫面・追兵退去')+'<details><summary>保留原橋頭與長坂事件圖</summary>'+[...old.matchAll(/<figure>[\s\S]*?<\/figure>|<details>[\s\S]*?<\/details>/g)].filter(m=>m[0].includes('<img')).map(m=>m[0]).join('')+'</details></section>');
+  chapter=chapter.replace(/<section id="stage-11-3">[\s\S]*?<\/section>/,old=>'<section id="stage-11-3">'+body+image('長坂橫矛-黑影直版-v1','事件畫面・張飛橫矛')+image('長坂退兵-黑影直版-v1','事件畫面・追兵退去')+'<details><summary>保留原橋頭與長坂事件圖</summary>'+[...old.matchAll(/<figure>[\s\S]*?<\/figure>|<details>[\s\S]*?<\/details>/g)].filter(m=>m[0].includes('<img')).map(m=>m[0]).join('')+'</details></section>');
   // The earlier chapter's quick route remains useful for 11-1/11-2; bridge action links to the shared full simulation.
   chapter=chapter.replace('id="world-route"><h2>','id="world-route"><p><a href="長坂經典互動模擬.html">11-3 張飛橫矛完整重測（含連續畫面與斷橋）</a></p><h2>');
   chapter=chapter.replace(/const rounds=(\{[\s\S]*?\});const xuzhouPins=/,(_,json)=>{
@@ -38,7 +38,7 @@ for(const edition of ['defense','swallow']){
    r.actions.find(a=>a[1]==='register')[2]='stand-cut';r.actions.find(a=>a[1]==='offer')[4]='口信已記下，可沿岸赴柴桑；完整銜接請進長坂連續重測。';
    return 'const rounds='+JSON.stringify(rounds)+';const xuzhouPins=';
   });write('蜀線第11章攻略.html',chapter);
- }else write('蜀線第11章攻略.html','<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>長坂危局・共用故事預演</title></head><body><main style="max-width:1000px;margin:auto;padding:20px;font:18px/1.8 serif"><a href="行旅手冊.html">行旅手冊</a><h1>第11章・長坂危局</h1>'+body+image('長坂橫矛-v1','事件插畫・張飛橫矛')+'</main></body></html>');
+ }else write('蜀線第11章攻略.html','<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>長坂危局・共用故事預演</title></head><body><main style="max-width:1000px;margin:auto;padding:20px;font:18px/1.8 serif"><a href="行旅手冊.html">行旅手冊</a><h1>第11章・長坂危局</h1>'+body+image('長坂橫矛-黑影直版-v1','事件插畫・張飛橫矛')+'</main></body></html>');
  let trial=read('場景重測.html');
  trial=trial.replace("else if(['shu-12-1'", "else if(new URLSearchParams(location.search).get('scene')==='shu-11-3')location.replace('長坂經典互動模擬.html');else if(['shu-12-1'");
  if(!trial.includes("location.replace('長坂經典互動模擬.html')"))throw Error('長坂重測路由未接');

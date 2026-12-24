@@ -89,7 +89,7 @@ async function run(browser,offline){
  await seed({scene:camp,size,storyEvents});await enter(camp);
  const game=await continuity(),before=await profile();assert.equal(game.party.length,size);
  await speak('赴水寨');await pick('稍後再去');await stage(camp);assert.deepEqual(await progress(),{});
- await depart();await asset('赤壁經典/火燒連環船-v1.webp');await shot('赤壁水寨-初到手機驗證.png');await no('周瑜');await no('迎敵');await no('魯肅');
+ await depart();await asset('赤壁經典/火燒連環船-直版-v2.webp');await shot('赤壁水寨-初到手機驗證.png');await no('周瑜');await no('迎敵');await no('魯肅');
  await speak('黃蓋');assert.match(await page.locator('#line').textContent(),/發燈兩次/);await page.locator('#nextLine').tap();assert.match(await page.locator('#line').textContent(),/風變/);
  await page.reload();await stage(front);assert.equal((await progress()).briefed,undefined);await finish();
  assert.equal((await progress()).briefed,true);await no('迎敵');

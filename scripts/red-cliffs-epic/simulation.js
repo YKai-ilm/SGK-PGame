@@ -21,7 +21,7 @@
   save();let s=RedCliffsEscortUI.scene(state.scene);
   if(state.scene==='柴桑江營')s={image:'柴桑江營-v1.webp',points:[['議盟廳',42,40,()=>go(D.hall)],...(RedCliffsEpic.readyForBattle()?[['接應水寨',65,65,()=>go('赤壁水寨')]]:[])]};
   if(!s){state.scene=D.hall;s=RedCliffsEscortUI.scene(state.scene);save();}
-  if(state.scene==='赤壁水寨'&&RedCliffsEscortUI.completed())s.points.push(['華容道',83,86,()=>{location.href='場景重測.html?scene=shu-12-3';}]);
+  if(state.scene==='赤壁水寨'&&RedCliffsEscortUI.completed())s.points.push(['華容道',28,88,()=>{location.href='場景重測.html?scene=shu-12-3';}]);
   $('place').textContent=state.scene;$('backdrop').src=s.image;$('backdrop').alt=state.scene;$('hotspots').replaceChildren();
   for(const[label,x,y,fn]of s.points){const b=document.createElement('button');b.className='hotspot scene-sign '+(CharacterCardStyle.isHistorical(label)?'sign-story':SceneSign.isExit(label)?'sign-exit':'sign-common');b.dataset.name=label;b.style.left=x+'%';b.style.top=y+'%';const t=document.createElement('span');t.textContent=label;b.append(t);SceneSign.apply(b,label,x,y);b.onclick=fn;$('hotspots').append(b);}
   $('status').textContent='經典橋段 '+D.index(RedCliffsEpic.progress())+' / '+D.steps.length+'；接應戰：'+(RedCliffsEscortUI.completed()?'清點及回報完成':RedCliffsEscort.won()?'勝利，待清點回報':'尚未完成');

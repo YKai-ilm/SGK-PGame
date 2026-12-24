@@ -1,0 +1,30 @@
+{
+  "at": "2026-12-25",
+  "baseCommit": "7958007fce02e3290bd5137b1e5da29637c773fc",
+  "status": "本機通過，準備發布",
+  "scope": "六批16張手機直版修正，8張原直版沿用",
+  "art": {
+    "revised": 16,
+    "retained": 8,
+    "width": 1024,
+    "height": 1536,
+    "publishedWebPMiB": 10.08,
+    "quality": 88,
+    "originalHashesUnchanged": true,
+    "inventory": "scripts/classic-portrait-revision/素材對照.json"
+  },
+  "tests": {
+    "hulao": "兩版360x640、390x844、1280x844；完整流程、事件圖/對話全圖不裁切、重載、關內與存檔隔離",
+    "redCliffs": "兩版390x844 14步與戰後華容；原生戰鬥線上及完整離線；無橫向捲動或字卡重疊",
+    "other": "長坂、轅門、空城、華容兩版390/1280完整連續重測、對話暫收/重載、事件圖、往返與隔離",
+    "atlas": "赤壁兩版390/1280分類、字卡、狀態與重測入口",
+    "assets": "24張直版尺寸、16組舊原PNG雜湊、q88同尺寸、遊戲和兩版攻略一致、淘汰橫圖不入離線包"
+  },
+  "limitations": [
+    "Edge手機尺寸模擬，非iPhone真機",
+    "合成前置測試資料，非重跑25章全遊戲"
+  ],
+  "publication": {
+    "status": "待發布"
+  }
+}

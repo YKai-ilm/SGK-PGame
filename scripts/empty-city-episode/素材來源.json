@@ -59,7 +59,23 @@
       "height": 1024,
       "bytes": 3639316,
       "sha256": "b58b93a4aabec70d276f2359b961121ab368b1fe352a42c1eca6a70ad270b336",
-      "status": "採用事件插畫"
+      "status": "保留舊版原圖，不再發布",
+      "replacedBy": "孔明空城撫琴-黑影直版-v1"
+    },
+    {
+      "name": "孔明空城撫琴-黑影直版-v1",
+      "file": "originals/孔明空城撫琴-黑影直版-v1.png",
+      "original": "originals/孔明空城撫琴-黑影直版-v1.png",
+      "source": "exec-3dae70c5-1ad0-481d-a9e5-1672ab28c269.png",
+      "prompt": "Recompose reference1 as PHONE PORTRAIT 1024x1536. Reference2 is ONLY the dark-silhouette rendering reference, not content or setting. Same story: Zhuge Liang quietly seated at a guqin on Xicheng gate tower, two attendants behind, open gate below with ordinary men sweeping, Sima Yi and halted army watching from outside. Vertical layered composition: gate tower pavilion dominates upper-left/middle, OPEN gateway and calm sweepers center, Sima Yi on horse seen mostly from rear/side at lower-right watching upward, army recedes along distant upper-right road. All humans including Zhuge, attendants, sweepers, general, distant troops and horses are near ink-black charcoal silhouettes; narrow warm rim light and subtle dark gray planes show shape, no eyes/skin/facial expression or ornate detailed armor. Zhuge identifiable by tall simple scholar cap, long robe, seated hands at low guqin; attendant holds feather fan silhouette. Sima Yi simple original period helmet/robe. Do not copy game costume designs, simplify all character clothing. Bright original painted stone masonry, roof tiles, green mountains, warm day, strong clear vertical depth. Guqin/low table physically supported on tower floor, no floating furniture, no impossible gate architecture. No performance notes, sound or musical notation: purely a silent story painting. Main subjects sufficiently large for phone, no crop, no wide image framed in empty bands. No text/UI/logo.",
+      "reference": "孔明空城撫琴-v1.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 3062764,
+      "sha256": "0540457ff3f074327b0c7a9d4487141a5e18383db0730896765e8d3ebd2d7be5",
+      "kind": "事件插畫",
+      "date": "2026-12-25",
+      "status": "採用手機直版；人物黑影（有人物時）"
     }
   ]
 }
