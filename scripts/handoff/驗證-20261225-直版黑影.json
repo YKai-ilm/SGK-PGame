@@ -1,7 +1,7 @@
 {
   "at": "2026-12-25",
   "baseCommit": "7958007fce02e3290bd5137b1e5da29637c773fc",
-  "status": "本機通過，準備發布",
+  "status": "已發布，105檔比對及線上手機/桌面點驗通過",
   "scope": "六批16張手機直版修正，8張原直版沿用",
   "art": {
     "revised": 16,
@@ -18,13 +18,550 @@
     "redCliffs": "兩版390x844 14步與戰後華容；原生戰鬥線上及完整離線；無橫向捲動或字卡重疊",
     "other": "長坂、轅門、空城、華容兩版390/1280完整連續重測、對話暫收/重載、事件圖、往返與隔離",
     "atlas": "赤壁兩版390/1280分類、字卡、狀態與重測入口",
-    "assets": "24張直版尺寸、16組舊原PNG雜湊、q88同尺寸、遊戲和兩版攻略一致、淘汰橫圖不入離線包"
+    "assets": "24張直版尺寸、16組舊原PNG雜湊、q88同尺寸、遊戲和兩版攻略一致、淘汰橫圖不入離線包",
+    "release": "npm run release全部檢查通過；新舊素材、商店/存檔等既有回歸通過",
+    "liveUI": "正式站兩版虎牢360x640、390x844、1280x844完整重測；赤壁兩版390/1280圖鑑字卡、狀態、重測與章節入口"
   },
   "limitations": [
     "Edge手機尺寸模擬，非iPhone真機",
     "合成前置測試資料，非重跑25章全遊戲"
   ],
   "publication": {
-    "status": "待發布"
+    "commit": "c3b1411eab9fbe79c4492c93fd4e9bb56efd58d5",
+    "deployment": "https://5932551c.sgk-pgame.pages.dev",
+    "cloudflare": "success",
+    "live": {
+      "at": "2026-12-24T17:24:58.461Z",
+      "base": "https://sgk-pgame.pages.dev/",
+      "version": "80ed5ecdf725",
+      "matched": 105,
+      "files": [
+        {
+          "file": "guide/赤壁重測.js",
+          "bytes": 4078,
+          "sha256": "da93803ce25fb4cf25f8aa86fc9435f6cc7682b7d79683021646a6f050de19ed"
+        },
+        {
+          "file": "guide/赤壁經典.css",
+          "bytes": 274,
+          "sha256": "e0c5484ec565771ab485e11b4edfc69562ce757185acc88259120b90bb3f134f"
+        },
+        {
+          "file": "guide/赤壁經典/七星壇-v1.webp",
+          "bytes": 531726,
+          "sha256": "14df5f2f9141fee12bfcc9dd38f8b2b6041921452ba96a57bff42bf94b453f80"
+        },
+        {
+          "file": "guide/赤壁經典/火燒連環船-直版-v2.webp",
+          "bytes": 503294,
+          "sha256": "1b14ab2e3f742d5d9f6e514753002b1ebe5c3ffe827b85204ded135604eed85e"
+        },
+        {
+          "file": "guide/赤壁經典/赤壁江面對峙-直版-v2.webp",
+          "bytes": 480644,
+          "sha256": "910bf868d00e9b1ba8a8048a295977c81fc5d35e11f3ef7e2be3d3bcfc5244fa"
+        },
+        {
+          "file": "guide/赤壁經典/草船待箭-直版-v2.webp",
+          "bytes": 335192,
+          "sha256": "3c17cd54dc3c5a8f61aee02745b1fadfe8178e0d45e8f39c3cb3707a86ae7dd3"
+        },
+        {
+          "file": "guide/赤壁經典/草船借箭-直版-v2.webp",
+          "bytes": 330424,
+          "sha256": "53ec0db28b8bf3fd845c1da37b482c50c01bd6ea1972b52ac1bc29bde90f2fd7"
+        },
+        {
+          "file": "guide/赤壁經典/草船滿箭-直版-v2.webp",
+          "bytes": 337884,
+          "sha256": "fc6a43d28dfd4e8f89c2d01acea75a62f7ecc198719b64c477689f8cfc57b0ca"
+        },
+        {
+          "file": "guide/赤壁經典/戰後江岸-直版-v2.webp",
+          "bytes": 451612,
+          "sha256": "7fefb398d37013baaf886162a87ed9d09035836a84ac0c705f735b01746b679d"
+        },
+        {
+          "file": "guide/赤壁經典資料.js",
+          "bytes": 5775,
+          "sha256": "f16aa42ab010bb90a4f7897182fe3b041df280904aa85fcae05f07ebf4731919"
+        },
+        {
+          "file": "guide/赤壁經典劇情.js",
+          "bytes": 3825,
+          "sha256": "b4278d56023bc0a5fae355b767bf52f2b9998bcc04971f1f04892420cf68d799"
+        },
+        {
+          "file": "guide/空城經典/孔明空城撫琴-黑影直版-v1.webp",
+          "bytes": 467698,
+          "sha256": "208163a2e5c74d24f7bb82f912677234d51034fa31c6ebb6163aa3412b43bbdb"
+        },
+        {
+          "file": "guide/空城經典/西城城內-v1.webp",
+          "bytes": 680374,
+          "sha256": "e56ff39a2a2f22e9bf01967103cc8d0c08af4b8d76b3671ddcb60fdd49ed1222"
+        },
+        {
+          "file": "guide/空城經典/西城城外-v1.webp",
+          "bytes": 569320,
+          "sha256": "36e9c119992ae09d26ce7efe2d560599d1de916d297d571ee90694b71ea148f0"
+        },
+        {
+          "file": "guide/空城經典/西城城樓-v1.webp",
+          "bytes": 411194,
+          "sha256": "849d153a1ea936fc12ea74de9a80856595874bc1fbedbfb620e3915a2e27dc34"
+        },
+        {
+          "file": "guide/空城經典資料.js",
+          "bytes": 4172,
+          "sha256": "b49d3c1c99553ec684066944fc275fdcf9315785061a6d52981d48be2e1590b7"
+        },
+        {
+          "file": "guide/虎牢經典/虎牢三英合戰-黑影直版-v1.webp",
+          "bytes": 479970,
+          "sha256": "0e013a69d2b392295ac0f1f59569e5cb4ddf353c2247d2f624237b620378dcc1"
+        },
+        {
+          "file": "guide/虎牢經典/虎牢呂布退陣-黑影直版-v3.webp",
+          "bytes": 360798,
+          "sha256": "45910d966dc0c3352a99f246e71e4203629485b2f6927e4d04f82c7a575991fe"
+        },
+        {
+          "file": "guide/虎牢經典/虎牢張飛迎戰-黑影直版-v1.webp",
+          "bytes": 330536,
+          "sha256": "549c57e13193c03cc1974424e33a5186d7bd6c9e9450dde01829371441a34e40"
+        },
+        {
+          "file": "guide/虎牢經典資料.js",
+          "bytes": 2253,
+          "sha256": "5cfdc3c2860507a6ee27897528a74f537293683e4584e258e3295490b5b46bdb"
+        },
+        {
+          "file": "guide/長坂經典資料.js",
+          "bytes": 2663,
+          "sha256": "8e87902e84cd4a7ecebcf69d560469bc72384787a57cecf5d1e4043d2314dfbd"
+        },
+        {
+          "file": "guide/華容重測.js",
+          "bytes": 3267,
+          "sha256": "604054a6d05dfb50b3868761af100bd7f2b845ccd7f4f356885923a0b550a087"
+        },
+        {
+          "file": "guide/華容經典/華容山口-v1.webp",
+          "bytes": 495552,
+          "sha256": "2d85a8b75f91f44f6cfca8aecb2d5f42651d163a374198d0cd9aee7915dffacc"
+        },
+        {
+          "file": "guide/華容經典/華容義釋-黑影直版-v1.webp",
+          "bytes": 367558,
+          "sha256": "03f23cb94e4bf76c583ec7a98afb675af3e831d467bbb666d593239eed91f687"
+        },
+        {
+          "file": "guide/華容經典/華容攔道-黑影直版-v1.webp",
+          "bytes": 365086,
+          "sha256": "0ed73596e475a51755b0ca8a42740310b50aa904b760514a4ecba315d6e60156"
+        },
+        {
+          "file": "guide/華容經典資料.js",
+          "bytes": 3725,
+          "sha256": "b046115116c3bb7422e6fcfb2365f3534b51d4aecb9cd5b1836c87f172d042ca"
+        },
+        {
+          "file": "guide/經典事件演出.css",
+          "bytes": 805,
+          "sha256": "c8b0d52bd89ed1d4b7e2d6a212788790a1569e6508ca01e7866715bc523df057"
+        },
+        {
+          "file": "guide/經典場景/長坂退兵-黑影直版-v1.webp",
+          "bytes": 467674,
+          "sha256": "8edd3084e03c8d11390ba892660cd180bf832ed608c78c875d3ad5398e742e38"
+        },
+        {
+          "file": "guide/經典場景/長坂橫矛-黑影直版-v1.webp",
+          "bytes": 506746,
+          "sha256": "f61fb3e3ff7267675c374c304afe766942514c9c717e4bacdea85fe9fe245439"
+        },
+        {
+          "file": "guide/經典場景/長坂斷橋-v1.webp",
+          "bytes": 527222,
+          "sha256": "9093fe0e47bf471291dae810bbf9073fa8ff68fee0326a606ecd6d9597a738f8"
+        },
+        {
+          "file": "guide/劇情場景圖鑑.js",
+          "bytes": 452310,
+          "sha256": "7b3fdd45b562c642bad16a941896f3f3575e1f50bdd1925776fa533564e1a2a0"
+        },
+        {
+          "file": "guide/轅門經典/小沛議和中軍帳-v1.webp",
+          "bytes": 371666,
+          "sha256": "8d07cfa0a5529bb78cb6a5c6620034f5505da464cf12fd786470715ad7363adf"
+        },
+        {
+          "file": "guide/轅門經典/小沛議和轅門-v1.webp",
+          "bytes": 516452,
+          "sha256": "1a4fbf19611883980d874b990b1add68ffa666051d2865339910799bf032f756"
+        },
+        {
+          "file": "guide/轅門經典/轅門中戟-黑影直版-v1.webp",
+          "bytes": 319942,
+          "sha256": "695290b04631be07da63d0636c2e216a968041e0dcaab19e07aa04dff6b3aaec"
+        },
+        {
+          "file": "guide/轅門經典/轅門引弓-黑影直版-v1.webp",
+          "bytes": 360738,
+          "sha256": "ec54e075d846cf901b264bc696df9b914fae51f8548ff90745589eaba20ee796"
+        },
+        {
+          "file": "guide/轅門經典資料.js",
+          "bytes": 3787,
+          "sha256": "f8762158ee8a4a940150da6ba5a8b11d173a20bb4a88e6e608be25047c396e0f"
+        },
+        {
+          "file": "swallow/赤壁經典.css",
+          "bytes": 274,
+          "sha256": "e0c5484ec565771ab485e11b4edfc69562ce757185acc88259120b90bb3f134f"
+        },
+        {
+          "file": "swallow/赤壁經典/七星壇-v1.webp",
+          "bytes": 531726,
+          "sha256": "14df5f2f9141fee12bfcc9dd38f8b2b6041921452ba96a57bff42bf94b453f80"
+        },
+        {
+          "file": "swallow/赤壁經典/火燒連環船-直版-v2.webp",
+          "bytes": 503294,
+          "sha256": "1b14ab2e3f742d5d9f6e514753002b1ebe5c3ffe827b85204ded135604eed85e"
+        },
+        {
+          "file": "swallow/赤壁經典/赤壁江面對峙-直版-v2.webp",
+          "bytes": 480644,
+          "sha256": "910bf868d00e9b1ba8a8048a295977c81fc5d35e11f3ef7e2be3d3bcfc5244fa"
+        },
+        {
+          "file": "swallow/赤壁經典/草船待箭-直版-v2.webp",
+          "bytes": 335192,
+          "sha256": "3c17cd54dc3c5a8f61aee02745b1fadfe8178e0d45e8f39c3cb3707a86ae7dd3"
+        },
+        {
+          "file": "swallow/赤壁經典/草船借箭-直版-v2.webp",
+          "bytes": 330424,
+          "sha256": "53ec0db28b8bf3fd845c1da37b482c50c01bd6ea1972b52ac1bc29bde90f2fd7"
+        },
+        {
+          "file": "swallow/赤壁經典/草船滿箭-直版-v2.webp",
+          "bytes": 337884,
+          "sha256": "fc6a43d28dfd4e8f89c2d01acea75a62f7ecc198719b64c477689f8cfc57b0ca"
+        },
+        {
+          "file": "swallow/赤壁經典/戰後江岸-直版-v2.webp",
+          "bytes": 451612,
+          "sha256": "7fefb398d37013baaf886162a87ed9d09035836a84ac0c705f735b01746b679d"
+        },
+        {
+          "file": "swallow/赤壁經典資料.js",
+          "bytes": 5775,
+          "sha256": "f16aa42ab010bb90a4f7897182fe3b041df280904aa85fcae05f07ebf4731919"
+        },
+        {
+          "file": "swallow/赤壁經典劇情.js",
+          "bytes": 3825,
+          "sha256": "b4278d56023bc0a5fae355b767bf52f2b9998bcc04971f1f04892420cf68d799"
+        },
+        {
+          "file": "swallow/空城經典/孔明空城撫琴-黑影直版-v1.webp",
+          "bytes": 467698,
+          "sha256": "208163a2e5c74d24f7bb82f912677234d51034fa31c6ebb6163aa3412b43bbdb"
+        },
+        {
+          "file": "swallow/空城經典/西城城內-v1.webp",
+          "bytes": 680374,
+          "sha256": "e56ff39a2a2f22e9bf01967103cc8d0c08af4b8d76b3671ddcb60fdd49ed1222"
+        },
+        {
+          "file": "swallow/空城經典/西城城外-v1.webp",
+          "bytes": 569320,
+          "sha256": "36e9c119992ae09d26ce7efe2d560599d1de916d297d571ee90694b71ea148f0"
+        },
+        {
+          "file": "swallow/空城經典/西城城樓-v1.webp",
+          "bytes": 411194,
+          "sha256": "849d153a1ea936fc12ea74de9a80856595874bc1fbedbfb620e3915a2e27dc34"
+        },
+        {
+          "file": "swallow/空城經典資料.js",
+          "bytes": 4172,
+          "sha256": "b49d3c1c99553ec684066944fc275fdcf9315785061a6d52981d48be2e1590b7"
+        },
+        {
+          "file": "swallow/虎牢經典/虎牢三英合戰-黑影直版-v1.webp",
+          "bytes": 479970,
+          "sha256": "0e013a69d2b392295ac0f1f59569e5cb4ddf353c2247d2f624237b620378dcc1"
+        },
+        {
+          "file": "swallow/虎牢經典/虎牢呂布退陣-黑影直版-v3.webp",
+          "bytes": 360798,
+          "sha256": "45910d966dc0c3352a99f246e71e4203629485b2f6927e4d04f82c7a575991fe"
+        },
+        {
+          "file": "swallow/虎牢經典/虎牢張飛迎戰-黑影直版-v1.webp",
+          "bytes": 330536,
+          "sha256": "549c57e13193c03cc1974424e33a5186d7bd6c9e9450dde01829371441a34e40"
+        },
+        {
+          "file": "swallow/虎牢經典資料.js",
+          "bytes": 2253,
+          "sha256": "5cfdc3c2860507a6ee27897528a74f537293683e4584e258e3295490b5b46bdb"
+        },
+        {
+          "file": "swallow/長坂經典資料.js",
+          "bytes": 2663,
+          "sha256": "8e87902e84cd4a7ecebcf69d560469bc72384787a57cecf5d1e4043d2314dfbd"
+        },
+        {
+          "file": "swallow/華容經典/華容山口-v1.webp",
+          "bytes": 495552,
+          "sha256": "2d85a8b75f91f44f6cfca8aecb2d5f42651d163a374198d0cd9aee7915dffacc"
+        },
+        {
+          "file": "swallow/華容經典/華容義釋-黑影直版-v1.webp",
+          "bytes": 367558,
+          "sha256": "03f23cb94e4bf76c583ec7a98afb675af3e831d467bbb666d593239eed91f687"
+        },
+        {
+          "file": "swallow/華容經典/華容攔道-黑影直版-v1.webp",
+          "bytes": 365086,
+          "sha256": "0ed73596e475a51755b0ca8a42740310b50aa904b760514a4ecba315d6e60156"
+        },
+        {
+          "file": "swallow/華容經典資料.js",
+          "bytes": 3725,
+          "sha256": "b046115116c3bb7422e6fcfb2365f3534b51d4aecb9cd5b1836c87f172d042ca"
+        },
+        {
+          "file": "swallow/經典事件演出.css",
+          "bytes": 805,
+          "sha256": "c8b0d52bd89ed1d4b7e2d6a212788790a1569e6508ca01e7866715bc523df057"
+        },
+        {
+          "file": "swallow/經典場景/長坂退兵-黑影直版-v1.webp",
+          "bytes": 467674,
+          "sha256": "8edd3084e03c8d11390ba892660cd180bf832ed608c78c875d3ad5398e742e38"
+        },
+        {
+          "file": "swallow/經典場景/長坂橫矛-黑影直版-v1.webp",
+          "bytes": 506746,
+          "sha256": "f61fb3e3ff7267675c374c304afe766942514c9c717e4bacdea85fe9fe245439"
+        },
+        {
+          "file": "swallow/經典場景/長坂斷橋-v1.webp",
+          "bytes": 527222,
+          "sha256": "9093fe0e47bf471291dae810bbf9073fa8ff68fee0326a606ecd6d9597a738f8"
+        },
+        {
+          "file": "swallow/轅門經典/小沛議和中軍帳-v1.webp",
+          "bytes": 371666,
+          "sha256": "8d07cfa0a5529bb78cb6a5c6620034f5505da464cf12fd786470715ad7363adf"
+        },
+        {
+          "file": "swallow/轅門經典/小沛議和轅門-v1.webp",
+          "bytes": 516452,
+          "sha256": "1a4fbf19611883980d874b990b1add68ffa666051d2865339910799bf032f756"
+        },
+        {
+          "file": "swallow/轅門經典/轅門中戟-黑影直版-v1.webp",
+          "bytes": 319942,
+          "sha256": "695290b04631be07da63d0636c2e216a968041e0dcaab19e07aa04dff6b3aaec"
+        },
+        {
+          "file": "swallow/轅門經典/轅門引弓-黑影直版-v1.webp",
+          "bytes": 360738,
+          "sha256": "ec54e075d846cf901b264bc696df9b914fae51f8548ff90745589eaba20ee796"
+        },
+        {
+          "file": "swallow/轅門經典資料.js",
+          "bytes": 3787,
+          "sha256": "f8762158ee8a4a940150da6ba5a8b11d173a20bb4a88e6e608be25047c396e0f"
+        },
+        {
+          "file": "swallow/guide/赤壁重測.js",
+          "bytes": 4078,
+          "sha256": "da93803ce25fb4cf25f8aa86fc9435f6cc7682b7d79683021646a6f050de19ed"
+        },
+        {
+          "file": "swallow/guide/赤壁經典.css",
+          "bytes": 274,
+          "sha256": "e0c5484ec565771ab485e11b4edfc69562ce757185acc88259120b90bb3f134f"
+        },
+        {
+          "file": "swallow/guide/赤壁經典/七星壇-v1.webp",
+          "bytes": 531726,
+          "sha256": "14df5f2f9141fee12bfcc9dd38f8b2b6041921452ba96a57bff42bf94b453f80"
+        },
+        {
+          "file": "swallow/guide/赤壁經典/火燒連環船-直版-v2.webp",
+          "bytes": 503294,
+          "sha256": "1b14ab2e3f742d5d9f6e514753002b1ebe5c3ffe827b85204ded135604eed85e"
+        },
+        {
+          "file": "swallow/guide/赤壁經典/赤壁江面對峙-直版-v2.webp",
+          "bytes": 480644,
+          "sha256": "910bf868d00e9b1ba8a8048a295977c81fc5d35e11f3ef7e2be3d3bcfc5244fa"
+        },
+        {
+          "file": "swallow/guide/赤壁經典/草船待箭-直版-v2.webp",
+          "bytes": 335192,
+          "sha256": "3c17cd54dc3c5a8f61aee02745b1fadfe8178e0d45e8f39c3cb3707a86ae7dd3"
+        },
+        {
+          "file": "swallow/guide/赤壁經典/草船借箭-直版-v2.webp",
+          "bytes": 330424,
+          "sha256": "53ec0db28b8bf3fd845c1da37b482c50c01bd6ea1972b52ac1bc29bde90f2fd7"
+        },
+        {
+          "file": "swallow/guide/赤壁經典/草船滿箭-直版-v2.webp",
+          "bytes": 337884,
+          "sha256": "fc6a43d28dfd4e8f89c2d01acea75a62f7ecc198719b64c477689f8cfc57b0ca"
+        },
+        {
+          "file": "swallow/guide/赤壁經典/戰後江岸-直版-v2.webp",
+          "bytes": 451612,
+          "sha256": "7fefb398d37013baaf886162a87ed9d09035836a84ac0c705f735b01746b679d"
+        },
+        {
+          "file": "swallow/guide/赤壁經典資料.js",
+          "bytes": 5775,
+          "sha256": "f16aa42ab010bb90a4f7897182fe3b041df280904aa85fcae05f07ebf4731919"
+        },
+        {
+          "file": "swallow/guide/赤壁經典劇情.js",
+          "bytes": 3825,
+          "sha256": "b4278d56023bc0a5fae355b767bf52f2b9998bcc04971f1f04892420cf68d799"
+        },
+        {
+          "file": "swallow/guide/空城經典/孔明空城撫琴-黑影直版-v1.webp",
+          "bytes": 467698,
+          "sha256": "208163a2e5c74d24f7bb82f912677234d51034fa31c6ebb6163aa3412b43bbdb"
+        },
+        {
+          "file": "swallow/guide/空城經典/西城城內-v1.webp",
+          "bytes": 680374,
+          "sha256": "e56ff39a2a2f22e9bf01967103cc8d0c08af4b8d76b3671ddcb60fdd49ed1222"
+        },
+        {
+          "file": "swallow/guide/空城經典/西城城外-v1.webp",
+          "bytes": 569320,
+          "sha256": "36e9c119992ae09d26ce7efe2d560599d1de916d297d571ee90694b71ea148f0"
+        },
+        {
+          "file": "swallow/guide/空城經典/西城城樓-v1.webp",
+          "bytes": 411194,
+          "sha256": "849d153a1ea936fc12ea74de9a80856595874bc1fbedbfb620e3915a2e27dc34"
+        },
+        {
+          "file": "swallow/guide/空城經典資料.js",
+          "bytes": 4172,
+          "sha256": "b49d3c1c99553ec684066944fc275fdcf9315785061a6d52981d48be2e1590b7"
+        },
+        {
+          "file": "swallow/guide/虎牢經典/虎牢三英合戰-黑影直版-v1.webp",
+          "bytes": 479970,
+          "sha256": "0e013a69d2b392295ac0f1f59569e5cb4ddf353c2247d2f624237b620378dcc1"
+        },
+        {
+          "file": "swallow/guide/虎牢經典/虎牢呂布退陣-黑影直版-v3.webp",
+          "bytes": 360798,
+          "sha256": "45910d966dc0c3352a99f246e71e4203629485b2f6927e4d04f82c7a575991fe"
+        },
+        {
+          "file": "swallow/guide/虎牢經典/虎牢張飛迎戰-黑影直版-v1.webp",
+          "bytes": 330536,
+          "sha256": "549c57e13193c03cc1974424e33a5186d7bd6c9e9450dde01829371441a34e40"
+        },
+        {
+          "file": "swallow/guide/虎牢經典資料.js",
+          "bytes": 2253,
+          "sha256": "5cfdc3c2860507a6ee27897528a74f537293683e4584e258e3295490b5b46bdb"
+        },
+        {
+          "file": "swallow/guide/長坂經典資料.js",
+          "bytes": 2663,
+          "sha256": "8e87902e84cd4a7ecebcf69d560469bc72384787a57cecf5d1e4043d2314dfbd"
+        },
+        {
+          "file": "swallow/guide/華容重測.js",
+          "bytes": 3267,
+          "sha256": "604054a6d05dfb50b3868761af100bd7f2b845ccd7f4f356885923a0b550a087"
+        },
+        {
+          "file": "swallow/guide/華容經典/華容山口-v1.webp",
+          "bytes": 495552,
+          "sha256": "2d85a8b75f91f44f6cfca8aecb2d5f42651d163a374198d0cd9aee7915dffacc"
+        },
+        {
+          "file": "swallow/guide/華容經典/華容義釋-黑影直版-v1.webp",
+          "bytes": 367558,
+          "sha256": "03f23cb94e4bf76c583ec7a98afb675af3e831d467bbb666d593239eed91f687"
+        },
+        {
+          "file": "swallow/guide/華容經典/華容攔道-黑影直版-v1.webp",
+          "bytes": 365086,
+          "sha256": "0ed73596e475a51755b0ca8a42740310b50aa904b760514a4ecba315d6e60156"
+        },
+        {
+          "file": "swallow/guide/華容經典資料.js",
+          "bytes": 3725,
+          "sha256": "b046115116c3bb7422e6fcfb2365f3534b51d4aecb9cd5b1836c87f172d042ca"
+        },
+        {
+          "file": "swallow/guide/經典事件演出.css",
+          "bytes": 805,
+          "sha256": "c8b0d52bd89ed1d4b7e2d6a212788790a1569e6508ca01e7866715bc523df057"
+        },
+        {
+          "file": "swallow/guide/經典場景/長坂退兵-黑影直版-v1.webp",
+          "bytes": 467674,
+          "sha256": "8edd3084e03c8d11390ba892660cd180bf832ed608c78c875d3ad5398e742e38"
+        },
+        {
+          "file": "swallow/guide/經典場景/長坂橫矛-黑影直版-v1.webp",
+          "bytes": 506746,
+          "sha256": "f61fb3e3ff7267675c374c304afe766942514c9c717e4bacdea85fe9fe245439"
+        },
+        {
+          "file": "swallow/guide/經典場景/長坂斷橋-v1.webp",
+          "bytes": 527222,
+          "sha256": "9093fe0e47bf471291dae810bbf9073fa8ff68fee0326a606ecd6d9597a738f8"
+        },
+        {
+          "file": "swallow/guide/劇情場景圖鑑.js",
+          "bytes": 639790,
+          "sha256": "0c4d25ddebf89b980a7d02798cb30803df4f627b43dda308575925e61950e520"
+        },
+        {
+          "file": "swallow/guide/轅門經典/小沛議和中軍帳-v1.webp",
+          "bytes": 371666,
+          "sha256": "8d07cfa0a5529bb78cb6a5c6620034f5505da464cf12fd786470715ad7363adf"
+        },
+        {
+          "file": "swallow/guide/轅門經典/小沛議和轅門-v1.webp",
+          "bytes": 516452,
+          "sha256": "1a4fbf19611883980d874b990b1add68ffa666051d2865339910799bf032f756"
+        },
+        {
+          "file": "swallow/guide/轅門經典/轅門中戟-黑影直版-v1.webp",
+          "bytes": 319942,
+          "sha256": "695290b04631be07da63d0636c2e216a968041e0dcaab19e07aa04dff6b3aaec"
+        },
+        {
+          "file": "swallow/guide/轅門經典/轅門引弓-黑影直版-v1.webp",
+          "bytes": 360738,
+          "sha256": "ec54e075d846cf901b264bc696df9b914fae51f8548ff90745589eaba20ee796"
+        },
+        {
+          "file": "swallow/guide/轅門經典資料.js",
+          "bytes": 3787,
+          "sha256": "f8762158ee8a4a940150da6ba5a8b11d173a20bb4a88e6e608be25047c396e0f"
+        }
+      ]
+    }
   }
 }

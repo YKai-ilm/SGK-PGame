@@ -3,21 +3,13 @@
   "updatedAt": "2026-12-25",
   "timezone": "Asia/Taipei",
   "repository": "https://github.com/YKai-ilm/SGK-PGame",
-  "verifiedRemoteMain": "7958007fce02e3290bd5137b1e5da29637c773fc",
+  "verifiedRemoteMain": "c3b1411eab9fbe79c4492c93fd4e9bb56efd58d5",
   "formalPlayableThrough": {
     "defense": "4-2",
     "swallow": "25-3"
   },
   "coordination": {
-    "activeImplementation": [
-      {
-        "owner": "原 Work",
-        "date": "2026-12-25",
-        "baseCommit": "7958007fce02e3290bd5137b1e5da29637c773fc",
-        "scope": "六批經典圖改手機直版與有明暗層次的人物黑影；保留舊原圖，兩版圖鑑與重測同步",
-        "status": "16張新直版完成；本機手機與離線已驗，發布檢查中"
-      }
-    ],
+    "activeImplementation": [],
     "messageDelivery": "2026-12-21兩次嘗試聯絡阿冬來源聊天，分別回報 invalid rate-limit caller identity 與 thread not found，均未送達。以GitHub共用交接表為可靠入口。",
     "requestedFromAdong": [
       "如有其他未提交修改，在本表登記分支、檔案及範圍",
@@ -25,17 +17,17 @@
     ],
     "lastCompleted": {
       "owner": "原 Work",
-      "commit": "a90c9b47d50f07cdd260876280fc051a628ec3ad",
-      "scope": "華容十段及江陵接續；六批經典增補與小遊戲設計交接",
-      "deployment": "https://b9685c80.sgk-pgame.pages.dev",
+      "commit": "c3b1411eab9fbe79c4492c93fd4e9bb56efd58d5",
+      "scope": "六批16張直版黑影修正；8張沿用；遊戲、兩版圖鑑重測與離線同步",
+      "deployment": "https://5932551c.sgk-pgame.pages.dev",
       "verifiedLive": true
     },
     "handoffReady": {
-      "date": "2026-12-24",
+      "date": "2026-12-25",
       "from": "原 Work",
       "to": "阿冬",
-      "status": "原 Work正在發布直版黑影修正，阿冬接續前以本表最新結果為準",
-      "releaseCommit": "a90c9b47d50f07cdd260876280fc051a628ec3ad",
+      "status": "已發布並核對，可由阿冬按共用交接接續；勿重做此批",
+      "releaseCommit": "c3b1411eab9fbe79c4492c93fd4e9bb56efd58d5",
       "records": [
         "scripts/handoff/接續交接-20261224-經典補充總結.txt",
         "scripts/handoff/經典橋段全章核對-20261224.md",
@@ -49,7 +41,7 @@
         "scripts/handoff/接續交接-20261225-直版黑影.txt",
         "scripts/handoff/驗證-20261225-直版黑影.json"
       ],
-      "next": "六批經典均已完成，勿重做；餘項按全章核對表逐段接續，保留實際城內/關內、前置、人物分案、圖鑑與重測。四款小遊戲僅設計，使用位置與獎勵待後續定案。"
+      "next": "手機直版與人物黑影已修好，保留全部原PNG；不要套回橫幅。其他章節依20261224全章核對表補足實際場所及連續劇情。四款小遊戲仍為設計備案。"
     },
     "handoffAccepted": {
       "date": "2026-12-20",
@@ -1541,6 +1533,23 @@
       "deployment": "https://b9685c80.sgk-pgame.pages.dev",
       "verifiedLive": true,
       "live": "51檔比對；兩版390/1280完整十段、原入口、江陵往返、圖鑑字卡及正式存檔隔離通過"
+    },
+    {
+      "id": "classic-portrait-20261225",
+      "owner": "原 Work",
+      "status": "已發布並正式站核對",
+      "baseCommit": "7958007fce02e3290bd5137b1e5da29637c773fc",
+      "scope": "16張1024×1536新圖、8張沿用，黑影人物、赤壁直版字卡、共用事件顯示與舊WebP清理",
+      "commit": "c3b1411eab9fbe79c4492c93fd4e9bb56efd58d5",
+      "deployment": "https://5932551c.sgk-pgame.pages.dev",
+      "verifiedLive": true,
+      "evidence": "scripts/handoff/驗證-20261225-直版黑影.json",
+      "files": [
+        "scripts/classic-portrait-revision/素材對照.json",
+        "scripts/classic-portrait-revision/製作進度.json",
+        "scripts/handoff/接續交接-20261225-直版黑影.txt"
+      ],
+      "next": "不可重畫已採用圖或回填舊橫圖；新場景沿手機直幅、黑影人物與既有場所規則。"
     }
   ],
   "designDirectionCorrection": {
@@ -1552,7 +1561,8 @@
       "交接前核對圖鑑、互動模擬、正式接入與待補項，不混用完成狀態。",
       "圖鑑依主章節篩選；城市、關卡、洞窟及特殊地點獨立列出，普通外景歸主章。不得按新增批次另開分類。",
       "圖鑑篩選僅主章節；實裝狀態放主章節右側，窄畫面上下排列。徐州點兵圖有相應字卡，依原劇情條件解說或替換，不重新編造玩法。",
-      "第四章起延續相同分類；舊事件插畫也參與章節與素材篩選，不在篩選區外另列同名假場景。圖鑑同處多階段字卡合併展示並可讀完整說明；攻略專用底圖座標與正式圖分別維護。"
+      "第四章起延續相同分類；舊事件插畫也參與章節與素材篩選，不在篩選區外另列同名假場景。圖鑑同處多階段字卡合併展示並可讀完整說明；攻略專用底圖座標與正式圖分別維護。",
+      "2026-12-25經典圖一律手機直版完整構圖；人物採可辨兵器、冠羽、鬍鬚與身形的明暗黑影，原創簡化衣甲，環境仍明亮；不得再用橫幅或明臉版本。原PNG保存，新版另存，狀態圖鏡頭與字卡保持一致。"
     ],
     "recipient": "原 Work 與阿冬",
     "date": "2026-12-21",
