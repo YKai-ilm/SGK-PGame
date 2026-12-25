@@ -1,0 +1,57 @@
+{
+  "date": "2026-12-25",
+  "generator": "OpenAI ImageGen",
+  "policy": "手機直版；人物原創黑影；原始 PNG 永久保存，發布 q88 同尺寸 WebP。",
+  "assets": [
+    {
+      "name": "檀溪岸邊-v1",
+      "prompt": "Create a NEW mobile portrait 1024x1536 hand-painted Three Kingdoms RPG WALKABLE scene: 檀溪西岸. Bright warm afternoon, high oblique miniature landscape perspective like existing detailed Chinese town game scenery, gray tan rock, golden ochre path, lush green willows, turquoise rushing stream. Wide creek runs diagonally from upper right to lower left; west bank occupies foreground and left, a walkable dry trail starts bottom center at 50/94, curves to a flat sheltered clearing at 35/64 then continues up-left at 24/24 toward distant farmland. Opposite bank upper right has distant gray city walls and a single narrow approach ending at creek, NO bridge across this stream, NO floating road, no path above cave. Leave clear flat ground in foreground and left middle for clickable cards. Layered foreground roots, middle bank and water, distant city and hills. NO people, no horses, no silhouettes, no text, no UI, no arrows. Full vertical composition; natural believable terrain and daylight readable detail.",
+      "hint": "Generated images are saved to C:\\Users\\user\\.codex\\generated_images\\01a1953c-9d2a-7db2-aecd-7a0b2dcdabd0 as C:\\Users\\user\\.codex\\generated_images\\01a1953c-9d2a-7db2-aecd-7a0b2dcdabd0\\exec-aa57ad70-5d4b-451d-a272-3bf1659a10e3.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+      "source": "C:\\Users\\user\\.codex\\generated_images\\01a1953c-9d2a-7db2-aecd-7a0b2dcdabd0\\exec-aa57ad70-5d4b-451d-a272-3bf1659a10e3.png",
+      "original": "originals/檀溪岸邊-v1.png",
+      "width": 1024,
+      "height": 1536,
+      "sha256": "6b1542627d483a7c434dee940205d515c2fd0445e141bd74a8914f6eb221c22d"
+    },
+    {
+      "name": "躍馬檀溪-黑影直版-v1",
+      "prompt": "NEW 1024x1536 portrait original illustration for mobile Three Kingdoms RPG, 劉備躍馬檀溪. Follow bright hand-painted cinematic environment and DARK CHARCOAL SILHOUETTE people with subtle dark planar shading and thin sun rim light, no readable facial features or skin. One robed rider Liu Bei with short beard silhouette and simple cloth crown, plain original robes no armor franchise details, on one pale-gray horse Dilu, horse is airborne leaping from right rocky bank toward lower-left bank over a rushing turquoise creek. Horse complete body and exactly four coherent legs, rider gripping reins, robe streaming backward. Both banks visible so action legible, foreground willows and spray, distant walled ancient city upper right and tiny dark pursuing riders at far bank, spacious warm daylight depth. Hero and horse occupy middle half of full vertical picture, large readable action not a tiny landscape inset. No text, no UI, no signs, no gore. People all black shadow figures; horse may be pale to distinguish Dilu, eyes understated.",
+      "hint": "Generated images are saved to C:\\Users\\user\\.codex\\generated_images\\01a1953c-9d2a-7db2-aecd-7a0b2dcdabd0 as C:\\Users\\user\\.codex\\generated_images\\01a1953c-9d2a-7db2-aecd-7a0b2dcdabd0\\exec-79ecfd4f-2126-4e29-b883-b0e4188875a4.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+      "source": "C:\\Users\\user\\.codex\\generated_images\\01a1953c-9d2a-7db2-aecd-7a0b2dcdabd0\\exec-79ecfd4f-2126-4e29-b883-b0e4188875a4.png",
+      "original": "originals/躍馬檀溪-黑影直版-v1.png",
+      "width": 1024,
+      "height": 1536,
+      "sha256": "82702e33bc369affce32558c58f9ad187f036be9dba1c4255dc81276eeff7e07"
+    },
+    {
+      "name": "博望坡-v1",
+      "prompt": "NEW 1024x1536 full portrait walkable environment for mobile Three Kingdoms RPG, 博望坡. Hand-painted high oblique miniature landscape, bright warm late afternoon, detailed rocks timber grass consistent with existing Chinese game town art. Narrow ochre military road curves from bottom center 50/94 into a long woodland defile toward upper center 52/14, flanked by low rugged rocky slopes with dense trees and straw-yellow scrub. Foreground is a broad empty flat assembly clearing with clear ground at 35/66,63/54,51/47 for UI character cards. To left an elevated natural lookout reached by a short visible dirt path, no tents no buildings no people no actual fire yet. Midground pinch point and far background winding road create military bottleneck and vertical depth. Show continuous traversable route, no impossible stacked paths. NO characters, no flags, no text, no UI, no arrows. Portrait complete composition, not crop, readable detail and green vegetation.",
+      "hint": "Generated images are saved to C:\\Users\\user\\.codex\\generated_images\\01a1953c-9d2a-7db2-aecd-7a0b2dcdabd0 as C:\\Users\\user\\.codex\\generated_images\\01a1953c-9d2a-7db2-aecd-7a0b2dcdabd0\\exec-72ffdbf4-bcb8-4214-9645-742faeaebc18.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+      "source": "C:\\Users\\user\\.codex\\generated_images\\01a1953c-9d2a-7db2-aecd-7a0b2dcdabd0\\exec-72ffdbf4-bcb8-4214-9645-742faeaebc18.png",
+      "original": "originals/博望坡-v1.png",
+      "width": 1024,
+      "height": 1536,
+      "sha256": "41c857bc00e3405d65142d9d22fa623a73622c22037a5d992b9846a2a53b8bf2"
+    },
+    {
+      "name": "博望伏火-黑影直版-v1",
+      "prompt": "Create a finished 1024x1536 vertical mobile-game story illustration for an original Three Kingdoms novel adaptation: ambush fires at Bowang Slope, an epic vast army entering a narrow wooded defile. Match bright, layered hand-painted late-Han miniature landscape art, detailed warm ochre earth, slate crags, green pines, painterly yet readable architecture and props. Full portrait composition, no horizontal inset or cropped panorama. Foreground: two original dark charcoal silhouette commanders on a rocky safe lookout on the left, one feather fan and cloth scholar cap, one spear and simple helmet; no recognizable facial features, clothing details restricted to charcoal dark planes and a narrow amber rim light. Middle ground: road sweeps through a forested ravine with scattered silhouettes of retreating soldiers and supply wagons; controlled belts of orange flame and light smoke extend along the distant roadside, emphasize strategic encirclement rather than harm. Upper distance: many tiny military banners and troop silhouettes diminish into mountains, open pale golden sky. No person burning, no gore, no bodies. Character costume designs entirely original, not copied from any existing game, film, anime or actor. Landscape remains bright enough to see road and depth despite smoke. No text, no labels, no UI, no border, no photorealistic faces. Make this distinct from Red Cliffs: dry inland pine ravine, absolutely no ships or sea. Art only, 2:3 portrait.",
+      "hint": "Generated images are saved to C:\\Users\\user\\.codex\\generated_images\\01a1953c-9d2a-7db2-aecd-7a0b2dcdabd0 as C:\\Users\\user\\.codex\\generated_images\\01a1953c-9d2a-7db2-aecd-7a0b2dcdabd0\\exec-92c0c87f-8526-4167-a2ea-2da976010ac1.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+      "source": "C:\\Users\\user\\.codex\\generated_images\\01a1953c-9d2a-7db2-aecd-7a0b2dcdabd0\\exec-92c0c87f-8526-4167-a2ea-2da976010ac1.png",
+      "original": "originals/博望伏火-黑影直版-v1.png",
+      "width": 1024,
+      "height": 1536,
+      "sha256": "76633658fd17163f1f7e9a46dde16d2a228a58c97221808189f65658b895cf02"
+    },
+    {
+      "name": "新野火起-黑影直版-v1",
+      "prompt": "1024x1536 full portrait mobile game illustration, Fire at Xinye, original adaptation of the classic Chinese novel. Bright highly detailed hand-painted scenic diorama matching warm ochre Three Kingdoms town maps, high oblique perspective and deep foreground-middle-distance layering. Near foreground bottom: safe dry road outside the SOUTH gate with ox carts of bedding and grain and small civilian figures walking away together, all people original CHARCOAL SHADOW SILHOUETTES, dark soft planes, narrow warm rim light, no visible eyes or facial features, no borrowed media costumes. Foreground left medium-size silhouette commander with cloth crown and short beard and scholar with feather fan looking back from a safe overlook. Middle distance: extensive empty late-Han town of grey tiled wood and rammed earth buildings inside a low stone-and-earth wall, one visible tower over its open south gate; bands of orange fire rise across roofs, army silhouettes at the distant northern edge. No civilians trapped or burned; the foreground evacuation is safe and orderly. Upper distance pale golden daylight and mountains behind tall rolling smoke, clear atmosphere and readable rooftops, not a dark night painting. The central south road visibly connects the gate to the moving carts, buildings rest correctly on ground. Vast scale in portrait composition, not a cropped horizontal image. No water, no ships, no body horror, no gore, no readable text, labels or UI. Entire illustration 2:3 portrait.",
+      "hint": "Generated images are saved to C:\\Users\\user\\.codex\\generated_images\\01a1953c-9d2a-7db2-aecd-7a0b2dcdabd0 as C:\\Users\\user\\.codex\\generated_images\\01a1953c-9d2a-7db2-aecd-7a0b2dcdabd0\\exec-bce856fc-b6c9-4957-b099-48519769eaa1.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+      "source": "C:\\Users\\user\\.codex\\generated_images\\01a1953c-9d2a-7db2-aecd-7a0b2dcdabd0\\exec-bce856fc-b6c9-4957-b099-48519769eaa1.png",
+      "original": "originals/新野火起-黑影直版-v1.png",
+      "width": 1024,
+      "height": 1536,
+      "sha256": "f5d4cc0662e089d33e9119398ff1257d09149afc40edda9fe8b73e6f96c62af3"
+    }
+  ]
+}

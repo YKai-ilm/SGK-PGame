@@ -3,13 +3,20 @@
   "updatedAt": "2026-12-25",
   "timezone": "Asia/Taipei",
   "repository": "https://github.com/YKai-ilm/SGK-PGame",
-  "verifiedRemoteMain": "704b026b7e5c28449adef58c2f0928c1305b9238",
+  "verifiedRemoteMain": "4be542f",
   "formalPlayableThrough": {
     "defense": "4-2",
     "swallow": "25-3"
   },
   "coordination": {
-    "activeImplementation": [],
+    "activeImplementation": [
+      {
+        "owner": "原 Work",
+        "baseCommit": "4be542f",
+        "status": "第10章本機全測通過，準備發布；後續13/15/17仍待補",
+        "scope": "依已核缺口接續第10章檀溪／博望／新野火攻，再至13、15、17章；手機直版黑影、原圖保留、場景往返及兩版重測同批處理"
+      }
+    ],
     "messageDelivery": "2026-12-21兩次嘗試聯絡阿冬來源聊天，分別回報 invalid rate-limit caller identity 與 thread not found，均未送達。以GitHub共用交接表為可靠入口。",
     "requestedFromAdong": [
       "如有其他未提交修改，在本表登記分支、檔案及範圍",
@@ -26,7 +33,7 @@
       "date": "2026-12-25",
       "from": "原 Work",
       "to": "阿冬",
-      "status": "本批已發布且正式站點驗完成，可依使用者交代接續",
+      "status": "原 Work 已接續新批次；阿冬請勿並行覆寫",
       "releaseCommit": "704b026b7e5c28449adef58c2f0928c1305b9238",
       "records": [
         "scripts/handoff/接續交接-20261224-經典補充總結.txt",
@@ -43,7 +50,9 @@
         "scripts/handoff/驗證-20261225-北海廣宗寶箱.json",
         "scripts/handoff/接續交接-20261225-北海廣宗寶箱.txt",
         "scripts/handoff/接續交接-20261225-過五關.txt",
-        "scripts/handoff/驗證-20261225-過五關.json"
+        "scripts/handoff/驗證-20261225-過五關.json",
+        "scripts/handoff/接續交接-20261225-新野經典.txt",
+        "scripts/handoff/驗證-20261225-新野經典.json"
       ],
       "next": "從最新main接續第10章等未補經典；手機直版黑影、真城內／永久關內、標準設施名稱、離開字卡與雙向往返、兩版攻略狀態及隔離重測須同批完成。不覆蓋既有原圖與分支／舊存檔。"
     },
@@ -1627,6 +1636,32 @@
         }
       },
       "deployment": "https://fa1af906.sgk-pgame.pages.dev"
+    },
+    {
+      "id": "classic-xinye-20261225",
+      "owner": "原 Work",
+      "status": "本機已驗，尚未發布",
+      "commit": null,
+      "scope": "第10章檀溪、博望、新野撤民火攻及連續場景",
+      "files": [
+        "scripts/xinye-episode",
+        "variants/five-v-five/新野經典資料.js",
+        "variants/five-v-five/新野經典劇情.js",
+        "scripts/handoff/驗證-20261225-新野經典.json"
+      ],
+      "verification": {
+        "model": "15段順序、最後一句提交、當前與已存場景、假戰果拒絕、退敗重試、勝後覆命、舊檔通行",
+        "browser": "Edge 390×844：吞食原生流程、兩版隔離模擬，15段、3顧、2戰、撤退重試、對話重載及城內往返；勝戰採高攻測試隊伍，非正常數值通關證據",
+        "offline": "整章快取後完全斷網，第10章連續流程及兩場原生戰通過",
+        "regression": "舊新野安民、三顧茅廬、新野南道線上與離線回歸；南道正常3/5人原生隊伍勝戰通過",
+        "atlas": "兩版390/1280：襄陽、檀溪、博望獨立場所，新野商店與城主府/役所字卡、入口、狀態、不溢出",
+        "shops": "實際通行城池及早期襄陽供貨、9類兵器、消耗品/防具/馬、實買扣款與保存",
+        "assets": "5張1024×1536 PNG原圖保留，q88同尺寸WebP合計2.50MiB，逐檔SHA-256及離線清單一致"
+      },
+      "missing": [
+        "正式站部署與複核"
+      ],
+      "next": "發布並核正式站；接續13/15/17章"
     }
   ],
   "designDirectionCorrection": {

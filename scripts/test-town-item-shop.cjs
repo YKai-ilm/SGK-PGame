@@ -250,6 +250,7 @@ require('./test-empty-city-shops.cjs');
 
 // 北海解圍新增主線入城入口；同城零售仍由上述25城實買測試核對。
 require("./test-beihai-classic.cjs");
+require('./test-xinye-shops.cjs');
 // Five passes is an early-story visit, never the later unification retail gate.
 {
  const db=new Map(),pk='sgk-swallow-interface-preview-v1',gk='five-passes-shop';const D=require('../variants/five-v-five/五關經典資料.js');

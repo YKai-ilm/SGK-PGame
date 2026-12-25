@@ -11,7 +11,7 @@ window.XinyeRetreat=(()=>{
   const s=read(),p=s.storyEvents.xinyeRetreat??={};const result=fn(s,p);
   if(result!==false)localStorage.setItem(key,JSON.stringify(s));return result;
  }
- function arrive(){return edit((_,p)=>{if(p.arrived||locationState().scene!==road)return false;p.arrived=true;return true;});}
+ function arrive(){return edit((_,p)=>{if(p.arrived||locationState().scene!==road||window.XinyeClassic?.ready('xinyeFire')===false)return false;p.arrived=true;return true;});}
  function advance(flag){return edit((_,p)=>{
   const place=locationState().scene;
   const allowed={briefed:p.arrived===true&&place===front,prepared:p.briefed===true&&place===front,reported:p.escorted===true&&won(p)&&place===rally};
@@ -19,7 +19,7 @@ window.XinyeRetreat=(()=>{
  });}
  function escort(){return edit((_,p)=>{if(!won(p)||p.escorted||locationState().scene!==rally)return false;p.escorted=true;return true;});}
  const matches=id=>{const p=progress();return eligible()&&p.prepared===true&&!p.wonRun&&typeof id==='string'&&id!==''&&p.pending?.runId===id;};
- function begin(){return edit((_,p)=>{if(!p.prepared||p.wonRun||locationState().scene!==front)throw Error('須向徐庶問清軍情，並聽完劉備部署。');p.pending??={runId:crypto.randomUUID()};return p.pending.runId;});}
+ function begin(){return edit((_,p)=>{if(!p.prepared||p.wonRun||locationState().scene!==front)throw Error('須向諸葛亮問清軍情，並聽完劉備部署。');p.pending??={runId:crypto.randomUUID()};return p.pending.runId;});}
  function cancel(id){return edit((_,p)=>{if(!id||p.pending?.runId!==id||p.wonRun)return false;delete p.pending;return true;});}
  function settle(id,outcome,coins){
   if(!eligible()||!id||!['victory','retreat','defeat'].includes(outcome)||!Number.isSafeInteger(coins)||coins<0)return false;
@@ -40,18 +40,18 @@ window.XinyeRetreatUI=(()=>{
  const talk=(lines,flag)=>api.talk(lines,prefix+flag);
  const move=name=>()=>api.go(name);
  function departurePoint(){
-  if(!eligible())return null;
+  if(!eligible()||window.XinyeClassic?.ready('xinyeFire')===false)return null;
   return ['赴南道',80,67,()=>{
    if(!eligible()||api.state.scene!==road)return;
    api.menu('新野退路','自行前往新野南道查明撤路，或先留在鄉路整備。',[
-    ['確認赴南道',()=>{if(!eligible()||api.state.scene!==road)return;XinyeRetreat.arrive();api.go(front);}],
+    ['確認赴南道',()=>{if(!eligible()||api.state.scene!==road||window.XinyeClassic?.ready('xinyeFire')===false)return;XinyeRetreat.arrive();api.go(front);}],
     ['稍後再去',()=>{}]
    ]);
   }];
  }
  function challenge(){
   api.menu('新野退路','曹仁、李典帶兵前來試探。目的只是保住百姓的南路；也可先原路回鄉路整備。',[
-   ['開始作戰',start],['稍作整備',()=>{}]
+   ['開始作戰',()=>api.simulateBattle?api.simulateBattle():start()],['稍作整備',()=>{}]
   ]);
  }
  function start(){
@@ -97,8 +97,8 @@ window.XinyeRetreatUI=(()=>{
    ['看車隊',28,65,()=>say('前隊',p.escorted?'鄉親已沿南側撤出；原路仍可回鄉路。':'南路留給鄉車與百姓；要整備，可循原路回鄉路與汝南。')]
   ];
   if(!p.prepared||won(p))points.push(['看北岔',19,24,()=>say('前隊','北岔是來敵方向，不能拿它當百姓的南側撤路。')]);
-  if(!p.briefed)points.push(['徐庶',78,38,()=>talk([
-   ['徐庶','沿北道來的是試探，真要出城的人在南邊。有伏就伏在他們後面，莫堵了自家路。'],
+  if(!p.briefed)points.push(['諸葛亮',78,38,()=>talk([
+   ['諸葛亮','沿北道來的是試探，真要出城的人在南邊。有伏就伏在他們後面，莫堵了自家路。'],
    ['劉備','先認清來者與百姓要走的方向，不能把南路堵起來。']
   ],'briefed')]);
   else if(!p.prepared)points.push(['劉備',50,49,()=>talk([

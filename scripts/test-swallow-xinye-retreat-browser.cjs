@@ -95,10 +95,10 @@ async function run(browser,offline){
  await speak('赴南道');await pick('稍後再去');await stage(road);assert.deepEqual(await progress(),{});
  await depart();await asset('新野南道-v1.webp');await shot('新野南道-手機驗證.png');await no('劉備');await no('迎敵');
  await speak('看北岔');await finish();assert.equal((await progress()).briefed,undefined);
- await speak('徐庶');assert.match(await page.locator('#line').textContent(),/北道.*試探.*南邊/);
+ await speak('諸葛亮');assert.match(await page.locator('#line').textContent(),/北道.*試探.*南邊/);
  await page.locator('#nextLine').tap();await page.reload();await stage(front);assert.equal((await progress()).briefed,undefined);
  await resumeIfHidden();await page.locator('#closeTalk').tap();await travel('回鄉路',road);await depart();await no('劉備');
- await speak('徐庶');await finish();assert.equal((await progress()).briefed,true);await no('迎敵');
+ await speak('諸葛亮');await finish();assert.equal((await progress()).briefed,true);await no('迎敵');
  await speak('劉備');assert.match(await page.locator('#line').textContent(),/村民過路後再收陣/);await finish();assert.equal((await progress()).prepared,true);
  await speak('迎敵');await pick('稍作整備');assert.equal(await battle(),null);
  let b=await open();assert.equal(b.terrain,'plain');assert.deepEqual(b.enemies.map(x=>[x.name,x.level]),[['前哨刀兵',15],['曹仁',16],['前哨槍兵',15],['李典',15],['前哨弓兵',14]]);
@@ -141,6 +141,6 @@ async function run(browser,offline){
  assert.deepEqual(p.unlocks.story,{heroes:['劉備','關羽','張飛'],letters:[]});assert.deepEqual(p.chests,{story:{trainingXP:120}});assert.deepEqual(await composition(),baseline);
  assert.equal(await page.evaluate(k=>localStorage.getItem(k),defense),'{"sentinel":"other edition"}');
  assert.equal(await page.evaluate(()=>FiveVFiveGame.worldCurrent()),'徐州');assert.deepEqual(bad,[]);
- await context.close();console.log('PASS '+(offline?'完全斷網／真5人':'真首頁390×844 舊10-2／退敗重試／真3人')+' 徐庶→劉備→單戰曹仁李典→勝仍在南道→另選護送才到收隊處→才聽荊襄消息；可返原路，不開後續、不改收藏/編隊或發固定獎');
+ await context.close();console.log('PASS '+(offline?'完全斷網／真5人':'真首頁390×844 舊10-2／退敗重試／真3人')+' 諸葛亮→劉備→單戰曹仁李典→勝仍在南道→另選護送才到收隊處→才聽荊襄消息；可返原路，不開後續、不改收藏/編隊或發固定獎');
 }
 (async()=>{let b;try{verifyPack();b=await playwright.chromium.launch(bin?{executablePath:bin,args:['--no-sandbox']}:{channel:'msedge'});await run(b,false);await run(b,true);}finally{await b?.close();server.close();}})().catch(e=>{console.error(e);process.exitCode=1;});

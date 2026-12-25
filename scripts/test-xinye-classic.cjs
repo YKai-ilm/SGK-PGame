@@ -1,0 +1,19 @@
+'use strict';
+const fs=require('fs'),vm=require('vm'),assert=require('assert/strict'),crypto=require('crypto');
+const db=new Map(),c={crypto:crypto.webcrypto,localStorage:{getItem:k=>db.get(k)||null,setItem:(k,v)=>db.set(k,v)},SWALLOW_CAMPAIGN:true,XinyeReliefUI:{completed:()=>true},LongzhongVisitsUI:{completed:()=>JSON.parse(db.get('sgk-swallow-interface-preview-v1')||'{}').storyEvents?.longzhongVisits?.phase==='promised'}};c.window=c;vm.createContext(c);
+for(const f of ['新野經典資料.js','新野經典劇情.js'])vm.runInContext(fs.readFileSync('variants/five-v-five/'+f,'utf8'),c);
+const D=c.XinyeClassicData,M=c.XinyeClassic,U=c.XinyeClassicUI;
+function seed(events){db.set(M.key,JSON.stringify({storyEvents:events,rewards:{wallet:{coins:100,diamonds:7}},sentinel:'keep'}));}
+function loc(scene,active=null){db.set(M.city,JSON.stringify({scene,active}));}
+function step(id){const s=M.next(id);loc(s.scene);assert(M.advance(id,s.id,s.scene),s.id);assert(!M.advance(id,s.id,s.scene),'duplicate '+s.id);}
+seed({xinyeRelief:{phase:'heard'}});assert(M.ready('tanxi'));assert(M.ready('xinyeFire'));assert(!M.available('invalid'));assert(!M.next('invalid'));assert(!M.complete('invalid'));
+seed({xinyeClassicRequired:true});assert(!M.ready('tanxi'));assert(!M.available('bowang'));assert(!M.available('xinyeFire'));loc(D.creek);assert(!M.advance('tanxi','leap',D.creek));assert.throws(()=>M.begin());
+const state={scene:D.road,active:null};U.install({state,end:()=>{state.active=null},render:()=>{},notice:()=>{}});
+const first=D.episodes[0].steps[0],action='xinye-classic:tanxi:invite';state.active={lines:first.lines,index:0,action};loc(D.road,state.active);assert.throws(()=>U.finish(action),'unfinished dialogue');state.active.index=1;loc(D.road,{...state.active,lines:[['劉備','forged']]});assert.throws(()=>U.finish(action),'saved/current lines mismatch');loc(D.road,state.active);assert(U.finish(action));
+while(!M.complete('tanxi'))step('tanxi');assert(M.ready('tanxi'));assert(!M.available('bowang'));const p=M.read();p.storyEvents.longzhongVisits={phase:'promised'};db.set(M.key,JSON.stringify(p));assert(M.available('bowang'));for(let i=0;i<3;i++)step('bowang');assert(!M.advance('bowang','victory',D.slope));
+loc(D.slope);let run=M.begin();assert(!M.settle(run,'victory',999));assert(!M.settle('fake','victory',999));db.set(M.party,JSON.stringify({battle:{kind:'story',bowangClassic:{runId:run},outcome:'retreat'}}));assert(M.settle(run,'retreat',100));assert(M.land(run,'retreat'));assert.equal(JSON.parse(db.get(M.city)).scene,D.road);assert(!M.won());assert(!M.settle(run,'victory',999));
+for(const outcome of ['defeat','victory']){loc(D.slope);const old=run;run=M.begin();assert.notEqual(run,old);db.set(M.party,JSON.stringify({battle:{kind:'story',bowangClassic:{runId:run},outcome}}));assert(M.settle(run,outcome,120));assert(M.settle(run,outcome,120));assert(M.land(run,outcome));}
+assert(M.won());assert.throws(()=>M.begin());step('bowang');assert(!M.complete('bowang'));loc(D.slope);assert(!M.advance('bowang','report',D.hall));step('bowang');assert(M.available('xinyeFire'));assert(!U.ownsScene(D.watch));
+for(let i=0;i<3;i++)step('xinyeFire');assert(U.ownsScene(D.watch));assert(!M.ready('xinyeFire'));step('xinyeFire');step('xinyeFire');assert(M.ready('xinyeFire'));assert.equal(M.read().sentinel,'keep');assert.equal(M.read().rewards.wallet.diamonds,7);
+seed({longzhongVisits:{phase:'promised'},xinyeRetreat:{arrived:true}});assert(!M.available('tanxi'));assert(!M.available('bowang'));assert(!M.available('xinyeFire'));assert(M.ready('xinyeFire'));c.SWALLOW_CAMPAIGN=false;assert(!M.eligible());
+console.log('PASS Xinye: dialogue last-line identity, 15 ordered receipts, missing battle rejection, retreat/defeat retry, unique settlement, return report, dual evacuation checks, old-save passage and edition isolation.');

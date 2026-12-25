@@ -20,13 +20,13 @@ window.LongzhongVisitsUI=(()=>{
   if(now==='firstDone'||now==='secondDone'){save(s,now==='firstDone'?'second':'third');api.render();}
  }
  function departurePoint(){
-  if(!eligible())return null;
+  if(!eligible()||window.XinyeClassic?.ready('tanxi')===false)return null;
   return ['赴隆中',74,18,()=>{
-   if(!eligible()||api.state.scene!==road)return;
+   if(!eligible()||api.state.scene!==road||window.XinyeClassic?.ready('tanxi')===false)return;
    const headings={second:'再訪茅廬',third:'第三次拜訪'};
    const caption=headings[phase()]||'前往茅廬';
    api.menu(caption,'從新野鄉路走訪隆中茅廬，也可以暫緩。',[
-    ['確認赴隆中',()=>{if(!eligible()||api.state.scene!==road)return;const s=read();if(!phases.includes(phase(s)))save(s,'first');api.go(outside);}],
+    ['確認赴隆中',()=>{if(!eligible()||api.state.scene!==road||window.XinyeClassic?.ready('tanxi')===false)return;const s=read();if(!phases.includes(phase(s)))save(s,'first');api.go(outside);}],
     ['稍後再去',()=>{}]
    ]);
   }];
