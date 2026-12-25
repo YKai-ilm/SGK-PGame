@@ -47,6 +47,6 @@ for(const type of ['guard','allyGuard','guardArea']){
  for(let i=1;i<medians.length;i++)assert(medians[i]>=medians[i-1],type+' quality progression');
 }
 const worst=Object.entries(summary).filter(([,v])=>v.count>1).sort((a,b)=>Math.max(b[1].damageSpread,b[1].healingSpread,b[1].shieldSpread)-Math.max(a[1].damageSpread,a[1].healingSpread,a[1].shieldSpread)).slice(0,8);
-console.log('PASS 500 reviewed skills, 22 protected definitions, '+cases+' level/star/defense/target scenarios; same-family and target-scope damage spread <=40%, healing <=45%, shield <=35% including rider tradeoffs.');
+console.log('PASS 502 reviewed skills, 22 protected definitions, '+cases+' level/star/defense/target scenarios; same-family and target-scope damage spread <=40%, healing <=45%, shield <=35% including rider tradeoffs.');
 console.log(JSON.stringify(worst.map(([family,v])=>({family,count:v.count,damage:+v.damageSpread.toFixed(2),healing:+v.healingSpread.toFixed(2),shield:+v.shieldSpread.toFixed(2)}))));
 if(process.env.SKILL_BALANCE_REPORT)fs.writeFileSync(process.env.SKILL_BALANCE_REPORT,JSON.stringify({cases,summary,detail},null,2));

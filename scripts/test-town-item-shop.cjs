@@ -250,3 +250,12 @@ require('./test-empty-city-shops.cjs');
 
 // 北海解圍新增主線入城入口；同城零售仍由上述25城實買測試核對。
 require("./test-beihai-classic.cjs");
+// Five passes is an early-story visit, never the later unification retail gate.
+{
+ const db=new Map(),pk='sgk-swallow-interface-preview-v1',gk='five-passes-shop';const D=require('../variants/five-v-five/五關經典資料.js');
+ const profile={storyFaction:'蜀',storyEvents:{xuzhouSplit:{routed:true,fivePassesVersion:1},shopSupply:{蜀:{chapter:8}},fivePasses:{version:1,receipts:D.steps.slice(0,8).map(d=>d.id),wins:{east:'e',luo:'l'}}}};
+ db.set(pk,JSON.stringify(profile));db.set(gk,JSON.stringify({coins:99999,items:{questLetter:1},equipment:{story:{items:[],loadouts:{}}}}));const c={SWALLOW_CAMPAIGN:true,XuzhouSplitUI:{completed:()=>true},crypto:require('crypto').webcrypto,localStorage:{getItem:k=>db.get(k)||null,setItem:(k,v)=>db.set(k,v)},FiveVFiveGame:{key:gk,read:()=>JSON.parse(db.get(gk))}};c.window=c;vm.createContext(c);for(const f of ['共用錢包.js','武將裝備.js','variants/five-v-five/五關經典資料.js','variants/five-v-five/五關經典劇情.js'])vm.runInContext(fs.readFileSync(f,'utf8'),c);vm.runInContext(require('./city-interior-supply.cjs')(fs.readFileSync('城鎮道具店.js','utf8')),c);
+ const shop=c.TownItemShop,city='fivePassesLuoyang',weapons=shop.equipmentCatalogue(city,'weapon');assert.equal(weapons.length,9);assert.equal(new Set(weapons.map(d=>d.weaponType)).size,9);assert.equal(shop.shopTier(city),3);assert.equal(shop.equipmentCatalogue(city,'armor').length,3);assert.equal(shop.horseStock(city)[0].name,'良馬');for(const id of ['revivalPill','antidotePowder','redHeartPill','spiritPill'])assert(shop.catalogue(city).some(d=>d.id===id));
+ const before=c.FiveVFiveGame.read();shop.buyEquipment(city,'weapon',weapons[0].id);shop.buy(city,'antidotePowder',1);const after=c.FiveVFiveGame.read();assert.equal(after.coins,before.coins-weapons[0].price-10);assert.equal(after.items.antidotePowder,1);assert.equal(after.items.questLetter,1);const item=after.equipment.story.items[0];after.unlocks={story:{heroes:['劉備']}};c.EquipmentSystem.equip(after,'story','劉備','weapon',item.id);db.set(gk,JSON.stringify(after));assert.equal(c.EquipmentSystem.equipped(c.FiveVFiveGame.read(),'story','劉備','weapon').id,item.id);
+ profile.storyEvents.fivePasses.receipts=[];db.set(pk,JSON.stringify(profile));assert.equal(shop.shopTier(city),null);c.SWALLOW_CAMPAIGN=false;assert.equal(shop.shopTier(city),null);console.log('PASS five-passes Luoyang: true passage gate, chapter-8 ordinary stock, nine weapons, armor, recovery, horse, purchase/equip persistence and Defense isolation');
+}

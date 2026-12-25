@@ -22,3 +22,5 @@ window.OFFICER_PROPOSAL={"version":32,"date":"2026-11-08","fields":{"str":{"labe
 
 // 北海救孔融：小說角色；能力為遊戲設計，沿用既有卡片與碎片規則。
 (()=>{const p=window.OFFICER_PROPOSAL;p.sources.beihaiClassic={title:"三國演義第十一回",url:"https://zh.wikisource.org/zh-hant/三國演義/第011回",type:"小說橋段／能力為遊戲設計"};if(!p.entries.some(e=>e.name==="管亥"))p.entries.push({name:"管亥",faction:"群雄",str:82,int:48,lead:69,body:83,agi:62,charm:52,role:"北海黃巾頭領",reason:"北海圍城主將；沿用武將卡與碎片收藏規則。",sources:["beihaiClassic"]});})();
+
+(()=>{const p=window.OFFICER_PROPOSAL;p.sources.fivePassesClassic={title:'三國演義第二十七回',url:'https://zh.wikisource.org/wiki/三國演義/第027回',type:'小說橋段／能力為遊戲設計'};if(!p.entries.some(e=>e.name==='孟坦'))p.entries.push({"name":"孟坦","faction":"魏","str":64,"int":43,"lead":44,"body":62,"agi":67,"charm":35,"role":"洛陽誘敵牙將","reason":"佯退誘敵，與韓福暗箭呼應。","sources":["fivePassesClassic"]});})();

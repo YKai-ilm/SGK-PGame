@@ -2945,6 +2945,27 @@
       },
       "quality": "藍",
       "assessmentReason": "善戰的黃巾頭領，以武力與體魄為主；保留低智力，作第5章末青品質13級原生敵將。"
+    },
+    {
+      "name": "孟坦",
+      "faction": "魏",
+      "identity": "三國演義洛陽守將",
+      "source": {
+        "title": "三國演義第二十七回",
+        "url": "https://zh.wikisource.org/wiki/三國演義/第027回"
+      },
+      "evidence": "小說橋段；六維為遊戲設計",
+      "status": "五關經典新增",
+      "abilities": {
+        "str": 64,
+        "int": 43,
+        "lead": 44,
+        "body": 62,
+        "agi": 67,
+        "charm": 35
+      },
+      "quality": "青",
+      "assessmentReason": "敏捷誘敵，正面能力低於關羽。"
     }
   ]
 }

@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-25",
+  "method": "內建imagegen",
+  "originalsPreserved": true,
+  "assets": [
+    {
+      "name": "東嶺關關內-v1",
+      "sha256": "d7fd8b3939abb59d6e91dc1deef04f991483a1091b734f8106605f76627192b3",
+      "width": 1024,
+      "height": 1536,
+      "prompt": "Create NEW separate portrait 1024x1536 complete full-bleed RPG walking background. Use case stylized-concept. Reference image is STYLE ONLY, preserve existing reference unchanged. Exactly match its bright warm hand-painted miniature architecture, high oblique viewpoint, tiled-roof fine texture, rich depth and readable connected paths. No text, no cards, no human figures, no tents, no UI, no composite panels, no letterboxing. Eastern ridge permanent fortified pass INNER settlement in a steep ochre rocky ridge. Walls and a small tiled gatehouse upper center, OPEN stone gate clearly showing mountain road out. Bottom foreground open road through near wall is entrance, continuous ground. Guard office upper right with accessible door around x73 y28. Long barracks left x24 y43. Raised grain house right x77 y52. Roofed horse stable lower left x23 y73. Armory lower right x76 y77. Broad connected curved stone street between. No extravagant palace. Different terrain and layout than reference.",
+      "source": "C:\\Users\\user\\.codex\\generated_images\\01a1953c-9d2a-7db2-aecd-7a0b2dcdabd0\\exec-5a7172be-2203-4758-9920-0393669e8597.png"
+    },
+    {
+      "name": "滎陽城內-v1",
+      "sha256": "802ccd4459b776521faab121abe08cc37fc625c9f02972704b792926dc2451bc",
+      "width": 1024,
+      "height": 1536,
+      "prompt": "Create NEW separate portrait 1024x1536 complete full-bleed RPG walking background. Use case stylized-concept. Reference image is STYLE ONLY, preserve existing reference unchanged. Exactly match its bright warm hand-painted miniature architecture, high oblique viewpoint, tiled-roof fine texture, rich depth and readable connected paths. No text, no cards, no human figures, no tents, no UI, no composite panels, no letterboxing. Xingyang modest fortified county town interior. City wall and OPEN main gate upper center x50y16, main stone street to open bottom foreground exit x50y94. Magistrate guard compound upper right at x75y30, modest permanent tiled inn on left x23y39, armory left x25y61, granary right x76y54, stable right x76y77. The inn has accessible side passage behind with small wooden side door toward left edge x12y48 (escape story). Low brick and ochre timber buildings, peaceful bright daytime, no fire, no soldiers. Clearly distinct from mountain fortress.",
+      "source": "C:\\Users\\user\\.codex\\generated_images\\01a1953c-9d2a-7db2-aecd-7a0b2dcdabd0\\exec-80ec7f5c-72fb-4234-8e61-7a2e39acb8a6.png"
+    },
+    {
+      "name": "滑州黃河渡關-v1",
+      "sha256": "dc4076cf8292fd509cb3523d2cf86ed9f102e9937222254b3829a2b9019820bd",
+      "width": 1024,
+      "height": 1536,
+      "prompt": "Create NEW separate portrait 1024x1536 complete full-bleed RPG walking background. Use case stylized-concept. Reference image is STYLE ONLY, preserve existing reference unchanged. Exactly match its bright warm hand-painted miniature architecture, high oblique viewpoint, tiled-roof fine texture, rich depth and readable connected paths. No text, no cards, no human figures, no tents, no UI, no composite panels, no letterboxing. Huanghe Yellow River ferry fortified checkpoint, high oblique view from inside a permanent stone-walled riverside precinct. Wide ochre river at upper third, stout quay with wooden ferry moored by a ramp at x67y24. Roofed stone gate on LEFT at x20y33 leads to dry road through gate; open foreground cobbled road bottom x50y94. Small permanent guard office at x76y46 with door, barracks left x25y57, grain store right x76y69, horse stable left x23y79. A stone quay wall and short stone stairs connect all paths realistically. Permanent customs fortress, not an army camp. Bright sunlight, readable distinct river location.",
+      "source": "C:\\Users\\user\\.codex\\generated_images\\01a1953c-9d2a-7db2-aecd-7a0b2dcdabd0\\exec-6338d6d7-2e78-488a-9928-1e5976ad06e1.png"
+    },
+    {
+      "name": "鎮國寺前庭-v1",
+      "sha256": "ac0d430d91c1b5dade2964d17fe617f3bd8b3d84ef5c4186ac358ba994b33dde",
+      "width": 1024,
+      "height": 1536,
+      "prompt": "Create NEW separate portrait 1024x1536 complete full-bleed RPG walking background. Use case stylized-concept. Reference image is STYLE ONLY, preserve existing reference unchanged. Exactly match its bright warm hand-painted miniature architecture, high oblique viewpoint, tiled-roof fine texture, rich depth and readable connected paths. No text, no cards, no human figures, no tents, no UI, no composite panels, no letterboxing. Small Han-era Buddhist temple courtyard inside Sishui fortified pass. High oblique overhead mobile map, fully visible connected stone ground from open foreground entrance x50y94 to modest main timber temple hall upper center x50y24. Do NOT use giant late imperial palace or giant Buddha. Side tea room LEFT x23y47, covered corridor right x79y49. Small bell and ancient ginkgo tree to side, grey tiled roofs warm timber stone, ample central court x50y59 for confrontation. Natural bright daylight. No monks or people or text. Main door accessible, side room doorway accessible.",
+      "source": "C:\\Users\\user\\.codex\\generated_images\\01a1953c-9d2a-7db2-aecd-7a0b2dcdabd0\\exec-139d1f41-931e-4c72-b371-655fbceb782a.png"
+    },
+    {
+      "name": "關羽掛印封金-黑影直版-v1",
+      "sha256": "8b641f2eb6270682e0ce7ddb42ed6552d42854985b2c36546b925106be9089a8",
+      "width": 1024,
+      "height": 1536,
+      "prompt": "New complete portrait 1024x1536 Three Kingdoms RPG event illustration. Reference is STYLE for bright handpainted depth and charcoal silhouette people, not its composition. Indoor daylit modest Han official guesthouse. Guan Yu tall broad shouldered long-bearded warrior with a plain cloth headwrap and distinctive crescent glaive leaning safely by door. Guan Yu is a deep charcoal figure with ONLY broad light/shadow planes and narrow warm rim-light, NO readable eyes nose mouth or face detail. In foreground he carefully sets an official seal beside neatly wrapped gold on a LOW wooden desk; his feet are on ground beside desk, natural hands, no floating objects. Midground two respectfully dressed noblewomen in charcoal silhouettes wait beside an open side doorway looking toward a covered horse cart OUTSIDE on the same continuous ground. Bright warm morning light on wooden columns, calm resolute departure. Full portrait immersive scene, no texts, no UI, no split panels, original clothing, no known actor or videogame design.",
+      "source": "C:\\Users\\user\\.codex\\generated_images\\01a1953c-9d2a-7db2-aecd-7a0b2dcdabd0\\exec-e3f92b69-d91b-4e25-aadf-ca9ff6abeedb.png"
+    },
+    {
+      "name": "關羽護嫂過關-黑影直版-v1",
+      "sha256": "991c265bc6670d6b466bea39da632436c4abd1f78ca38f437984e3efba6c5443",
+      "width": 1024,
+      "height": 1536,
+      "prompt": "New complete portrait 1024x1536 Three Kingdoms RPG event illustration. Match reference bright detailed handpainted environment and dark charcoal silhouette characters, NOT same composition. Tall vertical action scene: Guan Yu with long flowing beard, simple cloth headwrap, broad silhouette riding a horse, distinctive long crescent guandao held defensively, turns between two armed gate guards and a covered carriage carrying two women safely behind him. NO visible facial features anywhere; deep charcoal planes on warrior, soldiers, women, shaded horses with narrow golden rimlight. Middle ground a monumental permanent Chinese Han stone gate with tiled tower, raised wall ramparts, threatening archer silhouettes on side. Distant road with army banners rises to upperbackground. Foreground glaive intercepts a spear, no gore, no bodies or severed limbs. Horse anatomy and weapons coherent, weapon not touching cart. Bright sun, original generic costumes, distinguish Guan by beard/headwrap/glaive only. Sense of epic depth across portrait foreground midground background, no cropping limbs, no text, no labels, no UI, no montage.",
+      "source": "C:\\Users\\user\\.codex\\generated_images\\01a1953c-9d2a-7db2-aecd-7a0b2dcdabd0\\exec-75e01770-ccbc-4bb3-98eb-08da3c92dfe3.png"
+    }
+  ]
+}

@@ -20,6 +20,7 @@ window.SwallowMartialIdentity=(()=>{
  };
  Object.assign(descriptions,{'soul-chase':'刺擊時小骷髏向目標飛出，命中後較大骷髏裹著短促煙氣浮現並消散；維持原本一次傷害。','rider-intercept':'俯視騎兵分路衝向目標，在命中點收攏攔截，接續減速標記；不增加傷害段數。','rider-guard':'白馬騎兵在身前列陣止步，再展開拒敵防護。','rider-muster':'騎兵由散列收成整齊隊形，軍旗揚起後帶出加速。','pursuit-thrust':'前刺命中後，收束的槍影向前延伸，表現追擊；殘影不另算傷害。','repel-thrust':'槍桿橫架封住前路，再以短刺及向外塵浪表現拒敵。','pursuit-blade':'斜向追斬留下逐漸收窄的刀痕，與先登重劈區分。','medicine-cleanse':'先以藥氣清除纏繞暗霧，再浮出治療十字；不重複恢復生命。','bow-guard':'本人的弓橫架護身，受擊火花沿弓背散開，再亮起防護氣膜。','axe-guard':'本人的斧橫持護身，斧面承擊後展開防護氣膜。','thunder-spear':'槍尖命中時帶出短促雷紋與碎芒，仍按原本物理傷害結算。'});
  const exact={
+  '卞喜:飛錘破襲':'hammer','卞喜:寺伏攔路':'ambush','孟坦:雙刀攔路':'blade','孟坦:佯退誘擊':'ambush',
   '呂蒙:白衣渡江':'skiff','呂蒙:士別三日':'book','張郃:巧變破勢':'map','張郃:應變解圍':'cleanse','孟達:奇正擊':'chess','蔡和:奇正擊':'skiff','蔡仲:奇正擊':'skiff',
   '馬岱:截路騎襲':'rider-raid','曹純:破陣斬':'rider-raid','陳宮:四宮八陣':'map','曹仁:八門拒守':'gate','曹仁:突圍救軍':'shield','典韋:惡來雙戟':'twin-halberd','典韋:死守營門':'gate','呂布:轅門破陣':'gate-halberd','呂布:無雙奮戟':'peerless-halberd',
   '孫堅:江東猛虎':'tiger','孫堅:討逆奮勇':'banner','許褚:虎癡重擊':'tiger','許褚:裸衣奮戰':'breath','孫策:霸王突刺':'spear','孫策:震軍雄威':'drum',

@@ -3,6 +3,7 @@
  let homeFlagObserver;
  function continuationScene(s){
   if(s.battle||s.journey)return null;
+  try{const e=JSON.parse(localStorage.getItem('sgk-swallow-interface-preview-v1')||'{}').storyEvents,c=JSON.parse(localStorage.getItem('sgk-swallow-xuzhou-story-v1')||'{}'),d=window.FivePassesData,n=d?.scenes.find(v=>v.name===c.scene),p=e?.fivePasses;if(n&&e?.xuzhouSplit?.routed&&p&&(!n.requires||p.receipts?.slice(0,d.index(p)).includes(n.requires)))return n;}catch{}
   try{const m=window.UnificationStory,p=JSON.parse(localStorage.getItem('sgk-swallow-interface-preview-v1')||'{}').storyEvents?.unification,c=JSON.parse(localStorage.getItem('sgk-swallow-xuzhou-story-v1')||'{}');const scene=m?.scenes.find(v=>v.name===c.scene);return scene&&m.available(p,scene)?scene:null;}catch{return null;}
  }
  function fitHomeFlag(hero){

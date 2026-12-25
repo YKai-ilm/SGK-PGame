@@ -8,3 +8,5 @@ window.HERO_COMBAT_DATA["孫夏"].quality="綠";
 
 // 北海救孔融新增將領，能力與人物評定一致。
 window.HERO_COMBAT_DATA["管亥"]={abilities:{str:82,int:48,lead:69,body:83,agi:62,charm:52},quality:"藍"};
+
+window.HERO_COMBAT_DATA["孟坦"]={"abilities":{"str":64,"int":43,"lead":44,"body":62,"agi":67,"charm":35},"quality":"青"};

@@ -3,13 +3,20 @@
   "updatedAt": "2026-12-25",
   "timezone": "Asia/Taipei",
   "repository": "https://github.com/YKai-ilm/SGK-PGame",
-  "verifiedRemoteMain": "fb4af21c2b3048293b93a7c4343d72cc19877de7",
+  "verifiedRemoteMain": "04e1859c09d22c8267e22ec0fb40083b506c9ae6",
   "formalPlayableThrough": {
     "defense": "4-2",
     "swallow": "25-3"
   },
   "coordination": {
-    "activeImplementation": [],
+    "activeImplementation": [
+      {
+        "owner": "原 Work",
+        "status": "本機已驗，準備發布",
+        "baseCommit": "04e1859c09d22c8267e22ec0fb40083b506c9ae6",
+        "scope": "第8章後千里走單騎／過五關：直版黑影、城關內外與室內往返、原生戰及兩版圖鑑重測；舊檔延續不重設"
+      }
+    ],
     "messageDelivery": "2026-12-21兩次嘗試聯絡阿冬來源聊天，分別回報 invalid rate-limit caller identity 與 thread not found，均未送達。以GitHub共用交接表為可靠入口。",
     "requestedFromAdong": [
       "如有其他未提交修改，在本表登記分支、檔案及範圍",
@@ -1567,6 +1574,29 @@
         "scripts/beihai-episode/素材來源.json"
       ],
       "next": "其他經典依全章核對接續；本批不要重做或套回舊版本。"
+    },
+    {
+      "id": "five-passes-classic-20261225",
+      "owner": "原 Work",
+      "status": "已驗未發布",
+      "scope": "千里走單騎／過五關：21段、5場原生戰、37處城關與室內往返，直版黑影、兩版圖鑑與隔離重測，舊檔延續",
+      "baseCommit": "04e1859c09d22c8267e22ec0fb40083b506c9ae6",
+      "commit": null,
+      "files": [
+        "variants/five-v-five/五關經典資料.js",
+        "variants/five-v-five/五關經典劇情.js",
+        "scripts/five-passes-episode/素材來源.json",
+        "scripts/handoff/接續交接-20261225-過五關.txt",
+        "scripts/handoff/驗證-20261225-過五關.json"
+      ],
+      "verification": [
+        "37處雙向往返，手機原生5戰、撤退重試、原隊伍與支援恢復",
+        "兩版完整隔離重測，圖鑑390/1280",
+        "孟坦卞喜4招逐段實播",
+        "舊古城三鼓線上及完全離線回歸"
+      ],
+      "missing": [],
+      "next": "發布並核對正式站；其他章經典缺口按全章核對表接續"
     }
   ],
   "designDirectionCorrection": {
