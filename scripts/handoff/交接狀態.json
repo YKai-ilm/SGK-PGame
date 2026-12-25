@@ -3,21 +3,13 @@
   "updatedAt": "2026-12-25",
   "timezone": "Asia/Taipei",
   "repository": "https://github.com/YKai-ilm/SGK-PGame",
-  "verifiedRemoteMain": "1a1951bc9fb33106e645c2e9dda8f374263cf988",
+  "verifiedRemoteMain": "fb4af21c2b3048293b93a7c4343d72cc19877de7",
   "formalPlayableThrough": {
     "defense": "4-2",
     "swallow": "25-3"
   },
   "coordination": {
-    "activeImplementation": [
-      {
-        "owner": "原 Work",
-        "date": "2026-12-25",
-        "baseCommit": "1a1951bc9fb33106e645c2e9dda8f374263cf988",
-        "status": "本機驗證完成，發布檢查中",
-        "scope": "廣宗軍前／外圍雙向連通與離開選單；按章接續北海救援經典，手機直版黑影、正式吞食與兩版攻略重測同步；兩款商城購買入庫與批量開箱，預設1僅未調整時"
-      }
-    ],
+    "activeImplementation": [],
     "messageDelivery": "2026-12-21兩次嘗試聯絡阿冬來源聊天，分別回報 invalid rate-limit caller identity 與 thread not found，均未送達。以GitHub共用交接表為可靠入口。",
     "requestedFromAdong": [
       "如有其他未提交修改，在本表登記分支、檔案及範圍",
@@ -25,17 +17,17 @@
     ],
     "lastCompleted": {
       "owner": "原 Work",
-      "commit": "c3b1411eab9fbe79c4492c93fd4e9bb56efd58d5",
-      "scope": "六批16張直版黑影修正；8張沿用；遊戲、兩版圖鑑重測與離線同步",
-      "deployment": "https://5932551c.sgk-pgame.pages.dev",
-      "verifiedLive": true
+      "commit": "fb4af21c2b3048293b93a7c4343d72cc19877de7",
+      "deployment": "https://89d41277.sgk-pgame.pages.dev",
+      "verifiedLive": true,
+      "scope": "廣宗軍前／外圍雙向連通與離開選單；按章接續北海救援經典，手機直版黑影、正式吞食與兩版攻略重測同步；兩款商城購買入庫與批量開箱，預設1僅未調整時"
     },
     "handoffReady": {
       "date": "2026-12-25",
       "from": "原 Work",
       "to": "阿冬",
-      "status": "原 Work 續作中，請勿並行修改上述範圍",
-      "releaseCommit": "c3b1411eab9fbe79c4492c93fd4e9bb56efd58d5",
+      "status": "本批已完成並更新共用紀錄；後續依使用者交代接續",
+      "releaseCommit": "fb4af21c2b3048293b93a7c4343d72cc19877de7",
       "records": [
         "scripts/handoff/接續交接-20261224-經典補充總結.txt",
         "scripts/handoff/經典橋段全章核對-20261224.md",
@@ -47,7 +39,9 @@
         "scripts/handoff/驗證-20261224-空城經典.json",
         "scripts/handoff/驗證-20261224-華容經典.json",
         "scripts/handoff/接續交接-20261225-直版黑影.txt",
-        "scripts/handoff/驗證-20261225-直版黑影.json"
+        "scripts/handoff/驗證-20261225-直版黑影.json",
+        "scripts/handoff/驗證-20261225-北海廣宗寶箱.json",
+        "scripts/handoff/接續交接-20261225-北海廣宗寶箱.txt"
       ],
       "next": "手機直版與人物黑影已修好，保留全部原PNG；不要套回橫幅。其他章節依20261224全章核對表補足實際場所及連續劇情。四款小遊戲仍為設計備案。"
     },
@@ -1562,17 +1556,17 @@
     {
       "id": "beihai-guangzong-chest-20261225",
       "owner": "原 Work",
-      "status": "本機已驗待發布",
+      "status": "已發布且正式站驗證完成",
       "scope": "廣宗軍前／外圍雙向連通與離開選單；按章接續北海救援經典，手機直版黑影、正式吞食與兩版攻略重測同步；兩款商城購買入庫與批量開箱，預設1僅未調整時",
-      "commit": null,
-      "deployment": null,
-      "verifiedLive": false,
+      "commit": "fb4af21c2b3048293b93a7c4343d72cc19877de7",
+      "deployment": "https://89d41277.sgk-pgame.pages.dev",
+      "verifiedLive": true,
       "evidence": "scripts/handoff/驗證-20261225-北海廣宗寶箱.json",
       "files": [
         "scripts/handoff/接續交接-20261225-北海廣宗寶箱.txt",
         "scripts/beihai-episode/素材來源.json"
       ],
-      "next": "發布後點驗正式站並補提交與部署；其餘經典缺項按章接續。"
+      "next": "其他經典依全章核對接續；本批不要重做或套回舊版本。"
     }
   ],
   "designDirectionCorrection": {

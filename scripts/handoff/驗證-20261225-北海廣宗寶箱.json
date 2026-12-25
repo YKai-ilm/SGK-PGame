@@ -1,14 +1,16 @@
 {
   "date": "2026-12-25",
   "baseCommit": "1a1951bc9fb33106e645c2e9dda8f374263cf988",
-  "status": "本機已驗，待發布",
+  "status": "已發布，45檔與正式站點驗通過",
   "tests": {
     "chest": "兩版390x844觸控：買入庫、數量+/−/輸入、預設1、庫存與扣款、1–4級資格",
     "guangzong": "兩版390x844實點離開選單、軍營/外圍/軍前往返與未領令限制",
     "beihai": "吞食390x844原生退戰/再勝、七段交接、中斷重載、8日常室內及太守府、實買/住宿/編輯返回、世界北海接劇情與徐州北門",
     "guides": "兩版390/1280圖鑑、分類/字卡/狀態/重測；兩版390完整隔離重測",
     "regression": "商店25城、平原話別新舊存檔與完整離線",
-    "release": "待執行"
+    "release": "npm run release 全部回歸、建置、素材、攻略、存檔與離線檢查通過",
+    "guanhai": "新增管亥兩招實際逐段播放，2招完成、無缺材質或瀏覽器錯誤",
+    "liveUI": "正式網址兩版寶箱與廣宗390觸控；北海兩版完整隔離重測及吞食實戰退敗/勝利/城內服務/徐州北門；兩版圖鑑390與1280入口"
   },
   "art": {
     "originals": 2,
@@ -22,5 +24,243 @@
     "Edge手機尺寸非iPhone真機",
     "使用獨立合成前置存檔；未重跑全部25章"
   ],
-  "publication": null
+  "publication": {
+    "commit": "fb4af21c2b3048293b93a7c4343d72cc19877de7",
+    "deployment": "https://89d41277.sgk-pgame.pages.dev",
+    "cloudflare": "success",
+    "live": {
+      "at": "2026-12-25T05:30:07.595Z",
+      "base": "https://sgk-pgame.pages.dev/",
+      "matched": 45,
+      "swallowVersion": "ac322c52e3ab",
+      "files": [
+        {
+          "file": "主介面流程.js",
+          "bytes": 95845,
+          "sha256": "71ecbafcd92d1f06090ea361913101462f6ae7ee2232c7a0e0276184d8ec262b"
+        },
+        {
+          "file": "全武將補充技能資料.js",
+          "bytes": 147495,
+          "sha256": "9b5b9e5b430805d12b150196fa2a34e5c7783a4df44ce7f53c7c1b990afe11c0"
+        },
+        {
+          "file": "討伐三張劇情.js",
+          "bytes": 9201,
+          "sha256": "06ea7b05f0fd76556561246ecfbd9bcb5c4eb7e056c260994b08b4a38a6ae0a5"
+        },
+        {
+          "file": "漢軍會師劇情.js",
+          "bytes": 23690,
+          "sha256": "428b18a96a473d8e1b3ff2fa97dfb93ddb2e141b4c0d912ac4994279e1e37c17"
+        },
+        {
+          "file": "劇情場景圖鑑.js",
+          "bytes": 14649,
+          "sha256": "6406e55ff260de10c6e44dc241e351fb5c3c8ae9abfb9e42704a95f66e739d4a"
+        },
+        {
+          "file": "寶箱系統.js",
+          "bytes": 9527,
+          "sha256": "1012c9b12815d9946b99faa6a6242b6e518c1b9ab09d36a60b76bf786931e17a"
+        },
+        {
+          "file": "guide/北海重測.js",
+          "bytes": 4091,
+          "sha256": "b13cd129fa94b9b173fc30dfa5bc4ea8a7fb61a203a14d8ab532167c08975333"
+        },
+        {
+          "file": "guide/北海重測隔離.js",
+          "bytes": 523,
+          "sha256": "43e42d04592e76ca1978741cc243e9626e7bd2573ba9f23a2d4925db4f173e36"
+        },
+        {
+          "file": "guide/北海經典/太史慈突圍-黑影直版-v1.webp",
+          "bytes": 421350,
+          "sha256": "a29ca1aab2eca2f641a89e379af86fad87d65f86801ce3ca25774c183cb7d8b2"
+        },
+        {
+          "file": "guide/北海經典/北海南門外-v1.webp",
+          "bytes": 672488,
+          "sha256": "1358bf0c09dabc06f7f333b99a970c41e51f6c5350b42e2240440f48f884b6f4"
+        },
+        {
+          "file": "guide/北海經典互動模擬.html",
+          "bytes": 2355,
+          "sha256": "4566224edfd9ec28b1b00bb2091465919ecd6542922d66cdb2a9464ee3c631b0"
+        },
+        {
+          "file": "guide/北海經典資料.js",
+          "bytes": 3219,
+          "sha256": "11ce527182a301d38eb99a7165c9fe07986732751a95753e0132da1c42f90855"
+        },
+        {
+          "file": "guide/北海經典劇情.js",
+          "bytes": 7286,
+          "sha256": "ded8de307e72415c627facee32cea2b3dccb9a1308467ed3dab719f38e718240"
+        },
+        {
+          "file": "guide/副章節劇情.html",
+          "bytes": 99753,
+          "sha256": "ea81f42088a9317091d126b7a273cfe22d5f1d8c180856e974417b4d744b6d35"
+        },
+        {
+          "file": "guide/場景重測.html",
+          "bytes": 7155,
+          "sha256": "3b84d4ec89c502f939ba5aa17b97c7acc3ed3365476cd7d20df29875002a0d5c"
+        },
+        {
+          "file": "guide/劇情場景圖鑑.js",
+          "bytes": 459392,
+          "sha256": "f990a524549df1e37df5c62155ddb17e436a59fbf234fc90f63ab6e1c4d8ea8b"
+        },
+        {
+          "file": "swallow/人物評定草案.js",
+          "bytes": 133649,
+          "sha256": "9be72d8c087ab66356841d2e8463cf5521c6d57d0ed53963cc53a953ab48bc16"
+        },
+        {
+          "file": "swallow/北海經典/太史慈突圍-黑影直版-v1.webp",
+          "bytes": 421350,
+          "sha256": "a29ca1aab2eca2f641a89e379af86fad87d65f86801ce3ca25774c183cb7d8b2"
+        },
+        {
+          "file": "swallow/北海經典/北海南門外-v1.webp",
+          "bytes": 672488,
+          "sha256": "1358bf0c09dabc06f7f333b99a970c41e51f6c5350b42e2240440f48f884b6f4"
+        },
+        {
+          "file": "swallow/北海經典資料.js",
+          "bytes": 3219,
+          "sha256": "11ce527182a301d38eb99a7165c9fe07986732751a95753e0132da1c42f90855"
+        },
+        {
+          "file": "swallow/北海經典劇情.js",
+          "bytes": 7286,
+          "sha256": "ded8de307e72415c627facee32cea2b3dccb9a1308467ed3dab719f38e718240"
+        },
+        {
+          "file": "swallow/平原話別劇情.js",
+          "bytes": 4478,
+          "sha256": "7474f2b93fbd33d8f75fe55dc6d97a7baf0c3e54b97ae59b5918e14c8e895e29"
+        },
+        {
+          "file": "swallow/吞食武技資料.js",
+          "bytes": 700589,
+          "sha256": "5f627e081410a944652a75f83885cf388b11446fc40dc358c79daf05237942fd"
+        },
+        {
+          "file": "swallow/吞食徐州.js",
+          "bytes": 10975,
+          "sha256": "abb1fca8074db41cccb756cc63105400ce56f24d65de409adc7ad7a648f8516e"
+        },
+        {
+          "file": "swallow/吞食商城.js",
+          "bytes": 2996,
+          "sha256": "83f0e374366d21bb21cc4015147c14c33dde81935a7b41a55e201eab31db1e47"
+        },
+        {
+          "file": "swallow/吞食銜接.js",
+          "bytes": 22311,
+          "sha256": "3e0161e8d8aa73b33de2f44a8ecd01882c4fbefc49fdbbb068d7d3d9b9bc9683"
+        },
+        {
+          "file": "swallow/吞食寶箱.js",
+          "bytes": 5531,
+          "sha256": "b275d46dc82d9b9516615da09d274b0d1f063639ba474f971f41b0b26c1ece38"
+        },
+        {
+          "file": "swallow/周邊城池.js",
+          "bytes": 7179,
+          "sha256": "418ae6de1fa27523aa559db2370540dda1c112f310b52227bdb4e322b0068495"
+        },
+        {
+          "file": "swallow/武將戰鬥能力資料.js",
+          "bytes": 32787,
+          "sha256": "97ad0c3659c345a498d250d6643e7b6c1872530200835fe70ddda031ec473118"
+        },
+        {
+          "file": "swallow/故城新難劇情.js",
+          "bytes": 14482,
+          "sha256": "1b99ecb0f1b3699f9349acdd26bbf94e93370d062197a79de74138af135f1b66"
+        },
+        {
+          "file": "swallow/討伐三張劇情.js",
+          "bytes": 9280,
+          "sha256": "3249f45d77b343f66fb0655fb8bde85dd521036ad035bfc550ee98089723d574"
+        },
+        {
+          "file": "swallow/漢軍會師劇情.js",
+          "bytes": 23540,
+          "sha256": "84c39113df360d606c3bb968b2b012a84dfe6f859954f5b85810e85383a969c3"
+        },
+        {
+          "file": "swallow/寶箱系統.js",
+          "bytes": 9527,
+          "sha256": "1012c9b12815d9946b99faa6a6242b6e518c1b9ab09d36a60b76bf786931e17a"
+        },
+        {
+          "file": "swallow/game.js",
+          "bytes": 150197,
+          "sha256": "07ef106e17aea6df096ebcd2c8262e664712ab1851d12c928521a133099d3e82"
+        },
+        {
+          "file": "swallow/guide/北海重測.js",
+          "bytes": 4091,
+          "sha256": "b13cd129fa94b9b173fc30dfa5bc4ea8a7fb61a203a14d8ab532167c08975333"
+        },
+        {
+          "file": "swallow/guide/北海重測隔離.js",
+          "bytes": 523,
+          "sha256": "43e42d04592e76ca1978741cc243e9626e7bd2573ba9f23a2d4925db4f173e36"
+        },
+        {
+          "file": "swallow/guide/北海經典/太史慈突圍-黑影直版-v1.webp",
+          "bytes": 421350,
+          "sha256": "a29ca1aab2eca2f641a89e379af86fad87d65f86801ce3ca25774c183cb7d8b2"
+        },
+        {
+          "file": "swallow/guide/北海經典/北海南門外-v1.webp",
+          "bytes": 672488,
+          "sha256": "1358bf0c09dabc06f7f333b99a970c41e51f6c5350b42e2240440f48f884b6f4"
+        },
+        {
+          "file": "swallow/guide/北海經典互動模擬.html",
+          "bytes": 2352,
+          "sha256": "bb504d93c14d1b0f73c20c7adf5202918e2059c8748639bd3bafb19c957b758d"
+        },
+        {
+          "file": "swallow/guide/北海經典資料.js",
+          "bytes": 3219,
+          "sha256": "11ce527182a301d38eb99a7165c9fe07986732751a95753e0132da1c42f90855"
+        },
+        {
+          "file": "swallow/guide/北海經典劇情.js",
+          "bytes": 7286,
+          "sha256": "ded8de307e72415c627facee32cea2b3dccb9a1308467ed3dab719f38e718240"
+        },
+        {
+          "file": "swallow/guide/副章節劇情.html",
+          "bytes": 316342,
+          "sha256": "d776ffc4a19583e8308f88207f0f38d17192c8d686f9995daa5e764c21efa344"
+        },
+        {
+          "file": "swallow/guide/場景重測.html",
+          "bytes": 8492,
+          "sha256": "ad87be87e4b77d5a531723ad2cbfcbea93eb668e10a646bbf1ada4ee7aaf7962"
+        },
+        {
+          "file": "swallow/guide/劇情場景圖鑑.js",
+          "bytes": 646767,
+          "sha256": "f4957f2863a38c5a6902698641771bfdf59774b2750ec88c8b7bf75057343b25"
+        },
+        {
+          "file": "swallow/ui.js",
+          "bytes": 87348,
+          "sha256": "ece81246a885e71923c2ee17ad57e2fc3c0fa0b7db91c5184cbea07b17870c10"
+        }
+      ]
+    },
+    "comparison": "JS/HTML正規化換行，攻略HTML只排除建置環境生成的GUIDE_VERSION；WebP逐位元比較。正式站資產雜湊另外對其離線manifest逐項驗證。"
+  }
 }
