@@ -1,18 +1,18 @@
 {
   "date": "2026-12-25",
   "baseCommit": "04e1859c09d22c8267e22ec0fb40083b506c9ae6",
-  "status": "已推送、待 Cloudflare 發布；正式站尚未含五關，未完成線上驗收",
+  "status": "已發布且正式站驗證通過",
   "tests": {
     "model": "21段前置、5戰勝退敗與重試、錯場景、重結拒絕、37雙向場景、舊檔",
     "native": "390×844獨立合成存檔：5場原生勝戰、首戰撤退重試、隊伍及候補關羽、戰中重載、原編隊支援計策恢復、主城接續、住宿／實買／編輯返回",
     "guides": "兩版完整隔離重測及390／1280圖鑑分類、標記、入口",
     "skills": "孟坦、卞喜4招實際逐段播放，0缺素材／瀏覽器錯誤",
     "regression": "原古城三鼓線上與完全離線實戰，敗退重試、三鼓、見張飛、相認及登名門檻",
-    "release": "完整 npm run release 回歸、商店、武技、存檔、素材、離線、攻略檢查及建置通過",
-    "live": "未通過：正式站仍 ac322c52e3ab、五關素材0。等待Cloudflare完成；不能把本機通過當線上完成",
+    "release": "npm run release 全部回歸、商店、武技、經濟、存檔、素材、離線及攻略檢查通過",
+    "live": "正式站 48 檔及離線清單一致；吞食390觸控原生5戰、撤退、全場景服務；兩版完整隔離模擬；兩版圖鑑390/1280",
     "committedSource": "f885c17 的 git archive ZIP 獨立來源（沿用內容雜湊壓縮快取）npm run build 和 test-five-passes-release.cjs 通過，未依賴未提交來源",
-    "fullOffline": "整章快取後完全斷網，21事件、5場原生戰、37處往返、主城接續及住宿商店編輯通過",
-    "previousChapter": "舊8-2進8-3線上及完全離線勝退敗重試，新分道寫五關標記，關羽去向出現、古城不提前直通"
+    "fullOffline": "整章快取完成後完全斷網，21段劇情、5場原生戰、37場景及6新圖、主城接續、商店、住宿與編輯往返通過",
+    "previousChapter": "舊8-2存檔實際進8-3原生戰、退敗重試、分道末句寫新版標記、關羽去向可點且古城尚未直通；線上與完全離線通過"
   },
   "art": {
     "originals": 6,
@@ -28,27 +28,256 @@
     "五關瀏覽器勝戰使用高攻隊伍加速結算驗證，非正常數值通關證據"
   ],
   "publication": {
-    "checkedAt": "2026-12-25T08:06:05.458Z",
-    "releaseCommit": "f885c177e81a3a03b10fd70abf7e3f2c1d99bb85",
-    "checks": [
-      {
-        "commit": "437f227",
-        "runs": [
-          {
-            "status": "completed",
-            "conclusion": "failure",
-            "startedAt": "2026-12-25T08:05:27Z",
-            "details": "https://dash.cloudflare.com/?to=/de4c1a67f8baa301e10a7f905e36068e/pages/view/sgk-pgame/8218b1d6-19c3-4665-a421-61cd5bef3a65",
-            "title": "Building"
-          }
-        ]
-      },
-      {
-        "commit": "f885c177e81a3a03b10fd70abf7e3f2c1d99bb85",
-        "runs": []
-      }
-    ],
-    "liveSwallowVersion": "ac322c52e3ab",
-    "liveFivePassesAssets": 0
+    "commit": "704b026b7e5c28449adef58c2f0928c1305b9238",
+    "deployment": "https://fa1af906.sgk-pgame.pages.dev",
+    "cloudflare": "success",
+    "live": {
+      "at": "2026-12-25T08:14:09.929Z",
+      "base": "https://sgk-pgame.pages.dev/",
+      "matched": 48,
+      "swallowVersion": "b882dcd35a18",
+      "files": [
+        {
+          "file": "人物評定草案.js",
+          "bytes": 134124,
+          "sha256": "f5f71de45f4b019e9b5219caa673cda3b3f86ffd33a60741a03edffc229ee24a"
+        },
+        {
+          "file": "全武將補充技能資料.js",
+          "bytes": 147955,
+          "sha256": "27c43f69607770c77c454d81f5c045a69119372a4c694ca0b94a0637cbb22f29"
+        },
+        {
+          "file": "武將戰鬥能力資料.js",
+          "bytes": 32913,
+          "sha256": "003735e667754933fdba81eb0a799026775cac4262ad27be9213a39f4944700a"
+        },
+        {
+          "file": "guide/五關重測.js",
+          "bytes": 4090,
+          "sha256": "14f69a2bb2d3b95edc3c2f89318199ed99125ea10312c170886e4f754dcecb7e"
+        },
+        {
+          "file": "guide/五關重測隔離.js",
+          "bytes": 526,
+          "sha256": "2f85e412ad0164884622b02fd80c5785388e2036141e2662205cde9266e97b1c"
+        },
+        {
+          "file": "guide/五關經典/東嶺關關內-v1.webp",
+          "bytes": 682700,
+          "sha256": "8ae5827ded5ac4c8561d9cdf01cade32207c64f0cf84f1411e531831c7390d1e"
+        },
+        {
+          "file": "guide/五關經典/滑州黃河渡關-v1.webp",
+          "bytes": 632068,
+          "sha256": "1ac2b6ff8cd9bcc252f2d0580fe0db7553d5ab1dd4bd2f5b3a2c133a8f77aa05"
+        },
+        {
+          "file": "guide/五關經典/滎陽城內-v1.webp",
+          "bytes": 686558,
+          "sha256": "1e971f5ba36d917a3cc8ac671fbd47e164e7b284619ebbb65dbfeaf7017eb4d0"
+        },
+        {
+          "file": "guide/五關經典/鎮國寺前庭-v1.webp",
+          "bytes": 685130,
+          "sha256": "49791935556695e264304e2a2945703861a3142ca03bff51123390447f25ed84"
+        },
+        {
+          "file": "guide/五關經典/關羽掛印封金-黑影直版-v1.webp",
+          "bytes": 326062,
+          "sha256": "b3f4c5ce80983487b968732131e26a609bad97f5f4c9b0c25b82b6611e2bafcb"
+        },
+        {
+          "file": "guide/五關經典/關羽護嫂過關-黑影直版-v1.webp",
+          "bytes": 463114,
+          "sha256": "3f40090ab399f16038bc73677d3f08fce790f053db0d8a73199756720f110944"
+        },
+        {
+          "file": "guide/五關經典互動模擬.html",
+          "bytes": 2244,
+          "sha256": "5ff0c0e3d9b6a702aed0e99963769e47b75effc2f61ba0c50c34d8c02c1ace06"
+        },
+        {
+          "file": "guide/五關經典資料.js",
+          "bytes": 10788,
+          "sha256": "95ae4048a70d8de616ca1564cae72e3a6e290fe8cf2f3c25a8858189502a9693"
+        },
+        {
+          "file": "guide/五關經典劇情.js",
+          "bytes": 8009,
+          "sha256": "fb4046643153649e2543c7ff7b374106fef479c0b78bfe5c95bfd2fa59eae932"
+        },
+        {
+          "file": "guide/副章節劇情.html",
+          "bytes": 101902,
+          "sha256": "8949acd4d1fe430e254e8e75d3b453088962c19a588f3c906a851b3cfdd9f710"
+        },
+        {
+          "file": "guide/場景重測.html",
+          "bytes": 7289,
+          "sha256": "bef529a3da823cd08c807322248a0c8dbf5ca62ae2ac1d96f9c158852992b6f2"
+        },
+        {
+          "file": "guide/劇情場景圖鑑.js",
+          "bytes": 497370,
+          "sha256": "4dfe40352a2f21d5bc1ecaa132d493bf513fcf54fb38307ffe91738b58fb5478"
+        },
+        {
+          "file": "swallow/五關經典/東嶺關關內-v1.webp",
+          "bytes": 682700,
+          "sha256": "8ae5827ded5ac4c8561d9cdf01cade32207c64f0cf84f1411e531831c7390d1e"
+        },
+        {
+          "file": "swallow/五關經典/滑州黃河渡關-v1.webp",
+          "bytes": 632068,
+          "sha256": "1ac2b6ff8cd9bcc252f2d0580fe0db7553d5ab1dd4bd2f5b3a2c133a8f77aa05"
+        },
+        {
+          "file": "swallow/五關經典/滎陽城內-v1.webp",
+          "bytes": 686558,
+          "sha256": "1e971f5ba36d917a3cc8ac671fbd47e164e7b284619ebbb65dbfeaf7017eb4d0"
+        },
+        {
+          "file": "swallow/五關經典/鎮國寺前庭-v1.webp",
+          "bytes": 685130,
+          "sha256": "49791935556695e264304e2a2945703861a3142ca03bff51123390447f25ed84"
+        },
+        {
+          "file": "swallow/五關經典/關羽掛印封金-黑影直版-v1.webp",
+          "bytes": 326062,
+          "sha256": "b3f4c5ce80983487b968732131e26a609bad97f5f4c9b0c25b82b6611e2bafcb"
+        },
+        {
+          "file": "swallow/五關經典/關羽護嫂過關-黑影直版-v1.webp",
+          "bytes": 463114,
+          "sha256": "3f40090ab399f16038bc73677d3f08fce790f053db0d8a73199756720f110944"
+        },
+        {
+          "file": "swallow/五關經典資料.js",
+          "bytes": 10788,
+          "sha256": "95ae4048a70d8de616ca1564cae72e3a6e290fe8cf2f3c25a8858189502a9693"
+        },
+        {
+          "file": "swallow/五關經典劇情.js",
+          "bytes": 8009,
+          "sha256": "fb4046643153649e2543c7ff7b374106fef479c0b78bfe5c95bfd2fa59eae932"
+        },
+        {
+          "file": "swallow/吞食武技資料.js",
+          "bytes": 703100,
+          "sha256": "876323576d4d99908a1b0be5eec97d24887e579a18e4091b92216c122e8c88a5"
+        },
+        {
+          "file": "swallow/吞食徐州.js",
+          "bytes": 11027,
+          "sha256": "74a90914af04842ca7f51b7c68bd3593fadd46cc8bf5d8c435203579546023d7"
+        },
+        {
+          "file": "swallow/吞食銜接.js",
+          "bytes": 22657,
+          "sha256": "ee14b93483bcc8d9b4dd501d96ababbfb5cbb79db584d7c406f4d721c13bd31c"
+        },
+        {
+          "file": "swallow/前路有故人劇情.js",
+          "bytes": 3563,
+          "sha256": "ce3359456d81f3a70becd8c48bcef882c35f7f227f2bfb886d83df7d69c77b36"
+        },
+        {
+          "file": "swallow/城鎮道具店.js",
+          "bytes": 17146,
+          "sha256": "98869ecd10f02b4611b5a7a21b8f80da7efb9fddb0d935b6fe3fc339153838a8"
+        },
+        {
+          "file": "swallow/故城新難劇情.js",
+          "bytes": 14629,
+          "sha256": "5dfb716f1c0de105b5ddbf131319af42d862416f7524b3b986b2c17861c3fc00"
+        },
+        {
+          "file": "swallow/徐州分道劇情.js",
+          "bytes": 6005,
+          "sha256": "e2f4a4e768be720a902b7dc4627fb5c10a47a9724e2fbacbbaad2c1dec27fad6"
+        },
+        {
+          "file": "swallow/game.js",
+          "bytes": 153436,
+          "sha256": "54cd4f77e1fac23ace91f39b22da2f62aab2ca7e3af7d3ffa3ae5d00762a8ba6"
+        },
+        {
+          "file": "swallow/guide/五關重測.js",
+          "bytes": 4090,
+          "sha256": "14f69a2bb2d3b95edc3c2f89318199ed99125ea10312c170886e4f754dcecb7e"
+        },
+        {
+          "file": "swallow/guide/五關重測隔離.js",
+          "bytes": 526,
+          "sha256": "2f85e412ad0164884622b02fd80c5785388e2036141e2662205cde9266e97b1c"
+        },
+        {
+          "file": "swallow/guide/五關經典/東嶺關關內-v1.webp",
+          "bytes": 682700,
+          "sha256": "8ae5827ded5ac4c8561d9cdf01cade32207c64f0cf84f1411e531831c7390d1e"
+        },
+        {
+          "file": "swallow/guide/五關經典/滑州黃河渡關-v1.webp",
+          "bytes": 632068,
+          "sha256": "1ac2b6ff8cd9bcc252f2d0580fe0db7553d5ab1dd4bd2f5b3a2c133a8f77aa05"
+        },
+        {
+          "file": "swallow/guide/五關經典/滎陽城內-v1.webp",
+          "bytes": 686558,
+          "sha256": "1e971f5ba36d917a3cc8ac671fbd47e164e7b284619ebbb65dbfeaf7017eb4d0"
+        },
+        {
+          "file": "swallow/guide/五關經典/鎮國寺前庭-v1.webp",
+          "bytes": 685130,
+          "sha256": "49791935556695e264304e2a2945703861a3142ca03bff51123390447f25ed84"
+        },
+        {
+          "file": "swallow/guide/五關經典/關羽掛印封金-黑影直版-v1.webp",
+          "bytes": 326062,
+          "sha256": "b3f4c5ce80983487b968732131e26a609bad97f5f4c9b0c25b82b6611e2bafcb"
+        },
+        {
+          "file": "swallow/guide/五關經典/關羽護嫂過關-黑影直版-v1.webp",
+          "bytes": 463114,
+          "sha256": "3f40090ab399f16038bc73677d3f08fce790f053db0d8a73199756720f110944"
+        },
+        {
+          "file": "swallow/guide/五關經典互動模擬.html",
+          "bytes": 2241,
+          "sha256": "6f4c2706f0d9faa7bdf74006b30e98aae2fef0499637479b5c5e4ddf88a35f6c"
+        },
+        {
+          "file": "swallow/guide/五關經典資料.js",
+          "bytes": 10788,
+          "sha256": "95ae4048a70d8de616ca1564cae72e3a6e290fe8cf2f3c25a8858189502a9693"
+        },
+        {
+          "file": "swallow/guide/五關經典劇情.js",
+          "bytes": 8009,
+          "sha256": "fb4046643153649e2543c7ff7b374106fef479c0b78bfe5c95bfd2fa59eae932"
+        },
+        {
+          "file": "swallow/guide/副章節劇情.html",
+          "bytes": 318470,
+          "sha256": "3abd374d071d873f85e77d6ec35182c2b99258779ba1b16b91e3d4609f8015d8"
+        },
+        {
+          "file": "swallow/guide/場景重測.html",
+          "bytes": 8626,
+          "sha256": "097868ab215f201e0b3af8836c9d9ba3483ac189624d0125fe754b527238490b"
+        },
+        {
+          "file": "swallow/guide/劇情場景圖鑑.js",
+          "bytes": 683926,
+          "sha256": "4700c46f0457ffb27d1bccd7fb7b9dd69435ce721595fe252c5183ef169ed493"
+        },
+        {
+          "file": "swallow/ui.js",
+          "bytes": 87451,
+          "sha256": "be5b2413f88248e5a40af4bcfd71262b3b6c8d0321ca6b72620e541a69bcb78c"
+        }
+      ]
+    }
   }
 }
