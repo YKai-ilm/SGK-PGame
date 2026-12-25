@@ -1,0 +1,15 @@
+'use strict';
+const assert=require('assert/strict'),seed=require('./jingzhou-episode/browser-fixture.cjs'),{chromium}=require(process.env.USERPROFILE+'/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
+process.env.PORT='42959';const server=process.env.SGK_TEST_ORIGIN?null:require('./serve.cjs'),origin=process.env.SGK_TEST_ORIGIN||'http://127.0.0.1:42959';
+(async()=>{let b;try{b=await chromium.launch({channel:'msedge',headless:true});for(const c of [
+ {scene:'涪城會館',id:'fuchengGarrison',progress:{phase:'accepted'},card:'赴葭萌',ready:'jiejiang'},
+ {scene:'葭萌北口',id:'machaoLetter',progress:{arrived:true,briefed:true,heard:true},card:'請署名',ready:'nightduel'},
+ {scene:'襄樊外圍',id:'xiangfanLetters',progress:{arrived:true,heard:true,instructed:true,cityLetter:true,ferryLetter:true},card:'迎敵',ready:'flood'},
+ {scene:'江口荒渡',id:'jiangkouRollCall',progress:{arrived:true,ferrymanHeard:true,listAsked:true},card:'查舊冊',ready:'white'}
+ ]){const ctx=await b.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,serviceWorkers:'block'}),p=await ctx.newPage(),errors=[];p.on('pageerror',e=>errors.push(e.message));await p.addInitScript(()=>{window.GameAudioShell=true;delete Navigator.prototype.serviceWorker;});await p.goto(origin+'/swallow/主介面流程預覽.html');await seed(p,'white');
+ await p.evaluate(c=>{const k='sgk-swallow-interface-preview-v1',s=JSON.parse(localStorage.getItem(k));s.storyEvents[c.id]=c.progress;if(c.id==='fuchengGarrison')delete s.storyEvents.jiamengRelief;delete s.storyEvents.jingShuClassics;delete s.storyEvents.jingzhouClassics;localStorage.setItem(k,JSON.stringify(s));localStorage.setItem('sgk-swallow-xuzhou-story-v1',JSON.stringify({scene:c.scene,flags:{},history:[]}));},c);
+ await p.goto(origin+'/swallow/徐州劇情.html');await p.reload();assert.equal(await p.locator('#place').textContent(),c.scene);await p.locator('#hotspots [data-name="'+c.card+'"]').waitFor();assert(await p.evaluate(id=>id==='jiejiang'||id==='nightduel'?JingShuClassic.ready(id):JingzhouClassic.ready(id),c.ready));
+ if(c.id==='machaoLetter'){await p.locator('[data-name="請署名"]').tap();await p.getByRole('button',{name:'稍後再議',exact:true}).tap();assert(!await p.evaluate(()=>MachaoLetterUI.completed()));}
+ if(c.id==='xiangfanLetters'){await p.locator('[data-name="迎敵"]').tap();await p.getByRole('button',{name:'開始作戰',exact:true}).tap();await p.waitForURL('**/battle.html?campaign=1');await p.waitForFunction(()=>!!window.FiveVFiveGame?.read().battle?.xiangfanLetters);const names=await p.evaluate(()=>FiveVFiveGame.read().battle.enemies.map(x=>x.name));assert(names.includes('于禁'));assert(!names.includes('徐晃'));await p.reload();assert.deepEqual(await p.evaluate(()=>FiveVFiveGame.read().battle.enemies.map(x=>x.name)),names);}
+ assert.deepEqual(errors,[]);assert.equal(await p.evaluate(()=>localStorage.getItem('three-kingdoms-interface-preview-v1')),'{"sentinel":1}');console.log('PASS legacy continuation',c.scene,'prior progress available after reload; no mandatory replay');await ctx.close();}
+ }finally{await b?.close();server?.close();}})().catch(e=>{console.error(e);process.exitCode=1;});

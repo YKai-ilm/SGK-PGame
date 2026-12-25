@@ -1,0 +1,16 @@
+'use strict';
+const fs=require('fs'),vm=require('vm'),assert=require('assert/strict'),db=new Map(),c={SWALLOW_CAMPAIGN:true,crypto:require('crypto').webcrypto,localStorage:{getItem:k=>db.get(k)||null,setItem:(k,v)=>db.set(k,v)},HanshuiCampUI:{completed:()=>true},SharedWallet:{init:s=>s.rewards.wallet}};c.window=c;vm.createContext(c);
+for(const f of ['襄樊軍報劇情.js','江口失守劇情.js','荊州經典資料.js','荊州經典劇情.js'])vm.runInContext(fs.readFileSync('variants/five-v-five/'+f,'utf8'),c);
+const D=c.JingzhouClassicData,M=c.JingzhouClassic,U=c.JingzhouClassicUI,state={scene:'漢水蜀營',active:null},save=()=>db.set(M.city,JSON.stringify(state)),api={state,save,end:()=>{state.active=null;save()},render:()=>{},notice:()=>{},go:n=>{state.scene=n;save()},menu:(_t,_x,choices)=>choices[0][1]()};c.XiangfanLettersUI.install(api);c.JiangkouRollCallUI.install(api);U.install(api);
+const seed=events=>db.set(M.key,JSON.stringify({storyFaction:'蜀',storyEvents:events,rewards:{wallet:{coins:123}},sentinel:{fate:'keep'}}));
+seed({});save();assert(c.XiangfanLetters.arrive());assert(!M.ready('flood'));state.scene='襄樊外圍';save();assert(!c.XiangfanLetters.advance('heard'));assert.throws(()=>c.XiangfanLetters.begin());
+for(const e of D.episodes){
+ if(e.id==='white'){const s=M.read();Object.assign(s.storyEvents.xiangfanLetters,{heard:true,instructed:true,cityLetter:true,ferryLetter:true,wonRun:'prior',last:{runId:'prior',outcome:'victory'},routeReport:'prior',jingzhouReport:'prior'});db.set(M.key,JSON.stringify(s));state.scene='襄樊外圍';save();c.JiangkouRollCallUI.departurePoint()[3]();assert(!M.ready('white'));}
+ assert(!M.advance(e.id,e.steps[2].id,e.steps[2].scene));for(const d of e.steps){state.scene=d.scene;state.active={action:'jingzhou:'+e.id+':'+d.id,lines:d.lines,index:0};save();assert.throws(()=>U.finish(state.active.action));state.active.index=d.lines.length-1;save();db.set(M.city,JSON.stringify({...state,active:{...state.active,lines:[['forged','wrong']]}}));assert.throws(()=>U.finish(state.active.action));save();assert(U.finish(state.active.action));assert(!M.advance(e.id,d.id,d.scene));}
+ assert(M.complete(e.id));assert(M.ready(e.id));assert.equal(M.read().sentinel.fate,'keep');assert.equal(M.read().rewards.wallet.coins,123);assert(!M.read().storyEvents.jiangkouRollCall?.entries,'classic must not fill personal fate ledgers');
+ for(const s of e.scenes){assert(U.ownsScene(s.name));assert(s.links.some(l=>l[1]==='離開'));}
+ if(e.id==='flood'){state.scene=e.origin;save();assert(c.XiangfanLetters.advance('heard'));assert(c.XiangfanLetters.advance('instructed'));assert(c.XiangfanLetters.advance('cityLetter'));assert(c.XiangfanLetters.advance('ferryLetter'));const run=c.XiangfanLetters.begin();assert(!c.XiangfanLetters.settle(run,'victory',123));}
+}
+for(const ev of [{xiangfanLetters:{arrived:true,heard:true}},{jiangkouRollCall:{arrived:true,ferrymanHeard:true,entries:{關羽:{state:'待查',match:'未合',checked:true}}}}]){seed(ev);assert(M.ready('flood'));assert(M.ready('white'));assert(!M.available('flood'));assert(!M.available('white'));}
+seed({});assert(!M.advance('invalid','x','x'));c.SWALLOW_CAMPAIGN=false;assert(!M.available('flood'));
+console.log('PASS Jingzhou: 13 ordered last-line/location receipts, new gates before original combat/books, old saves preserved, no fate/roster/reward inference.');

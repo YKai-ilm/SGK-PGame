@@ -8,9 +8,9 @@ window.XiangfanLetters=(()=>{
  const won=(p=progress())=>prepared(p)&&typeof p.wonRun==='string'&&!!p.wonRun&&p.last?.runId===p.wonRun&&p.last.outcome==='victory';
  const routeVerified=(p=progress())=>won(p)&&p.routeReport===p.wonRun;
  function edit(fn){if(!eligible())return false;const s=read(),p=s.storyEvents.xiangfanLetters??={},r=fn(s,p);if(r!==false)localStorage.setItem(key,JSON.stringify(s));return r;}
- const arrive=()=>edit((_,p)=>{if(locationState().scene!==origin||p.arrived)return false;p.arrived=true;return true;});
+ const arrive=()=>edit((s,p)=>{if(locationState().scene!==origin||p.arrived)return false;window.JingzhouClassic?.requireIn(s,'flood');p.arrived=true;return true;});
  function advance(flag){return edit((_,p)=>{
-  if(locationState().scene!==front)return false;
+  if(locationState().scene!==front||window.JingzhouClassic&&!JingzhouClassic.ready('flood'))return false;
   const ready=p.arrived===true&&p.heard===true&&p.instructed===true;
   const allowed={heard:p.arrived===true,instructed:p.arrived===true&&p.heard===true,cityLetter:ready,ferryLetter:ready,routeReport:won(p),jingzhouReport:routeVerified(p)};
   if(!Object.hasOwn(allowed,flag)||!allowed[flag])return false;
@@ -19,7 +19,7 @@ window.XiangfanLetters=(()=>{
   p[flag]=next;return true;
  });}
  const matches=id=>{const p=progress();return eligible()&&prepared(p)&&!p.wonRun&&typeof id==='string'&&!!id&&p.pending?.runId===id;};
- function begin(){return edit((_,p)=>{if(!prepared(p)||p.wonRun||locationState().scene!==front)throw Error('請先分別核對城防書與渡口書。');p.pending??={runId:crypto.randomUUID()};return p.pending.runId;});}
+ function begin(){return edit((_,p)=>{if(!prepared(p)||p.wonRun||locationState().scene!==front||window.JingzhouClassic&&!JingzhouClassic.ready('flood'))throw Error('請先分別核對城防書與渡口書。');p.pending??={runId:crypto.randomUUID()};return p.pending.runId;});}
  function cancel(id){return edit((_,p)=>{if(!id||p.pending?.runId!==id||p.wonRun)return false;delete p.pending;return true;});}
  function settle(id,outcome,coins){
   if(!eligible()||!id||!['victory','retreat','defeat'].includes(outcome)||!Number.isSafeInteger(coins)||coins<0)return false;
@@ -53,6 +53,7 @@ window.XiangfanLettersUI=(()=>{
  ]);}
  function start(){
   if(!ownsScene(front)||api.state.scene!==front||busy||!prepared()||won())return;
+  if(window.SceneTest?.active()===true&&typeof api.simulateBattle==='function')return api.simulateBattle();
   let run;const g=FiveVFiveGame;
   try{
    const s=g.read();

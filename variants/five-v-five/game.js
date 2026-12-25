@@ -832,7 +832,9 @@ window.FiveVFiveGame=(()=>{
   s.scene='襄樊外圍';encounter(s,{name:'襄樊軍報',pool:'military',terrain:'water',count:5},'襄樊外圍','story');
   const b=s.battle;b.xiangfanLetters={runId};b.returnPage='徐州劇情.html';b.noInstantDeath=true;
   const guards=[['外圍刀卒','刀',18],['外圍弓卒','弓',18]].map(([n,w,l])=>({...troop('官兵',w,l),name:n}));
-  b.enemies=[guards[0],officer('于禁','槍',21),officer('曹仁','刀',21),officer('龐德','斧',20),guards[1]];
+  const afterFlood=window.JingzhouClassic?.complete('flood')===true;
+  b.enemies=afterFlood?[guards[0],officer('徐晃','斧',21),officer('曹仁','刀',21),{...troop('官兵','槍',20),name:'援軍槍卒'},guards[1]]:[guards[0],officer('于禁','槍',21),officer('曹仁','刀',21),officer('龐德','斧',20),guards[1]];
+  if(afterFlood)b.xiangfanLetters.afterFlood=true;
   b.enemyFormation='line';b.enemyFormationActive=false;b.log=['只解援軍壓力，不入樊城；渡口回路要留待戰後另報。'];prepare(s);
   if(b.formation==='backwater'){b.formationActive=false;log(s,'本場保留漢水蜀營退路，不啟用背水陣。');}
  });}

@@ -25,7 +25,7 @@ window.MachaoLetterUI=(()=>{
    api.menu('接北路來書','沿北路步行到葭萌北口，和巴郡東路各管一冊。可暫緩，也可原路往返。',[
     ['確認赴北口',()=>{
      const s=read();if(api.state.scene!==origin||!eligible(s))return;
-     if(progress(s).arrived!==true)save(s,'arrived');
+     if(progress(s).arrived!==true){window.JingShuClassic?.requireIn(s,'nightduel');save(s,'arrived');}
      api.go(gate);
     }],
     ['稍後再去',()=>{}]
@@ -80,7 +80,7 @@ window.MachaoLetterUI=(()=>{
   const a=api.state.active,s=read(),p=progress(s),flag=action.slice(prefix.length);
   const prior={briefed:'arrived',heard:'briefed',signed:'heard',horsesLogged:'signed',agreed:'horsesLogged'};
   const valid=flag==='northReport'?api.state.scene===origin&&eligible(s)&&agreed(p):ownsScene(api.state.scene)&&Object.hasOwn(prior,flag)&&p[prior[flag]]===true;
-  if(!valid||a?.action!==action||a.index!==a.lines.length-1||p[flag]===true)throw Error('請先完成北口當前文書。');
+  if(!valid||window.JingShuClassic&&!JingShuClassic.ready('nightduel')||a?.action!==action||a.index!==a.lines.length-1||p[flag]===true)throw Error('請先完成北口當前文書。');
   save(s,flag);api.end();api.render();
   if(flag==='agreed')api.notice('馬超本人同意北守，可在編輯所自行安排；請回軍帳核北路回報。');
   if(flag==='northReport')api.notice('葭萌北路的回報已入另冊；東路不因此改變。');

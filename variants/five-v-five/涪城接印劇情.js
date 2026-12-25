@@ -16,7 +16,7 @@ window.FuchengGarrisonUI=(()=>{
   return ['赴涪城',63,71,()=>{
    if(!eligible()||api.state.scene!==from)return;
    api.menu('赴涪城會館','依益州來信再走陸路赴會館，不搭使船。也可暫留迎使亭，沿原路往返。',[
-    ['確認赴涪城會館',()=>{if(!eligible()||api.state.scene!==from)return;const s=read();if(!phases.includes(phase(s)))save(s,'arrived');api.go(hall);}],
+    ['確認赴涪城會館',()=>{if(!eligible()||api.state.scene!==from)return;const s=read();if(!phases.includes(phase(s))){window.JingShuClassic?.requireIn(s,'jiejiang');save(s,'arrived');}api.go(hall);}],
     ['稍後再去',()=>{}]
    ]);
   }];

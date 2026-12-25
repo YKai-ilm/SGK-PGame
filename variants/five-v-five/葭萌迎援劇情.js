@@ -3,7 +3,7 @@ window.JiamengRelief=(()=>{
  const key='sgk-swallow-interface-preview-v1',cityKey='sgk-swallow-xuzhou-story-v1',landing='涪城會館',valley='葭萌關道';
  const read=()=>JSON.parse(localStorage.getItem(key)||'{}'),locationState=()=>JSON.parse(localStorage.getItem(cityKey)||'{}');
  const progress=()=>read().storyEvents?.jiamengRelief||{};
- const eligible=()=>window.SWALLOW_CAMPAIGN===true&&window.FuchengGarrisonUI?.completed()===true;
+ const eligible=()=>window.SWALLOW_CAMPAIGN===true&&window.FuchengGarrisonUI?.completed()===true&&(!window.JingShuClassic||JingShuClassic.ready('jiejiang'));
  const won=(p=progress())=>p.guardChecked===true&&typeof p.wonRun==='string'&&!!p.wonRun&&p.last?.runId===p.wonRun&&p.last.outcome==='victory';
  function edit(fn){if(!eligible())return false;const s=read(),p=s.storyEvents.jiamengRelief??={},r=fn(s,p);if(r!==false)localStorage.setItem(key,JSON.stringify(s));return r;}
  const arrive=()=>edit((_,p)=>{if(locationState().scene!==landing||p.arrived)return false;p.arrived=true;return true;});

@@ -1,0 +1,61 @@
+{
+  "date": "2026-12-25",
+  "provider": "OpenAI image_gen",
+  "note": "手機完整直版、原創人物黑影；保留PNG，發布同尺寸q88WebP。",
+  "assets": [
+    {
+      "name": "截江渡頭-v1",
+      "source": "C:\\Users\\user\\.codex\\generated_images\\01a1953c-9d2a-7db2-aecd-7a0b2dcdabd0\\exec-e5ad572d-4730-460a-b6f6-d7d9db442c06.png",
+      "prompt": "Create ONE finished 1024x1536 PORTRAIT mobile Three Kingdoms RPG illustration. Full vertical layered composition, hand-painted detailed miniature environment matching the bright warm adopted Chinese game scenes in this conversation: gray tile roofs, ancient timber, natural rock, clear coherent perspective, readable spaces. No text, labels, UI, border, watermark. All humans if present must be ORIGINAL deep charcoal silhouettes with subtle dark planes and narrow rimlight, no visible facial features/skin, simple original Han clothing and weapon outlines, never copied franchise costumes. Empty explorable river landing in Jingzhou. Foreground stone shore path exits bottom left, middle right wooden jetty with short safe gangplank leading to a moored traditional passenger ship with bamboo canopy, small fixed ferry office upper left with clearly visible open door. Broad river and wooded opposite shore receding into distance, bright daylight, several distant modest boats, realistic waterline. Leave clear open boarding spot around 65% x 62% y. No people or armies. Playable landing scene, not a battlefield or event inset.",
+      "sha256": "03da95c885ed27b6670f0708d0e13b875ff9e371ab5c1ecc005b4e167d50eefa",
+      "width": 1024,
+      "height": 1536,
+      "status": "採用"
+    },
+    {
+      "name": "截江奪斗-黑影直版-v1",
+      "source": "C:\\Users\\user\\.codex\\generated_images\\01a1953c-9d2a-7db2-aecd-7a0b2dcdabd0\\exec-13b6d24d-0bec-429d-b490-da6691c4d678.png",
+      "prompt": "Create ONE finished 1024x1536 PORTRAIT mobile Three Kingdoms RPG illustration. Full vertical layered composition, hand-painted detailed miniature environment matching the bright warm adopted Chinese game scenes in this conversation: gray tile roofs, ancient timber, natural rock, clear coherent perspective, readable spaces. No text, labels, UI, border, watermark. All humans if present must be ORIGINAL deep charcoal silhouettes with subtle dark planes and narrow rimlight, no visible facial features/skin, simple original Han clothing and weapon outlines, never copied franchise costumes. Story event on a large river passenger boat: Zhao Yun, recognizable slim athletic charcoal silhouette with spear strapped upright on his back, stands at center-left cradling a safe small child wrapped in cloth, facing noblewoman Sun at upper right beside the cabin with her hand raised in firm discussion. Foreground Zhang Fei, stocky bearded dark silhouette with snake spear, stands in a smaller escort boat secured alongside the larger boat, crew holding rope so decks are stable. No child peril, no gore, no falling person. No marriage scene. Sweeping blue river and distant layered hills beyond, sail curves overhead to emphasize tall portrait depth. Warm clear daylight, dramatic readable gestures; all people fully dark, faces featureless.",
+      "sha256": "d79d11adca41e31eb01f09c29f9d77271bb8c23f7075fd55b61bec9ff769695f",
+      "width": 1024,
+      "height": 1536,
+      "status": "保留候選：孩子年齡不符，採用v2"
+    },
+    {
+      "name": "截江奪斗-黑影直版-v2",
+      "source": "C:\\Users\\user\\.codex\\generated_images\\01a1953c-9d2a-7db2-aecd-7a0b2dcdabd0\\exec-54fe160d-7dcf-4b94-9882-ce57e66bfbcb.png",
+      "prompt": "Edit only the child and how Zhao Yun holds him in this existing portrait image. Keep the original 1024x1536 portrait composition, river, two boats, characters, charcoal silhouette style, bright warm painted environment and faceless figures unchanged. The child A Dou must be a clearly SCHOOL-AGE boy around SEVEN, not a swaddled baby. Make him about half the adult's height, with visible tunic, small trousers and legs; he sits safely sideways on Zhao Yun's supported forearm at his hip and holds his shoulder, in a calm pose. No baby blanket, no infant proportions, no facial details. Zhao Yun supports this older child naturally with both arms. Keep spear secured behind his back and all other people and architecture unchanged.",
+      "sha256": "f3575033ce5f341f504f6dfdc1531837bb0c8e11984944f6d1e389ad108a4250",
+      "width": 1024,
+      "height": 1536,
+      "status": "採用"
+    },
+    {
+      "name": "截江船艙甲板-v1",
+      "source": "C:\\Users\\user\\.codex\\generated_images\\01a1953c-9d2a-7db2-aecd-7a0b2dcdabd0\\exec-652f15c3-9f21-44c1-af29-e7e531966c8e.png",
+      "prompt": "Create ONE finished 1024x1536 PORTRAIT mobile Three Kingdoms RPG illustration. Full vertical layered composition, hand-painted detailed miniature environment matching the bright warm adopted Chinese game scenes in this conversation: gray tile roofs, ancient timber, natural rock, clear coherent perspective, readable spaces. No text, labels, UI, border, watermark. All humans if present must be ORIGINAL deep charcoal silhouettes with subtle dark planes and narrow rimlight, no visible facial features/skin, simple original Han clothing and weapon outlines, never copied franchise costumes. Empty playable passenger-boat deck in a broad Yangtze river. High oblique view along a traditional late-Han timber vessel. Foreground clear deck and low secure railing with a visible tied escort skiff alongside lower left (return boarding route). Upper-middle open bamboo-canopy passenger cabin with wood floor continuing naturally inside and visible bench, broad clear deck spaces for NPC labels. River and far green hills on both sides, distant shore at top. Not a warship, no straw figures, no people, no weapons. Bright warm daylight, fine painted wood and blue water, coherent planks and boat shape; no inset or second viewpoint.",
+      "sha256": "962fdf1fc8e0bf645dcd84bf0d9cf6f21bb4f6fb7e42ac6169a02f0f7ce438bf",
+      "width": 1024,
+      "height": 1536,
+      "status": "採用"
+    },
+    {
+      "name": "葭萌關外夜陣-v1",
+      "source": "C:\\Users\\user\\.codex\\generated_images\\01a1953c-9d2a-7db2-aecd-7a0b2dcdabd0\\exec-c6c48847-17a3-402c-bc2c-79f35e7099cd.png",
+      "prompt": "Create ONE finished 1024x1536 PORTRAIT mobile Three Kingdoms RPG illustration. Full vertical layered composition, hand-painted detailed miniature environment matching the bright warm adopted Chinese game scenes in this conversation: gray tile roofs, ancient timber, natural rock, clear coherent perspective, readable spaces. No text, labels, UI, border, watermark. All humans if present must be ORIGINAL deep charcoal silhouettes with subtle dark planes and narrow rimlight, no visible facial features/skin, simple original Han clothing and weapon outlines, never copied franchise costumes. Empty playable night approach OUTSIDE a permanent Han mountain pass. Full portrait high oblique composition: broad stone-and-earth road leaves bottom, open dusty assembly ground middle, thick stone defensive wall and gray tiled gatehouse at upper center, steep forested mountain cliffs to both sides. Gate visible and reachable, two roadside rows of torch braziers throwing warm enough light that all ground and rampart details are clearly readable, blue twilight overhead. No tents, no people or horses, no battle effects, no text. Clear open central and side standing areas. The gate enters a real fortified town beyond.",
+      "sha256": "eeaac881ff671cec8fc405e7dda93a7d607c9cd5372d2ab29f8602807ea5fcc6",
+      "width": 1024,
+      "height": 1536,
+      "status": "採用"
+    },
+    {
+      "name": "葭萌夜戰-黑影直版-v1",
+      "source": "C:\\Users\\user\\.codex\\generated_images\\01a1953c-9d2a-7db2-aecd-7a0b2dcdabd0\\exec-5cedded6-9c44-41ec-a4cf-7e9d304e47e5.png",
+      "prompt": "Create ONE finished 1024x1536 PORTRAIT mobile Three Kingdoms RPG illustration. Full vertical layered composition, hand-painted detailed miniature environment matching the bright warm adopted Chinese game scenes in this conversation: gray tile roofs, ancient timber, natural rock, clear coherent perspective, readable spaces. No text, labels, UI, border, watermark. All humans if present must be ORIGINAL deep charcoal silhouettes with subtle dark planes and narrow rimlight, no visible facial features/skin, simple original Han clothing and weapon outlines, never copied franchise costumes. Epic night duel outside a PERMANENT mountain pass with stone ramparts and tile-roof gate tower, broad lit approach. Portrait depth: foreground stocky long-bearded Zhang Fei silhouette mounted on a dark horse with serpentine spear, middle-right athletic Ma Chao silhouette mounted on horse with straight long spear and simple tassel helmet; their two spear tips cross near center. Both riders and horses fully in frame, no cropped limbs. Behind them two orderly distant ranks of soldiers, numerous TORCHES lighting the whole field warmly, blue moonlit mountain silhouettes and the solid gate above. Twilight not black darkness; ground and architecture fully readable. Original charcoal silhouette warriors, no facial features, not a wilderness camp. Strong action but no injuries.",
+      "sha256": "af3fbfa8c25ebeb42f9b6e5dec3fe46fafe14522e64df9bae0339b5fa041f1bb",
+      "width": 1024,
+      "height": 1536,
+      "status": "採用"
+    }
+  ]
+}

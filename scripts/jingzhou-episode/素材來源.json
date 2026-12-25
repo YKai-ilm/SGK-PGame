@@ -1,0 +1,62 @@
+{
+  "date": "2026-12-25",
+  "provider": "OpenAI image_gen",
+  "note": "原PNG永久保留。軍醫所沿用西廊醫棚另存修改出口透視版本，不覆寫原圖。",
+  "assets": [
+    {
+      "name": "漢水高埠-v1",
+      "prompt": "Create ONE finished 1024x1536 PORTRAIT mobile Three Kingdoms RPG illustration. Full vertical layered composition, hand-painted detailed miniature environment matching the bright warm adopted Chinese game scenes in this conversation: gray tile roofs, ancient timber, natural rock, clear coherent perspective, readable spaces. No text, labels, UI, border, watermark. All humans if present must be ORIGINAL deep charcoal silhouettes with subtle dark planes and narrow rimlight, no visible facial features/skin, simple original Han clothing and weapon outlines, never copied franchise costumes. Empty playable high-ground riverside outlook outside Fancheng. Vertical high oblique view, foreground firm stone path leaving bottom, open high terrace middle-left with wooden rail, reachable permanent small tiled medical lodge at upper left with visible door, very broad muddy swollen river and flooded low banks receding right into distance, solid fortified city far at top. Bright after-rain daylight, puddles only at edges, no people, readable safe walking surface, no tents. A view for watching river conditions, coherent perspective.",
+      "source": "C:\\Users\\user\\.codex\\generated_images\\01a1953c-9d2a-7db2-aecd-7a0b2dcdabd0\\exec-9235ef21-7c3a-482d-8b27-e30fe378fc10.png",
+      "sha256": "9ac41c107d992155dac61ebfa06222adb1ad17d2bce6b64dcae27f692687bc7f",
+      "width": 1024,
+      "height": 1536,
+      "status": "採用"
+    },
+    {
+      "name": "水淹七軍-黑影直版-v1",
+      "prompt": "Create ONE finished 1024x1536 PORTRAIT mobile Three Kingdoms RPG illustration. Full vertical layered composition, hand-painted detailed miniature environment matching the bright warm adopted Chinese game scenes in this conversation: gray tile roofs, ancient timber, natural rock, clear coherent perspective, readable spaces. No text, labels, UI, border, watermark. All humans if present must be ORIGINAL deep charcoal silhouettes with subtle dark planes and narrow rimlight, no visible facial features/skin, simple original Han clothing and weapon outlines, never copied franchise costumes. Epic flooding of seven armies, novel scene: portrait composition with huge storm-swollen Han river spreading across the entire low plain. Foreground high rocky bank with mounted Guan Yu, a long-bearded charcoal silhouette holding a crescent glaive, commanding boats. Midground many crowded rescue and military boats weaving among half-submerged timber palisades and stranded banners; tiny charcoal soldiers safely aboard boats or on high earth mounds. Far background flooded army lines extend toward immense walled Fancheng amid rain clearing. No visible corpses, wounds or drowning faces, no modern dam. Scale by layered fleets and storm cloud depth. Bright silvery daylight with warm earth foreground, all figures faceless original dark silhouettes.",
+      "source": "C:\\Users\\user\\.codex\\generated_images\\01a1953c-9d2a-7db2-aecd-7a0b2dcdabd0\\exec-d1613d2e-2d66-4b68-8561-1137e747a8ea.png",
+      "sha256": "f1411afcc73ec0a96a79a122da75f21628dc80fdfb00c03613fad3aadf10259f",
+      "width": 1024,
+      "height": 1536,
+      "status": "採用"
+    },
+    {
+      "name": "軍醫所-v1",
+      "prompt": "Edit this existing 1024x1536 portrait medical room minimally. Preserve its hand-painted bright warm architecture, wooden shelves, jars, desk, bed and overall layout. Correct ONLY the lower open doorway: remove the inset eye-level outdoor city scene and replace it with a short continuous stone threshold and outdoor stone path seen from the SAME high oblique angle as the room floor, receding outward below frame. No abrupt second viewpoint or horizon inside the bottom door. Keep doorway open and clear, light daytime, no people, no text. Save as a new version; original is preserved.",
+      "reference": "scripts/handbook-world-scenes/originals/西廊醫棚-v1.png",
+      "source": "C:\\Users\\user\\.codex\\generated_images\\01a1953c-9d2a-7db2-aecd-7a0b2dcdabd0\\exec-fb218126-fedd-4c32-aa6f-6a84f15c3193.png",
+      "sha256": "547560d51a7427a86f4c303da29fbd569f9fbe0c1df22dbcffb8f4cca9dbdfb6",
+      "width": 1024,
+      "height": 1536,
+      "status": "採用"
+    },
+    {
+      "name": "刮骨療毒-黑影直版-v1",
+      "prompt": "Create ONE finished 1024x1536 PORTRAIT mobile Three Kingdoms RPG illustration. Full vertical layered composition, hand-painted detailed miniature environment matching the bright warm adopted Chinese game scenes in this conversation: gray tile roofs, ancient timber, natural rock, clear coherent perspective, readable spaces. No text, labels, UI, border, watermark. All humans if present must be ORIGINAL deep charcoal silhouettes with subtle dark planes and narrow rimlight, no visible facial features/skin, simple original Han clothing and weapon outlines, never copied franchise costumes. Non-graphic novel scene of Hua Tuo treating Guan Yu in a BRIGHT daytime timber medical hall. Guan Yu is a large long-bearded faceless charcoal silhouette seated on an independent floor chair to the left of a low Go table, right hand holding a black Go stone above the board. His left forearm rests on a separate side support, covered by a clean white cloth, elderly physician Hua Tuo charcoal silhouette attending beside it. Another charcoal officer seated opposite playing Go; timber shelves with medicine jars and herbs at back, large bright lattice windows, clear continuous tile floor with daylight. NO exposed wound, bone, incision, blood, surgical detail, child or gore. Emphasize calm posture and careful physician, whole people furniture fully inside tall frame, chair not standing on table, no detached inset outdoor view.",
+      "source": "C:\\Users\\user\\.codex\\generated_images\\01a1953c-9d2a-7db2-aecd-7a0b2dcdabd0\\exec-fdf4788d-a9a7-4e74-be1f-4b4780a9854a.png",
+      "sha256": "93f43c67d24333c1dab921e4ffed04a77849fca76fbbfa65a70a9256f106dc8c",
+      "width": 1024,
+      "height": 1536,
+      "status": "採用"
+    },
+    {
+      "name": "江口巡江岸-v1",
+      "prompt": "Create ONE finished 1024x1536 PORTRAIT mobile Three Kingdoms RPG illustration. Full vertical layered composition, hand-painted detailed miniature environment matching the bright warm adopted Chinese game scenes in this conversation: gray tile roofs, ancient timber, natural rock, clear coherent perspective, readable spaces. No text, labels, UI, border, watermark. All humans if present must be ORIGINAL deep charcoal silhouettes with subtle dark planes and narrow rimlight, no visible facial features/skin, simple original Han clothing and weapon outlines, never copied franchise costumes. Empty playable late Han river watch landing near Jingzhou. High oblique tall portrait: foreground stone shore path exits bottom center, small permanent timber watch pavilion upper-left with accessible door, broad mooring pier upper-right and a line of quiet merchant boats with furled pale sails offshore, open bank center for NPC cards. River bends into hazy distance with reed beds and fortified walls far away. Pale clear early-morning daylight, golden lamps only accents, no people, no tents, no fire, no text. Realistic waterline and coherent stone paths.",
+      "source": "C:\\Users\\user\\.codex\\generated_images\\01a1953c-9d2a-7db2-aecd-7a0b2dcdabd0\\exec-d86d18db-bb8c-4160-8620-62d00ef75b55.png",
+      "sha256": "35ee7cfacf0b1ebcab670b082f9450552391aa80a14e2d619bb0c0cf45b3a51a",
+      "width": 1024,
+      "height": 1536,
+      "status": "採用"
+    },
+    {
+      "name": "白衣渡江-黑影直版-v1",
+      "prompt": "Create ONE finished 1024x1536 PORTRAIT mobile Three Kingdoms RPG illustration. Full vertical layered composition, hand-painted detailed miniature environment matching the bright warm adopted Chinese game scenes in this conversation: gray tile roofs, ancient timber, natural rock, clear coherent perspective, readable spaces. No text, labels, UI, border, watermark. All humans if present must be ORIGINAL deep charcoal silhouettes with subtle dark planes and narrow rimlight, no visible facial features/skin, simple original Han clothing and weapon outlines, never copied franchise costumes. Epic novel scene of disguised Wu soldiers crossing the river under merchant cover. Tall portrait depth, foreground a traditional merchant vessel approaching a solid riverside watch pier, charcoal silhouette commander Lu Meng in plain original Han robe without detailed face, several faceless deep-charcoal rowers behind him. Pale off-white outer cloaks and plain rolled sail bundles indicate merchant disguise but all exposed people faces/hands remain dark featureless. Midground many quiet boats curve up the river, farther watch posts and Jingzhou walls in soft dawn light. Guards exchanging words at pier, no massacre or gore. Large-scale silent crossing, warm clear dawn not dark fog, no modern vessels, no logos/franchise costume.",
+      "source": "C:\\Users\\user\\.codex\\generated_images\\01a1953c-9d2a-7db2-aecd-7a0b2dcdabd0\\exec-9588a1bd-1535-49a1-af1a-e8e6824e511e.png",
+      "sha256": "23f1025a85ea322dbe276c0177b82f20f8a4ee7cededbddcbc10b93b1e165914",
+      "width": 1024,
+      "height": 1536,
+      "status": "採用"
+    }
+  ]
+}

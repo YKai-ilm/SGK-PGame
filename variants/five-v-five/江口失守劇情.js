@@ -31,7 +31,7 @@ window.JiangkouRollCallUI=(()=>{
    api.menu('沿陸路赴江口荒渡','驛報記下南路分流，可沿岸走到荒渡查舊冊。不是登船，亦可暫緩。',[
     ['確認赴荒渡',()=>{
      const s=read();if(api.state.scene!==origin||!eligible(s))return;
-     if(progress(s).arrived!==true)save(s,'arrived');api.go(front);
+     if(progress(s).arrived!==true){window.JingzhouClassic?.requireIn(s,'white');save(s,'arrived');}api.go(front);
     }],
     ['稍後再去',()=>{}]
    ]);
@@ -79,7 +79,7 @@ window.JiangkouRollCallUI=(()=>{
   const valid=flag==='ferrymanHeard'?p.arrived===true&&p.ferrymanHeard!==true:
    flag==='listAsked'?p.arrived===true&&p.ferrymanHeard===true&&p.listAsked!==true:
    flag==='closed'?checkedAll(p)&&p.closed!==closure:names.includes(flag)&&ready(p)&&!checked(p,flag);
-  if(!ownsScene(api.state.scene)||a?.action!==action||a.index!==a.lines.length-1||!valid)throw Error('請完成江口荒渡目前的分冊或覆問。');
+  if(window.JingzhouClassic&&!JingzhouClassic.ready('white')||!ownsScene(api.state.scene)||a?.action!==action||a.index!==a.lines.length-1||!valid)throw Error('請完成江口荒渡目前的分冊或覆問。');
   save(s,flag);api.end();api.render();
   if(flag==='closed')api.notice('江口失守完成：三人各列待查，消息未合；可詢麥城外消息，不在此登船。');
   return true;
