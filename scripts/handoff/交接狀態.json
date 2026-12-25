@@ -3,7 +3,7 @@
   "updatedAt": "2026-12-25",
   "timezone": "Asia/Taipei",
   "repository": "https://github.com/YKai-ilm/SGK-PGame",
-  "verifiedRemoteMain": "c1d7a007480d2813ecb515e4246d7eae3762304d",
+  "verifiedRemoteMain": "f48ad4e892e0886f0c66b3debf8d82b38efbcacc",
   "formalPlayableThrough": {
     "defense": "4-2",
     "swallow": "25-3"
@@ -12,9 +12,9 @@
     "activeImplementation": [
       {
         "owner": "原 Work",
-        "baseCommit": "c1d7a007480d2813ecb515e4246d7eae3762304d",
-        "status": "本機驗證通過，準備發布",
-        "scope": "13-5甘露寺相親、京口城內、前庭客堂及原婚盟連續往返"
+        "baseCommit": "f48ad4e892e0886f0c66b3debf8d82b38efbcacc",
+        "status": "接續製作測試中，未發布",
+        "scope": "14-1截江奪斗、15-2葭萌夜戰、17章荊州三典故"
       }
     ],
     "messageDelivery": "2026-12-21兩次嘗試聯絡阿冬來源聊天，分別回報 invalid rate-limit caller identity 與 thread not found，均未送達。以GitHub共用交接表為可靠入口。",
@@ -24,10 +24,10 @@
     ],
     "lastCompleted": {
       "owner": "原 Work",
-      "commit": "1c592d23fbae1ad0fd2af07021d3cfff27ff73eb",
-      "deployment": "https://0b14172e.sgk-pgame.pages.dev",
+      "commit": "f48ad4e892e0886f0c66b3debf8d82b38efbcacc",
+      "deployment": "https://4764ae61.sgk-pgame.pages.dev",
       "verifiedLive": true,
-      "scope": "第10章檀溪、博望伏火、新野撤民火攻；15段、5原圖、城內往返與兩版重測"
+      "scope": "13-5甘露寺相親、京口12處往返與原婚盟；遊戲及兩版手冊"
     },
     "handoffReady": {
       "date": "2026-12-25",
@@ -1667,8 +1667,8 @@
     {
       "id": "classic-ganlu-20261225",
       "owner": "原 Work",
-      "status": "本機驗證通過，準備發布",
-      "commit": null,
+      "status": "已發布並通過正式站複核",
+      "commit": "f48ad4e892e0886f0c66b3debf8d82b38efbcacc",
       "scope": "13-5甘露寺相親、京口城內、前庭客堂及原婚盟連續往返",
       "files": [
         "scripts/ganlu-episode",
@@ -1687,7 +1687,9 @@
         "live": "待發布"
       },
       "missing": [],
-      "next": "14章截江、15章夜戰、17章荊州經典另批"
+      "next": "14章截江、15章夜戰、17章荊州經典另批",
+      "deployment": "https://4764ae61.sgk-pgame.pages.dev",
+      "verifiedLive": true
     }
   ],
   "designDirectionCorrection": {
