@@ -3,20 +3,13 @@
   "updatedAt": "2026-12-26",
   "timezone": "Asia/Taipei",
   "repository": "https://github.com/YKai-ilm/SGK-PGame",
-  "verifiedRemoteMain": "314be5800d3d1d78ebc7fb5d9fa3eeed69cd7ff8",
+  "verifiedRemoteMain": "b51d56b12bdf7c6ba0a3ee00f0b5b3641d3c0fb7",
   "formalPlayableThrough": {
     "defense": "4-2",
     "swallow": "25-3"
   },
   "coordination": {
-    "activeImplementation": [
-      {
-        "owner": "原 Work",
-        "baseCommit": "314be58",
-        "scope": "吞食敵將站位、黃巾重大任務編隊與劇情陣型、五名存活才成陣；主頁各分頁/武將庫效能及武將裝備比較",
-        "status": "本機修正測試中，完成正式發布與驗收後依使用者指示暫停"
-      }
-    ],
+    "activeImplementation": [],
     "messageDelivery": "2026-12-21兩次嘗試聯絡阿冬來源聊天，分別回報 invalid rate-limit caller identity 與 thread not found，均未送達。以GitHub共用交接表為可靠入口。",
     "requestedFromAdong": [
       "如有其他未提交修改，在本表登記分支、檔案及範圍",
@@ -24,17 +17,17 @@
     ],
     "lastCompleted": {
       "owner": "原 Work",
-      "commit": "314be5800d3d1d78ebc7fb5d9fa3eeed69cd7ff8",
-      "deployment": "https://43dc2155.sgk-pgame.pages.dev",
+      "commit": "b51d56b12bdf7c6ba0a3ee00f0b5b3641d3c0fb7",
+      "deployment": "https://808b5748.sgk-pgame.pages.dev",
       "verifiedLive": true,
-      "scope": "目前隊伍兵器適用與戰力提升人數"
+      "scope": "道具說明預設收合及數量後獨立箭頭；主頁/武將庫切換效能、武將裝備比較；敵將站位、黃巾3/3/3/5將與五名存活才成陣"
     },
     "handoffReady": {
       "date": "2026-12-26",
       "from": "原 Work",
       "to": "阿冬",
-      "status": "使用者追加修正進行中，本批尚未發布；完成後暫停",
-      "releaseCommit": "314be5800d3d1d78ebc7fb5d9fa3eeed69cd7ff8",
+      "status": "本批完成發布及正式驗收；使用者要求暫停，阿冬接續需等使用者新指示",
+      "releaseCommit": "b51d56b12bdf7c6ba0a3ee00f0b5b3641d3c0fb7",
       "records": [
         "scripts/handoff/接續交接-20261224-經典補充總結.txt",
         "scripts/handoff/經典橋段全章核對-20261224.md",
@@ -62,9 +55,12 @@
         "scripts/handoff/接續交接-20261225-手機場景效能.txt",
         "scripts/handoff/驗證-20261225-手機場景效能.json",
         "scripts/handoff/接續交接-20261226-武器商店提示.txt",
-        "scripts/handoff/驗證-20261226-武器商店提示.json"
+        "scripts/handoff/驗證-20261226-武器商店提示.json",
+        "scripts/handoff/接續交接-20261226-敵軍編隊與主頁效能.txt",
+        "scripts/handoff/驗證-20261226-敵軍編隊與主頁效能.json"
       ],
-      "next": "先維持完成狀態；阿冬及原 Work 均等待使用者新指示後再接續，不覆蓋已發布兵器、陣營、手機效能與商店提示修正。"
+      "next": "先維持完成狀態；阿冬及原 Work 均等待使用者新指示後再接續，不覆蓋已發布兵器、陣營、手機效能與商店提示修正。",
+      "deployment": "https://808b5748.sgk-pgame.pages.dev"
     },
     "handoffAccepted": {
       "date": "2026-12-20",
@@ -102,11 +98,7 @@
       ],
       "next": "先同步最新main核對差異，交回21至25章既有提交／原稿／原圖，再沿本批城內、關內與主章節分類規則續接。不要重推舊整包或重畫已有素材。"
     },
-    "userRequestedPause": {
-      "requestedAt": "2026-12-26",
-      "status": "本批完成後暫停",
-      "resume": "等待使用者週日額度恢復後再交代；不自動排程或續作"
-    }
+    "userRequestedPause": "本批修正完成後休息，等待使用者恢復後的新指示；未建立續作排程。"
   },
   "items": [
     {
@@ -1782,8 +1774,8 @@
     {
       "id": "enemy-placement-20261226",
       "owner": "原 Work",
-      "scope": "敵將3/2/4/1/5站位、重大黃巾3/3/3/5將領與劇情陣型、五名存活方可成陣；主頁/武將庫效能、裝備比較與道具排版",
-      "status": "本機驗證完成，待完整發布與正式站驗收",
+      "scope": "道具說明預設收合及數量後獨立箭頭；主頁/武將庫切換效能、武將裝備比較；敵將站位、黃巾3/3/3/5將與五名存活才成陣",
+      "status": "已發布／正式站驗收完成",
       "balanceFinding": "保留原9/10/11級青1星；使用者主力20級是刻意練等，不採追等。36次固定樣本原生自動戰維持練等優勢。",
       "missing": [],
       "files": [
@@ -1798,9 +1790,13 @@
         "scripts/test-swallow-growth.cjs",
         "scripts/test-swallow-roster.cjs",
         "scripts/test-swallow-chests.cjs",
-        "scripts/test-equipment-battle.cjs"
+        "scripts/test-equipment-battle.cjs",
+        "variants/five-v-five/道具說明收合.js",
+        "scripts/test-item-description-browser.cjs"
       ],
-      "verification": "手機320/390、全收藏慢CPU切頁、換裝對照、舊戰鬥不足5人/死亡失陣、目標索引及獎勵保存通過"
+      "verification": "完整release通過；正式15檔與離線清單、兩篇攻略；手機道具收合/選用、主頁互切、武將庫更新、裝備比較與敵軍站位/失陣/存檔隔離通過",
+      "commit": "b51d56b12bdf7c6ba0a3ee00f0b5b3641d3c0fb7",
+      "deployment": "https://808b5748.sgk-pgame.pages.dev"
     }
   ],
   "designDirectionCorrection": {

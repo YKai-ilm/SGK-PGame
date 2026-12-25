@@ -1,7 +1,7 @@
 {
   "baseCommit": "314be5800d3d1d78ebc7fb5d9fa3eeed69cd7ff8",
-  "status": "本機驗證完成，待發布及正式站驗收",
-  "checkedAt": "2026-12-25T17:25:07.206Z",
+  "status": "已發布，正式站驗收完成；依使用者要求暫停",
+  "checkedAt": "2026-12-25T17:34:02.665Z",
   "device": "Edge 390×844觸控與320px；CPU6倍降速為模擬、非iPhone真機；全收藏合成存檔，不是玩家存檔",
   "balance": {
     "limitations": "6 deterministic seeds, same five famous officers, blue one-star, no gear/support/healing items, native auto actions. Not user save or player win-rate estimate. Only final Three Lords comparison.",
@@ -362,26 +362,26 @@
   },
   "libraryAfter": {
     "origin": "http://127.0.0.1:42989",
-    "at": "2026-12-25T17:12:23.507Z",
+    "at": "2026-12-25T17:25:09.067Z",
     "device": "Edge 390×844 touch, CPU 6x slowdown; synthetic full collection, not real phone",
     "rows": [
       {
-        "syncMs": 155,
-        "paintMs": 303,
+        "syncMs": 85,
+        "paintMs": 232,
         "reads": 1,
         "ownedCalls": 1,
         "cards": 44
       },
       {
-        "syncMs": 67,
-        "paintMs": 98,
+        "syncMs": 61,
+        "paintMs": 81,
         "reads": 1,
         "ownedCalls": 1,
         "cards": 44
       },
       {
-        "syncMs": 71,
-        "paintMs": 96,
+        "syncMs": 59,
+        "paintMs": 83,
         "reads": 1,
         "ownedCalls": 1,
         "cards": 44
@@ -957,6 +957,574 @@
     "scripts/test-swallow-growth.cjs",
     "scripts/test-swallow-roster.cjs",
     "scripts/test-swallow-chests.cjs",
-    "scripts/test-equipment-battle.cjs"
-  ]
+    "scripts/test-equipment-battle.cjs",
+    "scripts/test-item-description-browser.cjs",
+    "scripts/test-swallow-release.cjs",
+    "完整 npm run release 全項測試/建置"
+  ],
+  "releaseCommit": "b51d56b12bdf7c6ba0a3ee00f0b5b3641d3c0fb7",
+  "deployment": "https://808b5748.sgk-pgame.pages.dev",
+  "itemDescriptions": {
+    "origin": "http://127.0.0.1:42986",
+    "checks": [
+      "field 390",
+      "field 320",
+      "disabled field item",
+      "quest",
+      "unlimited scene item",
+      "bag",
+      "bag quest",
+      "battle",
+      "disabled battle item"
+    ],
+    "selection": "field consumed once; battle order only; bag opens detail; saves isolated"
+  },
+  "live": {
+    "base": "https://sgk-pgame.pages.dev",
+    "at": "2026-12-25T17:33:28.216Z",
+    "records": [
+      {
+        "edition": "defense",
+        "file": "裝備戰鬥.js",
+        "version": "2ec8842ca924",
+        "hash": "2caf320c29b8e3d80f2f820695cf5e79b706d55161fa809b8f4f18955893f3c1",
+        "bytes": 14603
+      },
+      {
+        "edition": "swallow",
+        "file": "game.js",
+        "version": "ad20ea7deb85",
+        "hash": "e492d9c139022ee64829c54dabdaa318253160bdb5dea4df57f26ba11737e417",
+        "bytes": 158786
+      },
+      {
+        "edition": "swallow",
+        "file": "ui.js",
+        "version": "ad20ea7deb85",
+        "hash": "936ae0c65170c24927aab4653d195a4769ca1c0581aed69dca38559d9b51a310",
+        "bytes": 87746
+      },
+      {
+        "edition": "swallow",
+        "file": "武技.js",
+        "version": "ad20ea7deb85",
+        "hash": "25ed3bf0940431d4b384ce7b6c5fc16cd5a94cbac36d815744d0989efe1c70a9",
+        "bytes": 30155
+      },
+      {
+        "edition": "swallow",
+        "file": "吞食主頁.js",
+        "version": "ad20ea7deb85",
+        "hash": "8d0c87b313c8a77daab56601f736b104fd0139f06f767444a8ca431693c67d76",
+        "bytes": 15455
+      },
+      {
+        "edition": "swallow",
+        "file": "吞食主頁.css",
+        "version": "ad20ea7deb85",
+        "hash": "a5cb4a5ef568a4fc8a9426d287c8155450fbd437527d7e9ea1d35d8b8ea1bf56",
+        "bytes": 5327
+      },
+      {
+        "edition": "swallow",
+        "file": "吞食商城.js",
+        "version": "ad20ea7deb85",
+        "hash": "686f069db3872c4eae5c899ef996bc72f6aa3a41de6329902c827c4d81925e94",
+        "bytes": 3015
+      },
+      {
+        "edition": "swallow",
+        "file": "吞食寶箱.js",
+        "version": "ad20ea7deb85",
+        "hash": "35221778a6dd94ceda5161b6af774dc9c62c07ce9f413a25edaa7ee4ad0f18bb",
+        "bytes": 5703
+      },
+      {
+        "edition": "swallow",
+        "file": "吞食整備.js",
+        "version": "ad20ea7deb85",
+        "hash": "c423d242ad9aaba129ca28e8c87eecbdaf50e8bac77bdae7feed5e3a6c15bdc7",
+        "bytes": 43300
+      },
+      {
+        "edition": "swallow",
+        "file": "吞食玩家編制.js",
+        "version": "ad20ea7deb85",
+        "hash": "5e0c3bc9e465fad5e98b7b6aa2b6eb7efcf060014d4a9eabd2f6fa28378e5b06",
+        "bytes": 9178
+      },
+      {
+        "edition": "swallow",
+        "file": "吞食行旅計策.js",
+        "version": "ad20ea7deb85",
+        "hash": "02db774cc9965dcd60e79ae6068241101a5deb33cc52853b0ba1e74f2af39273",
+        "bytes": 14795
+      },
+      {
+        "edition": "swallow",
+        "file": "吞食銜接.js",
+        "version": "ad20ea7deb85",
+        "hash": "1b1d7107f27d1c5b8e9c46b47e7cfc55cd9cc8639e0c54b71905f2b1d9ab6a97",
+        "bytes": 23188
+      },
+      {
+        "edition": "swallow",
+        "file": "吞食養成.js",
+        "version": "ad20ea7deb85",
+        "hash": "59ccfe826266c555f6f10bd278227db267309ddafb6a9bdaf04cab364d188e68",
+        "bytes": 10696
+      },
+      {
+        "edition": "swallow",
+        "file": "裝備戰鬥.js",
+        "version": "ad20ea7deb85",
+        "hash": "2caf320c29b8e3d80f2f820695cf5e79b706d55161fa809b8f4f18955893f3c1",
+        "bytes": 14603
+      },
+      {
+        "edition": "swallow",
+        "file": "道具說明收合.js",
+        "version": "ad20ea7deb85",
+        "hash": "04d8131cd8dfc4937c02c02ceedee22559863bfdb06dc2bcc34619a27b103165",
+        "bytes": 3260
+      },
+      {
+        "page": "天地人三公攻略.html",
+        "url": "https://sgk-pgame.pages.dev/swallow/guide/%E5%A4%A9%E5%9C%B0%E4%BA%BA%E4%B8%89%E5%85%AC%E6%94%BB%E7%95%A5.html",
+        "guideVerified": true
+      },
+      {
+        "page": "三哥吞食計策攻略.html",
+        "url": "https://sgk-pgame.pages.dev/swallow/guide/%E4%B8%89%E5%93%A5%E5%90%9E%E9%A3%9F%E8%A8%88%E7%AD%96%E6%94%BB%E7%95%A5.html",
+        "guideVerified": true
+      }
+    ]
+  },
+  "liveItems": {
+    "origin": "https://sgk-pgame.pages.dev",
+    "checks": [
+      "field 390",
+      "field 320",
+      "disabled field item",
+      "quest",
+      "unlimited scene item",
+      "bag",
+      "bag quest",
+      "battle",
+      "disabled battle item"
+    ],
+    "selection": "field consumed once; battle order only; bag opens detail; saves isolated"
+  },
+  "liveTabs": {
+    "origin": "https://sgk-pgame.pages.dev",
+    "at": "2026-12-25T17:33:26.347Z",
+    "device": "Edge 390×844 touch, CPU 6x slowdown; synthetic full collection, not a real phone",
+    "rows": [
+      {
+        "from": "home",
+        "to": "library",
+        "reads": 1,
+        "growth": 1,
+        "storageReads": 16,
+        "storageWrites": 0,
+        "equipped": 1048,
+        "syncMs": 92,
+        "paintMs": 252,
+        "title": "武將庫"
+      },
+      {
+        "from": "library",
+        "to": "home",
+        "reads": 1,
+        "growth": 1,
+        "storageReads": 22,
+        "storageWrites": 0,
+        "equipped": 1048,
+        "syncMs": 54,
+        "paintMs": 67,
+        "title": "桃園起兵同心護民"
+      },
+      {
+        "from": "home",
+        "to": "bag",
+        "reads": 2,
+        "growth": 2,
+        "storageReads": 20,
+        "storageWrites": 0,
+        "equipped": 2096,
+        "syncMs": 88,
+        "paintMs": 138,
+        "title": "背包"
+      },
+      {
+        "from": "bag",
+        "to": "armory",
+        "reads": 1,
+        "growth": 1,
+        "storageReads": 21,
+        "storageWrites": 0,
+        "equipped": 1048,
+        "syncMs": 69,
+        "paintMs": 257,
+        "title": "軍備"
+      },
+      {
+        "from": "armory",
+        "to": "shop",
+        "reads": 1,
+        "growth": 1,
+        "storageReads": 13,
+        "storageWrites": 0,
+        "equipped": 1048,
+        "syncMs": 44,
+        "paintMs": 95,
+        "title": "寶箱"
+      },
+      {
+        "from": "shop",
+        "to": "journey",
+        "reads": 1,
+        "growth": 1,
+        "storageReads": 23,
+        "storageWrites": 0,
+        "equipped": 1048,
+        "syncMs": 47,
+        "paintMs": 125,
+        "title": "選擇一段征途"
+      },
+      {
+        "from": "journey",
+        "to": "achievements",
+        "reads": 1,
+        "growth": 1,
+        "storageReads": 14,
+        "storageWrites": 0,
+        "equipped": 1048,
+        "syncMs": 72,
+        "paintMs": 281,
+        "title": "劇情成就"
+      },
+      {
+        "from": "achievements",
+        "to": "library",
+        "reads": 1,
+        "growth": 1,
+        "storageReads": 16,
+        "storageWrites": 0,
+        "equipped": 1048,
+        "syncMs": 63,
+        "paintMs": 86,
+        "title": "武將庫"
+      },
+      {
+        "from": "library",
+        "to": "bag",
+        "reads": 2,
+        "growth": 2,
+        "storageReads": 20,
+        "storageWrites": 0,
+        "equipped": 2096,
+        "syncMs": 93,
+        "paintMs": 106,
+        "title": "背包"
+      },
+      {
+        "from": "bag",
+        "to": "library",
+        "reads": 1,
+        "growth": 1,
+        "storageReads": 16,
+        "storageWrites": 0,
+        "equipped": 1048,
+        "syncMs": 76,
+        "paintMs": 95,
+        "title": "武將庫"
+      },
+      {
+        "from": "library",
+        "to": "armory",
+        "reads": 1,
+        "growth": 1,
+        "storageReads": 21,
+        "storageWrites": 0,
+        "equipped": 1048,
+        "syncMs": 58,
+        "paintMs": 76,
+        "title": "軍備"
+      },
+      {
+        "from": "armory",
+        "to": "library",
+        "reads": 1,
+        "growth": 1,
+        "storageReads": 16,
+        "storageWrites": 0,
+        "equipped": 1048,
+        "syncMs": 57,
+        "paintMs": 79,
+        "title": "武將庫"
+      },
+      {
+        "from": "library",
+        "to": "shop",
+        "reads": 1,
+        "growth": 1,
+        "storageReads": 13,
+        "storageWrites": 0,
+        "equipped": 1048,
+        "syncMs": 46,
+        "paintMs": 54,
+        "title": "寶箱"
+      },
+      {
+        "from": "shop",
+        "to": "home",
+        "reads": 1,
+        "growth": 1,
+        "storageReads": 22,
+        "storageWrites": 0,
+        "equipped": 1048,
+        "syncMs": 53,
+        "paintMs": 61,
+        "title": "桃園起兵同心護民"
+      }
+    ]
+  },
+  "liveLibrary": {
+    "origin": "https://sgk-pgame.pages.dev",
+    "at": "2026-12-25T17:33:52.305Z",
+    "device": "Edge 390×844 touch, CPU 6x slowdown; synthetic full collection, not real phone",
+    "rows": [
+      {
+        "syncMs": 82,
+        "paintMs": 264,
+        "reads": 1,
+        "ownedCalls": 1,
+        "cards": 44
+      },
+      {
+        "syncMs": 58,
+        "paintMs": 85,
+        "reads": 1,
+        "ownedCalls": 1,
+        "cards": 44
+      },
+      {
+        "syncMs": 59,
+        "paintMs": 90,
+        "reads": 1,
+        "ownedCalls": 1,
+        "cards": 44
+      }
+    ]
+  },
+  "liveEnemies": {
+    "origin": "https://sgk-pgame.pages.dev",
+    "results": [
+      {
+        "stage": "guang",
+        "formation": "charge",
+        "active": true,
+        "commander": "張梁",
+        "names": [
+          "黃巾賊",
+          "黃巾賊",
+          "程遠志",
+          "鄧茂",
+          "張梁"
+        ],
+        "levels": [
+          9,
+          9,
+          9,
+          9,
+          9
+        ],
+        "officers": 3,
+        "cards": [
+          {
+            "index": 0,
+            "name": "黃巾賊",
+            "column": 1
+          },
+          {
+            "index": 1,
+            "name": "黃巾賊",
+            "column": 5
+          },
+          {
+            "index": 2,
+            "name": "程遠志",
+            "column": 2
+          },
+          {
+            "index": 3,
+            "name": "鄧茂",
+            "column": 4
+          },
+          {
+            "index": 4,
+            "name": "張梁",
+            "column": 3
+          }
+        ]
+      },
+      {
+        "stage": "quyang",
+        "formation": "circle",
+        "active": true,
+        "commander": "張寶",
+        "names": [
+          "黃巾賊",
+          "黃巾賊",
+          "馬元義",
+          "孫夏",
+          "張寶"
+        ],
+        "levels": [
+          10,
+          10,
+          10,
+          10,
+          10
+        ],
+        "officers": 3,
+        "cards": [
+          {
+            "index": 0,
+            "name": "黃巾賊",
+            "column": 3
+          },
+          {
+            "index": 1,
+            "name": "黃巾賊",
+            "column": 3
+          },
+          {
+            "index": 2,
+            "name": "馬元義",
+            "column": 2
+          },
+          {
+            "index": 3,
+            "name": "孫夏",
+            "column": 4
+          },
+          {
+            "index": 4,
+            "name": "張寶",
+            "column": 3
+          }
+        ]
+      },
+      {
+        "stage": "brothers",
+        "formation": "crane",
+        "active": true,
+        "commander": "張寶",
+        "names": [
+          "黃巾賊",
+          "黃巾賊",
+          "張梁",
+          "張寶",
+          "馬元義"
+        ],
+        "levels": [
+          11,
+          11,
+          11,
+          11,
+          11
+        ],
+        "officers": 3,
+        "cards": [
+          {
+            "index": 0,
+            "name": "黃巾賊",
+            "column": 1
+          },
+          {
+            "index": 1,
+            "name": "黃巾賊",
+            "column": 5
+          },
+          {
+            "index": 2,
+            "name": "張梁",
+            "column": 2
+          },
+          {
+            "index": 3,
+            "name": "張寶",
+            "column": 3
+          },
+          {
+            "index": 4,
+            "name": "馬元義",
+            "column": 4
+          }
+        ]
+      },
+      {
+        "stage": "lords",
+        "formation": "moon",
+        "active": true,
+        "commander": "張角",
+        "names": [
+          "張梁",
+          "張寶",
+          "張角",
+          "張曼成",
+          "趙弘"
+        ],
+        "levels": [
+          11,
+          11,
+          11,
+          11,
+          11
+        ],
+        "officers": 5,
+        "cards": [
+          {
+            "index": 0,
+            "name": "張梁",
+            "column": 2
+          },
+          {
+            "index": 1,
+            "name": "張寶",
+            "column": 4
+          },
+          {
+            "index": 2,
+            "name": "張角",
+            "column": 3
+          },
+          {
+            "index": 3,
+            "name": "張曼成",
+            "column": 1
+          },
+          {
+            "index": 4,
+            "name": "趙弘",
+            "column": 1
+          }
+        ]
+      }
+    ]
+  },
+  "liveEquipment": {
+    "origin": "https://sgk-pgame.pages.dev",
+    "at": "2026-12-25T17:33:52.644Z",
+    "checks": [
+      "equipped power",
+      "positive/negative/unequip comparisons",
+      "identical bag/officer calculations",
+      "weapon bond",
+      "save/reload isolation",
+      "320/390 mobile layout"
+    ]
+  }
 }
