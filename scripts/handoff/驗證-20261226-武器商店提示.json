@@ -1,0 +1,42 @@
+{
+  "commit": "314be5800d3d1d78ebc7fb5d9fa3eeed69cd7ff8",
+  "deployment": "https://43dc2155.sgk-pgame.pages.dev",
+  "verifiedAt": "2026-12-25T16:44:53.883Z",
+  "fullRelease": "全部測試、建置、發布檢查通過",
+  "browser": {
+    "origin": "https://sgk-pgame.pages.dev",
+    "device": "Edge headless 390×844觸控，另驗320px；非iPhone真機",
+    "save": "獨立合成存檔",
+    "output": "PASS defense mobile shops: list/detail counts, bench excluded, buy/no auto-equip, changed loadout/team, 320/390 layout\r\nPASS swallow mobile shops: list/detail counts, bench excluded, buy/no auto-equip, changed loadout/team, sell counts/protection, 320/390 layout"
+  },
+  "files": [
+    {
+      "edition": "defense",
+      "file": "城鎮道具店.js",
+      "version": "a8fe20e4c0da",
+      "hash": "c16db9380fc9e26c1f74addd28d2d3106a3e81d49f6490ce689825dc8fc11826",
+      "bytes": 18445
+    },
+    {
+      "edition": "defense",
+      "file": "武將裝備.js",
+      "version": "a8fe20e4c0da",
+      "hash": "02973d92c5bbcf17219523f225c69992d2cf7ef8b5cfea0f65e039d2d6426b54",
+      "bytes": 35309
+    },
+    {
+      "edition": "swallow",
+      "file": "城鎮道具店.js",
+      "version": "543e8606a1fa",
+      "hash": "d75554e7b4bea3f32226b190e4374c131129c7d5a6eb984895d2b39db4a6e913",
+      "bytes": 18878
+    },
+    {
+      "edition": "swallow",
+      "file": "武將裝備.js",
+      "version": "543e8606a1fa",
+      "hash": "02973d92c5bbcf17219523f225c69992d2cf7ef8b5cfea0f65e039d2d6426b54",
+      "bytes": 35309
+    }
+  ]
+}

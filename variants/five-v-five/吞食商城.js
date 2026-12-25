@@ -3,8 +3,8 @@ window.SwallowShop=(()=>{
  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  function modal(title,html){document.getElementById('noticeTitle').textContent=title;const body=document.getElementById('noticeBody');body.innerHTML=html;const dialog=document.getElementById('notice');if(!dialog.open)dialog.showModal();return body;}
  function rewardText(items){return items.map(x=>esc(x.name)+(x.kind==='fragment'?'碎片':'武將卡')+'（'+x.quality+'）×'+x.count).join('、');}
- function render(root,refresh){
-  const s=FiveVFiveGame.read(),bag=SwallowChests.init(s);
+ function render(root,refresh,initialState){
+  const s=initialState||FiveVFiveGame.read(),bag=SwallowChests.init(s);
   root.innerHTML='<h2>寶箱</h2><div class="boxlist">'+Object.entries(ChestSystem.tiers).map(([id,t])=>'<button data-box="'+id+'"><span class="box-icon">匣</span><strong>'+t.name+'</strong><p>持有 '+(bag.boxes[id]||0)+' 箱</p><small>'+(id==='4'?'尚未開放':t.currency?t.price+(t.currency==='coins'?' 金幣':' 鑽石'):'任務／關卡取得')+'</small></button>').join('')+'</div><h3 class="shop-section-title">最近取得</h3><div class="chest-history" tabindex="0" role="region" aria-label="最近取得紀錄">'+(bag.history.length?bag.history.slice(0,15).map(r=>'<div class="panel">'+ChestSystem.tiers[r.tier].name+'：'+rewardText(r.items)+'<br><small>'+esc(new Date(r.at).toLocaleString('zh-TW'))+'</small></div>').join(''):'<p>尚無開箱紀錄。</p>')+'</div>';
   for(const b of root.querySelectorAll('[data-box]'))b.onclick=()=>details(Number(b.dataset.box),refresh);
  }

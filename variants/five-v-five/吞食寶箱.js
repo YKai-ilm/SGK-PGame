@@ -29,7 +29,7 @@ window.SwallowChests=(()=>{
   localStorage.setItem(FiveVFiveGame.key,JSON.stringify(s));return receipt;
  }
  function buy(tier,count=1,revision){ChestSystem.countOf(count);const t=ChestSystem.tiers[tier];if(!t||tier===4)throw Error('此寶箱尚未開放');if(!t.currency)throw Error('此寶箱由任務或關卡取得，不販售');const s=FiveVFiveGame.read(),bag=init(s);if(revision!==undefined&&revision!==(bag.revision||0))throw Error('寶箱資料已更新，請重新開啟');const total=t.price*count,stock=(bag.boxes[tier]||0)+count;if(!Number.isSafeInteger(stock)||!Number.isSafeInteger(total))throw Error('數量超出範圍');if(!Number.isSafeInteger(s[t.currency])||s[t.currency]<total)throw Error(t.currency==='coins'?'金幣不足':'鑽石不足');s[t.currency]-=total;bag.boxes[tier]=stock;bag.revision=(bag.revision||0)+1;localStorage.setItem(FiveVFiveGame.key,JSON.stringify(s));return {type:'buy',tier,count,cost:total,currency:t.currency};}
- function owned(){const s=FiveVFiveGame.read();return new Map([...(s.shop?.heroes||[]).map(name=>[name,{name,stars:1,collected:true}]),...Object.entries(s.reserves||{}),...s.party.map(u=>[u.name,u])]);}
+ function owned(s=FiveVFiveGame.read()){return new Map([...(s.shop?.heroes||[]).map(name=>[name,{name,stars:1,collected:true}]),...Object.entries(s.reserves||{}),...s.party.map(u=>[u.name,u])]);}
  function deploy(name,replaceIndex){if(window.SwallowRoster&&(!SwallowRoster.canEdit()||!SwallowRoster.eligible(name)))throw Error('請於編輯所配置本劇情已解鎖的武將');
   const s=FiveVFiveGame.read(),person=OFFICER_PROPOSAL.entries.find(p=>p.name===name);
   if(!person||person.holdingOnly||person.playerCard||!owned().has(name))throw Error('此武將不能編入隊伍');

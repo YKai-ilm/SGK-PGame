@@ -1,0 +1,962 @@
+{
+  "baseCommit": "314be5800d3d1d78ebc7fb5d9fa3eeed69cd7ff8",
+  "status": "本機驗證完成，待發布及正式站驗收",
+  "checkedAt": "2026-12-25T17:25:07.206Z",
+  "device": "Edge 390×844觸控與320px；CPU6倍降速為模擬、非iPhone真機；全收藏合成存檔，不是玩家存檔",
+  "balance": {
+    "limitations": "6 deterministic seeds, same five famous officers, blue one-star, no gear/support/healing items, native auto actions. Not user save or player win-rate estimate. Only final Three Lords comparison.",
+    "results": [
+      {
+        "level": 11,
+        "version": "previous",
+        "seed": 1,
+        "outcome": "victory",
+        "round": 8,
+        "survivors": 5,
+        "hpRatio": 0.363
+      },
+      {
+        "level": 11,
+        "version": "previous",
+        "seed": 2,
+        "outcome": "victory",
+        "round": 7,
+        "survivors": 5,
+        "hpRatio": 0.545
+      },
+      {
+        "level": 11,
+        "version": "previous",
+        "seed": 3,
+        "outcome": "victory",
+        "round": 7,
+        "survivors": 5,
+        "hpRatio": 0.423
+      },
+      {
+        "level": 11,
+        "version": "previous",
+        "seed": 4,
+        "outcome": "victory",
+        "round": 7,
+        "survivors": 5,
+        "hpRatio": 0.563
+      },
+      {
+        "level": 11,
+        "version": "previous",
+        "seed": 5,
+        "outcome": "victory",
+        "round": 7,
+        "survivors": 5,
+        "hpRatio": 0.717
+      },
+      {
+        "level": 11,
+        "version": "previous",
+        "seed": 6,
+        "outcome": "victory",
+        "round": 8,
+        "survivors": 5,
+        "hpRatio": 0.578
+      },
+      {
+        "level": 11,
+        "version": "revised",
+        "seed": 1,
+        "outcome": "victory",
+        "round": 9,
+        "survivors": 5,
+        "hpRatio": 0.512
+      },
+      {
+        "level": 11,
+        "version": "revised",
+        "seed": 2,
+        "outcome": "victory",
+        "round": 9,
+        "survivors": 5,
+        "hpRatio": 0.466
+      },
+      {
+        "level": 11,
+        "version": "revised",
+        "seed": 3,
+        "outcome": "victory",
+        "round": 7,
+        "survivors": 5,
+        "hpRatio": 0.501
+      },
+      {
+        "level": 11,
+        "version": "revised",
+        "seed": 4,
+        "outcome": "victory",
+        "round": 7,
+        "survivors": 5,
+        "hpRatio": 0.499
+      },
+      {
+        "level": 11,
+        "version": "revised",
+        "seed": 5,
+        "outcome": "victory",
+        "round": 7,
+        "survivors": 5,
+        "hpRatio": 0.502
+      },
+      {
+        "level": 11,
+        "version": "revised",
+        "seed": 6,
+        "outcome": "victory",
+        "round": 11,
+        "survivors": 4,
+        "hpRatio": 0.458
+      },
+      {
+        "level": 15,
+        "version": "previous",
+        "seed": 1,
+        "outcome": "victory",
+        "round": 6,
+        "survivors": 5,
+        "hpRatio": 0.748
+      },
+      {
+        "level": 15,
+        "version": "previous",
+        "seed": 2,
+        "outcome": "victory",
+        "round": 7,
+        "survivors": 5,
+        "hpRatio": 0.633
+      },
+      {
+        "level": 15,
+        "version": "previous",
+        "seed": 3,
+        "outcome": "victory",
+        "round": 6,
+        "survivors": 5,
+        "hpRatio": 0.638
+      },
+      {
+        "level": 15,
+        "version": "previous",
+        "seed": 4,
+        "outcome": "victory",
+        "round": 6,
+        "survivors": 5,
+        "hpRatio": 0.626
+      },
+      {
+        "level": 15,
+        "version": "previous",
+        "seed": 5,
+        "outcome": "victory",
+        "round": 6,
+        "survivors": 5,
+        "hpRatio": 0.638
+      },
+      {
+        "level": 15,
+        "version": "previous",
+        "seed": 6,
+        "outcome": "victory",
+        "round": 6,
+        "survivors": 5,
+        "hpRatio": 0.652
+      },
+      {
+        "level": 15,
+        "version": "revised",
+        "seed": 1,
+        "outcome": "victory",
+        "round": 8,
+        "survivors": 5,
+        "hpRatio": 0.496
+      },
+      {
+        "level": 15,
+        "version": "revised",
+        "seed": 2,
+        "outcome": "victory",
+        "round": 7,
+        "survivors": 5,
+        "hpRatio": 0.559
+      },
+      {
+        "level": 15,
+        "version": "revised",
+        "seed": 3,
+        "outcome": "victory",
+        "round": 7,
+        "survivors": 5,
+        "hpRatio": 0.617
+      },
+      {
+        "level": 15,
+        "version": "revised",
+        "seed": 4,
+        "outcome": "victory",
+        "round": 7,
+        "survivors": 5,
+        "hpRatio": 0.56
+      },
+      {
+        "level": 15,
+        "version": "revised",
+        "seed": 5,
+        "outcome": "victory",
+        "round": 7,
+        "survivors": 5,
+        "hpRatio": 0.713
+      },
+      {
+        "level": 15,
+        "version": "revised",
+        "seed": 6,
+        "outcome": "victory",
+        "round": 8,
+        "survivors": 5,
+        "hpRatio": 0.613
+      },
+      {
+        "level": 20,
+        "version": "previous",
+        "seed": 1,
+        "outcome": "victory",
+        "round": 5,
+        "survivors": 5,
+        "hpRatio": 0.78
+      },
+      {
+        "level": 20,
+        "version": "previous",
+        "seed": 2,
+        "outcome": "victory",
+        "round": 7,
+        "survivors": 5,
+        "hpRatio": 0.761
+      },
+      {
+        "level": 20,
+        "version": "previous",
+        "seed": 3,
+        "outcome": "victory",
+        "round": 6,
+        "survivors": 5,
+        "hpRatio": 0.609
+      },
+      {
+        "level": 20,
+        "version": "previous",
+        "seed": 4,
+        "outcome": "victory",
+        "round": 7,
+        "survivors": 5,
+        "hpRatio": 0.723
+      },
+      {
+        "level": 20,
+        "version": "previous",
+        "seed": 5,
+        "outcome": "victory",
+        "round": 6,
+        "survivors": 5,
+        "hpRatio": 0.713
+      },
+      {
+        "level": 20,
+        "version": "previous",
+        "seed": 6,
+        "outcome": "victory",
+        "round": 5,
+        "survivors": 5,
+        "hpRatio": 0.792
+      },
+      {
+        "level": 20,
+        "version": "revised",
+        "seed": 1,
+        "outcome": "victory",
+        "round": 7,
+        "survivors": 5,
+        "hpRatio": 0.706
+      },
+      {
+        "level": 20,
+        "version": "revised",
+        "seed": 2,
+        "outcome": "victory",
+        "round": 6,
+        "survivors": 5,
+        "hpRatio": 0.661
+      },
+      {
+        "level": 20,
+        "version": "revised",
+        "seed": 3,
+        "outcome": "victory",
+        "round": 7,
+        "survivors": 5,
+        "hpRatio": 0.701
+      },
+      {
+        "level": 20,
+        "version": "revised",
+        "seed": 4,
+        "outcome": "victory",
+        "round": 8,
+        "survivors": 5,
+        "hpRatio": 0.702
+      },
+      {
+        "level": 20,
+        "version": "revised",
+        "seed": 5,
+        "outcome": "victory",
+        "round": 7,
+        "survivors": 5,
+        "hpRatio": 0.62
+      },
+      {
+        "level": 20,
+        "version": "revised",
+        "seed": 6,
+        "outcome": "victory",
+        "round": 9,
+        "survivors": 5,
+        "hpRatio": 0.71
+      }
+    ]
+  },
+  "libraryBefore": {
+    "origin": "http://127.0.0.1:42989",
+    "at": "2026-12-25T16:58:13.026Z",
+    "device": "Edge 390×844 touch, CPU 6x slowdown; synthetic full collection, not real phone",
+    "rows": [
+      {
+        "syncMs": 21319,
+        "paintMs": 21437,
+        "reads": 91,
+        "ownedCalls": 45,
+        "cards": 44
+      },
+      {
+        "syncMs": 21020,
+        "paintMs": 21056,
+        "reads": 91,
+        "ownedCalls": 45,
+        "cards": 44
+      },
+      {
+        "syncMs": 19944,
+        "paintMs": 19967,
+        "reads": 91,
+        "ownedCalls": 45,
+        "cards": 44
+      }
+    ]
+  },
+  "libraryAfter": {
+    "origin": "http://127.0.0.1:42989",
+    "at": "2026-12-25T17:12:23.507Z",
+    "device": "Edge 390×844 touch, CPU 6x slowdown; synthetic full collection, not real phone",
+    "rows": [
+      {
+        "syncMs": 155,
+        "paintMs": 303,
+        "reads": 1,
+        "ownedCalls": 1,
+        "cards": 44
+      },
+      {
+        "syncMs": 67,
+        "paintMs": 98,
+        "reads": 1,
+        "ownedCalls": 1,
+        "cards": 44
+      },
+      {
+        "syncMs": 71,
+        "paintMs": 96,
+        "reads": 1,
+        "ownedCalls": 1,
+        "cards": 44
+      }
+    ]
+  },
+  "tabsBefore": {
+    "origin": "http://127.0.0.1:42988",
+    "at": "2026-12-25T17:08:16.057Z",
+    "device": "Edge 390×844 touch, CPU 6x slowdown; synthetic full collection, not a real phone",
+    "rows": [
+      {
+        "from": "home",
+        "to": "library",
+        "reads": 3,
+        "growth": 4,
+        "storageReads": 4277,
+        "storageWrites": 1,
+        "equipped": 1098304,
+        "syncMs": 1382,
+        "paintMs": 1545,
+        "title": "武將庫"
+      },
+      {
+        "from": "library",
+        "to": "home",
+        "reads": 2,
+        "growth": 3,
+        "storageReads": 3220,
+        "storageWrites": 1,
+        "equipped": 823728,
+        "syncMs": 877,
+        "paintMs": 899,
+        "title": "桃園起兵同心護民"
+      },
+      {
+        "from": "home",
+        "to": "bag",
+        "reads": 4,
+        "growth": 5,
+        "storageReads": 5338,
+        "storageWrites": 1,
+        "equipped": 1372880,
+        "syncMs": 1329,
+        "paintMs": 1405,
+        "title": "背包"
+      },
+      {
+        "from": "bag",
+        "to": "armory",
+        "reads": 3,
+        "growth": 4,
+        "storageReads": 4282,
+        "storageWrites": 1,
+        "equipped": 1098304,
+        "syncMs": 1091,
+        "paintMs": 1265,
+        "title": "軍備"
+      },
+      {
+        "from": "armory",
+        "to": "shop",
+        "reads": 3,
+        "growth": 4,
+        "storageReads": 4274,
+        "storageWrites": 1,
+        "equipped": 1098304,
+        "syncMs": 1045,
+        "paintMs": 1098,
+        "title": "寶箱"
+      },
+      {
+        "from": "shop",
+        "to": "journey",
+        "reads": 2,
+        "growth": 3,
+        "storageReads": 3220,
+        "storageWrites": 1,
+        "equipped": 823728,
+        "syncMs": 754,
+        "paintMs": 825,
+        "title": "選擇一段征途"
+      },
+      {
+        "from": "journey",
+        "to": "achievements",
+        "reads": 3,
+        "growth": 4,
+        "storageReads": 4275,
+        "storageWrites": 1,
+        "equipped": 1098304,
+        "syncMs": 1040,
+        "paintMs": 1207,
+        "title": "劇情成就"
+      },
+      {
+        "from": "achievements",
+        "to": "library",
+        "reads": 3,
+        "growth": 4,
+        "storageReads": 4277,
+        "storageWrites": 1,
+        "equipped": 1098304,
+        "syncMs": 1100,
+        "paintMs": 1124,
+        "title": "武將庫"
+      },
+      {
+        "from": "library",
+        "to": "bag",
+        "reads": 4,
+        "growth": 5,
+        "storageReads": 5338,
+        "storageWrites": 1,
+        "equipped": 1372880,
+        "syncMs": 1281,
+        "paintMs": 1292,
+        "title": "背包"
+      },
+      {
+        "from": "bag",
+        "to": "library",
+        "reads": 3,
+        "growth": 4,
+        "storageReads": 4277,
+        "storageWrites": 1,
+        "equipped": 1098304,
+        "syncMs": 1020,
+        "paintMs": 1046,
+        "title": "武將庫"
+      },
+      {
+        "from": "library",
+        "to": "armory",
+        "reads": 3,
+        "growth": 4,
+        "storageReads": 4282,
+        "storageWrites": 1,
+        "equipped": 1098304,
+        "syncMs": 995,
+        "paintMs": 1013,
+        "title": "軍備"
+      },
+      {
+        "from": "armory",
+        "to": "library",
+        "reads": 3,
+        "growth": 4,
+        "storageReads": 4277,
+        "storageWrites": 1,
+        "equipped": 1098304,
+        "syncMs": 1069,
+        "paintMs": 1098,
+        "title": "武將庫"
+      },
+      {
+        "from": "library",
+        "to": "shop",
+        "reads": 3,
+        "growth": 4,
+        "storageReads": 4274,
+        "storageWrites": 1,
+        "equipped": 1098304,
+        "syncMs": 1026,
+        "paintMs": 1040,
+        "title": "寶箱"
+      },
+      {
+        "from": "shop",
+        "to": "home",
+        "reads": 2,
+        "growth": 3,
+        "storageReads": 3220,
+        "storageWrites": 1,
+        "equipped": 823728,
+        "syncMs": 803,
+        "paintMs": 814,
+        "title": "桃園起兵同心護民"
+      }
+    ]
+  },
+  "tabsAfter": {
+    "origin": "http://127.0.0.1:42988",
+    "at": "2026-12-25T17:24:06.987Z",
+    "device": "Edge 390×844 touch, CPU 6x slowdown; synthetic full collection, not a real phone",
+    "rows": [
+      {
+        "from": "home",
+        "to": "library",
+        "reads": 1,
+        "growth": 1,
+        "storageReads": 16,
+        "storageWrites": 0,
+        "equipped": 1048,
+        "syncMs": 110,
+        "paintMs": 268,
+        "title": "武將庫"
+      },
+      {
+        "from": "library",
+        "to": "home",
+        "reads": 1,
+        "growth": 1,
+        "storageReads": 22,
+        "storageWrites": 0,
+        "equipped": 1048,
+        "syncMs": 64,
+        "paintMs": 80,
+        "title": "桃園起兵同心護民"
+      },
+      {
+        "from": "home",
+        "to": "bag",
+        "reads": 2,
+        "growth": 2,
+        "storageReads": 20,
+        "storageWrites": 0,
+        "equipped": 2096,
+        "syncMs": 104,
+        "paintMs": 158,
+        "title": "背包"
+      },
+      {
+        "from": "bag",
+        "to": "armory",
+        "reads": 1,
+        "growth": 1,
+        "storageReads": 21,
+        "storageWrites": 0,
+        "equipped": 1048,
+        "syncMs": 76,
+        "paintMs": 289,
+        "title": "軍備"
+      },
+      {
+        "from": "armory",
+        "to": "shop",
+        "reads": 1,
+        "growth": 1,
+        "storageReads": 13,
+        "storageWrites": 0,
+        "equipped": 1048,
+        "syncMs": 71,
+        "paintMs": 136,
+        "title": "寶箱"
+      },
+      {
+        "from": "shop",
+        "to": "journey",
+        "reads": 1,
+        "growth": 1,
+        "storageReads": 23,
+        "storageWrites": 0,
+        "equipped": 1048,
+        "syncMs": 51,
+        "paintMs": 118,
+        "title": "選擇一段征途"
+      },
+      {
+        "from": "journey",
+        "to": "achievements",
+        "reads": 1,
+        "growth": 1,
+        "storageReads": 14,
+        "storageWrites": 0,
+        "equipped": 1048,
+        "syncMs": 59,
+        "paintMs": 221,
+        "title": "劇情成就"
+      },
+      {
+        "from": "achievements",
+        "to": "library",
+        "reads": 1,
+        "growth": 1,
+        "storageReads": 16,
+        "storageWrites": 0,
+        "equipped": 1048,
+        "syncMs": 55,
+        "paintMs": 72,
+        "title": "武將庫"
+      },
+      {
+        "from": "library",
+        "to": "bag",
+        "reads": 2,
+        "growth": 2,
+        "storageReads": 20,
+        "storageWrites": 0,
+        "equipped": 2096,
+        "syncMs": 88,
+        "paintMs": 96,
+        "title": "背包"
+      },
+      {
+        "from": "bag",
+        "to": "library",
+        "reads": 1,
+        "growth": 1,
+        "storageReads": 16,
+        "storageWrites": 0,
+        "equipped": 1048,
+        "syncMs": 55,
+        "paintMs": 76,
+        "title": "武將庫"
+      },
+      {
+        "from": "library",
+        "to": "armory",
+        "reads": 1,
+        "growth": 1,
+        "storageReads": 21,
+        "storageWrites": 0,
+        "equipped": 1048,
+        "syncMs": 49,
+        "paintMs": 66,
+        "title": "軍備"
+      },
+      {
+        "from": "armory",
+        "to": "library",
+        "reads": 1,
+        "growth": 1,
+        "storageReads": 16,
+        "storageWrites": 0,
+        "equipped": 1048,
+        "syncMs": 52,
+        "paintMs": 72,
+        "title": "武將庫"
+      },
+      {
+        "from": "library",
+        "to": "shop",
+        "reads": 1,
+        "growth": 1,
+        "storageReads": 13,
+        "storageWrites": 0,
+        "equipped": 1048,
+        "syncMs": 45,
+        "paintMs": 61,
+        "title": "寶箱"
+      },
+      {
+        "from": "shop",
+        "to": "home",
+        "reads": 1,
+        "growth": 1,
+        "storageReads": 22,
+        "storageWrites": 0,
+        "equipped": 1048,
+        "syncMs": 50,
+        "paintMs": 65,
+        "title": "桃園起兵同心護民"
+      }
+    ]
+  },
+  "enemyMobile": {
+    "origin": "http://127.0.0.1:42990",
+    "results": [
+      {
+        "stage": "guang",
+        "formation": "charge",
+        "active": true,
+        "commander": "張梁",
+        "names": [
+          "黃巾賊",
+          "黃巾賊",
+          "程遠志",
+          "鄧茂",
+          "張梁"
+        ],
+        "levels": [
+          9,
+          9,
+          9,
+          9,
+          9
+        ],
+        "officers": 3,
+        "cards": [
+          {
+            "index": 0,
+            "name": "黃巾賊",
+            "column": 1
+          },
+          {
+            "index": 1,
+            "name": "黃巾賊",
+            "column": 5
+          },
+          {
+            "index": 2,
+            "name": "程遠志",
+            "column": 2
+          },
+          {
+            "index": 3,
+            "name": "鄧茂",
+            "column": 4
+          },
+          {
+            "index": 4,
+            "name": "張梁",
+            "column": 3
+          }
+        ]
+      },
+      {
+        "stage": "quyang",
+        "formation": "circle",
+        "active": true,
+        "commander": "張寶",
+        "names": [
+          "黃巾賊",
+          "黃巾賊",
+          "馬元義",
+          "孫夏",
+          "張寶"
+        ],
+        "levels": [
+          10,
+          10,
+          10,
+          10,
+          10
+        ],
+        "officers": 3,
+        "cards": [
+          {
+            "index": 0,
+            "name": "黃巾賊",
+            "column": 3
+          },
+          {
+            "index": 1,
+            "name": "黃巾賊",
+            "column": 3
+          },
+          {
+            "index": 2,
+            "name": "馬元義",
+            "column": 2
+          },
+          {
+            "index": 3,
+            "name": "孫夏",
+            "column": 4
+          },
+          {
+            "index": 4,
+            "name": "張寶",
+            "column": 3
+          }
+        ]
+      },
+      {
+        "stage": "brothers",
+        "formation": "crane",
+        "active": true,
+        "commander": "張寶",
+        "names": [
+          "黃巾賊",
+          "黃巾賊",
+          "張梁",
+          "張寶",
+          "馬元義"
+        ],
+        "levels": [
+          11,
+          11,
+          11,
+          11,
+          11
+        ],
+        "officers": 3,
+        "cards": [
+          {
+            "index": 0,
+            "name": "黃巾賊",
+            "column": 1
+          },
+          {
+            "index": 1,
+            "name": "黃巾賊",
+            "column": 5
+          },
+          {
+            "index": 2,
+            "name": "張梁",
+            "column": 2
+          },
+          {
+            "index": 3,
+            "name": "張寶",
+            "column": 3
+          },
+          {
+            "index": 4,
+            "name": "馬元義",
+            "column": 4
+          }
+        ]
+      },
+      {
+        "stage": "lords",
+        "formation": "moon",
+        "active": true,
+        "commander": "張角",
+        "names": [
+          "張梁",
+          "張寶",
+          "張角",
+          "張曼成",
+          "趙弘"
+        ],
+        "levels": [
+          11,
+          11,
+          11,
+          11,
+          11
+        ],
+        "officers": 5,
+        "cards": [
+          {
+            "index": 0,
+            "name": "張梁",
+            "column": 2
+          },
+          {
+            "index": 1,
+            "name": "張寶",
+            "column": 4
+          },
+          {
+            "index": 2,
+            "name": "張角",
+            "column": 3
+          },
+          {
+            "index": 3,
+            "name": "張曼成",
+            "column": 1
+          },
+          {
+            "index": 4,
+            "name": "趙弘",
+            "column": 1
+          }
+        ]
+      }
+    ]
+  },
+  "equipmentMobile": {
+    "origin": "http://127.0.0.1:42987",
+    "at": "2026-12-25T17:24:44.251Z",
+    "checks": [
+      "equipped power",
+      "positive/negative/unequip comparisons",
+      "identical bag/officer calculations",
+      "weapon bond",
+      "save/reload isolation",
+      "320/390 mobile layout"
+    ]
+  },
+  "tests": [
+    "scripts/test-enemy-mission-layout.cjs",
+    "scripts/test-swallow-render-snapshot.cjs",
+    "scripts/test-main-tabs-performance-browser.cjs",
+    "scripts/test-library-performance-browser.cjs",
+    "scripts/test-enemy-mission-layout-browser.cjs",
+    "scripts/test-officer-equipment-compare-browser.cjs",
+    "scripts/test-swallow-growth.cjs",
+    "scripts/test-swallow-roster.cjs",
+    "scripts/test-swallow-chests.cjs",
+    "scripts/test-equipment-battle.cjs"
+  ]
+}

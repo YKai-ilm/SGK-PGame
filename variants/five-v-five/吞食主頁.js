@@ -25,8 +25,8 @@
  function rewardDescription(row){
   return [...rewardLabels.map(([key,label,sign])=>row[key]?label+' '+sign+row[key]:''),(row.letterCount||row.letters?.length)?'字卡 ×'+(row.letterCount||row.letters.length):''].filter(Boolean).join(' · ');
  }
- function renderAchievements(){
-  const content=$('content'),p=SwallowCampaign.achievementProfile(),rows=ProgressRewards.rows(p).filter(row=>row.kind==='achievement'),pending=rows.filter(ready);
+ function renderAchievements(state){
+  const content=$('content'),p=SwallowCampaign.achievementProfile(state),rows=ProgressRewards.rows(p).filter(row=>row.kind==='achievement'),pending=rows.filter(ready);
   const achievementKeys=new Set(rows.flatMap(row=>[row.key,row.rewardKey,row.chestRewardKey,row.key.replace(/:diamonds-v1$/,'')]).filter(Boolean));
   const history=(p.rewards?.history||[]).filter(record=>record.mode==='story'&&achievementKeys.has(record.key));
   const total=Object.fromEntries(rewardLabels.map(([key])=>[key,pending.reduce((sum,row)=>sum+(row[key]||0),0)]));
@@ -54,9 +54,9 @@
    panel.append(button);scroll.append(panel);
   }
  }
- function draw(){$('content').classList.toggle('rewards-content',page==='achievements');homeFlagObserver?.disconnect();SwallowCampaign.syncParty();const s=g.read(),story=SwallowCampaign.story();$('coins').textContent=s.coins;$('diamonds').textContent=s.diamonds||0;$('partyCount').textContent=s.party.length+' / 5';document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
+ function draw(){$('content').classList.toggle('rewards-content',page==='achievements');homeFlagObserver?.disconnect();const s=SwallowCampaign.syncParty(),story=page==='journey'?SwallowCampaign.story():null;$('coins').textContent=s.coins;$('diamonds').textContent=s.diamonds||0;$('partyCount').textContent=s.party.length+' / 5';document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
  if(page==='home')$('content').innerHTML='<div class="home-grid"><section class="hero"><span class="eyebrow">蜀國序章</span><h2>桃園起兵<br>同心護民</h2><p>從桃源村出發，結識同伴，列陣迎敵。</p><div class="flag"><span>蜀</span></div><small>三哥吞食・五將指令戰鬥</small></section><div class="home-right"><button class="primary" data-page="journey"><strong>劇情出征</strong><small>開始或繼續桃園起兵</small></button><section class="panel"><div class="row"><h3>目前隊伍</h3><button id="fieldStrategyButton">行旅計策</button><button data-page="armory">整備</button></div><p>'+s.party.map(u=>esc(u.name)).join('、')+'</p><p>'+esc(g.formations[s.formation].name)+' · '+s.party.length+'／5 名</p></section><div class="two"><button data-page="library"><strong>武將庫</strong><small>五陣營・特殊武將</small></button><button data-page="bag"><strong>背包</strong><small>整理道具與旅途所得</small></button></div></div></div>';
- const continuation=continuationScene(s),north=!continuation&&!s.battle&&!s.journey&&window.WhiteHorseUI?.shouldResume();
+ const needsJourney=page==='home'||page==='journey',continuation=needsJourney?continuationScene(s):null,north=needsJourney&&!continuation&&!s.battle&&!s.journey&&window.WhiteHorseUI?.shouldResume();
  if(continuation&&page==='home')$('content').querySelector('[data-page="journey"] small').textContent='接續 '+continuation.name;
  if(page==='journey'&&continuation)$('content').innerHTML='<span class="eyebrow">劇情出征</span><h2>蜀 · '+esc(continuation.name)+'</h2><section class="panel"><p>回到上次離開的場景，接續已保存的軍務與城內行旅。</p><button class="primary" id="depart">繼續目前旅程</button></section>';
  if(page==='journey'&&north){
@@ -64,11 +64,11 @@
   $('content').innerHTML='<span class="eyebrow">劇情出征</span><h2>蜀 · '+(pingyuan?'平原話別':'白馬軍書')+'</h2><section class="panel"><p>回到上次離開的地方。</p><button class="primary" id="depart">'+(pingyuan?'繼續平原行旅':'繼續北平行旅')+'</button></section>';
  }
  if(page==='journey'&&!north&&!continuation)$('content').innerHTML='<span class="eyebrow">劇情出征</span><h2>選擇一段征途</h2><div class="journey-grid"><button><strong>蜀</strong><small>桃園起兵 · 已開放</small></button>'+['魏','吳','群雄','東漢'].map(n=>'<button disabled><strong>'+n+'</strong><small>後續開放</small></button>').join('')+'</div><section class="panel"><h3>蜀 · 桃園起兵</h3><p>從劉備家出發，探訪桃源村、村東與村西，結識關羽、張飛，一同護衛鄉里。</p><button class="primary" id="depart">'+(story?'繼續桃園起兵':'進入桃園起兵')+'</button><p class="small">進度自動保存，再次進入接續上次旅程。</p></section>';
- if(page==='achievements')renderAchievements();
- if(page==='shop')SwallowShop.render($('content'),draw);
- if(page==='library')SwallowMenus.library($('content'));
- if(page==='bag')SwallowMenus.bag($('content'));
- if(page==='armory')SwallowMenus.armory($('content'));
+ if(page==='achievements')renderAchievements(s);
+ if(page==='shop')SwallowShop.render($('content'),draw,s);
+ if(page==='library')SwallowMenus.library($('content'),s);
+ if(page==='bag')SwallowMenus.bag($('content'),s);
+ if(page==='armory')SwallowMenus.armory($('content'),s);
  if(window.SwallowRoster?.canEdit()){$('nav').hidden=true;document.querySelectorAll('.modebar button').forEach(b=>b.disabled=true);document.getElementById('returnOffice')?.remove();const a=document.createElement('a');a.id='returnOffice';a.textContent='返回編輯所';const back=sessionStorage.getItem('sgk-swallow-story-return');a.href=['徐州劇情.html','漢軍會師.html','討董會盟.html'].includes(back)||window.PeripheralTownData?.towns.some(d=>back===PeripheralTownData.url(d.id))?back:'徐州劇情.html';$('content').before(a);}
  fitHomeFlag($('content').querySelector('.hero'));$('fieldStrategyButton')?.addEventListener('click',()=>SwallowField.open());
  $('depart')?.addEventListener('click',()=>location.href=s.battle?'index.html?campaign=1':!s.journey&&window.PeripheralTownData?.byId(g.worldCurrent(s))?PeripheralTownData.url(g.worldCurrent(s)):continuation?'徐州劇情.html':north?'討董會盟.html':!s.journey&&g.worldCurrent(s)==='下曲陽'&&JSON.parse(localStorage.getItem('sgk-swallow-interface-preview-v1')||'{}').storyEvents?.threeZhang?.quyangOrdered?'漢軍會師.html?town='+encodeURIComponent('下曲陽'):!s.journey&&g.worldCurrent(s)==='廣宗'&&JSON.parse(localStorage.getItem('sgk-swallow-interface-preview-v1')||'{}').storyEvents?.threeZhang?.ordered?'漢軍會師.html':!s.journey&&g.worldCurrent(s)==='宛城'&&JSON.parse(localStorage.getItem('sgk-swallow-interface-preview-v1')||'{}').storyEvents?.wancheng?.shown?'漢軍會師.html':!s.journey&&g.worldCurrent(s)==='長社'&&JSON.parse(localStorage.getItem('sgk-swallow-interface-preview-v1')||'{}').storyEvents?.hanCampaign?.dispatched?'漢軍會師.html':!s.journey&&g.worldCurrent(s)==='徐州'?'徐州劇情.html':s.journey||g.worldCurrent(s)!=='桃源村'?'三國大地圖.html':'桃園起兵.html');}

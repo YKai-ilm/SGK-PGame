@@ -1,5 +1,10 @@
 const cp=require('node:child_process'),fs=require('node:fs'),path=require('node:path');process.chdir(path.resolve(__dirname,'..'));
 function run(exe,args){const r=cp.spawnSync(exe,args,{stdio:'inherit'});if(r.status!==0)process.exit(r.status||1);}
+run('git',['add','--','variants/five-v-five/道具說明收合.js','scripts/test-item-description-browser.cjs']);
+run(process.execPath,['scripts/test-enemy-mission-layout.cjs']);
+run(process.execPath,['scripts/test-swallow-render-snapshot.cjs']);
+run('git',['add','--','scripts/test-main-tabs-performance-browser.cjs','scripts/test-officer-equipment-compare-browser.cjs','scripts/test-swallow-render-snapshot.cjs']);
+run('git',['add','--','scripts/test-enemy-mission-layout.cjs','scripts/test-enemy-mission-layout-browser.cjs','scripts/test-library-performance-browser.cjs','scripts/apply-handbook-enemy-missions.cjs']);
 run(process.execPath,['scripts/test-chest-quantities.cjs']);
 run(process.execPath,['scripts/test-officer-weapons.cjs']);
 run(process.execPath,['scripts/test-shop-weapon-fit.cjs']);

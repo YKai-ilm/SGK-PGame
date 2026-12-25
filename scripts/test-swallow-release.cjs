@@ -16,6 +16,16 @@ for(const page of ['徐州劇情.html','battle.html']){
 }
 console.log('PASS walking and battle pages load classic story prerequisites before chapter gates');
 
+assert(m.assets.some(a=>a.file==='道具說明收合.js'),'Item descriptions must work offline');
+for(const page of fs.readdirSync('dist/swallow').filter(f=>f.endsWith('.html'))){
+ const html=fs.readFileSync(path.join('dist/swallow',page),'utf8');
+ if(/<script src="(?:ui|吞食整備|吞食行旅計策)\.js/.test(html)){
+  const pos=html.indexOf('<script src="道具說明收合.js');assert(pos>=0,page+' missing item description helper');
+  for(const name of ['ui.js','吞食整備.js','吞食行旅計策.js']){const use=html.indexOf('<script src="'+name);if(use>=0)assert(pos<use,page+' item helper order');}
+ }
+}
+console.log('PASS shared item disclosure helper loads before all consumers and is available offline');
+
 assert(m.assets.some(a=>a.file==='桃園結義插畫-v1.webp'));assert(JSON.parse(fs.readFileSync('dist/offline-manifest.json')).assets.some(a=>a.file==='桃園結義插畫-v1.webp'&&a.pack==='taoyuan'));
 
 assert(m.assets.some(a=>a.file==='黃巾將領鬆綁插畫-v1.webp'));assert(m.assets.some(a=>a.file==='黃巾釋放插畫.js'));assert(JSON.parse(fs.readFileSync('dist/offline-manifest.json')).assets.some(a=>a.file==='黃巾將領鬆綁插畫-v1.webp'&&a.pack==='yellow-turban'));

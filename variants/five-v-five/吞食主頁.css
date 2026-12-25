@@ -38,3 +38,7 @@
 .armory-equipment .equipment-slot,.armory-equipment .equipment-options>button{overflow-wrap:anywhere}
 .armory-equipment .equipment-options{display:grid;gap:8px}
 .armory-equipment .equipment-options>button{min-height:44px;text-align:left}
+
+.officer-equipment-options{display:grid;gap:8px}.officer-equipment-options>button{min-height:44px;text-align:left;overflow-wrap:anywhere}
+
+.bag-item{grid-template-columns:auto minmax(0,1fr);text-align:left}.bag-item-content strong{display:block;color:#875520}.bag-item-content small{display:block;text-align:left;overflow-wrap:anywhere}

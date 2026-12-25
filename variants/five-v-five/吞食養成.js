@@ -35,13 +35,13 @@ window.SwallowGrowth=(()=>{
   const machao=name==='馬超'&&machaoAvailable(p)&&p.storyEvents.machaoLetter.alreadyRostered!==true;
   return (zhao||changsha||bajun||machao||jiang)&&!(s.shop?.heroes||[]).includes(name)&&!['story','battle'].some(mode=>(p.unlocks?.[mode]?.heroes||[]).includes(name));
  }
- function names(s){return [...new Set([...s.party.map(u=>u.name),...Object.keys(s.reserves||{}),...(s.shop?.heroes||[]),...(runanAvailable()?['趙雲']:[]),...changshaRecruitsAvailable(),...(bajunAvailable()?['嚴顏']:[]),...(machaoAvailable()?['馬超']:[]),...(window.QishanExpeditionUI?.completed()===true?['姜維']:[])])];}
+ function names(s,p=profile()){return [...new Set([...s.party.map(u=>u.name),...Object.keys(s.reserves||{}),...(s.shop?.heroes||[]),...(runanAvailable(p)?['趙雲']:[]),...changshaRecruitsAvailable(p),...(bajunAvailable(p)?['嚴顏']:[]),...(machaoAvailable(p)?['馬超']:[]),...(window.QishanExpeditionUI?.completed()===true?['姜維']:[])])];}
  function person(name){return OFFICER_PROPOSAL.entries.find(p=>p.name===name);}
  function record(s,name){s.officers??={};return s.officers[name]??={level:1,stars:1,xp:0};}
  function equipmentState(s){return {equipment:s.equipment||{},unlocks:{story:{heroes:names(s)}}};}
  // 吞食持有武將不受走防測試名單限制；裝備仍只會套用給存檔中已持有的可參戰人物。
  const playableEquipmentOfficer=name=>{const p=person(name);return !!p&&!p.holdingOnly;};
- function stats(s,name){const p=person(name);if(!p||p.holdingOnly)return null;const r=record(s,name),q=OFFICER_QUALITY.evaluate(p).quality,base=p.playerCard&&window.SwallowRoster?.player()?PlayerOfficer.combatStats(SwallowRoster.player()):HeroCombat.permanent(HeroCombat.calculate(p,q,r.stars),r.level);return EquipmentBattle.previewBase(equipmentState(s),'story',name,window.AttributePills?AttributePills.adjusted(name,base,s):base,playableEquipmentOfficer);}
+ function stats(s,name,preview=null){const p=person(name);if(!p||p.holdingOnly)return null;const r=record(s,name),q=OFFICER_QUALITY.evaluate(p).quality,base=p.playerCard&&window.SwallowRoster?.player()?PlayerOfficer.combatStats(SwallowRoster.player()):HeroCombat.permanent(HeroCombat.calculate(p,q,r.stars),r.level);const adjusted=window.AttributePills?AttributePills.adjusted(name,base,s):base;return preview?preview(name,adjusted):EquipmentBattle.previewBase(equipmentState(s),'story',name,adjusted,playableEquipmentOfficer);}
  function sync(s){
   if(s.battle&&(!s.battle.outcome||s.battle.changbanRescue))return;
   const saved=profile().equipment?.story;s.equipment??={};s.equipment.story??={items:[],loadouts:{}};const inventory=s.equipment.story;
@@ -50,10 +50,11 @@ window.SwallowGrowth=(()=>{
   if(!s.equipmentImported){inventory.loadouts=JSON.parse(JSON.stringify(saved?.loadouts||{}));s.equipmentImported=true;}
   s.reserves??={};window.SwallowRoster?.syncPlayer(s);window.SwallowRoster?.reconcile(s);
   if(s.formationCells?.length!==s.party.length)delete s.formationCells;
-  for(const name of names(s)){const p=person(name);if(!p||p.holdingOnly)continue;const unit=s.party.find(u=>u.name===name)||s.reserves[name]||(s.reserves[name]={name,hp:1,max:1,attack:0,speed:1,xp:0});
+  const owned=names(s),preview=EquipmentBattle.preparePreview({equipment:s.equipment,unlocks:{story:{heroes:owned}}},'story',playableEquipmentOfficer);
+  for(const name of owned){const p=person(name);if(!p||p.holdingOnly)continue;const unit=s.party.find(u=>u.name===name)||s.reserves[name]||(s.reserves[name]={name,hp:1,max:1,attack:0,speed:1,xp:0});
    const r=record(s,name);if(!p.playerCard){if(!unit.growthVersion){r.xp+=Math.max(0,unit.xp||0);unit.growthVersion=1;}else if((unit.xp||0)>r.xp)r.xp=unit.xp;
    while(r.level<100&&r.xp>=100*r.level){r.xp-=100*r.level;r.level++;}if(r.level===100)r.xp=0;}unit.growthVersion=1;
-   const value=stats(s,name),ratio=unit.max>0?Math.min(1,Math.max(0,unit.hp/unit.max)):1;
+   const value=stats(s,name,preview),ratio=unit.max>0?Math.min(1,Math.max(0,unit.hp/unit.max)):1;
    const hp=unit.max===value.hp?unit.hp:unit.hp<=0?0:Math.max(1,Math.round(value.hp*ratio));
    Object.assign(unit,{playerCard:!!p.playerCard,intelligence:p.int,agility:p.agi,max:value.hp,hp,attack:value.physical,magicAttack:value.magic,def:value.def,mdef:value.mdef,support:value.support,speed:value.rate,rate:value.rate,quality:OFFICER_QUALITY.evaluate(p).quality,level:r.level,stars:r.stars,xp:r.xp,combatStats:value,equipmentEffects:value.effects});
   }
