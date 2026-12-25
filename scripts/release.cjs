@@ -1,6 +1,7 @@
 const cp=require('node:child_process'),fs=require('node:fs'),path=require('node:path');process.chdir(path.resolve(__dirname,'..'));
 function run(exe,args){const r=cp.spawnSync(exe,args,{stdio:'inherit'});if(r.status!==0)process.exit(r.status||1);}
 run(process.execPath,['scripts/test-chest-quantities.cjs']);
+run(process.execPath,['scripts/test-ganlu-classic.cjs']);
 run(process.execPath,['scripts/test-five-passes-classic.cjs']);
 run(process.execPath,['scripts/test-beihai-classic.cjs']);
 run(process.execPath,['scripts/test-red-cliffs-epic.cjs']);
@@ -22,6 +23,8 @@ run(process.execPath,['scripts/test-beihai-release.cjs']);
 run(process.execPath,['scripts/test-five-passes-release.cjs']);
 run(process.execPath,['scripts/test-xinye-classic.cjs']);
 run(process.execPath,['scripts/test-xinye-release.cjs']);
+run(process.execPath,['scripts/test-ganlu-release.cjs']);
+run('git',['add','--','variants/five-v-five/甘露經典資料.js','variants/five-v-five/甘露經典劇情.js','variants/five-v-five/江上婚盟劇情.js','scripts/prepare-ganlu-assets.cjs','scripts/apply-handbook-ganlu.cjs','scripts/ganlu-episode','scripts/test-ganlu-classic.cjs','scripts/test-ganlu-release.cjs','scripts/test-ganlu-browser.cjs','scripts/test-ganlu-atlas-browser.cjs','scripts/test-ganlu-shops.cjs','scripts/test-ganlu-live.cjs','scripts/test-swallow-jiangkou-alliance-browser.cjs']);
 run('git',['add','--','scripts/test-swallow-xinye-relief-browser.cjs']);
 run('git',['add','--','variants/five-v-five/新野經典資料.js','variants/five-v-five/新野經典劇情.js','variants/five-v-five/新野安民劇情.js','variants/five-v-five/茅廬三訪劇情.js','variants/five-v-five/新野退路劇情.js','scripts/prepare-xinye-assets.cjs','scripts/apply-handbook-xinye.cjs','scripts/xinye-episode','scripts/test-xinye-classic.cjs','scripts/test-xinye-release.cjs','scripts/test-xinye-browser.cjs','scripts/test-xinye-atlas-browser.cjs','scripts/test-xinye-shops.cjs','scripts/test-xinye-live.cjs','scripts/test-swallow-xinye-retreat-browser.cjs']);
 run('git',['add','--','variants/five-v-five/徐州分道劇情.js','variants/five-v-five/前路有故人劇情.js']);

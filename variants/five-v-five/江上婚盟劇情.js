@@ -16,7 +16,7 @@ window.JiangkouAllianceUI=(()=>{
   return ['赴迎使亭',57,64,()=>{
    if(!eligible()||api.state.scene!==from)return;
    api.menu('赴江口迎使亭','另循岸上乾路赴亭，只談使節邀議；也可暫緩，原路往返，不搭船。',[
-    ['確認赴江口迎使亭',()=>{if(!eligible()||api.state.scene!==from)return;const s=read();if(!phases.includes(phase(s)))save(s,'arrived');api.go(pavilion);}],
+    ['確認赴江口迎使亭',()=>{if(!eligible()||api.state.scene!==from)return;const s=read();if(!phases.includes(phase(s))){s.storyEvents.ganluClassicRequired=true;save(s,'arrived');}api.go(pavilion);}],
     ['稍後再去',()=>{}]
    ]);
   }];
@@ -63,6 +63,7 @@ window.JiangkouAllianceUI=(()=>{
  function finish(action){
   if(!action?.startsWith(prefix))return false;
   const a=api.state.active,s=read(),next=action.slice(prefix.length),i=phases.indexOf(phase(s));
+  if(next==='sunTerms'&&window.GanluClassic&&!GanluClassic.ready())throw Error('請先赴甘露寺相見，再回迎使亭議盟。');
   if(!ownsScene(api.state.scene)||a?.action!==action||a.index!==a.lines.length-1||i<0||phases[i+1]!==next)throw Error('請先完成迎使亭目前的交代。');
   save(s,next);api.end();api.render();
   if(next==='recorded')api.notice('孫夫人已親封盟信，婚盟已另冊。益州邀議只作口信，可原路回桂陽。');

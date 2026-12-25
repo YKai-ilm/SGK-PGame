@@ -260,3 +260,5 @@ require('./test-xinye-shops.cjs');
  const before=c.FiveVFiveGame.read();shop.buyEquipment(city,'weapon',weapons[0].id);shop.buy(city,'antidotePowder',1);const after=c.FiveVFiveGame.read();assert.equal(after.coins,before.coins-weapons[0].price-10);assert.equal(after.items.antidotePowder,1);assert.equal(after.items.questLetter,1);const item=after.equipment.story.items[0];after.unlocks={story:{heroes:['劉備']}};c.EquipmentSystem.equip(after,'story','劉備','weapon',item.id);db.set(gk,JSON.stringify(after));assert.equal(c.EquipmentSystem.equipped(c.FiveVFiveGame.read(),'story','劉備','weapon').id,item.id);
  profile.storyEvents.fivePasses.receipts=[];db.set(pk,JSON.stringify(profile));assert.equal(shop.shopTier(city),null);c.SWALLOW_CAMPAIGN=false;assert.equal(shop.shopTier(city),null);console.log('PASS five-passes Luoyang: true passage gate, chapter-8 ordinary stock, nine weapons, armor, recovery, horse, purchase/equip persistence and Defense isolation');
 }
+
+require('./test-ganlu-shops.cjs');

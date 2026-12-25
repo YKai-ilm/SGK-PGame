@@ -3,7 +3,7 @@
   "updatedAt": "2026-12-25",
   "timezone": "Asia/Taipei",
   "repository": "https://github.com/YKai-ilm/SGK-PGame",
-  "verifiedRemoteMain": "1c592d23fbae1ad0fd2af07021d3cfff27ff73eb",
+  "verifiedRemoteMain": "c1d7a007480d2813ecb515e4246d7eae3762304d",
   "formalPlayableThrough": {
     "defense": "4-2",
     "swallow": "25-3"
@@ -12,9 +12,9 @@
     "activeImplementation": [
       {
         "owner": "原 Work",
-        "baseCommit": "1c592d23fbae1ad0fd2af07021d3cfff27ff73eb",
-        "status": "接續第13章甘露寺；後續14截江、15夜戰、17荊州經典待補",
-        "scope": "手機直版黑影、京口與甘露寺、婚盟本人應允和舊檔保留；同批遊戲/兩版圖鑑/隔離重測"
+        "baseCommit": "c1d7a007480d2813ecb515e4246d7eae3762304d",
+        "status": "本機驗證通過，準備發布",
+        "scope": "13-5甘露寺相親、京口城內、前庭客堂及原婚盟連續往返"
       }
     ],
     "messageDelivery": "2026-12-21兩次嘗試聯絡阿冬來源聊天，分別回報 invalid rate-limit caller identity 與 thread not found，均未送達。以GitHub共用交接表為可靠入口。",
@@ -1663,6 +1663,31 @@
       "missing": [],
       "next": "保留本批；接續13/14/15/17缺項",
       "deployment": "https://0b14172e.sgk-pgame.pages.dev"
+    },
+    {
+      "id": "classic-ganlu-20261225",
+      "owner": "原 Work",
+      "status": "本機驗證通過，準備發布",
+      "commit": null,
+      "scope": "13-5甘露寺相親、京口城內、前庭客堂及原婚盟連續往返",
+      "files": [
+        "scripts/ganlu-episode",
+        "variants/five-v-five/甘露經典資料.js",
+        "variants/five-v-five/甘露經典劇情.js"
+      ],
+      "verification": {
+        "model": "七段順序、末句與實際場景核對；新行程不能略過相親，六種舊婚盟階段保持可續",
+        "browser": "Edge390：正式遊戲與兩版隔離重測，七段/12處往返、途中重載、回亭本人封信；錢包隊伍不變",
+        "offline": "整章下載後完全斷網完成七段、室內、婚盟與主頁續接",
+        "atlas": "兩版390/1280：京口/甘露寺獨立分類、設施與NPC字卡、狀態和連結、不溢出",
+        "shops": "京口沿桂陽當期供貨，實際供貨九類/每店四類、防具/馬/SP、實買扣款保存",
+        "assets": "3張1024×1536原PNG與提示/hash保留；q88同尺寸WebP1.52MiB，離線清單逐檔核對",
+        "regression": "舊婚盟手機及完全斷網回歸待最後確認",
+        "release": "待完整release",
+        "live": "待發布"
+      },
+      "missing": [],
+      "next": "14章截江、15章夜戰、17章荊州經典另批"
     }
   ],
   "designDirectionCorrection": {

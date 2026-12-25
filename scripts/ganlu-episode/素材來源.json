@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-25",
+  "tool": "內建imagegen",
+  "assets": [
+    {
+      "name": "京口城內-v1",
+      "prompt": "Create a single finished 1024x1536 portrait mobile RPG scene, full vertical composition. Late-Han Three Kingdoms Chinese hand-painted miniature environment, high oblique camera, warm bright daylight, gray clay tile roofs and timber/ochre walls, lush green foliage, softly painted detailed materials, crisp readable paths, depth across foreground middle and distance. Match the warm bright adopted Three Kingdoms game environments visible in this conversation. No text, labels, UI, border, watermark; no modern/European structures. People when requested must be original deep charcoal silhouettes with subtle dark light planes and narrow rim light, absolutely no readable facial features, no copied media costumes. Empty playable Jingkou river-port city interior: stone gate at bottom with continuous street entering, central winding stone main street, small boat canal along far right and river visible beyond distant rooftops. Eight plausible separate building entrances around street for official residence top-left, local office middle-right, inn middle-left, station lower-right, weapon smith upper-right, armor shop lower-left, apothecary left-center, private house upper-center. A distinctly visible ascending lane at far top toward Ganlu temple hill. Natural varied building layout, a large tree and well in an open square, spaces around doors for later clickable labels. Absolutely no fixed people. Do not depict tents or a wilderness camp.",
+      "source": "C:/Users/user/.codex/generated_images/01a1953c-9d2a-7db2-aecd-7a0b2dcdabd0/exec-58b8bb60-4719-4fab-a155-97655fba0927.png",
+      "sha256": "d9ca4f0122679262f79a31ad3e273957bf4e649814021c3740830a52d379bac2",
+      "width": 1024,
+      "height": 1536
+    },
+    {
+      "name": "甘露寺前庭-v1",
+      "prompt": "Create a single finished 1024x1536 portrait mobile RPG scene, full vertical composition. Late-Han Three Kingdoms Chinese hand-painted miniature environment, high oblique camera, warm bright daylight, gray clay tile roofs and timber/ochre walls, lush green foliage, softly painted detailed materials, crisp readable paths, depth across foreground middle and distance. Match the warm bright adopted Three Kingdoms game environments visible in this conversation. No text, labels, UI, border, watermark; no modern/European structures. People when requested must be original deep charcoal silhouettes with subtle dark light planes and narrow rim light, absolutely no readable facial features, no copied media costumes. Empty playable Ganlu Temple courtyard on a wooded hill overlooking the broad Yangtze. Foreground low open wooden gate and uninterrupted stone path, center broad paved courtyard with split boulder discreetly near left tree, rear raised main hall with closed timber doors, right open side guest hall clearly accessible by a short paved walkway. View river and distant tiled Jingkou behind trees at upper right. Modest late-Han Buddhist buildings, no giant later-era pagoda. Human-scale doors, stone steps, golden leaves, flowing warm sunlight. No people. Return gate below and guest-hall door upper right must be clear.",
+      "source": "C:/Users/user/.codex/generated_images/01a1953c-9d2a-7db2-aecd-7a0b2dcdabd0/exec-ae5005de-0c4f-4240-a314-5db472f0f25d.png",
+      "sha256": "f46a0e790458f9268692da005256e4017cd50eeace24b450f081df98ae846201",
+      "width": 1024,
+      "height": 1536
+    },
+    {
+      "name": "甘露寺相親-黑影直版-v1",
+      "prompt": "Create a single finished 1024x1536 portrait mobile RPG scene, full vertical composition. Late-Han Three Kingdoms Chinese hand-painted miniature environment, high oblique camera, warm bright daylight, gray clay tile roofs and timber/ochre walls, lush green foliage, softly painted detailed materials, crisp readable paths, depth across foreground middle and distance. Match the warm bright adopted Three Kingdoms game environments visible in this conversation. No text, labels, UI, border, watermark; no modern/European structures. People when requested must be original deep charcoal silhouettes with subtle dark light planes and narrow rim light, absolutely no readable facial features, no copied media costumes. Story event: Ganlu Temple meeting, vertical grand layered scene in a bright open guest hall. Foreground left original charcoal silhouette Liu Bei with modest scholar-warrior cap, long ears suggested by outline and short beard, respectfully bowing with hands together. Middle back older noblewoman Wu Guotai sitting on a floor-supported low chair behind a separate low table with visible floor gap, welcoming gesture. Middle right silhouette Sun lady with distinctive upright posture, modest hair ornament and sword at waist, speaking for herself, beside elderly mediator Qiao. All human faces completely unreadable charcoal silhouettes, no colored skin/eyes/lips. Behind them an open courtyard and temple roofs overlooking river; clear stable floor perspective, not a dark secret room. No battle, no text, no forced wedding, no luxury later dynastic palace.",
+      "source": "C:/Users/user/.codex/generated_images/01a1953c-9d2a-7db2-aecd-7a0b2dcdabd0/exec-19ed1b23-1b2b-4ed5-9207-40b5901d6ea4.png",
+      "sha256": "6d3d04dfc02ca6a99be1270c7701489ef6eadcce3fb93f0dd2dde5cdd94f43a9",
+      "width": 1024,
+      "height": 1536
+    }
+  ]
+}

@@ -91,8 +91,8 @@ async function run(browser,offline){
  await seed({scene:office,storyEvents:ready});await enter(office);
  const game=await continuity(),before=await profile();
  await speak('赴迎使亭');await pick('稍後再去');await stage(office);assert.deepEqual(await progress(),{});
- await depart();await asset('江口迎使亭-v1.webp');await shot('江口迎使亭-初到手機驗證.png');
- for(const n of ['劉備','魯肅','封盟信','荊南書吏','上船'])await no(n);
+ await depart();await page.evaluate(()=>{const k='sgk-swallow-interface-preview-v1',s=JSON.parse(localStorage.getItem(k));delete s.storyEvents.ganluClassicRequired;localStorage.setItem(k,JSON.stringify(s));});await page.reload();await stage(pavilion);await asset('江口迎使亭-v1.webp');await shot('江口迎使亭-初到手機驗證.png');
+ for(const n of ['劉備','封盟信','荊南書吏','上船'])await no(n);
  await speak('望使船');assert.match(await page.locator('#line').textContent(),/不是登船口/);await finish();
  await speak('孫夫人');assert.match(await page.locator('#line').textContent(),/百姓不在其內/);await page.locator('#nextLine').tap();await page.reload();await stage(pavilion);
  assert.deepEqual(await progress(),{phase:'arrived'});await no('劉備');
