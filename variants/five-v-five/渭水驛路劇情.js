@@ -4,7 +4,7 @@ window.createWeiwaterUI=env=>{
  const progress=()=>{const p=env.read().storyEvents?.[id];return M.equal(p?.prior,env.prior())?p:null;};
  const idle=()=>!env.busy()&&!api?.state.active;
  const here=name=>api?.state.scene===name&&env.city().scene===name;
- const ownsScene=name=>M.has(progress(),'depart')&&M.scenes.some(s=>s.name===name);
+ const ownsScene=name=>M.scenes.some(s=>s.name===name)&&M.has(progress(),'depart');
  function edit(fn){const all=env.read(),p=all.storyEvents?.[id];if(!M.equal(p?.prior,env.prior())||fn(p)!==true)return false;env.write(all);return true;}
  const action=(p,key)=>prefix+encodeURIComponent(p.prior.runId)+':'+key;
  const note=(name,text)=>{if(idle())api.talk([[name,text]]);};

@@ -7,7 +7,7 @@ window.XuduPassageUI=(()=>{
  const phase=(s=read())=>s.storyEvents?.xuduPassage?.phase;
  const index=(s=read())=>phases.indexOf(phase(s));
  const eligible=()=>window.SWALLOW_CAMPAIGN===true&&window.XuduPlumUI?.completed()===true;
- const ownsScene=name=>eligible()&&index()>=(name===road?3:0)&&[post,room,road].includes(name);
+ const ownsScene=name=>[post,room,road].includes(name)&&eligible()&&index()>=(name===road?3:0);
  const completed=()=>eligible()&&phase()==='warned';
  const say=(who,line)=>api.talk([[who,line]]);
  const talk=(lines,next)=>api.talk(lines,prefix+next);

@@ -12,7 +12,7 @@ window.XuduPlumUI=(()=>{
  const read=()=>JSON.parse(localStorage.getItem(key)||'{}');
  const phase=(s=read())=>s.storyEvents?.xuduPlum?.phase;
  const available=()=>window.SWALLOW_CAMPAIGN===true&&window.XiapiGateUI?.chapterCompleted()===true;
- const ownsScene=n=>available()&&phases.includes(phase())&&([road,town,office,court,ward,home].includes(n)||shopIds.has(n)||serviceIds.has(n));
+ const ownsScene=n=>([road,town,office,court,ward,home].includes(n)||shopIds.has(n)||serviceIds.has(n))&&available()&&phases.includes(phase());
  const completed=()=>available()&&phase()==='routed';
  const say=(who,line)=>api.talk([[who,line]]);
  const talk=(lines,next)=>api.talk(lines,prefix+next);

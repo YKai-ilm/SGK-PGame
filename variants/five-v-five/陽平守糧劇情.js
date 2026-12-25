@@ -31,7 +31,7 @@ window.YangpingFreightUI=(()=>{
  let api,busy=false;
  const m=YangpingFreight,{origin,front,eligible,progress,prepared,won}=m,prefix='yangping-freight:';
  const inner='陽平關關內',office='陽平關守備署';
- const ownsScene=name=>eligible()&&progress().arrived===true&&(name===front||[inner,office].includes(name)&&won());
+ const ownsScene=name=>[front,inner,office].includes(name)&&eligible()&&progress().arrived===true&&(name===front||won());
  const completed=()=>{const p=progress();return ownsScene(front)&&won(p)&&p.convoyChecked===true&&p.lampChecked===true&&p.closed===true;};
  const say=(who,line)=>api.talk([[who,line]]);
  const talk=(lines,flag)=>api.talk(lines,prefix+flag);

@@ -47,7 +47,7 @@ window.XiapiGateUI=(()=>{
  const talk=(lines,flag)=>api.talk(lines,prefix+flag),move=n=>()=>api.go(n);
  const towerReady=()=>eligible()&&q().checked===true&&q().prepared===true&&!!q().wonRun;
  const chapter=()=>JSON.parse(localStorage.getItem(storyKey)||'{}').storyEvents?.xiapiHandover?.phase;
- const ownsScene=name=>eligible()&&(name===outer||name===water&&q().lantern===true||name===town&&q().checked===true||name===tower&&towerReady());
+ const ownsScene=name=>[outer,water,town,tower].includes(name)&&eligible()&&(name===outer||name===water&&q().lantern===true||name===town&&q().checked===true||name===tower&&towerReady());
  function chen(){
   const p=q();
   if(p.checked){say('陳登','船、人、傷者先前已點妥，循原路可回城外；不必再點。');return;}

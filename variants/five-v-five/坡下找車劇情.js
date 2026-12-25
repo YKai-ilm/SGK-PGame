@@ -26,7 +26,7 @@ window.ChangbanRescue=(()=>{
 window.ChangbanRescueUI=(()=>{
  let api,busy=false,crossing=false;
  const m=ChangbanRescue,{gate,path,rear,eligible,progress,won}=m,prefix='changban-rescue:';
- const ownsScene=name=>eligible()&&(name===path&&progress().arrived===true||name===rear&&won()&&(progress().reached===true||crossing));
+ const ownsScene=name=>[path,rear].includes(name)&&eligible()&&(name===path&&progress().arrived===true||name===rear&&won()&&(progress().reached===true||crossing));
  const say=(who,line)=>api.talk([[who,line]]),talk=(lines,next)=>api.talk(lines,prefix+next);
  function departurePoint(){
   if(!eligible())return null;

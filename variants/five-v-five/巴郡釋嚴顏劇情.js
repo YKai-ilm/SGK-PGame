@@ -33,7 +33,7 @@ window.BajunParley=(()=>{
 window.BajunParleyUI=(()=>{
  let api,busy=false;
  const m=BajunParley,{origin,camp,front,eligible,progress,won}=m,prefix='bajun-parley:';
- const ownsScene=name=>eligible()&&progress().arrived===true&&(name===camp||(name===front&&progress().frontEntered===true));
+ const ownsScene=name=>[camp,front].includes(name)&&eligible()&&progress().arrived===true&&(name===camp||progress().frontEntered===true);
  const completed=()=>{const p=progress();return ownsScene(camp)&&won(p)&&p.released===true&&p.assured===true&&p.agreed===true&&p.reported===true;};
  const say=(who,line)=>api.talk([[who,line]]);
  const talk=(lines,flag)=>api.talk(lines,prefix+flag);
