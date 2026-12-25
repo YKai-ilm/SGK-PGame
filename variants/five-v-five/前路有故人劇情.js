@@ -5,7 +5,7 @@ window.GuchengLeadUI=(()=>{
  const phases=['departed','heard','warned'];
  const read=()=>JSON.parse(localStorage.getItem(key)||'{}');
  const phase=(s=read())=>s.storyEvents?.guchengLead?.phase;
- const eligible=()=>window.SWALLOW_CAMPAIGN===true&&window.XuzhouSplitUI?.completed()===true;
+ const eligible=()=>window.SWALLOW_CAMPAIGN===true&&window.XuzhouSplitUI?.completed()===true&&window.FivePasses?.readyForGucheng()!==false;
  const ownsScene=name=>eligible()&&phases.includes(phase())&&(name===road||name===gate&&phase()!=='departed');
  const completed=()=>eligible()&&phase()==='warned';
  const say=(who,line)=>api.talk([[who,line]]);

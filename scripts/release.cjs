@@ -20,6 +20,7 @@ run(process.execPath,['scripts/test-empty-city-journey.cjs']);
 run(process.execPath,['scripts/test-huarong-release.cjs']);
 run(process.execPath,['scripts/test-beihai-release.cjs']);
 run(process.execPath,['scripts/test-five-passes-release.cjs']);
+run('git',['add','--','variants/five-v-five/徐州分道劇情.js','variants/five-v-five/前路有故人劇情.js']);
 run('git',['add','--','variants/five-v-five/五關經典資料.js','variants/five-v-five/五關經典劇情.js','scripts/prepare-five-passes-assets.cjs','scripts/apply-handbook-five-passes.cjs','scripts/five-passes-episode','scripts/test-five-passes-classic.cjs','scripts/test-five-passes-browser.cjs','scripts/test-five-passes-atlas-browser.cjs','scripts/test-five-passes-release.cjs','scripts/test-five-passes-live.cjs']);
 run(process.execPath,['scripts/test-classic-portrait-assets.cjs']);
 run('git',['add','--','scripts/prepare-beihai-assets.cjs','scripts/apply-handbook-beihai.cjs','scripts/beihai-episode','scripts/test-beihai-classic.cjs','scripts/test-beihai-release.cjs','scripts/test-beihai-live.cjs','scripts/test-beihai-browser.cjs','scripts/test-beihai-atlas-browser.cjs','scripts/test-guangzong-routes-browser.cjs','scripts/test-chest-quantities.cjs','scripts/test-chest-quantities-browser.cjs','variants/five-v-five/北海經典資料.js','variants/five-v-five/北海經典劇情.js','補充武將能力評定.json']);

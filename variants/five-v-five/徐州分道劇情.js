@@ -28,7 +28,7 @@ window.XuzhouSplit=(()=>{
   const p=progress();if(!eligible()||p.routed||!p.wonRun||p.last?.runId!==p.wonRun||p.last.outcome!=='victory'||locationState().scene!==post)return false;
   move(road);
   if(locationState().scene!==road)return false;
-  return edit((_,next)=>{next.routed=true;return true;});
+  return edit((_,next)=>{next.routed=true;next.fivePassesVersion=1;return true;});
  }
  return {post,road,eligible,progress,arrive,brief,matches,begin,cancel,settle,land,depart};
 })();
@@ -41,7 +41,8 @@ window.XuzhouSplitUI=(()=>{
  function roadPoints(){
   if(!eligible())return [];
   const points=[['往外驛',55,25,()=>{if(!eligible()||api.state.scene!==road)return;XuzhouSplit.arrive();api.go(post);}]];
-  if(progress().routed)points.push(window.GuchengLeadUI?.departurePoint()||['古城去向',18,64,()=>say('旁白','回程中幾路同伴走散，並非死訊。尚未到古城，可先循來路回許都。')]);
+  if(progress().routed){const journey=window.FivePassesUI?.departurePoint();if(journey)points.push(journey);}
+  if(progress().routed&&window.FivePasses?.readyForGucheng()!==false)points.push(window.GuchengLeadUI?.departurePoint()||['古城去向',18,64,()=>say('旁白','回程中幾路同伴走散，並非死訊。尚未到古城，可先循來路回許都。')]);
   return points;
  }
  function challenge(){
