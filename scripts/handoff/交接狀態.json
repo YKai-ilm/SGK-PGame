@@ -3,7 +3,7 @@
   "updatedAt": "2026-12-25",
   "timezone": "Asia/Taipei",
   "repository": "https://github.com/YKai-ilm/SGK-PGame",
-  "verifiedRemoteMain": "4be542f",
+  "verifiedRemoteMain": "1c592d23fbae1ad0fd2af07021d3cfff27ff73eb",
   "formalPlayableThrough": {
     "defense": "4-2",
     "swallow": "25-3"
@@ -12,9 +12,9 @@
     "activeImplementation": [
       {
         "owner": "原 Work",
-        "baseCommit": "4be542f",
-        "status": "第10章本機全測通過，準備發布；後續13/15/17仍待補",
-        "scope": "依已核缺口接續第10章檀溪／博望／新野火攻，再至13、15、17章；手機直版黑影、原圖保留、場景往返及兩版重測同批處理"
+        "baseCommit": "1c592d23fbae1ad0fd2af07021d3cfff27ff73eb",
+        "status": "接續第13章甘露寺；後續14截江、15夜戰、17荊州經典待補",
+        "scope": "手機直版黑影、京口與甘露寺、婚盟本人應允和舊檔保留；同批遊戲/兩版圖鑑/隔離重測"
       }
     ],
     "messageDelivery": "2026-12-21兩次嘗試聯絡阿冬來源聊天，分別回報 invalid rate-limit caller identity 與 thread not found，均未送達。以GitHub共用交接表為可靠入口。",
@@ -24,10 +24,10 @@
     ],
     "lastCompleted": {
       "owner": "原 Work",
-      "commit": "704b026b7e5c28449adef58c2f0928c1305b9238",
-      "deployment": "https://fa1af906.sgk-pgame.pages.dev",
+      "commit": "1c592d23fbae1ad0fd2af07021d3cfff27ff73eb",
+      "deployment": "https://0b14172e.sgk-pgame.pages.dev",
       "verifiedLive": true,
-      "scope": "千里走單騎／過五關：21段、5場原生戰、37處城關與室內往返，直版黑影、兩版圖鑑與隔離重測，舊檔延續"
+      "scope": "第10章檀溪、博望伏火、新野撤民火攻；15段、5原圖、城內往返與兩版重測"
     },
     "handoffReady": {
       "date": "2026-12-25",
@@ -1640,8 +1640,8 @@
     {
       "id": "classic-xinye-20261225",
       "owner": "原 Work",
-      "status": "本機已驗，尚未發布",
-      "commit": null,
+      "status": "已發布且正式站驗證通過",
+      "commit": "1c592d23fbae1ad0fd2af07021d3cfff27ff73eb",
       "scope": "第10章檀溪、博望、新野撤民火攻及連續場景",
       "files": [
         "scripts/xinye-episode",
@@ -1656,12 +1656,13 @@
         "regression": "舊新野安民、三顧茅廬、新野南道線上與離線回歸；南道正常3/5人原生隊伍勝戰通過",
         "atlas": "兩版390/1280：襄陽、檀溪、博望獨立場所，新野商店與城主府/役所字卡、入口、狀態、不溢出",
         "shops": "實際通行城池及早期襄陽供貨、9類兵器、消耗品/防具/馬、實買扣款與保存",
-        "assets": "5張1024×1536 PNG原圖保留，q88同尺寸WebP合計2.50MiB，逐檔SHA-256及離線清單一致"
+        "assets": "5張1024×1536 PNG原圖保留，q88同尺寸WebP合計2.50MiB，逐檔SHA-256及離線清單一致",
+        "release": "npm run release全套回歸與建置通過",
+        "live": "正式站27檔內容比對；文字僅CRLF及其衍生GUIDE_VERSION差異，圖片精確相同，遠端離線hash/bytes自洽；兩版390/1280圖鑑、兩版模擬及正式390流程通過"
       },
-      "missing": [
-        "正式站部署與複核"
-      ],
-      "next": "發布並核正式站；接續13/15/17章"
+      "missing": [],
+      "next": "保留本批；接續13/14/15/17缺項",
+      "deployment": "https://0b14172e.sgk-pgame.pages.dev"
     }
   ],
   "designDirectionCorrection": {
