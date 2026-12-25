@@ -3,7 +3,7 @@
   "updatedAt": "2026-12-25",
   "timezone": "Asia/Taipei",
   "repository": "https://github.com/YKai-ilm/SGK-PGame",
-  "verifiedRemoteMain": "1bbd424",
+  "verifiedRemoteMain": "a36894ef39692ac18ddca62a01316c38abcc73cf",
   "formalPlayableThrough": {
     "defense": "4-2",
     "swallow": "25-3"
@@ -12,9 +12,9 @@
     "activeImplementation": [
       {
         "owner": "原 Work",
-        "status": "本機回歸通過，待完整發布與正式站複核",
-        "baseCommit": "1bbd424",
-        "scope": "手機字卡、對話與場景切換效能；不變更劇情門檻、存檔、素材或獎勵"
+        "status": "全262將及兩版手機回歸通過，待發布",
+        "baseCommit": "a36894e",
+        "scope": "全體武將裝備兵器來源、兩款字卡庫兵器顯示、吞食裝備陣營統一群雄／東漢"
       }
     ],
     "messageDelivery": "2026-12-21兩次嘗試聯絡阿冬來源聊天，分別回報 invalid rate-limit caller identity 與 thread not found，均未送達。以GitHub共用交接表為可靠入口。",
@@ -24,10 +24,10 @@
     ],
     "lastCompleted": {
       "owner": "原 Work",
-      "commit": "f473e8ecb80217b41cf61abd6f4e1ad2a38c606d",
-      "deployment": "https://087f951b.sgk-pgame.pages.dev",
+      "commit": "a36894ef39692ac18ddca62a01316c38abcc73cf",
+      "deployment": "https://92dafcea.sgk-pgame.pages.dev",
       "verifiedLive": true,
-      "scope": "14-1 截江奪斗；15-2 葭萌夜戰；17-1 水淹七軍、刮骨療毒；17-2 白衣渡江；遊戲及兩版手冊"
+      "scope": "手機字卡/對話/場景切換效能；初始商城資料補齊"
     },
     "handoffReady": {
       "date": "2026-12-25",
@@ -1718,7 +1718,7 @@
     {
       "id": "mobile-scene-performance-20261225",
       "owner": "原 Work",
-      "status": "本機已驗、待發布",
+      "status": "已發布並通過正式站複核",
       "baseCommit": "1bbd424",
       "scope": "手機字卡/對話/場景切換效能；初始商城資料補齊",
       "files": [
@@ -1726,7 +1726,24 @@
         "scripts/handoff/驗證-20261225-手機場景效能.json",
         "scripts/test-mobile-scene-performance-browser.cjs"
       ],
-      "verification": "CPU6手機前後比較及劇情/舊檔/商城回歸已通過；詳驗證JSON",
+      "verification": "22份正式檔案及遠端離線hash/bytes一致；正式站CPU6手機點擊/對話/往返通過",
+      "missing": [],
+      "next": "保留先比對場所再查劇情門檻的順序",
+      "commit": "a36894ef39692ac18ddca62a01316c38abcc73cf",
+      "deployment": "https://92dafcea.sgk-pgame.pages.dev"
+    },
+    {
+      "id": "officer-weapons-factions-20261225",
+      "owner": "原 Work",
+      "baseCommit": "a36894ef39692ac18ddca62a01316c38abcc73cf",
+      "status": "本機全檢與手機通過、待發布",
+      "scope": "兩款武將兵器資料與字卡顯示；吞食裝備群雄/東漢篩選",
+      "files": [
+        "scripts/handoff/接續交接-20261225-兵器與陣營.txt",
+        "scripts/test-officer-weapons.cjs",
+        "scripts/test-officer-weapons-browser.cjs"
+      ],
+      "verification": "262位全核對、兩款320/390手機及重載保存通過",
       "missing": [],
       "next": "完整release及正式站驗收"
     }

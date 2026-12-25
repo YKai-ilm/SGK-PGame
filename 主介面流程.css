@@ -114,3 +114,6 @@
 
 /* 字卡工具列保持單行，避免手機按鈕擠到下一排。 */
 .officer-meta{gap:6px}.officer-tools{display:flex;flex-wrap:nowrap;gap:5px;flex:0 0 auto}.officer-equipment-button{font-size:13px;padding:5px 7px;min-width:44px;min-height:34px;white-space:nowrap}
+
+/* 字卡兵器獨立成行，手機窄卡仍保留原字級並允許換行。 */
+.officer .officer-weapon{display:block;line-height:1.35;white-space:normal;overflow-wrap:anywhere;margin:3px 0;color:#365746}

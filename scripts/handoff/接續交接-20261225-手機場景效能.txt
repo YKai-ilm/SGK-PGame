@@ -12,3 +12,5 @@
 待完成：完整release檢查、Cloudflare發布、正式站檔案與手機點驗。
 重跑：SGK_PERF_BASELINE=1bbd424 node scripts/test-mobile-scene-performance-browser.cjs；正式站用SGK_TEST_ORIGIN且不設baseline。
 阿冬接續時先fetch最新main，保留「先比對場所再查前置」順序，避免後續章節增加又讓每次點字卡查完整章節鏈。
+
+發布驗收：a36894ef39692ac18ddca62a01316c38abcc73cf；https://92dafcea.sgk-pgame.pages.dev。完整release、正式22檔及離線hash/bytes、正式站CPU6觸控接續與往返通過。前述待發布項目已完成。

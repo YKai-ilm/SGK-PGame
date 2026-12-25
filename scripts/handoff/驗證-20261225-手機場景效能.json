@@ -1,7 +1,7 @@
 {
   "date": "2026-12-25",
   "baseCommit": "1bbd424",
-  "status": "本機已驗，待完整發布檢查及正式站複核",
+  "status": "已發布並正式站複核",
   "environment": "Edge headless 390×844、DPR3、觸控、CPU 6倍降速；隔離合成存檔，非iPhone真機。handlerMs是同步點擊處理，不含下載或圖片解碼。",
   "comparison": [
     {
@@ -367,6 +367,311 @@
     "正式荊蜀截江/夜戰、荊州水淹/白衣流程與真實往返、勝敗條件",
     "四種舊章節進度可接續，不強制重播"
   ],
-  "release": null,
-  "live": null
+  "release": {
+    "commits": [
+      "95b7707d9fea25c409ada258425755960024c330",
+      "a36894ef39692ac18ddca62a01316c38abcc73cf"
+    ],
+    "deployment": "https://92dafcea.sgk-pgame.pages.dev",
+    "checks": "完整release通過；修正既有發布清單漏列七個章節檔案"
+  },
+  "live": {
+    "files": {
+      "base": "https://sgk-pgame.pages.dev",
+      "version": "b44be20d9082",
+      "at": "2026-12-25T16:17:03.796Z",
+      "records": [
+        {
+          "file": "陽平守糧劇情.js",
+          "hash": "5a73228130cf4c6868a7fc23466cfb1236734ae61fa0e53f98316f1f2015a7c8",
+          "bytes": 7743
+        },
+        {
+          "file": "新野退路劇情.js",
+          "hash": "ad115347d693df182df5c1363221e3957d516f85cbf104b671835d41d8e834d8",
+          "bytes": 7715
+        },
+        {
+          "file": "巴郡釋嚴顏劇情.js",
+          "hash": "87d40a4af4321c2014538cec2bf67386c01bf828089261ce09ad498c607126e1",
+          "bytes": 8510
+        },
+        {
+          "file": "葭萌迎援劇情.js",
+          "hash": "f3ff3453f054995ead96ee79d136604a8a7433ac95cc4f3e63546d8de29b7b1f",
+          "bytes": 9186
+        },
+        {
+          "file": "下邳水門劇情.js",
+          "hash": "308fa610576bc8a805f776b1736d09b573c06fa3a980e3c6f68f994ceb16be17",
+          "bytes": 8873
+        },
+        {
+          "file": "坡下找車劇情.js",
+          "hash": "193455a4d5c30325ee153257b56a81d0cf6cfebaa029c46bbc5f84b3dfc8e73d",
+          "bytes": 7504
+        },
+        {
+          "file": "前路有故人劇情.js",
+          "hash": "d55c477ebbb13b0745cbdf1d30b4041d9fd04b0756e75768ec799e6c88c73b97",
+          "bytes": 3578
+        },
+        {
+          "file": "茅廬三訪劇情.js",
+          "hash": "11d2b979cb854ad4c3e60497de4e852d4dfa893bd9c1ad8bc6e0e1c394415daf",
+          "bytes": 5006
+        },
+        {
+          "file": "小沛求宿劇情.js",
+          "hash": "cfa46b0169ce37f86ba1b10089ddc873137f0377785583fda5af1f8d0e545033",
+          "bytes": 7540
+        },
+        {
+          "file": "衣帶出關劇情.js",
+          "hash": "18888069e9530b80856cc85792db3e87f45c0310c506ed53a0dc2e7367e87bc1",
+          "bytes": 3928
+        },
+        {
+          "file": "青梅聞雷劇情.js",
+          "hash": "bea28caf4a757cc7640ea7836583c425ccb5b96b5a464b0cfef0f7c9dbe4c0a1",
+          "bytes": 5748
+        },
+        {
+          "file": "白馬軍書劇情.js",
+          "hash": "2cfbb341a759520b723597199c1eb947097c9d1c8149cdefed60e7ce17752563",
+          "bytes": 5676
+        },
+        {
+          "file": "渭水驛路劇情.js",
+          "hash": "bf9c9fb07cd7392497bc9d6b76d6cbb1ad1345aabc8ca0d903d2a5c156b6f669",
+          "bytes": 8184
+        },
+        {
+          "file": "平原話別劇情.js",
+          "hash": "8ad1223b963a8334ae529cc6abea1cbb923aa7f5fa5e4a28d305c83343bcec0d",
+          "bytes": 4478
+        },
+        {
+          "file": "華容經典劇情.js",
+          "hash": "86cfc1f96ba5f0f8b8a8ce271ff8eadfe83f20cd510e0fc0b05f1b9846b0fbe0",
+          "bytes": 3673
+        },
+        {
+          "file": "北海經典劇情.js",
+          "hash": "2cd526a01db8847c382451f19c13534add0808345acfd818a1d0ce784b154a01",
+          "bytes": 7296
+        },
+        {
+          "file": "荊州經典劇情.js",
+          "hash": "620c6938c14a8eec558fc7c4188982b90691d62438190cb4f7b3c58bcc4903f8",
+          "bytes": 4509
+        },
+        {
+          "file": "空城經典劇情.js",
+          "hash": "358bb502c175025551c1fc9fd132715409a65ab97331884c1e972c4c1cc25829",
+          "bytes": 5913
+        },
+        {
+          "file": "赤壁經典劇情.js",
+          "hash": "d84b161e1fd15bc14783ed41ab6ba5c5ac2c0e74a43e38f1ec8865131b18cf6d",
+          "bytes": 3852
+        },
+        {
+          "file": "荊蜀經典劇情.js",
+          "hash": "58dc35d7c29b038d80132e1bb3bebe5f657e193e27caa206ab8f6db7aa6b4d51",
+          "bytes": 4852
+        },
+        {
+          "file": "吞食商城.js",
+          "hash": "ef244e37d050556ce6011603c7ac93286d8c11410c127e2059070d35987c3d83",
+          "bytes": 2988
+        },
+        {
+          "file": "吞食寶箱.js",
+          "hash": "4f859dd260c5ac9778db6bc8fdd7f80e70b227fd65c580ff40811cd6bef9aa32",
+          "bytes": 5710
+        }
+      ]
+    },
+    "browser": [
+      {
+        "variant": "candidate",
+        "origin": "https://sgk-pgame.pages.dev",
+        "cpuThrottle": 6,
+        "viewport": "390x844@3",
+        "steps": [
+          {
+            "name": "役所",
+            "handlerMs": 27.399999976158142,
+            "reads": 11,
+            "place": "役所"
+          },
+          {
+            "name": "離開",
+            "handlerMs": 21.799999952316284,
+            "reads": 26,
+            "place": "徐州城"
+          },
+          {
+            "name": "城西",
+            "handlerMs": 35.5,
+            "reads": 12,
+            "place": "徐州城西"
+          },
+          {
+            "name": "回內城",
+            "handlerMs": 16.700000047683716,
+            "reads": 26,
+            "place": "徐州城"
+          },
+          {
+            "name": "役所",
+            "handlerMs": 9.200000047683716,
+            "reads": 11,
+            "place": "役所"
+          },
+          {
+            "name": "離開",
+            "handlerMs": 18.600000023841858,
+            "reads": 26,
+            "place": "徐州城"
+          }
+        ],
+        "matrix": {
+          "WhiteHorseUI": {
+            "北平城": false,
+            "北平軍營": true,
+            "內城": false,
+            "城西": false,
+            "不存在的場景": false
+          },
+          "PingyuanUI": {
+            "平原城": false,
+            "平原驛道": true,
+            "內城": false,
+            "城西": false,
+            "不存在的場景": false
+          },
+          "XiaopeiStayUI": {
+            "小沛城": false,
+            "小沛驛舍": false,
+            "內城": false,
+            "城西": false,
+            "不存在的場景": false
+          },
+          "XiapiGateUI": {
+            "下邳城內": true,
+            "白門樓": true,
+            "內城": false,
+            "城西": false,
+            "不存在的場景": false
+          },
+          "XuduPlumUI": {
+            "許都城內": false,
+            "青梅庭": false,
+            "內城": false,
+            "城西": false,
+            "不存在的場景": false
+          },
+          "XuduPassageUI": {
+            "徐州方向驛道": true,
+            "內城": false,
+            "城西": false,
+            "不存在的場景": false
+          },
+          "GuchengLeadUI": {
+            "古城外驛": false,
+            "內城": false,
+            "城西": false,
+            "不存在的場景": false
+          },
+          "LongzhongVisitsUI": {
+            "隆中草廬": false,
+            "內城": false,
+            "城西": false,
+            "不存在的場景": false
+          },
+          "XinyeRetreatUI": {
+            "新野城外": false,
+            "內城": false,
+            "城西": false,
+            "不存在的場景": false
+          },
+          "ChangbanRescueUI": {
+            "長坂坡下": true,
+            "內城": false,
+            "城西": false,
+            "不存在的場景": false
+          },
+          "JiamengReliefUI": {
+            "葭萌關道": true,
+            "葭萌關關內": true,
+            "葭萌關守備署": true,
+            "內城": false,
+            "城西": false,
+            "不存在的場景": false
+          },
+          "BajunParleyUI": {
+            "巴郡前營": false,
+            "巴郡城外": false,
+            "內城": false,
+            "城西": false,
+            "不存在的場景": false
+          },
+          "YangpingFreightUI": {
+            "漢中陽平谷口": true,
+            "陽平關關內": true,
+            "陽平關守備署": true,
+            "內城": false,
+            "城西": false,
+            "不存在的場景": false
+          },
+          "RedCliffsEscortUI": {
+            "赤壁水寨": true,
+            "赤壁議盟廳": false,
+            "內城": false,
+            "城西": false,
+            "不存在的場景": false
+          },
+          "HuarongReliefUI": {
+            "華容道": true,
+            "華容軍議帳": true,
+            "內城": false,
+            "城西": false,
+            "不存在的場景": false
+          },
+          "JingShuClassicUI": {
+            "截江渡頭": false,
+            "截江渡所": false,
+            "截江船上": false,
+            "葭萌關外夜陣": false,
+            "葭萌關關內": false,
+            "葭萌關守備署": false,
+            "內城": false,
+            "城西": false,
+            "不存在的場景": false
+          },
+          "JingzhouClassicUI": {
+            "漢水高埠": false,
+            "襄樊軍醫所": false,
+            "江口巡江岸": false,
+            "內城": false,
+            "城西": false,
+            "不存在的場景": false
+          },
+          "WeiwaterUI": {
+            "渭水驛路": false,
+            "渭水驛站": false,
+            "渭水驛站・簿房": false,
+            "西廊醫棚": false,
+            "渭水民居": false,
+            "長安外關": false,
+            "內城": false,
+            "城西": false,
+            "不存在的場景": false
+          }
+        }
+      }
+    ]
+  }
 }

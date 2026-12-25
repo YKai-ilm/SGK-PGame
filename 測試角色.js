@@ -1395,6 +1395,8 @@ for(const [letter,row] of Object.entries(window.LetterDesign)){
 }
 
 // 局內成長測試：單字較快追上基本兵種；不修改永久六維或升星規則。
+// 凌統沿用既有劍擊造型；明列兵器供兩款遊戲的裝備與字卡庫共用。
+window.TestRoster['凌統'].weaponLabel='劍';
 window.CardGrowth = {
  rates(type){return window.TestRoster[type]?.letter?{hp:1.15,atk:1.12}:{hp:1.12,atk:1.09};},
  stats(type,level){const d=window.TestRoster[type],r=this.rates(type);let hp=d.hp,atk=d.atk;for(let i=1;i<level;i++){hp=Math.round(hp*r.hp);atk*=r.atk;}return {hp,atk};}
