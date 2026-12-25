@@ -116,7 +116,7 @@ async function run(browser,offline){
  await travel('原路退出',road);await no('古城去向');assert.equal((await progress()).routed,undefined);await page.reload();await stage(road);
  await travel('往外驛',post);await speak('集結岔路');await pick('確認撤離');await stage(road);assert.equal((await progress()).routed,true);
  assert.match(await page.locator('#line').textContent(),/敗報當死訊/);await page.reload();await stage(road);await finish();
- assert.equal(await page.evaluate(()=>XuzhouSplitUI.completed()),true);await speak('古城去向');await pick('稍後再去');await stage(road);
+ assert.equal(await page.evaluate(()=>XuzhouSplitUI.completed()),true);assert.equal((await progress()).fivePassesVersion,1);await no('古城去向');await speak('關羽去向');await pick('稍後再去');await stage(road);
  for(const n of ['進徐州','進古城','赴古城','前往第九章'])await no(n);
  await travel('往外驛',post);await no('集結岔路');await no('迎敵');await travel('原路退出',road);await travel('回許都','許都外驛');
  const p=await profile();assert.deepEqual(p.rewards,{...rewards,wallet:{...rewards.wallet,coins:won.coins}});
@@ -126,6 +126,6 @@ async function run(browser,offline){
  assert.deepEqual(Object.keys(p.storyEvents).sort(),['dongCoalition','dongFinale','dongHulao','dongRelief','dongSishui','existing','northEscort','northLetter','pingyuanFarewell','xiaopeiStay','xiapiHandover','xiapiWatergate','xuduPassage','xuduPlum','xuzhouEvacuation','xuzhouRelief','xuzhouSeal','xuzhouSplit']);
  assert.equal(await page.evaluate(k=>localStorage.getItem(k),defense),'{"sentinel":"other edition"}');
  assert.equal(await page.evaluate(()=>FiveVFiveGame.worldCurrent()),'徐州');assert.deepEqual(bad,[]);
- await context.close();console.log('PASS '+(offline?'完全斷網':'真首頁 390×844 舊8-2、退敗重試、封門拒絕、原生勝利')+' 勝仍回徐州外驛，普通離場不記分道；勝後選岔路撤才記走散並留古城方向，不動主編制、收錄、生死、共用地圖或固定獎');
+ await context.close();console.log('PASS '+(offline?'完全斷網':'真首頁 390×844 舊8-2、退敗重試、封門拒絕、原生勝利')+' 勝仍回徐州外驛，普通離場不記分道；勝後選岔路撤才記走散並接關羽五關，古城暫不直通；不動主編制、收錄、生死、共用地圖或固定獎');
 }
 (async()=>{let b;try{verifyPack();b=await playwright.chromium.launch(bin?{executablePath:bin,args:['--no-sandbox']}:{channel:'msedge'});await run(b,false);await run(b,true);}finally{await b?.close();server.close();}})().catch(e=>{console.error(e);process.exitCode=1;});

@@ -1,15 +1,18 @@
 {
   "date": "2026-12-25",
   "baseCommit": "04e1859c09d22c8267e22ec0fb40083b506c9ae6",
-  "status": "本機已驗，準備發布",
+  "status": "已推送、待 Cloudflare 發布；正式站尚未含五關，未完成線上驗收",
   "tests": {
     "model": "21段前置、5戰勝退敗與重試、錯場景、重結拒絕、37雙向場景、舊檔",
     "native": "390×844獨立合成存檔：5場原生勝戰、首戰撤退重試、隊伍及候補關羽、戰中重載、原編隊支援計策恢復、主城接續、住宿／實買／編輯返回",
     "guides": "兩版完整隔離重測及390／1280圖鑑分類、標記、入口",
     "skills": "孟坦、卞喜4招實際逐段播放，0缺素材／瀏覽器錯誤",
     "regression": "原古城三鼓線上與完全離線實戰，敗退重試、三鼓、見張飛、相認及登名門檻",
-    "release": "待完成",
-    "live": "待發布"
+    "release": "完整 npm run release 回歸、商店、武技、存檔、素材、離線、攻略檢查及建置通過",
+    "live": "未通過：正式站仍 ac322c52e3ab、五關素材0。等待Cloudflare完成；不能把本機通過當線上完成",
+    "committedSource": "f885c17 的 git archive ZIP 獨立來源（沿用內容雜湊壓縮快取）npm run build 和 test-five-passes-release.cjs 通過，未依賴未提交來源",
+    "fullOffline": "整章快取後完全斷網，21事件、5場原生戰、37處往返、主城接續及住宿商店編輯通過",
+    "previousChapter": "舊8-2進8-3線上及完全離線勝退敗重試，新分道寫五關標記，關羽去向出現、古城不提前直通"
   },
   "art": {
     "originals": 6,
@@ -24,5 +27,28 @@
     "獨立合成前置存檔，未重跑25章",
     "五關瀏覽器勝戰使用高攻隊伍加速結算驗證，非正常數值通關證據"
   ],
-  "publication": null
+  "publication": {
+    "checkedAt": "2026-12-25T08:06:05.458Z",
+    "releaseCommit": "f885c177e81a3a03b10fd70abf7e3f2c1d99bb85",
+    "checks": [
+      {
+        "commit": "437f227",
+        "runs": [
+          {
+            "status": "completed",
+            "conclusion": "failure",
+            "startedAt": "2026-12-25T08:05:27Z",
+            "details": "https://dash.cloudflare.com/?to=/de4c1a67f8baa301e10a7f905e36068e/pages/view/sgk-pgame/8218b1d6-19c3-4665-a421-61cd5bef3a65",
+            "title": "Building"
+          }
+        ]
+      },
+      {
+        "commit": "f885c177e81a3a03b10fd70abf7e3f2c1d99bb85",
+        "runs": []
+      }
+    ],
+    "liveSwallowVersion": "ac322c52e3ab",
+    "liveFivePassesAssets": 0
+  }
 }

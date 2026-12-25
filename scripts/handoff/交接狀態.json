@@ -3,7 +3,7 @@
   "updatedAt": "2026-12-25",
   "timezone": "Asia/Taipei",
   "repository": "https://github.com/YKai-ilm/SGK-PGame",
-  "verifiedRemoteMain": "04e1859c09d22c8267e22ec0fb40083b506c9ae6",
+  "verifiedRemoteMain": "f885c177e81a3a03b10fd70abf7e3f2c1d99bb85",
   "formalPlayableThrough": {
     "defense": "4-2",
     "swallow": "25-3"
@@ -12,9 +12,10 @@
     "activeImplementation": [
       {
         "owner": "原 Work",
-        "status": "本機已驗，準備發布",
+        "status": "已推送、待 Cloudflare 發布；正式站尚未含五關，未完成線上驗收",
         "baseCommit": "04e1859c09d22c8267e22ec0fb40083b506c9ae6",
-        "scope": "第8章後千里走單騎／過五關：直版黑影、城關內外與室內往返、原生戰及兩版圖鑑重測；舊檔延續不重設"
+        "commit": "f885c177e81a3a03b10fd70abf7e3f2c1d99bb85",
+        "scope": "千里走單騎／過五關：21段、5場原生戰、37處城關與室內往返，直版黑影、兩版圖鑑與隔離重測，舊檔延續"
       }
     ],
     "messageDelivery": "2026-12-21兩次嘗試聯絡阿冬來源聊天，分別回報 invalid rate-limit caller identity 與 thread not found，均未送達。以GitHub共用交接表為可靠入口。",
@@ -33,8 +34,8 @@
       "date": "2026-12-25",
       "from": "原 Work",
       "to": "阿冬",
-      "status": "本批已完成並更新共用紀錄；後續依使用者交代接續",
-      "releaseCommit": "fb4af21c2b3048293b93a7c4343d72cc19877de7",
+      "status": "已推送、待 Cloudflare 發布；正式站尚未含五關，未完成線上驗收",
+      "releaseCommit": "f885c177e81a3a03b10fd70abf7e3f2c1d99bb85",
       "records": [
         "scripts/handoff/接續交接-20261224-經典補充總結.txt",
         "scripts/handoff/經典橋段全章核對-20261224.md",
@@ -48,9 +49,11 @@
         "scripts/handoff/接續交接-20261225-直版黑影.txt",
         "scripts/handoff/驗證-20261225-直版黑影.json",
         "scripts/handoff/驗證-20261225-北海廣宗寶箱.json",
-        "scripts/handoff/接續交接-20261225-北海廣宗寶箱.txt"
+        "scripts/handoff/接續交接-20261225-北海廣宗寶箱.txt",
+        "scripts/handoff/接續交接-20261225-過五關.txt",
+        "scripts/handoff/驗證-20261225-過五關.json"
       ],
-      "next": "手機直版與人物黑影已修好，保留全部原PNG；不要套回橫幅。其他章節依20261224全章核對表補足實際場所及連續劇情。四款小遊戲仍為設計備案。"
+      "next": "先確認 Cloudflare f885c17 的部署；目前437f227已回報failure（公開紀錄無錯誤原因）、最新提交尚無check。必要時登入Cloudflare查建置記錄，不盲目推舊包。成功後執行 test-five-passes-live.cjs、SGK_TEST_ORIGIN 正式站的 test-five-passes-browser.cjs 與 test-five-passes-atlas-browser.cjs，再標已發布。其他經典仍按全章核對表接續。"
     },
     "handoffAccepted": {
       "date": "2026-12-20",
@@ -1578,10 +1581,10 @@
     {
       "id": "five-passes-classic-20261225",
       "owner": "原 Work",
-      "status": "已驗未發布",
+      "status": "已推送、待 Cloudflare 發布；正式站尚未含五關，未完成線上驗收",
       "scope": "千里走單騎／過五關：21段、5場原生戰、37處城關與室內往返，直版黑影、兩版圖鑑與隔離重測，舊檔延續",
       "baseCommit": "04e1859c09d22c8267e22ec0fb40083b506c9ae6",
-      "commit": null,
+      "commit": "f885c177e81a3a03b10fd70abf7e3f2c1d99bb85",
       "files": [
         "variants/five-v-five/五關經典資料.js",
         "variants/five-v-five/五關經典劇情.js",
@@ -1593,10 +1596,39 @@
         "37處雙向往返，手機原生5戰、撤退重試、原隊伍與支援恢復",
         "兩版完整隔離重測，圖鑑390/1280",
         "孟坦卞喜4招逐段實播",
-        "舊古城三鼓線上及完全離線回歸"
+        "舊古城三鼓線上及完全離線回歸",
+        "完整 npm run release 回歸與建置通過；f885c17 已提交來源隔離重建與發布素材檢查通過",
+        "整章快取後完全斷網的21段、5戰、37場景、住宿商店編輯及主城接續通過",
+        "舊8-2進8-3：線上及完全斷網勝退敗、末句結案、新版五關標記與古城前置通過"
       ],
-      "missing": [],
-      "next": "發布並核對正式站；其他章經典缺口按全章核對表接續"
+      "missing": [
+        "Cloudflare 完成回報及正式站檔案／手機互動驗收（程式、原圖與本機測試均已交付）"
+      ],
+      "next": "先確認 Cloudflare f885c17 的部署；目前437f227已回報failure（公開紀錄無錯誤原因）、最新提交尚無check。必要時登入Cloudflare查建置記錄，不盲目推舊包。成功後執行 test-five-passes-live.cjs、SGK_TEST_ORIGIN 正式站的 test-five-passes-browser.cjs 與 test-five-passes-atlas-browser.cjs，再標已發布。其他經典仍按全章核對表接續。",
+      "publication": {
+        "checkedAt": "2026-12-25T08:06:05.458Z",
+        "releaseCommit": "f885c177e81a3a03b10fd70abf7e3f2c1d99bb85",
+        "checks": [
+          {
+            "commit": "437f227",
+            "runs": [
+              {
+                "status": "completed",
+                "conclusion": "failure",
+                "startedAt": "2026-12-25T08:05:27Z",
+                "details": "https://dash.cloudflare.com/?to=/de4c1a67f8baa301e10a7f905e36068e/pages/view/sgk-pgame/8218b1d6-19c3-4665-a421-61cd5bef3a65",
+                "title": "Building"
+              }
+            ]
+          },
+          {
+            "commit": "f885c177e81a3a03b10fd70abf7e3f2c1d99bb85",
+            "runs": []
+          }
+        ],
+        "liveSwallowVersion": "ac322c52e3ab",
+        "liveFivePassesAssets": 0
+      }
     }
   ],
   "designDirectionCorrection": {
