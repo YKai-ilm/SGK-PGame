@@ -1,0 +1,31 @@
+'use strict';
+const assert=require('node:assert/strict'),{chromium}=require(process.env.USERPROFILE+'/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
+process.env.PORT='42987';const origin=process.env.SGK_TEST_ORIGIN||'http://127.0.0.1:42987',server=process.env.SGK_TEST_ORIGIN?null:require('./serve.cjs');
+(async()=>{let browser;try{
+ browser=await chromium.launch({channel:'msedge',headless:true});
+ for(const swallow of [false,true]){
+  const prefix=swallow?'/swallow':'',ctx=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,serviceWorkers:'block'}),p=await ctx.newPage(),errors=[];p.on('pageerror',e=>errors.push(e.message));p.setDefaultTimeout(10000);await p.addInitScript(()=>{window.GameAudioShell=true;delete Navigator.prototype.serviceWorker;});
+  await p.goto(origin+prefix+'/主介面流程預覽.html');
+  await p.evaluate(swallow=>{
+   const key=(swallow?'sgk-swallow-':'three-kingdoms-')+'interface-preview-v1',names=['劉備','關羽','周倉','徐庶','張飛','孟坦'];
+   const gear={story:{items:[{id:'strong',name:'青銅刀',slot:'weapon',weaponType:'blade'},{id:'weak',name:'新兵短木刀',slot:'weapon',weaponType:'blade'},{id:'town-shop-spare',name:'環首刀',slot:'weapon',weaponType:'blade'}],loadouts:{關羽:{weapon:'strong'},周倉:{weapon:'weak'}}}};
+   const profile={version:1,mode:'story',storyFaction:'蜀',tutorial:{status:'skipped'},teams:{'story:蜀':{formation:'three',slots:['劉備','關羽','周倉',null,null,'徐庶','張飛']}},unlocks:{story:{heroes:names,letters:[]},battle:{heroes:[],letters:[]}},rewards:{wallet:{coins:5000,diamonds:0}},storyEvents:{grainRoute:{armyFormed:true}},equipment:swallow?{}:gear};
+   if(!swallow)PlayerOfficer.create(profile,'測試者','全能');localStorage.setItem(key,JSON.stringify(profile));
+   if(swallow){const s=FiveVFiveGame.read();s.coins=5000;s.villageCoinsReceived=5000;s.equipment=gear;s.equipmentImported=true;s.shop.heroes=names;s.party=['劉備','關羽','周倉'].map(name=>({name,max:100,hp:100,attack:100,speed:10}));s.reserves={徐庶:{name:'徐庶',hp:100,max:100},張飛:{name:'張飛',hp:100,max:100},孟坦:{name:'孟坦',hp:100,max:100}};s.support={strategist:'徐庶',quartermaster:'張飛'};s.armyConfigured=true;localStorage.setItem(FiveVFiveGame.key,JSON.stringify(s));localStorage.setItem('sgk-swallow-taoyuan-dialogue-v1',JSON.stringify({party:['劉備'],seen:[]}));}
+   localStorage.setItem((swallow?'sgk-swallow-':'three-kingdoms-')+'xuzhou-story-v1',JSON.stringify({scene:'內城',flags:{introduced:true},history:[],active:null}));
+  },swallow);
+  const town=origin+prefix+'/徐州劇情.html',point=name=>p.locator('[data-name="'+name+'"]');
+  const enterShop=async()=>{await p.evaluate(swallow=>{localStorage.setItem((swallow?'sgk-swallow-':'three-kingdoms-')+'xuzhou-story-v1',JSON.stringify({scene:'內城',flags:{introduced:true},history:[],active:null}));if(swallow){const s=FiveVFiveGame.read();s.world={...s.world,current:'徐州'};s.scene='徐州';localStorage.setItem(FiveVFiveGame.key,JSON.stringify(s));}},swallow);await p.goto(town);await point('武器店').tap();await point('鐵匠').tap();await p.locator('#nextLine').tap();await p.locator('#menu[open]').waitFor();};
+  await enterShop();await p.getByRole('button',{name:'刀',exact:true}).tap();let product=p.locator('#menuButtons button').filter({hasText:'環首刀'});assert.match(await product.innerText(),/可裝備武將：2人，戰力可提高：1人/);
+  for(const width of [320,390]){await p.setViewportSize({width,height:844});assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));assert(await p.locator('#menu').evaluate(el=>el.scrollWidth<=el.clientWidth+2));}
+  await p.screenshot({path:'.shop-weapon-fit-'+(swallow?'swallow':'defense')+'.png'});
+  await product.tap();assert.match(await p.locator('#menuText').innerText(),/可裝備武將：2人，戰力可提高：1人/);assert.match(await p.locator('#menuText').innerText(),/包含軍師與糧官/);
+  const read=()=>p.evaluate(swallow=>swallow?FiveVFiveGame.read():JSON.parse(localStorage.getItem('three-kingdoms-interface-preview-v1')),swallow),before=await read();await p.getByRole('button',{name:'購買1件（100金幣）',exact:true}).tap();const after=await read();assert.equal(swallow?after.coins:after.rewards.wallet.coins,(swallow?before.coins:before.rewards.wallet.coins)-100);assert.equal(after.equipment.story.items.length,before.equipment.story.items.length+1);assert.match(await product.innerText(),/可裝備武將：2人，戰力可提高：1人/,'buying does not auto-equip');
+  await p.evaluate(swallow=>{const key=swallow?FiveVFiveGame.key:'three-kingdoms-interface-preview-v1',s=JSON.parse(localStorage.getItem(key));s.equipment.story.items.find(i=>i.id==='weak').name='環首刀';localStorage.setItem(key,JSON.stringify(s));},swallow);
+  await enterShop();await p.getByRole('button',{name:'刀',exact:true}).tap();assert.match(await product.innerText(),/可裝備武將：2人，戰力可提高：0人/,'newly equal weapon no longer improves');
+  if(swallow){await p.getByRole('button',{name:'返回武器分類',exact:true}).tap();await p.getByRole('button',{name:'出售物品',exact:true}).tap();const sale=p.locator('#menuButtons button').filter({hasText:'環首刀'});assert.match(await sale.innerText(),/可裝備武將：2人，戰力可提高：0人/);await sale.tap();assert.match(await p.locator('#menuText').innerText(),/可裝備武將：2人，戰力可提高：0人/);const coins=(await read()).coins;await p.getByRole('button',{name:'確認出售 1 件（+50 金幣）',exact:true}).tap();assert.equal((await read()).coins,coins+50);assert.equal((await read()).equipment.story.loadouts.周倉.weapon,'weak');}
+  await p.evaluate(swallow=>{const key=swallow?FiveVFiveGame.key:'three-kingdoms-interface-preview-v1',s=JSON.parse(localStorage.getItem(key));if(swallow){s.party=s.party.filter(u=>u.name==='劉備');s.support={};}else s.teams['story:蜀'].slots=['劉備',null,null,null,null,null,null];localStorage.setItem(key,JSON.stringify(s));},swallow);
+  await enterShop();await p.getByRole('button',{name:'刀',exact:true}).tap();assert.match(await product.innerText(),/可裝備武將：0人，戰力可提高：0人/,'only current team counted after changing roster');assert.deepEqual(errors,[]);
+  console.log('PASS '+(swallow?'swallow':'defense')+' mobile shops: list/detail counts, bench excluded, buy/no auto-equip, changed loadout/team, '+(swallow?'sell counts/protection, ':'')+'320/390 layout');await ctx.close();
+ }
+ }finally{await browser?.close();server?.close();}})().catch(e=>{console.error(e);process.exitCode=1;});

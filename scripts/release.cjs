@@ -2,6 +2,8 @@ const cp=require('node:child_process'),fs=require('node:fs'),path=require('node:
 function run(exe,args){const r=cp.spawnSync(exe,args,{stdio:'inherit'});if(r.status!==0)process.exit(r.status||1);}
 run(process.execPath,['scripts/test-chest-quantities.cjs']);
 run(process.execPath,['scripts/test-officer-weapons.cjs']);
+run(process.execPath,['scripts/test-shop-weapon-fit.cjs']);
+run('git',['add','--','scripts/build-officer-weapon-index.cjs','scripts/test-shop-weapon-fit.cjs','scripts/test-shop-weapon-fit-browser.cjs']);
 run('git',['add','--','scripts/test-officer-weapons.cjs','scripts/test-officer-weapons-browser.cjs']);
 run('git',['add','--','scripts/test-mobile-scene-performance-browser.cjs','variants/five-v-five/下邳水門劇情.js','variants/five-v-five/坡下找車劇情.js','variants/five-v-five/巴郡釋嚴顏劇情.js','variants/five-v-five/渭水驛路劇情.js','variants/five-v-five/衣帶出關劇情.js','variants/five-v-five/陽平守糧劇情.js','variants/five-v-five/青梅聞雷劇情.js']);
 run(process.execPath,['scripts/test-ganlu-classic.cjs']);

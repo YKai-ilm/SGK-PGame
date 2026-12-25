@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-25",
+  "updatedAt": "2026-12-26",
   "timezone": "Asia/Taipei",
   "repository": "https://github.com/YKai-ilm/SGK-PGame",
   "verifiedRemoteMain": "6f8cd319a36f51fd5dbd696c7a585de49c892086",
@@ -9,7 +9,14 @@
     "swallow": "25-3"
   },
   "coordination": {
-    "activeImplementation": [],
+    "activeImplementation": [
+      {
+        "owner": "原 Work",
+        "baseCommit": "e01aead",
+        "scope": "兩款武器買賣顯示目前隊伍可裝備與戰力可提高人數",
+        "status": "本機單元及兩款手機點驗通過，待發布"
+      }
+    ],
     "messageDelivery": "2026-12-21兩次嘗試聯絡阿冬來源聊天，分別回報 invalid rate-limit caller identity 與 thread not found，均未送達。以GitHub共用交接表為可靠入口。",
     "requestedFromAdong": [
       "如有其他未提交修改，在本表登記分支、檔案及範圍",
@@ -1746,6 +1753,21 @@
       "next": "本批完成；後續新增武將須同時核兵器類別、字卡與兩款裝備來源",
       "commit": "6f8cd319a36f51fd5dbd696c7a585de49c892086",
       "deployment": "https://33fee629.sgk-pgame.pages.dev"
+    },
+    {
+      "id": "shop-weapon-fit-20261226",
+      "owner": "原 Work",
+      "baseCommit": "e01aead",
+      "scope": "目前隊伍兵器適用與戰力提升人數",
+      "status": "本機單元及兩款手機點驗通過，待發布",
+      "files": [
+        "scripts/handoff/接續交接-20261226-武器商店提示.txt",
+        "scripts/test-shop-weapon-fit.cjs",
+        "scripts/test-shop-weapon-fit-browser.cjs"
+      ],
+      "missing": [],
+      "next": "完成發布及驗收後停止，等待使用者週日新指示",
+      "verification": "弱／同／強／未裝武器、未知戰力、編隊軍師糧官、待命排除、主角與重複名單；兩款手機320/390買賣及換裝換隊更新通過"
     }
   ],
   "designDirectionCorrection": {

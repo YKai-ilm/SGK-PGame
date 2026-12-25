@@ -96,6 +96,22 @@ window.TownItemShop=(()=>{
  function buy(city,id,quantity){return purchase(city,id,quantity);}
  function buyEquipment(city,slot,id,quantity=1){return purchase(city,id,quantity,slot);}
 
+ // 只讀目前編隊及穿戴，不把整個收藏庫或待命武將當成購買需求。
+ function weaponFit(item,state=account(false).state){
+  const E=window.EquipmentSystem;if(item?.slot!=='weapon'||!E)return {compatible:0,improved:0};
+  const p=swallow()?profile():state,playerName=p.playerOfficer?.name;
+  const names=swallow()?[...(state.party||[]).map(u=>u.name),state.support?.strategist,state.support?.quartermaster]:(state.teams?.['story:'+(p.storyFaction||p.faction||'蜀')]?.slots||[]);
+  const owned=swallow()?null:new Set(p.unlocks?.story?.heroes||[]);
+  let compatible=0,improved=0;for(const name of new Set(names.filter(n=>typeof n==='string'&&n))){
+   if(owned&&!owned.has(name)&&name!==playerName)continue;
+   if(name!==playerName&&!E.compatible(item,name,'weapon'))continue;
+   compatible++;const current=E.equipped(state,'story',name,'weapon');if(E.compare(item,current,name).delta>0)improved++;
+  }
+  return {compatible,improved};
+ }
+ function weaponFitText(item,state){if(item?.slot!=='weapon')return '';const n=weaponFit(item,state);return '可裝備武將：'+n.compatible+'人，戰力可提高：'+n.improved+'人';}
+ const weaponFitHint='依目前編隊計算，包含軍師與糧官；戰力與各人目前穿戴的武器比較。';
+
  // 只收購常見補給，以及城鎮購買或地區戰利品的普通裝備。
  // 劇情道具、贈禮、主檔匯入的裝備和武將身上的裝備不列入。
  const resaleSupplies={
@@ -140,11 +156,12 @@ window.TownItemShop=(()=>{
  }
  function openSell(slot,menu,back,message=''){
   const s=resaleStock(slot),title=slot==='weapon'?'武器店':slot==='armor'?'防具店':'道具店',policy='只收購一般物品；劇情道具、特殊裝備與穿戴中的裝備不收購。';
-  menu(title+'・出售物品',(message?message+'\n':'')+'持有金幣：'+s.coins+'\n'+(s.items.length?'':'沒有可出售的物品。\n')+policy,s.items.map(d=>[d.name+'　收購 '+d.price+' 金幣／件　可售 '+d.count,()=>choose(d)]).concat([['返回'+title,back]]));
+  const state=account(false).state,advice=d=>weaponFitText(state.equipment?.story?.items?.find(item=>d.instanceIds?.includes(item.id)),state);
+  menu(title+'・出售物品',(message?message+'\n':'')+'持有金幣：'+s.coins+'\n'+(s.items.length?'':'沒有可出售的物品。\n')+policy+(slot==='weapon'?'\n'+weaponFitHint:''),s.items.map(d=>[d.name+'　收購 '+d.price+' 金幣／件　可售 '+d.count+(slot==='weapon'?'\n'+advice(d):''),()=>choose(d)]).concat([['返回'+title,back]]));
   function choose(d){
    const quantities=[...new Set([1,5,10,Math.min(d.count,99)].filter(n=>n<=d.count))].sort((a,b)=>a-b);
    let settled=false;
-   menu(d.name,'可售 '+d.count+' 件；收購價每件 '+d.price+' 金幣。',quantities.map(n=>['確認出售 '+n+' 件（+'+n*d.price+' 金幣）',()=>{
+   menu(d.name,'可售 '+d.count+' 件；收購價每件 '+d.price+' 金幣。'+(slot==='weapon'?'\n'+advice(d)+'\n'+weaponFitHint:''),quantities.map(n=>['確認出售 '+n+' 件（+'+n*d.price+' 金幣）',()=>{
     if(settled)return;settled=true;
     let message;
     try{const r=sell(slot,d.id,n,d);message='已出售 '+r.name+' ×'+r.quantity+'，收到 '+r.earnings+' 金幣。';}catch(e){message=e.message;}
@@ -155,13 +172,13 @@ window.TownItemShop=(()=>{
  function openEquipment(city,slot,menu,message='',category=null){const a=account(),all=equipmentCatalogue(city,slot),title=slot==='weapon'?'武器店':'防具店';
   if(slot==='weapon'&&!category){const types=[...new Set(all.map(d=>d.weaponType))];menu(title,(message?message+'\n':'')+'持有金幣：'+a.wallet.coins,types.map(type=>[EquipmentSystem.weaponLabels[type]||type,()=>openEquipment(city,slot,menu,'',type)]).concat(sellButton(slot,menu,()=>openEquipment(city,slot,menu)),[['離開',()=>{}]]));return;}
   const goods=category?all.filter(d=>d.weaponType===category):all;
-  menu(title,(message?message+'\n':'')+'持有金幣：'+a.wallet.coins,goods.map(d=>[d.name+'　'+d.price+'金幣　持有'+productCount(a,d),()=>choose(d),a.wallet.coins<d.price]).concat(category?[]:sellButton(slot,menu,()=>openEquipment(city,slot,menu)),[[category?'返回武器分類':'離開',()=>{if(category)openEquipment(city,slot,menu);}]]));
-  function choose(d){const balance=account().wallet.coins;menu(d.name,productDescription(d)+'\n單價 '+d.price+' 金幣；持有金幣 '+balance+'。',[[ '購買1件（'+d.price+'金幣）',()=>{try{const r=buyEquipment(city,slot,d.id);openEquipment(city,slot,menu,'已購買'+r.name+'，花費'+r.cost+'金幣。',category);}catch(e){openEquipment(city,slot,menu,e.message,category);}},balance<d.price],['返回'+title,()=>openEquipment(city,slot,menu,'',category)]]);}
+  menu(title,(message?message+'\n':'')+'持有金幣：'+a.wallet.coins+(slot==='weapon'?'\n'+weaponFitHint:''),goods.map(d=>[d.name+'　'+d.price+'金幣　持有'+productCount(a,d)+(slot==='weapon'?'\n'+weaponFitText(d,a.state):''),()=>choose(d),a.wallet.coins<d.price]).concat(category?[]:sellButton(slot,menu,()=>openEquipment(city,slot,menu)),[[category?'返回武器分類':'離開',()=>{if(category)openEquipment(city,slot,menu);}]]));
+  function choose(d){const current=account(),balance=current.wallet.coins;menu(d.name,productDescription(d)+'\n單價 '+d.price+' 金幣；持有金幣 '+balance+'。'+(slot==='weapon'?'\n'+weaponFitText(d,current.state)+'\n'+weaponFitHint:''),[[ '購買1件（'+d.price+'金幣）',()=>{try{const r=buyEquipment(city,slot,d.id);openEquipment(city,slot,menu,'已購買'+r.name+'，花費'+r.cost+'金幣。',category);}catch(e){openEquipment(city,slot,menu,e.message,category);}},balance<d.price],['返回'+title,()=>openEquipment(city,slot,menu,'',category)]]);}
  }
  function open(city,menu,message=''){
   const s=stock(city);
   menu('道具店',`${message?message+'\n':''}持有金幣：${s.coins}`,s.items.map(d=>[`${d.name}　${d.price}金幣／個　持有${d.count}`,()=>choose(d),s.coins<d.price]).concat(sellButton(null,menu,()=>open(city,menu)),[['離開',()=>{}]]));
   function choose(d){const current=stock(city);menu(d.name,`${productDescription(d)}\n單價 ${d.price} 金幣；持有金幣 ${current.coins}。`,[...(d.slot?[1]:[1,5,10]).map(n=>[`購買${n}個（${n*d.price}金幣）`,()=>{try{const r=buy(city,d.id,n);open(city,menu,`已購買${r.name}×${r.quantity}，花費${r.cost}金幣。`);}catch(e){open(city,menu,e.message);}},current.coins<d.price*n]),['返回道具店',()=>open(city,menu)]]);}
  }
- return {dropStock,basic,catalogue,stock,buy,open,horseStock,shopTier,supplyState,cityWeapons,equipmentCatalogue,buyEquipment,openEquipment,resaleStock,sell};
+ return {dropStock,basic,catalogue,stock,buy,open,horseStock,shopTier,supplyState,cityWeapons,equipmentCatalogue,buyEquipment,openEquipment,resaleStock,sell,weaponFit};
 })();

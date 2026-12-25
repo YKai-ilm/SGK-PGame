@@ -1,6 +1,7 @@
 'use strict';
 const fs=require('fs'),path=require('path'),crypto=require('crypto'),sharp=require('sharp');
 const root=path.resolve(__dirname,'..'),out=path.join(root,'.preview-five-v-five');
+require('./build-officer-weapon-index.cjs')();
 (async()=>{fs.mkdirSync(out,{recursive:true});const source=path.join(root,'variants/five-v-five');const files={'入口.html':path.join(source,'玩法入口.html'),'index.html':path.join(source,'驗證入口.html'),'game.js':path.join(source,'game.js'),'ui.js':path.join(source,'ui.js'),'style.css':path.join(source,'style.css'),'shared/grain-route.js':path.join(root,'shared/grain-route.js'),'共用室內場景資料.js':path.join(root,'共用室內場景資料.js')};
  files['武將戰鬥能力資料.js']=path.join(root,'武將戰鬥能力資料.js');files['品質美術.js']=path.join(root,'品質美術.js');
  files['武將屬性丹.js']=path.join(root,'武將屬性丹.js');files['結交對話.js']=path.join(root,'結交對話.js');files['遭遇敵軍規則.js']=path.join(root,'遭遇敵軍規則.js');
