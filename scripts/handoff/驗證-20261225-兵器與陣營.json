@@ -1,0 +1,82 @@
+{
+  "commit": "6f8cd319a36f51fd5dbd696c7a585de49c892086",
+  "deployment": "https://33fee629.sgk-pgame.pages.dev",
+  "verifiedAt": "2026-12-25T16:24:31.545Z",
+  "scope": [
+    "兩款全262武將兵器與字卡顯示",
+    "吞食裝備陣營東漢與群雄"
+  ],
+  "fullRelease": "所有release測試、建置及發布檢查通過",
+  "browser": {
+    "origin": "https://sgk-pgame.pages.dev",
+    "device": "Edge headless 390×844 觸控；另核320px寬度，非iPhone真機",
+    "isolatedSave": true,
+    "serviceWorkers": "blocked",
+    "output": "PASS swallow mobile: 262 weapons, ZhouCang card/detail/equip, East Han and warlords filters, 320/390 layout and reload persistence\r\nPASS defense mobile: 262 weapons, ZhouCang card/detail/equip, East Han and warlords filters, 320/390 layout and reload persistence"
+  },
+  "files": [
+    {
+      "edition": "defense",
+      "file": "武將裝備.js",
+      "version": "246c001d1b15",
+      "hash": "7a7be7d05129dd070f939aa1487dc57d8ddd186d74b5006dfc416dbb527ebeb1",
+      "bytes": 30719
+    },
+    {
+      "edition": "defense",
+      "file": "測試角色.js",
+      "version": "246c001d1b15",
+      "hash": "fa6798927ba21a69da381c25d337aabea5e8f6e211646425c24447cb1cc77cdb",
+      "bytes": 43500
+    },
+    {
+      "edition": "defense",
+      "file": "主介面流程.js",
+      "version": "246c001d1b15",
+      "hash": "cff75756b29f66a523c5a903b837b30abf0caefddd317fb4e2e4db0723d6cf98",
+      "bytes": 95947
+    },
+    {
+      "edition": "defense",
+      "file": "主介面流程.css",
+      "version": "246c001d1b15",
+      "hash": "cec3966dc353e8ebfff75aa0f91274d8051b232d5a2c68e8ed1d8f99ba358110",
+      "bytes": 26408
+    },
+    {
+      "edition": "swallow",
+      "file": "武將裝備.js",
+      "version": "0f87de4ee91b",
+      "hash": "7a7be7d05129dd070f939aa1487dc57d8ddd186d74b5006dfc416dbb527ebeb1",
+      "bytes": 30719
+    },
+    {
+      "edition": "swallow",
+      "file": "測試角色.js",
+      "version": "0f87de4ee91b",
+      "hash": "fa6798927ba21a69da381c25d337aabea5e8f6e211646425c24447cb1cc77cdb",
+      "bytes": 43500
+    },
+    {
+      "edition": "swallow",
+      "file": "主介面流程.css",
+      "version": "0f87de4ee91b",
+      "hash": "cec3966dc353e8ebfff75aa0f91274d8051b232d5a2c68e8ed1d8f99ba358110",
+      "bytes": 26408
+    },
+    {
+      "edition": "swallow",
+      "file": "吞食整備.js",
+      "version": "0f87de4ee91b",
+      "hash": "7ca4d0891b4ca3f5ef195c5940d74372f43264fb64364b9091bf69d38ad995c1",
+      "bytes": 41968
+    },
+    {
+      "edition": "swallow",
+      "file": "吞食武技資料.js",
+      "version": "0f87de4ee91b",
+      "hash": "8788bb0d9b7f6180461edc09b90da7b9c25c97ac041c32e997c8246c595f6cfa",
+      "bytes": 703146
+    }
+  ]
+}

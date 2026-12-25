@@ -3,20 +3,13 @@
   "updatedAt": "2026-12-25",
   "timezone": "Asia/Taipei",
   "repository": "https://github.com/YKai-ilm/SGK-PGame",
-  "verifiedRemoteMain": "a36894ef39692ac18ddca62a01316c38abcc73cf",
+  "verifiedRemoteMain": "6f8cd319a36f51fd5dbd696c7a585de49c892086",
   "formalPlayableThrough": {
     "defense": "4-2",
     "swallow": "25-3"
   },
   "coordination": {
-    "activeImplementation": [
-      {
-        "owner": "原 Work",
-        "status": "全262將及兩版手機回歸通過，待發布",
-        "baseCommit": "a36894e",
-        "scope": "全體武將裝備兵器來源、兩款字卡庫兵器顯示、吞食裝備陣營統一群雄／東漢"
-      }
-    ],
+    "activeImplementation": [],
     "messageDelivery": "2026-12-21兩次嘗試聯絡阿冬來源聊天，分別回報 invalid rate-limit caller identity 與 thread not found，均未送達。以GitHub共用交接表為可靠入口。",
     "requestedFromAdong": [
       "如有其他未提交修改，在本表登記分支、檔案及範圍",
@@ -24,17 +17,17 @@
     ],
     "lastCompleted": {
       "owner": "原 Work",
-      "commit": "a36894ef39692ac18ddca62a01316c38abcc73cf",
-      "deployment": "https://92dafcea.sgk-pgame.pages.dev",
+      "commit": "6f8cd319a36f51fd5dbd696c7a585de49c892086",
+      "deployment": "https://33fee629.sgk-pgame.pages.dev",
       "verifiedLive": true,
-      "scope": "手機字卡/對話/場景切換效能；初始商城資料補齊"
+      "scope": "兩款武將兵器資料與字卡顯示；吞食裝備群雄/東漢篩選"
     },
     "handoffReady": {
       "date": "2026-12-25",
       "from": "原 Work",
       "to": "阿冬",
-      "status": "本批已發布及正式站複核，原 Work 已完成；阿冬接手前先核最新main與此表",
-      "releaseCommit": "f473e8ecb80217b41cf61abd6f4e1ad2a38c606d",
+      "status": "手機效能、兵器字卡與陣營修正均已發布及正式站驗收，無本批缺件",
+      "releaseCommit": "6f8cd319a36f51fd5dbd696c7a585de49c892086",
       "records": [
         "scripts/handoff/接續交接-20261224-經典補充總結.txt",
         "scripts/handoff/經典橋段全章核對-20261224.md",
@@ -56,7 +49,11 @@
         "scripts/handoff/接續交接-20261225-甘露經典.txt",
         "scripts/handoff/驗證-20261225-甘露經典.json",
         "scripts/handoff/接續交接-20261225-荊蜀荊州經典.txt",
-        "scripts/handoff/驗證-20261225-荊蜀荊州經典.json"
+        "scripts/handoff/驗證-20261225-荊蜀荊州經典.json",
+        "scripts/handoff/接續交接-20261225-兵器與陣營.txt",
+        "scripts/handoff/驗證-20261225-兵器與陣營.json",
+        "scripts/handoff/接續交接-20261225-手機場景效能.txt",
+        "scripts/handoff/驗證-20261225-手機場景效能.json"
       ],
       "next": "本批已補完已列經典缺項；接續按使用者新指示，保留手機直版黑影、真城內／永久關內、標準設施／離開字卡、出入往返與兩版隔離重測。第16章美術強化及四款小遊戲仍屬後續候選，不自動改既有命運或獎勵。"
     },
@@ -79,10 +76,10 @@
     ],
     "previousCompleted": {
       "owner": "原 Work",
-      "commit": "f48ad4e892e0886f0c66b3debf8d82b38efbcacc",
-      "deployment": "https://4764ae61.sgk-pgame.pages.dev",
+      "commit": "a36894ef39692ac18ddca62a01316c38abcc73cf",
+      "deployment": "https://92dafcea.sgk-pgame.pages.dev",
       "verifiedLive": true,
-      "scope": "13-5甘露寺相親、京口12處往返與原婚盟；遊戲及兩版手冊"
+      "scope": "手機字卡/對話/場景切換效能；初始商城資料補齊"
     },
     "previousHandoffReady": {
       "date": "2026-12-21",
@@ -1736,16 +1733,19 @@
       "id": "officer-weapons-factions-20261225",
       "owner": "原 Work",
       "baseCommit": "a36894ef39692ac18ddca62a01316c38abcc73cf",
-      "status": "本機全檢與手機通過、待發布",
+      "status": "已發布並通過正式站複核",
       "scope": "兩款武將兵器資料與字卡顯示；吞食裝備群雄/東漢篩選",
       "files": [
         "scripts/handoff/接續交接-20261225-兵器與陣營.txt",
         "scripts/test-officer-weapons.cjs",
-        "scripts/test-officer-weapons-browser.cjs"
+        "scripts/test-officer-weapons-browser.cjs",
+        "scripts/handoff/驗證-20261225-兵器與陣營.json"
       ],
-      "verification": "262位全核對、兩款320/390手機及重載保存通過",
+      "verification": "完整release通過；262位兩版資料一致；正式站9檔/離線hash及bytes一致；兩款320/390手機與換裝重載保留通過",
       "missing": [],
-      "next": "完整release及正式站驗收"
+      "next": "本批完成；後續新增武將須同時核兵器類別、字卡與兩款裝備來源",
+      "commit": "6f8cd319a36f51fd5dbd696c7a585de49c892086",
+      "deployment": "https://33fee629.sgk-pgame.pages.dev"
     }
   ],
   "designDirectionCorrection": {
