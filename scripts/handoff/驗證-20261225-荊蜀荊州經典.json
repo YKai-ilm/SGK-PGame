@@ -1,7 +1,7 @@
 {
   "date": "2026-12-25",
   "baseCommit": "7098bede89c80c0094a1e44bff08dd2d3f5885e1",
-  "status": "本機驗證完成，準備正式發布",
+  "status": "已發布並通過正式站複核",
   "scope": [
     "14-1 截江奪斗",
     "15-2 葭萌夜戰",
@@ -15,16 +15,191 @@
     "legacy": "四段已開始的舊進度重載後可續；舊襄樊戰鬥保留于禁編隊，不改進行中的戰鬥；新夜戰回原葭萌關道、關內與守備署往返通過",
     "atlas": "兩版390及1280：九處可走場景、出入口和人物字卡、四條重測連結、各版實裝狀態與版面通過",
     "assets": "11張採用原PNG保留，另保留截江未採用v1；1024×1536、WebP品質88原尺寸，共約4.52MiB；逐檔離線hash及bytes通過",
-    "regression": "待完整release",
-    "live": "待正式站複核"
+    "regression": "完整npm run release：商店、戰鬥、舊檔、離線、25章分支及兩版手冊建置檢查通過",
+    "live": "正式檔案43份、原尺寸WebP及遠端離線hash/bytes一致；正式手機四條劇情、兩版獨立重測與390/1280圖鑑通過"
   },
   "limitations": [
     "Edge手機尺寸，非iPhone真機",
     "隔離合成前置存檔，未從第一章重新通玩25章"
   ],
   "publication": {
-    "commit": null,
-    "deployment": null,
-    "verifiedLive": false
-  }
+    "commit": "f473e8ecb80217b41cf61abd6f4e1ad2a38c606d",
+    "deployment": "https://087f951b.sgk-pgame.pages.dev",
+    "verifiedLive": true,
+    "version": "305a1a0a6fd7"
+  },
+  "liveFiles": [
+    {
+      "file": "swallow/故城新難劇情.js",
+      "comparison": "CRLF/build guide hash only"
+    },
+    {
+      "file": "swallow/涪城接印劇情.js",
+      "comparison": "CRLF/build guide hash only"
+    },
+    {
+      "file": "swallow/吞食主頁.js",
+      "comparison": "CRLF/build guide hash only"
+    },
+    {
+      "file": "swallow/吞食徐州.js",
+      "comparison": "CRLF/build guide hash only"
+    },
+    {
+      "file": "swallow/game.js",
+      "comparison": "CRLF/build guide hash only"
+    },
+    {
+      "file": "swallow/襄樊軍報劇情.js",
+      "comparison": "CRLF/build guide hash only"
+    },
+    {
+      "file": "swallow/江口失守劇情.js",
+      "comparison": "CRLF/build guide hash only"
+    },
+    {
+      "file": "swallow/葭萌迎援劇情.js",
+      "comparison": "CRLF/build guide hash only"
+    },
+    {
+      "file": "swallow/荊蜀經典資料.js",
+      "comparison": "exact"
+    },
+    {
+      "file": "swallow/馬超來書劇情.js",
+      "comparison": "CRLF/build guide hash only"
+    },
+    {
+      "file": "swallow/荊蜀經典劇情.js",
+      "comparison": "exact"
+    },
+    {
+      "file": "swallow/荊蜀經典/截江奪斗-黑影直版-v2.webp",
+      "comparison": "exact"
+    },
+    {
+      "file": "swallow/荊蜀經典/截江船艙甲板-v1.webp",
+      "comparison": "exact"
+    },
+    {
+      "file": "swallow/荊蜀經典/葭萌關外夜陣-v1.webp",
+      "comparison": "exact"
+    },
+    {
+      "file": "swallow/荊蜀經典/截江渡頭-v1.webp",
+      "comparison": "exact"
+    },
+    {
+      "file": "guide/荊蜀重測.js",
+      "comparison": "exact"
+    },
+    {
+      "file": "swallow/guide/荊蜀經典互動模擬.html",
+      "comparison": "exact"
+    },
+    {
+      "file": "guide/荊蜀重測隔離.js",
+      "comparison": "exact"
+    },
+    {
+      "file": "guide/荊蜀經典互動模擬.html",
+      "comparison": "exact"
+    },
+    {
+      "file": "swallow/荊蜀經典/葭萌夜戰-黑影直版-v1.webp",
+      "comparison": "exact"
+    },
+    {
+      "file": "swallow/荊州經典資料.js",
+      "comparison": "exact"
+    },
+    {
+      "file": "swallow/guide/荊蜀重測隔離.js",
+      "comparison": "exact"
+    },
+    {
+      "file": "swallow/荊州經典/漢水高埠-v1.webp",
+      "comparison": "exact"
+    },
+    {
+      "file": "swallow/荊州經典劇情.js",
+      "comparison": "exact"
+    },
+    {
+      "file": "swallow/guide/荊蜀重測.js",
+      "comparison": "exact"
+    },
+    {
+      "file": "swallow/荊州經典/軍醫所-v1.webp",
+      "comparison": "exact"
+    },
+    {
+      "file": "swallow/荊州經典/水淹七軍-黑影直版-v1.webp",
+      "comparison": "exact"
+    },
+    {
+      "file": "swallow/荊州經典/江口巡江岸-v1.webp",
+      "comparison": "exact"
+    },
+    {
+      "file": "swallow/荊州經典/刮骨療毒-黑影直版-v1.webp",
+      "comparison": "exact"
+    },
+    {
+      "file": "swallow/荊州經典/白衣渡江-黑影直版-v1.webp",
+      "comparison": "exact"
+    },
+    {
+      "file": "guide/荊州重測隔離.js",
+      "comparison": "exact"
+    },
+    {
+      "file": "swallow/guide/荊州經典互動模擬.html",
+      "comparison": "exact"
+    },
+    {
+      "file": "swallow/guide/荊州重測.js",
+      "comparison": "exact"
+    },
+    {
+      "file": "guide/荊州重測.js",
+      "comparison": "exact"
+    },
+    {
+      "file": "guide/荊州經典互動模擬.html",
+      "comparison": "exact"
+    },
+    {
+      "file": "swallow/guide/荊州重測隔離.js",
+      "comparison": "exact"
+    },
+    {
+      "file": "guide/劇情場景圖鑑.js",
+      "comparison": "exact"
+    },
+    {
+      "file": "guide/場景重測.html",
+      "comparison": "CRLF/build guide hash only"
+    },
+    {
+      "file": "guide/副章節劇情.html",
+      "comparison": "CRLF/build guide hash only"
+    },
+    {
+      "file": "swallow/guide/劇情場景圖鑑.js",
+      "comparison": "exact"
+    },
+    {
+      "file": "swallow/guide/場景重測.html",
+      "comparison": "CRLF/build guide hash only"
+    },
+    {
+      "file": "swallow/guide/副章節劇情.html",
+      "comparison": "CRLF/build guide hash only"
+    }
+  ],
+  "publicationNotes": [
+    "Cloudflare首輪約20分鐘完成；兩次新版就緒等候逾時，最後同一次部署成功，沒有另重送或覆蓋其他版本。",
+    "正式站自動省略.html；線上測試的網址等待條件已兼容有／無副檔名。初次因此逾時的荊州正式流程及舊檔驗證已重跑通過，遊戲程式不需修改。"
+  ]
 }

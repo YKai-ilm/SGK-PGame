@@ -3,20 +3,13 @@
   "updatedAt": "2026-12-25",
   "timezone": "Asia/Taipei",
   "repository": "https://github.com/YKai-ilm/SGK-PGame",
-  "verifiedRemoteMain": "7098bede89c80c0094a1e44bff08dd2d3f5885e1",
+  "verifiedRemoteMain": "f473e8ecb80217b41cf61abd6f4e1ad2a38c606d",
   "formalPlayableThrough": {
     "defense": "4-2",
     "swallow": "25-3"
   },
   "coordination": {
-    "activeImplementation": [
-      {
-        "owner": "原 Work",
-        "baseCommit": "7098bede89c80c0094a1e44bff08dd2d3f5885e1",
-        "status": "本機已驗，準備發布",
-        "scope": "14-1 截江奪斗；15-2 葭萌夜戰；17-1 水淹七軍、刮骨療毒；17-2 白衣渡江"
-      }
-    ],
+    "activeImplementation": [],
     "messageDelivery": "2026-12-21兩次嘗試聯絡阿冬來源聊天，分別回報 invalid rate-limit caller identity 與 thread not found，均未送達。以GitHub共用交接表為可靠入口。",
     "requestedFromAdong": [
       "如有其他未提交修改，在本表登記分支、檔案及範圍",
@@ -24,17 +17,17 @@
     ],
     "lastCompleted": {
       "owner": "原 Work",
-      "commit": "f48ad4e892e0886f0c66b3debf8d82b38efbcacc",
-      "deployment": "https://4764ae61.sgk-pgame.pages.dev",
+      "commit": "f473e8ecb80217b41cf61abd6f4e1ad2a38c606d",
+      "deployment": "https://087f951b.sgk-pgame.pages.dev",
       "verifiedLive": true,
-      "scope": "13-5甘露寺相親、京口12處往返與原婚盟；遊戲及兩版手冊"
+      "scope": "14-1 截江奪斗；15-2 葭萌夜戰；17-1 水淹七軍、刮骨療毒；17-2 白衣渡江；遊戲及兩版手冊"
     },
     "handoffReady": {
       "date": "2026-12-25",
       "from": "原 Work",
       "to": "阿冬",
-      "status": "原 Work 已接續新批次；阿冬請勿並行覆寫",
-      "releaseCommit": "704b026b7e5c28449adef58c2f0928c1305b9238",
+      "status": "本批已發布及正式站複核，原 Work 已完成；阿冬接手前先核最新main與此表",
+      "releaseCommit": "f473e8ecb80217b41cf61abd6f4e1ad2a38c606d",
       "records": [
         "scripts/handoff/接續交接-20261224-經典補充總結.txt",
         "scripts/handoff/經典橋段全章核對-20261224.md",
@@ -52,9 +45,13 @@
         "scripts/handoff/接續交接-20261225-過五關.txt",
         "scripts/handoff/驗證-20261225-過五關.json",
         "scripts/handoff/接續交接-20261225-新野經典.txt",
-        "scripts/handoff/驗證-20261225-新野經典.json"
+        "scripts/handoff/驗證-20261225-新野經典.json",
+        "scripts/handoff/接續交接-20261225-甘露經典.txt",
+        "scripts/handoff/驗證-20261225-甘露經典.json",
+        "scripts/handoff/接續交接-20261225-荊蜀荊州經典.txt",
+        "scripts/handoff/驗證-20261225-荊蜀荊州經典.json"
       ],
-      "next": "從最新main接續第10章等未補經典；手機直版黑影、真城內／永久關內、標準設施名稱、離開字卡與雙向往返、兩版攻略狀態及隔離重測須同批完成。不覆蓋既有原圖與分支／舊存檔。"
+      "next": "本批已補完已列經典缺項；接續按使用者新指示，保留手機直版黑影、真城內／永久關內、標準設施／離開字卡、出入往返與兩版隔離重測。第16章美術強化及四款小遊戲仍屬後續候選，不自動改既有命運或獎勵。"
     },
     "handoffAccepted": {
       "date": "2026-12-20",
@@ -75,10 +72,10 @@
     ],
     "previousCompleted": {
       "owner": "原 Work",
-      "commit": "22625e8c9e5a29fa1f4b6a76e4cbab3b1ae0374c",
-      "scope": "25座周邊城池、兩版9類室內設施、250張圖鑑卡與獨立試走、真正進出及離線下載",
-      "deployment": "https://290c9cb5.sgk-pgame.pages.dev",
-      "verifiedLive": true
+      "commit": "f48ad4e892e0886f0c66b3debf8d82b38efbcacc",
+      "deployment": "https://4764ae61.sgk-pgame.pages.dev",
+      "verifiedLive": true,
+      "scope": "13-5甘露寺相親、京口12處往返與原婚盟；遊戲及兩版手冊"
     },
     "previousHandoffReady": {
       "date": "2026-12-21",
@@ -1694,7 +1691,7 @@
     {
       "id": "classic-jingshu-jingzhou-20261225",
       "owner": "原 Work",
-      "status": "本機驗證完成，準備正式發布",
+      "status": "已發布並通過正式站複核",
       "baseCommit": "7098bede89c80c0094a1e44bff08dd2d3f5885e1",
       "scope": "14-1 截江奪斗；15-2 葭萌夜戰；17-1 水淹七軍、刮骨療毒；17-2 白衣渡江",
       "files": [
@@ -1705,9 +1702,11 @@
         "variants/five-v-five/荊州經典資料.js",
         "variants/five-v-five/荊州經典劇情.js"
       ],
-      "verification": "見驗證-20261225-荊蜀荊州經典.json",
+      "verification": "正式檔案43份、原尺寸WebP及遠端離線hash/bytes一致；正式手機四條劇情、兩版獨立重測與390/1280圖鑑通過",
       "missing": [],
-      "next": "發布後核對正式檔案、手機流程及兩版圖鑑，再補提交與部署紀錄。"
+      "next": "本批完成；接續先fetch最新main，保留新舊關內上下文及原生戰鬥／人物案件。",
+      "commit": "f473e8ecb80217b41cf61abd6f4e1ad2a38c606d",
+      "deployment": "https://087f951b.sgk-pgame.pages.dev"
     }
   ],
   "designDirectionCorrection": {

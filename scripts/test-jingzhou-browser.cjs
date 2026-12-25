@@ -16,8 +16,8 @@ process.env.PORT='42957';const server=process.env.SGK_TEST_ORIGIN?null:require('
  if(e.id==='flood'){
   for(const n of ['前哨','掌旗官','核城防','核渡口']){await click(n);await finish();}
   if(edition==='game'){
-   const open=async()=>{await click('迎敵');await pick('開始作戰');await p.waitForURL('**/battle.html?campaign=1');await p.waitForFunction(()=>!!window.FiveVFiveGame?.read().battle?.xiangfanLetters);assert.deepEqual(await p.evaluate(()=>FiveVFiveGame.read().battle.enemies.map(u=>u.name)),['外圍刀卒','徐晃','曹仁','援軍槍卒','外圍弓卒']);};
-   const back=async dest=>{await p.reload();await p.locator('#returnBattle').tap();await p.waitForURL(u=>decodeURI(u.pathname).endsWith('/徐州劇情.html'));await p.locator('#place').getByText(dest,{exact:true}).waitFor();};
+   const open=async()=>{await click('迎敵');await pick('開始作戰');await p.waitForURL(u=>/^\/swallow\/battle(?:\.html)?$/.test(u.pathname)&&u.searchParams.get('campaign')==='1');await p.waitForFunction(()=>!!window.FiveVFiveGame?.read().battle?.xiangfanLetters);assert.deepEqual(await p.evaluate(()=>FiveVFiveGame.read().battle.enemies.map(u=>u.name)),['外圍刀卒','徐晃','曹仁','援軍槍卒','外圍弓卒']);};
+   const back=async dest=>{await p.reload();await p.locator('#returnBattle').tap();await p.waitForURL(u=>/\/徐州劇情(?:\.html)?$/.test(decodeURI(u.pathname)));await p.locator('#place').getByText(dest,{exact:true}).waitFor();};
    await open();await p.locator('#retreat').tap();await back('漢水蜀營');assert(await p.evaluate(()=>JingzhouClassic.complete('flood')));await click('赴襄樊');await pick('確認赴襄樊');await open();
    const r=await p.evaluate(()=>{const g=FiveVFiveGame;g.setMode('auto');let n=0;while(!g.read().battle.outcome&&n++<2000)g.step();const s=g.read();return{outcome:s.battle.outcome,coins:s.coins,reward:s.battle.reward};});assert.equal(r.outcome,'victory');assert.equal(r.coins,before.rewards.wallet.coins+r.reward.coins);await back(e.origin);await p.reload();assert.equal(await p.evaluate(()=>JingzhouClassic.read().rewards.wallet.coins),r.coins);
   }else{await click('迎敵');await pick('開始作戰');await pick('模擬撤退');assert(!await p.evaluate(()=>XiangfanLetters.won()));await click('迎敵');await pick('開始作戰');await pick('模擬勝利');}
