@@ -13,7 +13,7 @@ window.RedCliffsEpic=(()=>{
 })();
 (()=>{
  const D=RedCliffsEpicData,M=RedCliffsEpic,U=RedCliffsEscortUI,old={...U};let api;
- const owns=n=>M.eligible()&&D.canEnter(M.progress(),n);
+ const owns=n=>Object.hasOwn(D.scenes,n)&&M.eligible()&&D.canEnter(M.progress(),n);
  U.install=c=>{api=c;old.install(c);};
  U.ownsScene=n=>owns(n)||old.ownsScene(n);
  U.departurePoint=()=>{

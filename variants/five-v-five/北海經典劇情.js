@@ -18,7 +18,7 @@ window.BeihaiRescue=(()=>{
 window.BeihaiRescueUI=(()=>{
  const D=BeihaiClassicData,M=BeihaiRescue,city='sgk-swallow-xuzhou-story-v1';let api;
  const say=(who,line)=>api.talk([[who,line]]),saved=()=>JSON.parse(localStorage.getItem(city)||'{}');
- const ownsScene=n=>M.available()&&D.index(M.progress())>=2&&(n===D.gate||(D.index(M.progress())>=4&&(n===D.town||n.startsWith(D.town+'・'))));
+ const ownsScene=n=>(n===D.gate||n===D.town||n.startsWith(D.town+'・'))&&M.available()&&D.index(M.progress())>=2&&(n===D.gate||D.index(M.progress())>=4);
  function go(n){if(n!==D.road&&!ownsScene(n))return;api.go(n);}
  function readStep(d){if(!d||api.state.scene!==d.scene||M.next()?.id!==d.id)return;if(d.needsVictory&&!M.progress()?.wonRun)return;api.talk(d.lines,'beihai:'+d.id);}
  function augment(n,points){if(n!==D.road||!M.available())return;const d=M.next();if(d?.scene===n)points.push([d.label,...d.at,()=>readStep(d)]);if(D.index(M.progress())>=2)points.push(['北海南門',82,65,()=>go(D.gate)]);}

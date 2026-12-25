@@ -6,7 +6,7 @@ window.LongzhongVisitsUI=(()=>{
  const read=()=>JSON.parse(localStorage.getItem(key)||'{}');
  const phase=(s=read())=>s.storyEvents?.longzhongVisits?.phase;
  const eligible=()=>window.SWALLOW_CAMPAIGN===true&&window.XinyeReliefUI?.completed()===true;
- const ownsScene=name=>eligible()&&phases.includes(phase())&&(name===outside||name===hall&&['invited','promised'].includes(phase()));
+ const ownsScene=name=>[outside,hall].includes(name)&&eligible()&&phases.includes(phase())&&(name===outside||['invited','promised'].includes(phase()));
  const completed=()=>eligible()&&phase()==='promised';
  const say=(who,line)=>api.talk([[who,line]]);
  const talk=(lines,next)=>api.talk(lines,prefix+next);

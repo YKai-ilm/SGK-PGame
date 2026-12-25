@@ -21,7 +21,7 @@ window.HuarongClassic=(()=>{
  const D=HuarongClassicData,M=HuarongClassic,U=HuarongReliefUI,old={...U},ck='sgk-swallow-xuzhou-story-v1';let api;
  const saved=()=>JSON.parse(localStorage.getItem(ck)||'{}');
  const here=n=>api?.state.scene===n&&saved().scene===n;
- const owns=n=>M.available()&&Object.hasOwn(D.scenes,n);
+ const owns=n=>Object.hasOwn(D.scenes,n)&&M.available();
  const move=n=>()=>{if(here(api.state.scene))api.go(n);};
  const talk=step=>{if(here(step.scene)&&M.next()?.id===step.id&&M.canRead(step))api.talk(step.lines,'huarong-classic:'+step.id);};
  U.install=c=>{api=c;old.install(c);if(window.ClassicStoryArt&&typeof document==='object')ClassicStoryArt.install(c.state);};

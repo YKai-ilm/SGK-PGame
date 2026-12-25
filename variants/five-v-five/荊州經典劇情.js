@@ -9,7 +9,7 @@ window.JingzhouClassic=(()=>{
 })();
 window.JingzhouClassicUI=(()=>{
  const D=JingzhouClassicData,M=JingzhouClassic;let api;
- function owner(n){return D.episodes.find(e=>M.available(e.id)&&e.scenes.some(s=>s.name===n&&M.has(e.id,s.requires)));}
+ function owner(n){return D.episodes.find(e=>e.scenes.some(s=>s.name===n)&&M.available(e.id)&&e.scenes.some(s=>s.name===n&&M.has(e.id,s.requires)));}
  const ownsScene=n=>!!owner(n);
  function augment(n,points){if(points.jingzhouAugmented)return;points.jingzhouAugmented=true;for(const e of D.episodes){if(!M.available(e.id))continue;
    if(n===e.origin&&!M.ready(e.id))for(let i=points.length-1;i>=0;i--)if((e.id==='flood'?['前哨','掌旗官','核城防','核渡口','迎敵']:['守渡人','聯絡官','查舊冊']).includes(points[i][0]))points.splice(i,1);

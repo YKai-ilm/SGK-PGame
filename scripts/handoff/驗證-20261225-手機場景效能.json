@@ -1,0 +1,372 @@
+{
+  "date": "2026-12-25",
+  "baseCommit": "1bbd424",
+  "status": "本機已驗，待完整發布檢查及正式站複核",
+  "environment": "Edge headless 390×844、DPR3、觸控、CPU 6倍降速；隔離合成存檔，非iPhone真機。handlerMs是同步點擊處理，不含下載或圖片解碼。",
+  "comparison": [
+    {
+      "variant": "baseline",
+      "origin": "http://127.0.0.1:42985",
+      "cpuThrottle": 6,
+      "viewport": "390x844@3",
+      "steps": [
+        {
+          "name": "役所",
+          "handlerMs": 357.39999997615814,
+          "reads": 2264,
+          "place": "役所"
+        },
+        {
+          "name": "離開",
+          "handlerMs": 226.69999992847443,
+          "reads": 2279,
+          "place": "徐州城"
+        },
+        {
+          "name": "城西",
+          "handlerMs": 245.5,
+          "reads": 2265,
+          "place": "徐州城西"
+        },
+        {
+          "name": "回內城",
+          "handlerMs": 209.10000002384186,
+          "reads": 2279,
+          "place": "徐州城"
+        },
+        {
+          "name": "役所",
+          "handlerMs": 259.8000000715256,
+          "reads": 2264,
+          "place": "役所"
+        },
+        {
+          "name": "離開",
+          "handlerMs": 208.30000007152557,
+          "reads": 2279,
+          "place": "徐州城"
+        }
+      ],
+      "matrix": {
+        "WhiteHorseUI": {
+          "北平城": false,
+          "北平軍營": true,
+          "內城": false,
+          "城西": false,
+          "不存在的場景": false
+        },
+        "PingyuanUI": {
+          "平原城": false,
+          "平原驛道": true,
+          "內城": false,
+          "城西": false,
+          "不存在的場景": false
+        },
+        "XiaopeiStayUI": {
+          "小沛城": false,
+          "小沛驛舍": false,
+          "內城": false,
+          "城西": false,
+          "不存在的場景": false
+        },
+        "XiapiGateUI": {
+          "下邳城內": true,
+          "白門樓": true,
+          "內城": false,
+          "城西": false,
+          "不存在的場景": false
+        },
+        "XuduPlumUI": {
+          "許都城內": false,
+          "青梅庭": false,
+          "內城": false,
+          "城西": false,
+          "不存在的場景": false
+        },
+        "XuduPassageUI": {
+          "徐州方向驛道": true,
+          "內城": false,
+          "城西": false,
+          "不存在的場景": false
+        },
+        "GuchengLeadUI": {
+          "古城外驛": false,
+          "內城": false,
+          "城西": false,
+          "不存在的場景": false
+        },
+        "LongzhongVisitsUI": {
+          "隆中草廬": false,
+          "內城": false,
+          "城西": false,
+          "不存在的場景": false
+        },
+        "XinyeRetreatUI": {
+          "新野城外": false,
+          "內城": false,
+          "城西": false,
+          "不存在的場景": false
+        },
+        "ChangbanRescueUI": {
+          "長坂坡下": true,
+          "內城": false,
+          "城西": false,
+          "不存在的場景": false
+        },
+        "JiamengReliefUI": {
+          "葭萌關道": true,
+          "葭萌關關內": true,
+          "葭萌關守備署": true,
+          "內城": false,
+          "城西": false,
+          "不存在的場景": false
+        },
+        "BajunParleyUI": {
+          "巴郡前營": false,
+          "巴郡城外": false,
+          "內城": false,
+          "城西": false,
+          "不存在的場景": false
+        },
+        "YangpingFreightUI": {
+          "漢中陽平谷口": true,
+          "陽平關關內": true,
+          "陽平關守備署": true,
+          "內城": false,
+          "城西": false,
+          "不存在的場景": false
+        },
+        "RedCliffsEscortUI": {
+          "赤壁水寨": true,
+          "赤壁議盟廳": false,
+          "內城": false,
+          "城西": false,
+          "不存在的場景": false
+        },
+        "HuarongReliefUI": {
+          "華容道": true,
+          "華容軍議帳": true,
+          "內城": false,
+          "城西": false,
+          "不存在的場景": false
+        },
+        "JingShuClassicUI": {
+          "截江渡頭": false,
+          "截江渡所": false,
+          "截江船上": false,
+          "葭萌關外夜陣": false,
+          "葭萌關關內": false,
+          "葭萌關守備署": false,
+          "內城": false,
+          "城西": false,
+          "不存在的場景": false
+        },
+        "JingzhouClassicUI": {
+          "漢水高埠": false,
+          "襄樊軍醫所": false,
+          "江口巡江岸": false,
+          "內城": false,
+          "城西": false,
+          "不存在的場景": false
+        },
+        "WeiwaterUI": {
+          "渭水驛路": false,
+          "渭水驛站": false,
+          "渭水驛站・簿房": false,
+          "西廊醫棚": false,
+          "渭水民居": false,
+          "長安外關": false,
+          "內城": false,
+          "城西": false,
+          "不存在的場景": false
+        }
+      }
+    },
+    {
+      "variant": "candidate",
+      "origin": "http://127.0.0.1:42985",
+      "cpuThrottle": 6,
+      "viewport": "390x844@3",
+      "steps": [
+        {
+          "name": "役所",
+          "handlerMs": 21.899999976158142,
+          "reads": 11,
+          "place": "役所"
+        },
+        {
+          "name": "離開",
+          "handlerMs": 12.899999976158142,
+          "reads": 26,
+          "place": "徐州城"
+        },
+        {
+          "name": "城西",
+          "handlerMs": 28.600000023841858,
+          "reads": 12,
+          "place": "徐州城西"
+        },
+        {
+          "name": "回內城",
+          "handlerMs": 13.200000047683716,
+          "reads": 26,
+          "place": "徐州城"
+        },
+        {
+          "name": "役所",
+          "handlerMs": 12.600000023841858,
+          "reads": 11,
+          "place": "役所"
+        },
+        {
+          "name": "離開",
+          "handlerMs": 13.800000071525574,
+          "reads": 26,
+          "place": "徐州城"
+        }
+      ],
+      "matrix": {
+        "WhiteHorseUI": {
+          "北平城": false,
+          "北平軍營": true,
+          "內城": false,
+          "城西": false,
+          "不存在的場景": false
+        },
+        "PingyuanUI": {
+          "平原城": false,
+          "平原驛道": true,
+          "內城": false,
+          "城西": false,
+          "不存在的場景": false
+        },
+        "XiaopeiStayUI": {
+          "小沛城": false,
+          "小沛驛舍": false,
+          "內城": false,
+          "城西": false,
+          "不存在的場景": false
+        },
+        "XiapiGateUI": {
+          "下邳城內": true,
+          "白門樓": true,
+          "內城": false,
+          "城西": false,
+          "不存在的場景": false
+        },
+        "XuduPlumUI": {
+          "許都城內": false,
+          "青梅庭": false,
+          "內城": false,
+          "城西": false,
+          "不存在的場景": false
+        },
+        "XuduPassageUI": {
+          "徐州方向驛道": true,
+          "內城": false,
+          "城西": false,
+          "不存在的場景": false
+        },
+        "GuchengLeadUI": {
+          "古城外驛": false,
+          "內城": false,
+          "城西": false,
+          "不存在的場景": false
+        },
+        "LongzhongVisitsUI": {
+          "隆中草廬": false,
+          "內城": false,
+          "城西": false,
+          "不存在的場景": false
+        },
+        "XinyeRetreatUI": {
+          "新野城外": false,
+          "內城": false,
+          "城西": false,
+          "不存在的場景": false
+        },
+        "ChangbanRescueUI": {
+          "長坂坡下": true,
+          "內城": false,
+          "城西": false,
+          "不存在的場景": false
+        },
+        "JiamengReliefUI": {
+          "葭萌關道": true,
+          "葭萌關關內": true,
+          "葭萌關守備署": true,
+          "內城": false,
+          "城西": false,
+          "不存在的場景": false
+        },
+        "BajunParleyUI": {
+          "巴郡前營": false,
+          "巴郡城外": false,
+          "內城": false,
+          "城西": false,
+          "不存在的場景": false
+        },
+        "YangpingFreightUI": {
+          "漢中陽平谷口": true,
+          "陽平關關內": true,
+          "陽平關守備署": true,
+          "內城": false,
+          "城西": false,
+          "不存在的場景": false
+        },
+        "RedCliffsEscortUI": {
+          "赤壁水寨": true,
+          "赤壁議盟廳": false,
+          "內城": false,
+          "城西": false,
+          "不存在的場景": false
+        },
+        "HuarongReliefUI": {
+          "華容道": true,
+          "華容軍議帳": true,
+          "內城": false,
+          "城西": false,
+          "不存在的場景": false
+        },
+        "JingShuClassicUI": {
+          "截江渡頭": false,
+          "截江渡所": false,
+          "截江船上": false,
+          "葭萌關外夜陣": false,
+          "葭萌關關內": false,
+          "葭萌關守備署": false,
+          "內城": false,
+          "城西": false,
+          "不存在的場景": false
+        },
+        "JingzhouClassicUI": {
+          "漢水高埠": false,
+          "襄樊軍醫所": false,
+          "江口巡江岸": false,
+          "內城": false,
+          "城西": false,
+          "不存在的場景": false
+        },
+        "WeiwaterUI": {
+          "渭水驛路": false,
+          "渭水驛站": false,
+          "渭水驛站・簿房": false,
+          "西廊醫棚": false,
+          "渭水民居": false,
+          "長安外關": false,
+          "內城": false,
+          "城西": false,
+          "不存在的場景": false
+        }
+      }
+    }
+  ],
+  "regressions": [
+    "對話中途重載、自動接續、回訪不重播；錢包、隊伍與走防存檔不變",
+    "新建商城部分欄位缺少history時可開啟；兩款寶箱購買/開啟數量及扣款",
+    "正式荊蜀截江/夜戰、荊州水淹/白衣流程與真實往返、勝敗條件",
+    "四種舊章節進度可接續，不強制重播"
+  ],
+  "release": null,
+  "live": null
+}

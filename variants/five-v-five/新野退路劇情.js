@@ -35,7 +35,7 @@ window.XinyeRetreat=(()=>{
 window.XinyeRetreatUI=(()=>{
  let api,busy=false,crossing=false;
  const {road,front,rally,eligible,progress,won}=XinyeRetreat,prefix='xinye-retreat:';
- const ownsScene=name=>eligible()&&(name===front&&progress().arrived===true||name===rally&&won()&&(progress().escorted===true||crossing));
+ const ownsScene=name=>[front,rally].includes(name)&&eligible()&&(name===front&&progress().arrived===true||name===rally&&won()&&(progress().escorted===true||crossing));
  const say=(who,line)=>api.talk([[who,line]]);
  const talk=(lines,flag)=>api.talk(lines,prefix+flag);
  const move=name=>()=>api.go(name);

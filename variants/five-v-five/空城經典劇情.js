@@ -23,7 +23,7 @@ window.EmptyCityEpisode=(()=>{
  const D=EmptyCityData,M=EmptyCityEpisode,U=JietingPlansUI,old={...U},ck='sgk-swallow-xuzhou-story-v1';let api;
  const saved=()=>JSON.parse(localStorage.getItem(ck)||'{}');
  const here=n=>api?.state.scene===n&&saved().scene===n;
- const owns=n=>M.available()&&(Object.hasOwn(D.scenes,n)||D.rooms.some(r=>n==='西城・'+r));
+ const owns=n=>(Object.hasOwn(D.scenes,n)||D.rooms.some(r=>n==='西城・'+r))&&M.available();
  const move=n=>()=>{if(here(api.state.scene)&&owns(api.state.scene))api.go(n);};
  const flag=(p,id)=>'empty-city:'+encodeURIComponent(p.runId)+':'+id;
  const talk=step=>{const p=M.prior();if(!p||!here(step.scene)||D.steps[D.index(M.progress())]?.id!==step.id)return;api.talk(D.lines(step,p),flag(p,step.id));};

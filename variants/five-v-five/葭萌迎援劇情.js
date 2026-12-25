@@ -29,7 +29,7 @@ window.JiamengReliefUI=(()=>{
  let api,busy=false;
  const m=JiamengRelief,{landing,valley,eligible,progress,won}=m,prefix='jiameng-relief:';
  const inner='葭萌關關內',office='葭萌關守備署';
- const ownsScene=name=>eligible()&&progress().arrived===true&&(name===valley||[inner,office].includes(name)&&won());
+ const ownsScene=name=>[valley,inner,office].includes(name)&&eligible()&&progress().arrived===true&&(name===valley||won());
  const completed=()=>{const p=progress();return eligible()&&won(p)&&p.folkChecked===true&&p.crossingReported===true&&p.closed===true;};
  const say=(who,line)=>api.talk([[who,line]]);
  const talk=(lines,flag)=>api.talk(lines,prefix+flag);

@@ -9,7 +9,7 @@ window.XiaopeiStayUI=(()=>{
  const progress=()=>read().storyEvents?.xiaopeiStay||{};
  const index=(p=progress())=>phases.indexOf(p.phase);
  const eligible=()=>window.XuzhouSealUI?.completed()===true;
- const ownsScene=name=>eligible()&&index()>=0&&([road,town,lodge].includes(name)||name===edge&&index()===4&&Y.done(progress())||[Y.field,Y.tent].includes(name)&&Y.required(progress())&&Y.index(progress())>=1);
+ const ownsScene=name=>[road,town,lodge,edge,Y.field,Y.tent].includes(name)&&eligible()&&index()>=0&&([road,town,lodge].includes(name)||name===edge&&index()===4&&Y.done(progress())||[Y.field,Y.tent].includes(name)&&Y.required(progress())&&Y.index(progress())>=1);
  const move=n=>()=>api.go(n);
  const say=(who,line)=>api.talk([[who,line]]);
  const talk=(lines,flag)=>api.talk(lines,prefix+flag);

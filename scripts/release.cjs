@@ -1,6 +1,7 @@
 const cp=require('node:child_process'),fs=require('node:fs'),path=require('node:path');process.chdir(path.resolve(__dirname,'..'));
 function run(exe,args){const r=cp.spawnSync(exe,args,{stdio:'inherit'});if(r.status!==0)process.exit(r.status||1);}
 run(process.execPath,['scripts/test-chest-quantities.cjs']);
+run('git',['add','--','scripts/test-mobile-scene-performance-browser.cjs']);
 run(process.execPath,['scripts/test-ganlu-classic.cjs']);
 run(process.execPath,['scripts/test-jingshu-classic.cjs']);
 run(process.execPath,['scripts/test-jingzhou-classic.cjs']);

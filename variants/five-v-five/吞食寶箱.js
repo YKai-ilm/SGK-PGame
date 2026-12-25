@@ -1,12 +1,15 @@
 'use strict';
 window.SwallowChests=(()=>{
+ // syncParty and older saves may have a partially initialized shop.
+ // Fill only absent fields; rendering itself does not persist or award anything.
+ function init(s){const bag=s.shop??={};bag.boxes??={};bag.heroes??=[];bag.fragments??={};bag.history??=[];bag.revision??=0;return bag;}
  const description='每箱兩次獨立抽選：完整武將卡50%、同名武將碎片50%。兩種獎勵都依下列品質機率抽取。重複完整卡轉為同名碎片10片；同箱重複也適用。不含單字卡。';
  function pool(tier){const t=ChestSystem.tiers[tier];if(!t)throw Error('寶箱不存在');const entries=OFFICER_PROPOSAL.entries.filter(p=>!p.playerCard),groups=ChestSystem.colors.map(q=>entries.filter(p=>OFFICER_QUALITY.evaluate(p).quality===q));const weights=t.rates.map((n,i)=>groups[i].length?n:0),total=weights.reduce((a,b)=>a+b,0);return {groups,rates:weights.map(n=>total?n/total*100:0)};}
  function random(){const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]/4294967296;}
  function open(tier,source,revision,rng=random,count=1){
   ChestSystem.countOf(count);
   const t=ChestSystem.tiers[tier];if(!t||tier===4)throw Error('此寶箱尚未開放');
-  const s=FiveVFiveGame.read(),bag=s.shop??={boxes:{},heroes:[],fragments:{},history:[],revision:0};
+  const s=FiveVFiveGame.read(),bag=init(s);
   if(revision!==undefined&&revision!==(bag.revision||0))throw Error('寶箱資料已更新，請重新開啟');
   if(source==='stock'){if(!Number.isSafeInteger(bag.boxes[tier])||bag.boxes[tier]<count)throw Error('沒有持有這個寶箱');}
   else if(source==='buy'){if(!t.currency)throw Error('此寶箱不販售');if(!Number.isSafeInteger(s[t.currency])||s[t.currency]<t.price*count)throw Error(t.currency==='coins'?'金幣不足':'鑽石不足');}
@@ -25,7 +28,7 @@ window.SwallowChests=(()=>{
   // 貨幣、收藏與紀錄單次寫入；失敗時不會只扣款或只發獎勵。
   localStorage.setItem(FiveVFiveGame.key,JSON.stringify(s));return receipt;
  }
- function buy(tier,count=1,revision){ChestSystem.countOf(count);const t=ChestSystem.tiers[tier];if(!t||tier===4)throw Error('此寶箱尚未開放');if(!t.currency)throw Error('此寶箱由任務或關卡取得，不販售');const s=FiveVFiveGame.read(),bag=s.shop??={boxes:{},heroes:[],fragments:{},history:[],revision:0};if(revision!==undefined&&revision!==(bag.revision||0))throw Error('寶箱資料已更新，請重新開啟');const total=t.price*count,stock=(bag.boxes[tier]||0)+count;if(!Number.isSafeInteger(stock)||!Number.isSafeInteger(total))throw Error('數量超出範圍');if(!Number.isSafeInteger(s[t.currency])||s[t.currency]<total)throw Error(t.currency==='coins'?'金幣不足':'鑽石不足');s[t.currency]-=total;bag.boxes[tier]=stock;bag.revision=(bag.revision||0)+1;localStorage.setItem(FiveVFiveGame.key,JSON.stringify(s));return {type:'buy',tier,count,cost:total,currency:t.currency};}
+ function buy(tier,count=1,revision){ChestSystem.countOf(count);const t=ChestSystem.tiers[tier];if(!t||tier===4)throw Error('此寶箱尚未開放');if(!t.currency)throw Error('此寶箱由任務或關卡取得，不販售');const s=FiveVFiveGame.read(),bag=init(s);if(revision!==undefined&&revision!==(bag.revision||0))throw Error('寶箱資料已更新，請重新開啟');const total=t.price*count,stock=(bag.boxes[tier]||0)+count;if(!Number.isSafeInteger(stock)||!Number.isSafeInteger(total))throw Error('數量超出範圍');if(!Number.isSafeInteger(s[t.currency])||s[t.currency]<total)throw Error(t.currency==='coins'?'金幣不足':'鑽石不足');s[t.currency]-=total;bag.boxes[tier]=stock;bag.revision=(bag.revision||0)+1;localStorage.setItem(FiveVFiveGame.key,JSON.stringify(s));return {type:'buy',tier,count,cost:total,currency:t.currency};}
  function owned(){const s=FiveVFiveGame.read();return new Map([...(s.shop?.heroes||[]).map(name=>[name,{name,stars:1,collected:true}]),...Object.entries(s.reserves||{}),...s.party.map(u=>[u.name,u])]);}
  function deploy(name,replaceIndex){if(window.SwallowRoster&&(!SwallowRoster.canEdit()||!SwallowRoster.eligible(name)))throw Error('請於編輯所配置本劇情已解鎖的武將');
   const s=FiveVFiveGame.read(),person=OFFICER_PROPOSAL.entries.find(p=>p.name===name);
@@ -37,5 +40,5 @@ window.SwallowChests=(()=>{
   if(s.party.length<5)s.party.push(officer);else{if(!Number.isInteger(replaceIndex)||replaceIndex<0||replaceIndex>=s.party.length)throw Error('請選擇要替換的武將');const old=s.party[replaceIndex];s.reserves[old.name]=old;s.party[replaceIndex]=officer;}
   delete s.reserves[name];s.formationOrder=s.party.map((_,i)=>i);for(const role of Object.keys(s.support||{}))if(s.support[role]===name)s.support[role]=null;delete s.formationCells;window.SwallowGrowth?.sync(s);localStorage.setItem(FiveVFiveGame.key,JSON.stringify(s));
  }
- return {description,pool,open,buy,owned,deploy};
+ return {description,init,pool,open,buy,owned,deploy};
 })();

@@ -3,7 +3,11 @@ const fs=require('fs'),vm=require('vm'),assert=require('assert/strict');
 const data=new Map(),c={crypto:require('crypto').webcrypto,localStorage:{getItem:k=>data.get(k)||null,setItem:(k,v)=>data.set(k,v)},SWALLOW_CAMPAIGN:true};c.window=c;vm.createContext(c);
 for(const f of ['人物評定草案.js','武將品質草案.js','共用錢包.js','寶箱系統.js','shared/grain-route.js','variants/five-v-five/game.js','variants/five-v-five/吞食寶箱.js'])vm.runInContext(fs.readFileSync(f,'utf8'),c);
 const g=c.FiveVFiveGame,b=c.SwallowChests;let s=g.read();s.coins=800;s.diamonds=50;data.set(g.key,JSON.stringify(s));
-b.buy(1,3,0);s=g.read();assert.equal(s.coins,500);assert.equal(s.shop.boxes[1],3);assert.equal(s.shop.history.length,0);assert.equal(Object.keys(s.shop.fragments).length,0);
+// Real syncParty creates a partial shop before the player's first purchase.
+// Old partial saves must render/open without discarding collected cards or fragments.
+s.shop={heroes:['曹操'],fragments:{曹操:7},boxes:{2:2}};data.set(g.key,JSON.stringify(s));
+const partial=data.get(g.key);b.init(g.read());assert.equal(data.get(g.key),partial,'display normalization must not write the save');
+b.buy(1,3,0);s=g.read();assert.equal(s.coins,500);assert.equal(s.shop.boxes[1],3);assert.equal(s.shop.history.length,0);assert.equal(s.shop.fragments['曹操'],7);assert(s.shop.heroes.includes('曹操'));assert.equal(s.shop.boxes[2],2);
 let before=data.get(g.key);assert.throws(()=>b.buy(1,1,0));assert.throws(()=>b.buy(1,6,1));for(const n of [0,-1,1.5,1000,NaN,Infinity])assert.throws(()=>b.open(1,'stock',1,()=>0,n));assert.equal(data.get(g.key),before);
 let draws=0;assert.throws(()=>b.open(1,'stock',1,()=>++draws>5?NaN:0,3));assert.equal(data.get(g.key),before,'failed batch must not charge or partially award');
 let r=b.open(1,'stock',1,()=>0,2);assert.equal(r.count,2);assert.equal(r.items.length,4);s=g.read();assert.equal(s.shop.boxes[1],1);assert.equal(s.coins,500);assert.equal(s.shop.history.length,1);assert.equal(s.shop.fragments[r.items[0].name],30);

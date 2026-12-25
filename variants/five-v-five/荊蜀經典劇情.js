@@ -9,7 +9,7 @@ window.JingShuClassic=(()=>{
 })();
 window.JingShuClassicUI=(()=>{
  const D=JingShuClassicData,M=JingShuClassic;let api;
- function owner(n){if(['葭萌關關內','葭萌關守備署'].includes(n)&&JSON.parse(localStorage.getItem(M.city)||'{}').jingShuPassContext!=='nightduel')return null;return D.episodes.find(e=>M.available(e.id)&&e.scenes.some(s=>s.name===n&&M.has(e.id,s.requires)));}
+ function owner(n){if(['葭萌關關內','葭萌關守備署'].includes(n)&&JSON.parse(localStorage.getItem(M.city)||'{}').jingShuPassContext!=='nightduel')return null;return D.episodes.find(e=>e.scenes.some(s=>s.name===n)&&M.available(e.id)&&e.scenes.some(s=>s.name===n&&M.has(e.id,s.requires)));}
  const ownsScene=n=>!!owner(n);
  function augment(n,points){if(points.jingShuAugmented)return;points.jingShuAugmented=true;for(const e of D.episodes){if(!M.available(e.id))continue;
    if(e.id==='nightduel'&&n===e.origin&&!M.ready(e.id))for(let i=points.length-1;i>=0;i--)if(['守卒','馬超','請署名','使者'].includes(points[i][0]))points.splice(i,1);

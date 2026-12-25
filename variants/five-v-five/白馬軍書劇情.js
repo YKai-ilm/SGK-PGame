@@ -9,7 +9,7 @@ window.WhiteHorseUI=(()=>{
  const progress=()=>read().storyEvents?.northLetter||{};
  const index=(p=progress())=>phases.indexOf(p.phase);
  const eligible=()=>window.SWALLOW_CAMPAIGN===true&&!window.SceneTest?.active()&&window.DongFinaleUI?.northernInvitationReady()===true;
- const ownsScene=name=>eligible()&&index()>=0&&[town,gate,camp,office,inn].includes(name);
+ const ownsScene=name=>[town,gate,camp,office,inn].includes(name)&&eligible()&&index()>=0;
  const shouldResume=()=>{const name=JSON.parse(localStorage.getItem(cityKey)||'{}').scene;return ownsScene(name)||!!window.WhiteWolfUI?.ownsScene(name)||!!window.PingyuanUI?.ownsScene(name);};
  const point=(name,x,y,act)=>[name,x,y,act],move=n=>()=>api.go(n);
  const say=(who,line)=>api.talk([[who,line]]);

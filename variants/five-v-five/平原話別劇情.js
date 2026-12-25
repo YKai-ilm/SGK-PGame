@@ -12,7 +12,7 @@ window.PingyuanUI=(()=>{
   const p=WhiteWolf.progress();
   return p.reported===true&&p.checked===true&&typeof p.wonRun==='string'&&!!p.wonRun;
  };
- const ownsScene=name=>eligible()&&index()>=0&&(name===town||name===road);
+ const ownsScene=name=>(name===town||name===road)&&eligible()&&index()>=0;
  const move=n=>()=>api.go(n);
  const say=(who,line)=>api.talk([[who,line]]);
  const talk=(lines,phase)=>api.talk(lines,prefix+phase);
