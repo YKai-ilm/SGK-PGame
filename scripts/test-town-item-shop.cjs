@@ -247,3 +247,6 @@ require('./test-peripheral-towns.cjs');
 
 // Xicheng is a real accessible Chapter 20 service town.
 require('./test-empty-city-shops.cjs');
+
+// 北海解圍新增主線入城入口；同城零售仍由上述25城實買測試核對。
+require("./test-beihai-classic.cjs");

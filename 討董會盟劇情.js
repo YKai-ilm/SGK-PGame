@@ -8,7 +8,7 @@ window.DongQuest=(()=>{
 window.DongQuestUI=(()=>{
  let api;const q=()=>DongQuest.progress(),say=(name,line)=>api.talk([[name,line]]),talk=(lines,flag)=>api.talk(lines,flag?'dong:'+flag:null);
  const facilities=[['役所',44,23],['城主府',30,19],['驛站',78,16],['客棧',79,47],['道具鋪',35,72],['武器鋪',25,48],['防具鋪',34,59],['編輯所',23,26]];
- const ownsScene=name=>name==='陳留'||name.startsWith('陳留・')||name==='聯軍營地'||name==='接應前線'||!!window.DongSishuiUI?.ownsScene(name)||!!window.DongHulaoUI?.ownsScene(name)||!!window.WhiteHorseUI?.ownsScene(name)||!!window.WhiteWolfUI?.ownsScene(name)||!!window.PingyuanUI?.ownsScene(name);
+ const ownsScene=name=>!!window.BeihaiRescueUI?.ownsScene(name)||name==='陳留'||name.startsWith('陳留・')||name==='聯軍營地'||name==='接應前線'||!!window.DongSishuiUI?.ownsScene(name)||!!window.DongHulaoUI?.ownsScene(name)||!!window.WhiteHorseUI?.ownsScene(name)||!!window.WhiteWolfUI?.ownsScene(name)||!!window.PingyuanUI?.ownsScene(name);
  function enter(){if(!q().ordered||window.SceneTest?.holdNavigation('前往陳留'))return;api.state.scene='陳留';api.state.active=null;api.save();location.href='討董會盟.html?town='+encodeURIComponent('陳留');}
  function npc(id){if(id!=='taoqian'||!DongQuest.ready())return false;if(q().ordered){say('陶謙',q().completed?'軍令既明，便依令整備。百姓與將士的性命，切記時時放在心上。':'出征軍令已交予你。先到陳留找接待軍吏登記，再往聯軍營地拜會公孫瓚。');return true;}
  api.menu('檄文再起','黃巾戰事暫歇，徐州又收到諸路起兵的檄文。是否聽取新的軍情？',[

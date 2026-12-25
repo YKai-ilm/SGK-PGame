@@ -14,7 +14,7 @@ for(const row of rows){assert.equal(row.skills.length,2);for(const [i,s]of row.s
  if(s.status==='已確認方向'){assert(['劉備','關羽','張飛','馬超','諸葛亮','周瑜','徐庶','呂蒙','呂布','皇甫嵩','曹操','荀彧'].includes(row.name));confirmed++;}else if(s.status==='已平衡審查'){assert(s.balance);balanced++;}else{assert.equal(s.status,'待審閱提案');proposals++;}
 }}
 assert.equal(confirmed,18);assert.equal(passive,2);
-assert.equal(balanced,498);assert.equal(proposals,4);
+assert.equal(balanced,500);assert.equal(proposals,4);
 const get=(n,i)=>rows.find(p=>p.name===n).skills[i];
 assert.equal(get('劉備',0).cost,40);assert(get('劉備',0).text.includes('謀攻 ×120%＋輔助力 ×30%'));
 assert.equal(get('關羽',0).cost,80);assert(get('關羽',0).text.includes('第三刀必定暴擊'));assert(get('關羽',0).text.includes('8%'));assert(get('關羽',0).text.includes('再乘1.5'));assert(get('關羽',0).text.includes('不附帶降速'));assert(get('關羽',0).text.includes('流血2回合'));

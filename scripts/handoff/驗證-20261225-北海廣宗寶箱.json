@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-25",
+  "baseCommit": "1a1951bc9fb33106e645c2e9dda8f374263cf988",
+  "status": "本機已驗，待發布",
+  "tests": {
+    "chest": "兩版390x844觸控：買入庫、數量+/−/輸入、預設1、庫存與扣款、1–4級資格",
+    "guangzong": "兩版390x844實點離開選單、軍營/外圍/軍前往返與未領令限制",
+    "beihai": "吞食390x844原生退戰/再勝、七段交接、中斷重載、8日常室內及太守府、實買/住宿/編輯返回、世界北海接劇情與徐州北門",
+    "guides": "兩版390/1280圖鑑、分類/字卡/狀態/重測；兩版390完整隔離重測",
+    "regression": "商店25城、平原話別新舊存檔與完整離線",
+    "release": "待執行"
+  },
+  "art": {
+    "originals": 2,
+    "width": 1024,
+    "height": 1536,
+    "webpQuality": 88,
+    "webpMiB": 1.04,
+    "source": "scripts/beihai-episode/素材來源.json"
+  },
+  "limitations": [
+    "Edge手機尺寸非iPhone真機",
+    "使用獨立合成前置存檔；未重跑全部25章"
+  ],
+  "publication": null
+}

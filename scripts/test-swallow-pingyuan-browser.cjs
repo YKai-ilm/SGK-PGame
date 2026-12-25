@@ -114,7 +114,7 @@ async function run(browser,offline){
  assert.equal(await ready(),true);assert.match(await page.locator('#menu[open]').textContent(),/徐州口信已記下.*赴徐州/);
  await shot('徐州口信-手機驗證.png');await dismiss();
  for(const npc of ['公孫瓚','趙雲','驛卒'])assert.equal(await point(npc).count(),0);
- await inTown();await road();await page.reload();await stage('平原驛道');assert.deepEqual(await progress(),{phase:'heard'});
+ await inTown();await road();await page.reload();await stage('平原驛道');assert.deepEqual(await progress(),{phase:'heard',beihaiVersion:1});assert.equal(await point('太史慈').count(),1);assert.equal(await point('赴徐州').count(),0);
  await inTown();await camp();await stage('北平軍營');assert.equal(await ready(),true);
  const p=await profile(),esc=p.storyEvents.northEscort;
  assert.deepEqual(esc,{wonRun:'old-52',checked:true,reported:true});

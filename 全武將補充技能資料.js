@@ -6936,3 +6936,6 @@ window.ADDITIONAL_HERO_SKILLS={
     }
   ]
 };
+
+// 北海圍城頭領：橫斬為範圍刀擊，護身為自身防護，兩招沿既有演出器。
+window.ADDITIONAL_HERO_SKILLS.entries.push({"name":"管亥","faction":"群雄","role":"黃巾近戰頭領","kind":"hit","group":"近戰","range":1.5,"weapon":"刀","skill1":"圍城橫斬","effect1":"cleave","skill1Overrides":{"ratio":1.3,"width":1.6,"cd":9},"skill2":"聚眾護身","effect2":"selfWard","skill2Overrides":{"ratio":0.85,"threshold":0.65,"cd":10,"duration":2.1},"abilities":{"str":82,"int":48,"lead":69,"body":83,"agi":62,"charm":52},"quality":"藍"});

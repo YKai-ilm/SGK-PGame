@@ -3,13 +3,21 @@
   "updatedAt": "2026-12-25",
   "timezone": "Asia/Taipei",
   "repository": "https://github.com/YKai-ilm/SGK-PGame",
-  "verifiedRemoteMain": "c3b1411eab9fbe79c4492c93fd4e9bb56efd58d5",
+  "verifiedRemoteMain": "1a1951bc9fb33106e645c2e9dda8f374263cf988",
   "formalPlayableThrough": {
     "defense": "4-2",
     "swallow": "25-3"
   },
   "coordination": {
-    "activeImplementation": [],
+    "activeImplementation": [
+      {
+        "owner": "原 Work",
+        "date": "2026-12-25",
+        "baseCommit": "1a1951bc9fb33106e645c2e9dda8f374263cf988",
+        "status": "本機驗證完成，發布檢查中",
+        "scope": "廣宗軍前／外圍雙向連通與離開選單；按章接續北海救援經典，手機直版黑影、正式吞食與兩版攻略重測同步；兩款商城購買入庫與批量開箱，預設1僅未調整時"
+      }
+    ],
     "messageDelivery": "2026-12-21兩次嘗試聯絡阿冬來源聊天，分別回報 invalid rate-limit caller identity 與 thread not found，均未送達。以GitHub共用交接表為可靠入口。",
     "requestedFromAdong": [
       "如有其他未提交修改，在本表登記分支、檔案及範圍",
@@ -26,7 +34,7 @@
       "date": "2026-12-25",
       "from": "原 Work",
       "to": "阿冬",
-      "status": "已發布並核對，可由阿冬按共用交接接續；勿重做此批",
+      "status": "原 Work 續作中，請勿並行修改上述範圍",
       "releaseCommit": "c3b1411eab9fbe79c4492c93fd4e9bb56efd58d5",
       "records": [
         "scripts/handoff/接續交接-20261224-經典補充總結.txt",
@@ -1550,6 +1558,21 @@
         "scripts/handoff/接續交接-20261225-直版黑影.txt"
       ],
       "next": "不可重畫已採用圖或回填舊橫圖；新場景沿手機直幅、黑影人物與既有場所規則。"
+    },
+    {
+      "id": "beihai-guangzong-chest-20261225",
+      "owner": "原 Work",
+      "status": "本機已驗待發布",
+      "scope": "廣宗軍前／外圍雙向連通與離開選單；按章接續北海救援經典，手機直版黑影、正式吞食與兩版攻略重測同步；兩款商城購買入庫與批量開箱，預設1僅未調整時",
+      "commit": null,
+      "deployment": null,
+      "verifiedLive": false,
+      "evidence": "scripts/handoff/驗證-20261225-北海廣宗寶箱.json",
+      "files": [
+        "scripts/handoff/接續交接-20261225-北海廣宗寶箱.txt",
+        "scripts/beihai-episode/素材來源.json"
+      ],
+      "next": "發布後點驗正式站並補提交與部署；其餘經典缺項按章接續。"
     }
   ],
   "designDirectionCorrection": {

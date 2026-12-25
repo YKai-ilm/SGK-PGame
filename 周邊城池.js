@@ -33,7 +33,7 @@
   $('place').textContent=town.name+(room==='city'?'城內':room==='outside'?'・城門外':'・'+(room==='office'?town.office:room));
   $('travelNote').textContent=room==='city'?'各設施都有獨立入口；城門離開後回到大地圖。':room==='outside'?'試走城門外：正式遊戲此處返回大地圖，仍停在本城節點。':'離開返回'+town.name+'城內。';
   if(room==='outside'){$('backdrop').src=town.image;card('進入城內',50,91,()=>go('city'));return;}
-  if(room==='city'){$('backdrop').src=town.image;$('backdrop').alt=town.name+'城內';for(const [label,x,y,target]of town.points)card(label,x,y,target==='exit'?exit:()=>go(target));return;}
+  if(room==='city'){$('backdrop').src=town.image;$('backdrop').alt=town.name+'城內';for(const [label,x,y,target]of town.points)card(label,x,y,target==='exit'?exit:()=>go(target));if(!guide&&swallow&&town.id==='beihai'&&S.profile().storyEvents?.beihaiRescue?.receipts?.includes('gate'))card('解圍軍務',51,76,()=>{const key='sgk-swallow-xuzhou-story-v1',s=JSON.parse(localStorage.getItem(key)||'{}');s.scene='北海城內';s.active=null;localStorage.setItem(key,JSON.stringify(s));location.href='討董會盟.html';});return;}
   const id=room==='office'?(town.office==='縣衙'?'縣衙':'城主府三'):room;
   const base=SharedInteriorScenes.find(s=>s.id===id);
   if(room==='民居'){$('backdrop').src='村長家居室-v1.png';card('居民',39,43,ordinary);}

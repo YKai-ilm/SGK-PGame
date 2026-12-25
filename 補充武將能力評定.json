@@ -2924,6 +2924,27 @@
           "url": "https://zh.wikisource.org/zh-hant/後漢書/卷71"
         }
       ]
+    },
+    {
+      "name": "管亥",
+      "faction": "群雄",
+      "identity": "三國演義北海圍城頭領",
+      "source": {
+        "title": "三國演義第十一回",
+        "url": "https://zh.wikisource.org/zh-hant/三國演義/第011回"
+      },
+      "evidence": "小說橋段；六維為遊戲設計",
+      "status": "北海經典新增",
+      "abilities": {
+        "str": 82,
+        "int": 48,
+        "lead": 69,
+        "body": 83,
+        "agi": 62,
+        "charm": 52
+      },
+      "quality": "藍",
+      "assessmentReason": "善戰的黃巾頭領，以武力與體魄為主；保留低智力，作第5章末青品質13級原生敵將。"
     }
   ]
 }

@@ -6,6 +6,17 @@ window.HanQuestUI=(()=>{
  const say=(name,line)=>api.talk([[name,line]]);
  function travel(name){if(!HanQuest.canEnter(name))return;api.go(name);if(['長社','廣宗','宛城'].includes(name))window.WorldTravel?.arrive(name);}
  function destinations(){const p=q(),options=[['返回徐州城',leave]];if(p.dispatched)options.push(['任務：前往長社',()=>travel('長社')]);if(p.routeKnown)options.push(['任務：前往廣宗',()=>travel(HanQuest.canEnter('廣宗')?'廣宗':'廣宗外圍')]);options.push(['留下',()=>{}]);api.menu('離開盧植軍營','請選擇去向。',options);}
+ function outskirtsExit(){
+  if(!window.ThreeZhangQuest?.progress().ordered){travel('盧植軍營');return;}
+  const options=[['前往廣宗軍前',()=>travel('廣宗軍前')],['返回盧植軍營',()=>travel('盧植軍營')]];
+  if(HanQuest.canEnter('廣宗'))options.push(['進入廣宗',()=>travel('廣宗')]);
+  options.push(['留下',()=>{}]);api.menu('離開廣宗外圍','軍前與城門分屬不同路口，請選擇去向。',options);
+ }
+ function nanyangExit(){
+  const options=[['返回徐州城',leave],['任務：前往長社',()=>travel('長社')]];
+  if(window.ThreeZhangQuest?.progress().ordered)options.push(['任務：前往廣宗軍前',()=>travel('廣宗軍前')]);
+  options.push(['留下',()=>{}]);api.menu('離開南陽軍前','請選擇去向。',options);
+ }
  function townExit(name){const options=[];if(window.WorldTravel?.unlocked(name))options.push(['前往大地圖',()=>WorldTravel.open(name)]);const sweep=window.RegionalSweep?.option(name);if(sweep)options.push(sweep);if(name==='宛城'){if(window.WanQuest?.progress().ordered)options.push(['任務：前往宛城城門',()=>travel('宛城城門')]);options.push(['留下',()=>{}]);api.menu('離開宛城','請選擇去向。',options);return;}const camp=name==='長社'?'長社營地':window.ThreeZhangQuest?.progress().ordered?'廣宗軍前':'盧植軍營';if(HanQuest.canEnter(camp))options.push(['任務：前往'+(name==='長社'?'長社軍營':camp),()=>travel(camp)]);options.push(['留下',()=>{}]);api.menu('離開'+name,'請選擇去向。',options);}
  function leave(){if(window.SceneTest?.holdNavigation('返回徐州'))return;api.state.scene='內城';api.state.active=null;api.save();window.WorldTravel?.arrive('徐州');location.href='徐州劇情.html';}
  function enter(){if(!q().departed||window.SceneTest?.holdNavigation('盧植軍營'))return;api.state.scene='盧植軍營';api.state.active=null;api.save();location.href='漢軍會師.html';}
@@ -20,8 +31,8 @@ window.HanQuestUI=(()=>{
   if(name==='長社營地'){points.push(point('皇甫嵩',39,41,'hanHuang'),point(p.southOrdered?'留守軍吏':'朱儁',70,52,p.southOrdered?'hanRearGuard':'hanZhu'),point('軍需吏',28,73,'hanSupply'));if(p.zhuHeard)points.push(['長社側翼',51,16,()=>travel('長社側翼')]);if(p.fireReported)points.push(['驛道探訊',75,25,()=>travel('驛道探訊')]);if(p.southOrdered)points.push(['前往南陽',76,84,()=>travel('南陽軍前')]);}
   if(name==='長社側翼'){image='漢軍長社側翼-v1.png';points.push(point(p.southOrdered?'留守軍吏':'朱儁',43,65,p.southOrdered?'hanRearGuard':'hanFire'));if(p.fireWon&&!p.fireShown)points.push(point('黃巾前隊',54,31,'hanEnemy'));if(p.fireShown&&!p.fireReported)points.push(point('皇甫嵩',72,53,'hanFireReport'));}
   if(name==='驛道探訊'){image=road;if(!p.escortHeard)points.push(point('盧植',52,43,'hanEscort'),point('押解軍士',70,48,'hanEscortGuard'));else points.push(point('車隊已遠去',52,43,'hanGone'));}
-  if(name==='南陽軍前'){if(window.ThreeZhangQuest?.progress().ordered)points.push(['前往廣宗軍前',25,18,()=>travel('廣宗軍前')]);points.push(point('朱儁',40,43,'hanNanyang'),point('斥候',71,53,'hanNanyang'),point('軍需吏',28,73,'hanSouthSupply'));if(p.completed)points.push(point(window.WanQuest?.progress().ordered?'前往宛城':'宛城軍情',51,16,'hanWancheng'));}
-  points.push(['離開',50,93,()=>name==='廣宗外圍'?travel('盧植軍營'):['長社側翼','驛道探訊'].includes(name)?travel('長社營地'):name==='長社營地'?travel('長社'):name==='南陽軍前'?api.menu('離開南陽軍前','請選擇去向。',[['返回徐州城',leave],['任務：前往長社',()=>travel('長社')],['留下',()=>{}]]):destinations()]);return {image,points};
+  if(name==='南陽軍前'){points.push(point('朱儁',40,43,'hanNanyang'),point('斥候',71,53,'hanNanyang'),point('軍需吏',28,73,'hanSouthSupply'));if(p.completed)points.push(point(window.WanQuest?.progress().ordered?'前往宛城':'宛城軍情',51,16,'hanWancheng'));}
+  points.push(['離開',50,93,()=>name==='廣宗外圍'?outskirtsExit():['長社側翼','驛道探訊'].includes(name)?travel('長社營地'):name==='長社營地'?travel('長社'):name==='南陽軍前'?nanyangExit():destinations()]);return {image,points};
  }
  function escort(){
   if(api.state.active?.action==='han:escortHeard'){if(!showEscortArt())document.getElementById('resume').click();return;}
@@ -67,7 +78,7 @@ window.HanQuestUI=(()=>{
    case 'hanEnemyRetreat':talk('enemyRetreat','enemySeen');break;
    case 'hanLu':if(p.luHeard&&!p.enemySeen&&!p.routeKnown){travel('廣宗敵陣');talk('enemyRetreat','enemySeen');}else if(!p.luHeard)talk('lu','luHeard');else if(p.reliefShown&&!p.dispatched)talk('dispatch','dispatched');else say('盧植',p.dispatched?'到了長社，將此間軍情如實交代。':'先問傳令兵道路，護住接應口，不必去追逃賊。');break;
    case 'hanMessenger':if(p.luHeard&&!p.enemySeen&&!p.routeKnown){travel('廣宗敵陣');talk('enemyRetreat','enemySeen');break;}if(p.escortHeard){say('傳令兵','中郎將已奉令回京，此處由留守軍士照應。');break;}if(p.dispatched){say('傳令兵','軍情書已交予諸位，請依後續軍令行事。');break;}if(!p.luHeard)say('傳令兵','中郎將正在帳前，請先呈上文書。');else if(!p.routeKnown)talk('route','routeKnown');else say('傳令兵',p.reliefShown?'車隊已入營，請向中郎將覆命。':'廣宗外圍的道路已標明，整隊後便可前往。');break;
-   case 'hanRelief':if(p.reliefShown)say('接應軍士','人都接到了，一個也沒落下。請回營向中郎將覆命。');else if(p.reliefBriefed)choices('relief');else talk('relief','reliefBriefed');break;
+   case 'hanRelief':if(window.ThreeZhangQuest?.progress().ordered)say('接應軍士',window.ThreeZhangQuest.progress().guangzongRecovered?'廣宗城門已開；離開此處可往城內，或回皇甫將軍軍前交接。':'皇甫將軍的軍前在另一條路上。從「離開」選「前往廣宗軍前」，便可前去聽令。');else if(p.reliefShown)say('接應軍士',p.escortHeard?'車隊早已安頓，中郎將也已離營。後續軍務請依朱將軍的軍令辦理。':'人都接到了，一個也沒落下。請回營向中郎將覆命。');else if(p.reliefBriefed)choices('relief');else talk('relief','reliefBriefed');break;
    case 'hanCart':say('車隊軍士','傷者與鄉民都在這裡，請先與接應軍士商議守備。');break;
    case 'hanHuang':if(p.southOrdered){say('皇甫嵩','朱將軍已領兵南下，我另有軍務。此後相見，盼聽到百姓安定的消息。');break;}if(p.escortHeard){say('皇甫嵩','子幹之事自當有人陳明，先向朱將軍回報，聽取後續軍令。');break;}if(!p.huangHeard)talk('huang','huangHeard');else if(p.fireShown&&!p.fireReported)talk('fireReport','fireReported');else say('皇甫嵩',p.fireReported?'側翼已安，去探問北路軍情，再向朱將軍回報。':'請找朱將軍分派側翼守備。');break;
    case 'hanZhu':if(p.escortHeard&&!p.southOrdered)talk('south','southOrdered');else if(!p.huangHeard)say('朱儁','軍情先呈皇甫將軍，議定進退，我再與你分派守備。');else if(!p.zhuHeard)talk('zhu','zhuHeard');else say('朱儁',p.southOrdered?'軍令已下，整軍後前往南陽軍前。':p.fireReported?'可循驛道探問北路消息，回來再議下一步。':p.fireShown?'側路已通，去向皇甫將軍回報。':'整隊後來側翼會合，未奉號令，不得離開守點。');break;

@@ -59,7 +59,7 @@ window.PingyuanUI=(()=>{
    ['驛卒','徐州北面來了許多難民。有人認得當年護糧的旗，請你去城裡見陶使君。'],
    ['劉備','口信我已收到。待把平原的事安頓好，再商量去向。']
   ],'heard')]);
-  return {image:'平原驛道-v1.webp',points};
+  window.BeihaiRescueUI?.augment(name,points);return {image:'平原驛道-v1.webp',points};
  }
  function finish(action){
   if(!action?.startsWith(prefix))return false;
@@ -68,12 +68,12 @@ window.PingyuanUI=(()=>{
     (before!==next-1&&before!==next)||active?.action!==action||active.index!==active.lines.length-1)
    throw Error('請先依平原行程完成交接。');
   if(before!==next){
-   s.storyEvents.pingyuanFarewell={phase};
+   s.storyEvents.pingyuanFarewell={...s.storyEvents.pingyuanFarewell,phase,...(phase==='heard'?{beihaiVersion:1}:{})};
    localStorage.setItem(key,JSON.stringify(s));
   }
   if(phase==='arrived'){api.go(town);return true;}
   api.end();api.render();
-  if(phase==='heard')api.notice('平原話別已完成，徐州口信已記下。可回平原城；要回徐州時，請在驛道另選「赴徐州」。');
+  if(phase==='heard')api.notice('平原話別已完成，徐州口信已記下。先在驛道聽太史慈求援、完成北海交接，再選「赴徐州」；隨時可回平原整備。');
   return true;
  }
  return {install:c=>api=c,eligible,progress,ownsScene,campPoint,scene,finish,completed:()=>eligible()&&index()===3};

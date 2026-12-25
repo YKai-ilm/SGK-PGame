@@ -1,5 +1,7 @@
 const cp=require('node:child_process'),fs=require('node:fs'),path=require('node:path');process.chdir(path.resolve(__dirname,'..'));
 function run(exe,args){const r=cp.spawnSync(exe,args,{stdio:'inherit'});if(r.status!==0)process.exit(r.status||1);}
+run(process.execPath,['scripts/test-chest-quantities.cjs']);
+run(process.execPath,['scripts/test-beihai-classic.cjs']);
 run(process.execPath,['scripts/test-red-cliffs-epic.cjs']);
 run(process.execPath,['scripts/test-changban-classic.cjs']);
 run(process.execPath,['scripts/test-yuanmen-classic.cjs']);
@@ -15,7 +17,9 @@ run(process.execPath,['scripts/test-hulao-release.cjs']);
 run(process.execPath,['scripts/test-empty-city-release.cjs']);
 run(process.execPath,['scripts/test-empty-city-journey.cjs']);
 run(process.execPath,['scripts/test-huarong-release.cjs']);
+run(process.execPath,['scripts/test-beihai-release.cjs']);
 run(process.execPath,['scripts/test-classic-portrait-assets.cjs']);
+run('git',['add','--','scripts/prepare-beihai-assets.cjs','scripts/apply-handbook-beihai.cjs','scripts/beihai-episode','scripts/test-beihai-classic.cjs','scripts/test-beihai-release.cjs','scripts/test-beihai-browser.cjs','scripts/test-beihai-atlas-browser.cjs','scripts/test-guangzong-routes-browser.cjs','scripts/test-chest-quantities.cjs','scripts/test-chest-quantities-browser.cjs','variants/five-v-five/北海經典資料.js','variants/five-v-five/北海經典劇情.js','補充武將能力評定.json']);
 run('git',['add','--','scripts/prune-classic-webp.cjs','scripts/check-classic-portrait-layout.cjs','scripts/test-classic-portrait-assets.cjs','scripts/test-classic-portrait-live.cjs','scripts/classic-portrait-revision/製作進度.json','scripts/classic-portrait-revision/素材對照.json','scripts/classic-portrait-revision/originals']);
 run('git',['add','--','scripts/test-huarong-live.cjs','人物字卡樣式.js','scripts/red-cliffs-epic/simulation.js','scripts/classic-episodes/simulation.js','scripts/yuanmen-episode/simulation.js','scripts/hulao-episode/simulation.js','scripts/empty-city-episode/simulation.js','scripts/test-red-cliffs-epic-browser.cjs']);
 run('git',['add','--','scripts/prepare-huarong-assets.cjs','scripts/apply-handbook-huarong.cjs','scripts/test-huarong-classic.cjs','scripts/test-huarong-release.cjs','scripts/test-huarong-browser.cjs','scripts/huarong-episode','variants/five-v-five/華容經典資料.js','variants/five-v-five/華容經典劇情.js','variants/five-v-five/華容餘路劇情.js','variants/five-v-five/江陵議盟劇情.js']);

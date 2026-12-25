@@ -5,3 +5,6 @@ window.HERO_COMBAT_DATA={"劉備":{"abilities":{"str":76,"int":78,"lead":86,"bod
 Object.assign(window.HERO_COMBAT_DATA,{"波才":{"abilities":{"str":74,"int":65,"lead":79,"body":76,"agi":62,"charm":70},"quality":"藍"},"彭脫":{"abilities":{"str":69,"int":46,"lead":64,"body":73,"agi":64,"charm":55},"quality":"青"},"趙弘":{"abilities":{"str":76,"int":60,"lead":77,"body":78,"agi":61,"charm":65},"quality":"藍"},"孫夏":{"abilities":{"str":71,"int":50,"lead":66,"body":74,"agi":68,"charm":58},"quality":"青"}});
 
 window.HERO_COMBAT_DATA["孫夏"].quality="綠";
+
+// 北海救孔融新增將領，能力與人物評定一致。
+window.HERO_COMBAT_DATA["管亥"]={abilities:{str:82,int:48,lead:69,body:83,agi:62,charm:52},quality:"藍"};
