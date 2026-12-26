@@ -9,14 +9,17 @@
     "20-1",
     "20-5"
   ],
-  "state": "本機已驗，發布待正式核對",
+  "state": "已發布並完成正式站驗收",
   "tests": {
     "model": "9新分支案例、6舊檔接續，全部通過",
     "nativeRegression": "夷陵、白帝、瀘水、定盟、祁山原測試通過",
     "browser390": "遊戲及兩版重測各六段通過，含真實遊戲原生戰鬥、原路返回、插畫重載與回主頁續接",
     "offline320": "六段原生遊戲斷網通過",
-    "atlas": "兩版390/1280已通過；最後單欄排版待複驗",
-    "releaseAssets": "7原PNG SHA-256及尺寸、q88 WebP約3.57MiB、17場所離線清單一致"
+    "atlas": "兩版390/1280十七處圖卡、字卡、連結與狀態通過；手機單欄與同地點分階段字卡說明已複驗。",
+    "releaseAssets": "7原PNG SHA-256及尺寸、q88 WebP約3.57MiB、17場所離線清單一致",
+    "finalYiling": "最後收緊為勝利且已走撤線才能在救護所接應；本機和正式站遊戲／兩版重測全通過。",
+    "release": "完整npm run release必跑檢查、建置、推送通過",
+    "liveBrowser": "正式站390px夷陵遊戲／兩版重測、五丈原遊戲；兩版390/1280全十七處圖鑑及重測連結通過。"
   },
   "preserved": [
     "17章關羽/關平/周倉三案",
@@ -30,9 +33,233 @@
   ],
   "originals": "scripts/late-classics/originals",
   "provenance": "scripts/late-classics/素材來源.json",
-  "pending": [
-    "發布整套檢查",
-    "Cloudflare成功部署",
-    "正式站逐檔及手機重測"
-  ]
+  "pending": [],
+  "checkedAt": "2026-12-26T12:17:04.698Z",
+  "device": "Microsoft Edge手機尺寸390×844、320px斷網與桌面1280；獨立合成測試存檔，非iPhone真機、不讀寫玩家存檔。",
+  "release": {
+    "commit": "f222b7c0c00cae80b0c48ebae4f484f13563e998",
+    "command": "npm run release -- 補齊夷陵至五丈原經典劇情、直版黑影與連續場景重測",
+    "result": "PASS"
+  },
+  "deployment": {
+    "url": "https://5ca157a8.sgk-pgame.pages.dev",
+    "check": "Cloudflare Pages success",
+    "verifiedAt": "2026-12-26T12:17:04.698Z"
+  },
+  "live": {
+    "date": "2026-12-26",
+    "checkedAt": "2026-12-26T12:15:28.492Z",
+    "origin": "https://sgk-pgame.pages.dev",
+    "version": "7353a6c60695",
+    "checked": [
+      "swallow/主介面流程預覽.html",
+      "swallow/徐州劇情.html",
+      "swallow/battle.html",
+      "swallow/後段經典資料.js",
+      "swallow/後段經典劇情.js",
+      "swallow/夷陵退路劇情.js",
+      "swallow/白帝夜燈劇情.js",
+      "swallow/瀘水採診劇情.js",
+      "swallow/七縱定盟劇情.js",
+      "swallow/出師與祁山劇情.js",
+      "swallow/北伐關卡共用.js",
+      "swallow/吞食主頁.js",
+      "swallow/故城新難劇情.js",
+      "swallow/吞食徐州.js",
+      "swallow/後段經典/夷陵火攻-黑影直版-v1.webp",
+      "swallow/後段經典/白帝託孤-黑影直版-v1.webp",
+      "swallow/後段經典/孟節藥泉-v1.webp",
+      "swallow/後段經典/七擒定盟-黑影直版-v1.webp",
+      "swallow/後段經典/饅頭祭瀘水-黑影直版-v1.webp",
+      "swallow/後段經典/出師表-黑影直版-v1.webp",
+      "swallow/後段經典/木牛流馬-黑影直版-v1.webp",
+      "guide/後段經典互動模擬.html",
+      "guide/後段經典重測.js",
+      "guide/後段經典資料.js",
+      "guide/後段經典劇情.js",
+      "guide/劇情場景圖鑑.js",
+      "guide/蜀線第18章攻略.html",
+      "guide/蜀線第19章攻略.html",
+      "guide/蜀線第20章攻略.html",
+      "guide/場景重測.html",
+      "swallow/guide/後段經典互動模擬.html",
+      "swallow/guide/後段經典重測.js",
+      "swallow/guide/後段經典資料.js",
+      "swallow/guide/後段經典劇情.js",
+      "swallow/guide/劇情場景圖鑑.js",
+      "swallow/guide/蜀線第18章攻略.html",
+      "swallow/guide/蜀線第19章攻略.html",
+      "swallow/guide/蜀線第20章攻略.html",
+      "swallow/guide/場景重測.html",
+      "guide/劇情場景圖鑑.css",
+      "swallow/guide/劇情場景圖鑑.css"
+    ],
+    "comparisons": [
+      {
+        "file": "swallow/主介面流程預覽.html",
+        "comparison": "CRLF/build guide hash only"
+      },
+      {
+        "file": "swallow/徐州劇情.html",
+        "comparison": "exact"
+      },
+      {
+        "file": "swallow/battle.html",
+        "comparison": "CRLF/build guide hash only"
+      },
+      {
+        "file": "swallow/後段經典資料.js",
+        "comparison": "exact"
+      },
+      {
+        "file": "swallow/後段經典劇情.js",
+        "comparison": "exact"
+      },
+      {
+        "file": "swallow/夷陵退路劇情.js",
+        "comparison": "CRLF/build guide hash only"
+      },
+      {
+        "file": "swallow/白帝夜燈劇情.js",
+        "comparison": "CRLF/build guide hash only"
+      },
+      {
+        "file": "swallow/瀘水採診劇情.js",
+        "comparison": "CRLF/build guide hash only"
+      },
+      {
+        "file": "swallow/七縱定盟劇情.js",
+        "comparison": "CRLF/build guide hash only"
+      },
+      {
+        "file": "swallow/出師與祁山劇情.js",
+        "comparison": "CRLF/build guide hash only"
+      },
+      {
+        "file": "swallow/北伐關卡共用.js",
+        "comparison": "CRLF/build guide hash only"
+      },
+      {
+        "file": "swallow/吞食主頁.js",
+        "comparison": "CRLF/build guide hash only"
+      },
+      {
+        "file": "swallow/故城新難劇情.js",
+        "comparison": "CRLF/build guide hash only"
+      },
+      {
+        "file": "swallow/吞食徐州.js",
+        "comparison": "CRLF/build guide hash only"
+      },
+      {
+        "file": "swallow/後段經典/夷陵火攻-黑影直版-v1.webp",
+        "comparison": "exact"
+      },
+      {
+        "file": "swallow/後段經典/白帝託孤-黑影直版-v1.webp",
+        "comparison": "exact"
+      },
+      {
+        "file": "swallow/後段經典/孟節藥泉-v1.webp",
+        "comparison": "exact"
+      },
+      {
+        "file": "swallow/後段經典/七擒定盟-黑影直版-v1.webp",
+        "comparison": "exact"
+      },
+      {
+        "file": "swallow/後段經典/饅頭祭瀘水-黑影直版-v1.webp",
+        "comparison": "exact"
+      },
+      {
+        "file": "swallow/後段經典/出師表-黑影直版-v1.webp",
+        "comparison": "exact"
+      },
+      {
+        "file": "swallow/後段經典/木牛流馬-黑影直版-v1.webp",
+        "comparison": "exact"
+      },
+      {
+        "file": "guide/後段經典互動模擬.html",
+        "comparison": "exact"
+      },
+      {
+        "file": "guide/後段經典重測.js",
+        "comparison": "exact"
+      },
+      {
+        "file": "guide/後段經典資料.js",
+        "comparison": "exact"
+      },
+      {
+        "file": "guide/後段經典劇情.js",
+        "comparison": "exact"
+      },
+      {
+        "file": "guide/劇情場景圖鑑.js",
+        "comparison": "exact"
+      },
+      {
+        "file": "guide/蜀線第18章攻略.html",
+        "comparison": "exact"
+      },
+      {
+        "file": "guide/蜀線第19章攻略.html",
+        "comparison": "exact"
+      },
+      {
+        "file": "guide/蜀線第20章攻略.html",
+        "comparison": "exact"
+      },
+      {
+        "file": "guide/場景重測.html",
+        "comparison": "CRLF/build guide hash only"
+      },
+      {
+        "file": "swallow/guide/後段經典互動模擬.html",
+        "comparison": "exact"
+      },
+      {
+        "file": "swallow/guide/後段經典重測.js",
+        "comparison": "exact"
+      },
+      {
+        "file": "swallow/guide/後段經典資料.js",
+        "comparison": "exact"
+      },
+      {
+        "file": "swallow/guide/後段經典劇情.js",
+        "comparison": "exact"
+      },
+      {
+        "file": "swallow/guide/劇情場景圖鑑.js",
+        "comparison": "exact"
+      },
+      {
+        "file": "swallow/guide/蜀線第18章攻略.html",
+        "comparison": "CRLF/build guide hash only"
+      },
+      {
+        "file": "swallow/guide/蜀線第19章攻略.html",
+        "comparison": "CRLF/build guide hash only"
+      },
+      {
+        "file": "swallow/guide/蜀線第20章攻略.html",
+        "comparison": "CRLF/build guide hash only"
+      },
+      {
+        "file": "swallow/guide/場景重測.html",
+        "comparison": "CRLF/build guide hash only"
+      },
+      {
+        "file": "guide/劇情場景圖鑑.css",
+        "comparison": "CRLF/build guide hash only"
+      },
+      {
+        "file": "swallow/guide/劇情場景圖鑑.css",
+        "comparison": "CRLF/build guide hash only"
+      }
+    ],
+    "manifest": true
+  }
 }

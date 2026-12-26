@@ -3,21 +3,13 @@
   "updatedAt": "2026-12-26",
   "timezone": "Asia/Taipei",
   "repository": "https://github.com/YKai-ilm/SGK-PGame",
-  "verifiedRemoteMain": "504295b943dcbae21de99784f1ea29b481529c10",
+  "verifiedRemoteMain": "f222b7c0c00cae80b0c48ebae4f484f13563e998",
   "formalPlayableThrough": {
     "defense": "4-2",
     "swallow": "25-3"
   },
   "coordination": {
-    "activeImplementation": [
-      {
-        "owner": "原 Work",
-        "baseCommit": "504295b943dcbae21de99784f1ea29b481529c10",
-        "status": "本機與手機斷網驗證通過，圖鑑排版複驗與發布中",
-        "scope": "18至20章經典補充：夷陵、白帝、南中問藥與定盟、祭瀘水、出師、運糧交班；直版黑影與真正往返、兩版圖鑑隔離重測",
-        "note": "使用者授權測試後發布，保留原生戰鬥/人物分案/舊檔；21至25架空續篇不重寫。"
-      }
-    ],
+    "activeImplementation": [],
     "messageDelivery": "2026-12-21兩次嘗試聯絡阿冬來源聊天，分別回報 invalid rate-limit caller identity 與 thread not found，均未送達。以GitHub共用交接表為可靠入口。",
     "requestedFromAdong": [
       "如有其他未提交修改，在本表登記分支、檔案及範圍",
@@ -25,17 +17,17 @@
     ],
     "lastCompleted": {
       "owner": "原 Work",
-      "commit": "5084d354e01032f45da9a99140c8d89094ea3343",
-      "deployment": "https://f5b49d85.sgk-pgame.pages.dev",
+      "commit": "f222b7c0c00cae80b0c48ebae4f484f13563e998",
+      "deployment": "https://5ca157a8.sgk-pgame.pages.dev",
       "verifiedLive": true,
-      "scope": "16-2定軍山觀旗與16-3漢水空營，18段、六處場景、四張直版黑影及兩版圖鑑重測"
+      "scope": "18～20章六段經典、十四項對話、十七處配置與七張直版原圖；遊戲、兩版圖鑑與隔離重測同步"
     },
     "handoffReady": {
       "date": "2026-12-26",
       "from": "原 Work",
       "to": "阿冬",
-      "status": "原 Work 正在發布第18～20章經典補充；待正式站驗收完成再接手，不並行寫入。",
-      "releaseCommit": "5084d354e01032f45da9a99140c8d89094ea3343",
+      "status": "本批已發布並正式站驗收完成，可依使用者指示接續；無進行中修改。",
+      "releaseCommit": "f222b7c0c00cae80b0c48ebae4f484f13563e998",
       "records": [
         "scripts/handoff/接續交接-20261224-經典補充總結.txt",
         "scripts/handoff/經典橋段全章核對-20261224.md",
@@ -71,8 +63,8 @@
         "scripts/handoff/接續交接-20261226-後段經典.txt",
         "scripts/handoff/驗證-20261226-後段經典.json"
       ],
-      "next": "漢中本批無待補；四款小遊戲維持設計備案。第5章原PNG缺件照原記錄向阿冬取件，既有WebP不重畫。",
-      "deployment": "https://f5b49d85.sgk-pgame.pages.dev"
+      "next": "18～20章本批無待補；21～25架空續篇及人物分案保留。四款小遊戲仍為設計備案，第5章原PNG缺件沿舊記錄取件，不重畫現有WebP。",
+      "deployment": "https://5ca157a8.sgk-pgame.pages.dev"
     },
     "handoffAccepted": {
       "date": "2026-12-20",
@@ -93,10 +85,10 @@
     ],
     "previousCompleted": {
       "owner": "原 Work",
-      "commit": "b51d56b12bdf7c6ba0a3ee00f0b5b3641d3c0fb7",
-      "deployment": "https://808b5748.sgk-pgame.pages.dev",
+      "commit": "5084d354e01032f45da9a99140c8d89094ea3343",
+      "deployment": "https://f5b49d85.sgk-pgame.pages.dev",
       "verifiedLive": true,
-      "scope": "道具說明預設收合及數量後獨立箭頭；主頁/武將庫切換效能、武將裝備比較；敵將站位、黃巾3/3/3/5將與五名存活才成陣"
+      "scope": "16-2定軍山觀旗與16-3漢水空營，18段、六處場景、四張直版黑影及兩版圖鑑重測"
     },
     "previousHandoffReady": {
       "date": "2026-12-21",
@@ -110,7 +102,7 @@
       ],
       "next": "先同步最新main核對差異，交回21至25章既有提交／原稿／原圖，再沿本批城內、關內與主章節分類規則續接。不要重推舊整包或重畫已有素材。"
     },
-    "userRequestedPause": "2026-12-26 使用者已恢復續作；本輪漢中已發布及驗收，未建立自動續作排程。"
+    "userRequestedPause": "2026-12-26 使用者已恢復續作，本輪18～20章已發布及驗收；未建立自動續作排程。"
   },
   "items": [
     {
@@ -1831,6 +1823,30 @@
       "next": "本批完成；維持直版黑影、真正城／關內、字卡與往返同批交付，按使用者後續指示接續。",
       "commit": "5084d354e01032f45da9a99140c8d89094ea3343",
       "deployment": "https://f5b49d85.sgk-pgame.pages.dev"
+    },
+    {
+      "id": "late-classics-20261226",
+      "owner": "原 Work",
+      "baseCommit": "504295b943dcbae21de99784f1ea29b481529c10",
+      "commit": "f222b7c0c00cae80b0c48ebae4f484f13563e998",
+      "deployment": "https://5ca157a8.sgk-pgame.pages.dev",
+      "status": "已發布／正式站驗收完成",
+      "scope": "18～20章六段經典、十四項對話、十七處配置與七張直版原圖；遊戲、兩版圖鑑與隔離重測同步",
+      "files": [
+        "scripts/handoff/接續交接-20261226-後段經典.txt",
+        "scripts/handoff/驗證-20261226-後段經典.json",
+        "scripts/late-classics",
+        "variants/five-v-five/後段經典資料.js",
+        "variants/five-v-five/後段經典劇情.js",
+        "scripts/test-late-classics.cjs",
+        "scripts/test-late-classics-browser.cjs",
+        "scripts/test-late-classics-atlas-browser.cjs",
+        "scripts/test-late-classics-release.cjs",
+        "scripts/test-late-classics-live.cjs"
+      ],
+      "verification": "完整release、正式41檔及離線清單；本機六段390遊戲與兩版攻略、320斷網、九新分支與六舊檔；正式夷陵三版、五丈原遊戲及兩版390/1280圖鑑通過。詳驗證JSON，非iPhone真機。",
+      "missing": [],
+      "next": "保留舊檔已入段流程、原生戰果／獎勵、麥城／閬中分案、五丈原兩路與21章查病；共用預演不當成走防正式實裝。"
     }
   ],
   "designDirectionCorrection": {
