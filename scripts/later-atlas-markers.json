@@ -6816,16 +6816,16 @@
           }
         },
         {
-          "name": "赴祁山",
+          "name": "返成都議北伐／赴祁山",
           "x": 72,
           "y": 70,
-          "note": "另議出師，前往祁山南口 南中盟冊已各自留存。養息兩季後另行議北伐，可沿漢中幹道去祁山南口，也可稍後。未改盟約。",
+          "note": "首次返成都呈表、核行軍次序，再循漢中道赴祁山；舊檔保持原路。",
           "conditional": false,
           "kind": "route",
           "source": {
             "file": "variants/five-v-five/出師與祁山劇情.js",
             "line": 96,
-            "anchor": "['赴祁山',72,70"
+            "anchor": "const court=!!window.LateClassic"
           }
         },
         {

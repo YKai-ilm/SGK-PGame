@@ -11,7 +11,7 @@ window.SouthernAccord=(()=>{
  }
  const eligible=(s=read())=>{const h=handoff(s),p=progress(s);return !!h&&(Object.keys(p).length===0||p.previousReunionRun===h);};
  function edit(fn){const s=read();if(!eligible(s))return false;const p=s.storyEvents.southernAccord??={previousReunionRun:handoff(s)};const r=fn(s,p);if(r!==false)localStorage.setItem(key,JSON.stringify(s));return r;}
- const arrive=()=>edit((_,p)=>{if(city().scene!==front||p.arrived)return false;p.arrived=true;return true;});
+ const arrive=()=>edit((_,p)=>{if(city().scene!==front||p.arrived)return false;p.arrived=true;window.LateClassic?.requireIn(_,'southernAccord');return true;});
  const prepared=(p=progress())=>['arrived','heardMeng','dividedCamps','musteringSeen'].every(k=>p[k]===true);
  const won=(p=progress())=>prepared(p)&&typeof p.wonRun==='string'&&!!p.wonRun&&p.last?.runId===p.wonRun&&p.last.outcome==='victory';
  const checked=(p,k)=>Object.hasOwn(accordProofs,k)&&p.proofs?.[k]?.id===accordProofs[k]&&p.proofs[k].runId===p.wonRun;
@@ -21,7 +21,7 @@ window.SouthernAccord=(()=>{
    {runId:p.wonRun,accordRun:p.wonRun,proofs:{...accordProofs}}:null;
  }
  function advance(flag){return edit((_,p)=>{
-  if(city().scene!==front||p.closed)return false;
+  if((window.LateClassic?.required('southernAccord')?!LateClassic.allow('southernAccord',flag,city().scene):city().scene!==front)||p.closed)return false;
   if(Object.hasOwn(accordProofs,flag)){
    if(!won(p)||p.retreatConfirmed!==p.wonRun||checked(p,flag))return false;
    p.proofs={...p.proofs,[flag]:{id:accordProofs[flag],runId:p.wonRun}};return true;
@@ -32,7 +32,7 @@ window.SouthernAccord=(()=>{
   p[flag]=['retreatConfirmed','mengConsent','closed'].includes(flag)?p.wonRun:true;return true;
  });}
  const matches=id=>{const p=progress();return eligible()&&prepared(p)&&!p.wonRun&&!p.closed&&typeof id==='string'&&!!id&&p.pending?.runId===id;};
- function begin(){return edit((_,p)=>{if(!prepared(p)||p.wonRun||p.closed||city().scene!==front)throw Error('先聽孟獲，分清兩寨並查第七回軍報。');p.pending??={runId:crypto.randomUUID()};return p.pending.runId;});}
+ function begin(){return edit((_,p)=>{if(window.LateClassic?.allow('southernAccord','battle',city().scene)===false||!prepared(p)||p.wonRun||p.closed||city().scene!==front)throw Error('先聽孟獲，分清兩寨並查第七回軍報。');p.pending??={runId:crypto.randomUUID()};return p.pending.runId;});}
  function cancel(id){return edit((_,p)=>{if(!id||p.pending?.runId!==id||p.wonRun)return false;delete p.pending;return true;});}
  const actual=(id,outcome)=>{const b=JSON.parse(localStorage.getItem(partyKey)||'null')?.battle;return b?.southernAccord?.runId===id&&b.kind==='story'&&b.outcome===outcome;};
  function settle(id,outcome,coins){
@@ -46,8 +46,8 @@ window.SouthernAccord=(()=>{
 window.SouthernAccordUI=(()=>{
  let api,busy=false;
  const m=SouthernAccord,{origin,front,eligible,prepared,progress,won,checked,ready,result}=m,prefix='southern-accord:';
- const here=n=>api.state.scene===n&&m.city().scene===n;
- const ownsScene=n=>n===front&&eligible()&&progress().arrived===true;
+ const here=n=>api.state.scene===m.city().scene&&(window.LateClassic?.at('southernAccord',n,m.city().scene)??m.city().scene===n);
+ const ownsScene=n=>(n===front||window.LateClassic?.member('southernAccord',n))&&eligible()&&progress().arrived===true;
  const completed=()=>!!result();
  const say=(who,line)=>api.talk([[who,line]]);
  const talk=(lines,flag)=>api.talk(lines,prefix+flag);

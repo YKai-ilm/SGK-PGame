@@ -1,15 +1,23 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-26T09:32:45.344Z",
+  "updatedAt": "2026-12-26",
   "timezone": "Asia/Taipei",
   "repository": "https://github.com/YKai-ilm/SGK-PGame",
-  "verifiedRemoteMain": "5084d354e01032f45da9a99140c8d89094ea3343",
+  "verifiedRemoteMain": "504295b943dcbae21de99784f1ea29b481529c10",
   "formalPlayableThrough": {
     "defense": "4-2",
     "swallow": "25-3"
   },
   "coordination": {
-    "activeImplementation": [],
+    "activeImplementation": [
+      {
+        "owner": "原 Work",
+        "baseCommit": "504295b943dcbae21de99784f1ea29b481529c10",
+        "status": "本機與手機斷網驗證通過，圖鑑排版複驗與發布中",
+        "scope": "18至20章經典補充：夷陵、白帝、南中問藥與定盟、祭瀘水、出師、運糧交班；直版黑影與真正往返、兩版圖鑑隔離重測",
+        "note": "使用者授權測試後發布，保留原生戰鬥/人物分案/舊檔；21至25架空續篇不重寫。"
+      }
+    ],
     "messageDelivery": "2026-12-21兩次嘗試聯絡阿冬來源聊天，分別回報 invalid rate-limit caller identity 與 thread not found，均未送達。以GitHub共用交接表為可靠入口。",
     "requestedFromAdong": [
       "如有其他未提交修改，在本表登記分支、檔案及範圍",
@@ -26,7 +34,7 @@
       "date": "2026-12-26",
       "from": "原 Work",
       "to": "阿冬",
-      "status": "本批已發布並完成正式站驗收；依阿凱指示接續，先同步最新main，勿重做或用舊整包覆蓋。",
+      "status": "原 Work 正在發布第18～20章經典補充；待正式站驗收完成再接手，不並行寫入。",
       "releaseCommit": "5084d354e01032f45da9a99140c8d89094ea3343",
       "records": [
         "scripts/handoff/接續交接-20261224-經典補充總結.txt",
@@ -59,7 +67,9 @@
         "scripts/handoff/接續交接-20261226-敵軍編隊與主頁效能.txt",
         "scripts/handoff/驗證-20261226-敵軍編隊與主頁效能.json",
         "scripts/handoff/接續交接-20261226-漢中經典.txt",
-        "scripts/handoff/驗證-20261226-漢中經典.json"
+        "scripts/handoff/驗證-20261226-漢中經典.json",
+        "scripts/handoff/接續交接-20261226-後段經典.txt",
+        "scripts/handoff/驗證-20261226-後段經典.json"
       ],
       "next": "漢中本批無待補；四款小遊戲維持設計備案。第5章原PNG缺件照原記錄向阿冬取件，既有WebP不重畫。",
       "deployment": "https://f5b49d85.sgk-pgame.pages.dev"

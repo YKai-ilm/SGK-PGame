@@ -1,0 +1,10 @@
+'use strict';
+const fs=require('fs'),assert=require('assert/strict'),sharp=require('sharp'),crypto=require('crypto'),D=require('../variants/five-v-five/後段經典資料.js');
+const hash=b=>crypto.createHash('sha256').update(b).digest('hex');
+(async()=>{const src=JSON.parse(fs.readFileSync('scripts/late-classics/素材來源.json')),m=JSON.parse(fs.readFileSync('dist/swallow/offline-manifest.json'));let bytes=0;
+for(const n of D.assets){const raw=fs.readFileSync('scripts/late-classics/originals/'+n+'.png');assert.equal(hash(raw),src.assets.find(a=>a.name===n).sha256);const file='後段經典/'+n+'.webp',b=fs.readFileSync('dist/swallow/'+file),entry=m.assets.find(a=>a.file===file);for(const data of [raw,b]){const meta=await sharp(data).metadata();assert.equal(meta.width,1024);assert.equal(meta.height,1536);}bytes+=b.length;assert.equal(entry.bytes,b.length);assert.equal(entry.hash,hash(b));for(const d of ['guide','swallow/guide'])assert.deepEqual(fs.readFileSync('dist/'+d+'/'+file),b);}
+for(const page of ['battle.html','徐州劇情.html','主介面流程預覽.html']){const h=fs.readFileSync('dist/swallow/'+page,'utf8');assert(h.includes('後段經典資料.js'));assert(h.includes('後段經典劇情.js'));assert(h.indexOf('後段經典資料.js')<h.indexOf('後段經典劇情.js'));}
+assert(!m.assets.some(a=>/handoff|originals|素材來源|重測案例/.test(a.file)));assert(!m.assets.some(a=>a.file.startsWith('後段經典/')&&a.file.endsWith('.png')));
+for(const d of ['guide','swallow/guide']){const read=n=>fs.readFileSync('dist/'+d+'/'+n,'utf8');for(const n of ['後段經典互動模擬.html','後段經典重測.js','後段經典重測隔離.js'])assert(fs.existsSync('dist/'+d+'/'+n));for(const e of D.episodes){assert(read('蜀線第'+e.stage.split('-')[0]+'章攻略.html').includes(e.title));assert(read('場景重測.html').includes('後段經典互動模擬.html?episode='+e.id));for(const s of e.scenes){assert(fs.existsSync('dist/'+d+'/'+s.image),s.image);assert(m.assets.some(a=>a.file===s.image),s.image+' offline');}}}
+console.log('PASS late release: 7 preserved 1024x1536 originals; q88 WebP '+(bytes/1048576).toFixed(2)+' MiB; 17 locations, six model/UI replays, offline hashes and two editions.');
+})().catch(e=>{console.error(e);process.exitCode=1;});

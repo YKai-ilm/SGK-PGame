@@ -1,0 +1,70 @@
+{
+  "date": "2026-12-26",
+  "provider": "OpenAI image_gen",
+  "note": "原PNG保留，發布只使用原尺寸q88 WebP。原場景不覆寫，新增室內沿既有共用素材。",
+  "assets": [
+    {
+      "name": "孟節藥泉-v1",
+      "prompt": "Create ONE 1024x1536 PORTRAIT playable mobile Three Kingdoms RPG scene, no people or text. Match warm bright detailed painterly mountain environments from the reference. In southern lush green mountains a humble reed-roof herbalist cottage at upper left with clearly open doorway, drying medicinal leaves on racks beside it; small clear rock spring at middle right, moss and fern vegetation, safe flat stone clearing in center for NPC labels. Clear winding earthen path from bottom center leads to the cottage and branches to spring. Oblique view, continuous believable geography, vivid daylight, soft distant mist mountains, no modern objects, no UI, no borders. Single coherent scene.",
+      "source": "C:\\Users\\user\\.codex\\generated_images\\01a1953c-9d2a-7db2-aecd-7a0b2dcdabd0\\exec-0b8dfb34-6374-45cf-8e1b-c5cabbeb934f.png",
+      "status": "採用：直版尺寸、黑影人物、空間與畫風已逐張檢查",
+      "sha256": "62f13446dd0326951070a2f6df8e281c2257d13465daa24dec6f6c0fea7e2392",
+      "width": 1024,
+      "height": 1536
+    },
+    {
+      "name": "七擒定盟-黑影直版-v1",
+      "prompt": "Create ONE finished 1024x1536 PORTRAIT illustration for a mobile Three Kingdoms RPG, full vertical composition with foreground middle and deep background, no collage or horizontal inset. Match the warm detailed hand-painted environment and original dark silhouette character style of the reference. Every person is deep charcoal with subtle dark tonal planes, narrow golden rimlight, no facial features or skin; original restrained late Han costume, distinguish headgear/weapons/pose, not a franchise design. Environment must be bright readable, not blacked out. No text, UI, watermark, or gore. Scene: Zhuge Liang and Meng Huo agree peace after the seventh encounter in southern mountains. At middle upper frame wide open timber hall on solid stilt-free stone platform; robed Zhuge Liang with feather fan and broad powerful Meng Huo in original modest southern woven cloak and braided silhouette stand facing each other, neither bound nor kneeling. On broad steps below, both armies lower their spears and open a path for villagers carrying baskets. Portrait depth to green terraced hills, bright day, rich earthy wood. A small low table with two unlettered rolled copies of agreement stands beside them. No text, no visible faces.",
+      "source": "C:\\Users\\user\\.codex\\generated_images\\01a1953c-9d2a-7db2-aecd-7a0b2dcdabd0\\exec-f0847afe-cf22-4a89-9115-57994ffcba8e.png",
+      "status": "採用：直版尺寸、黑影人物、空間與畫風已逐張檢查",
+      "sha256": "eb0efb31e6a27ffe351659b78bc4770504eb41691772682fecadf8a3ea762e96",
+      "width": 1024,
+      "height": 1536
+    },
+    {
+      "name": "饅頭祭瀘水-黑影直版-v1",
+      "prompt": "Create ONE finished 1024x1536 PORTRAIT illustration for a mobile Three Kingdoms RPG, full vertical composition with foreground middle and deep background, no collage or horizontal inset. Match the warm detailed hand-painted environment and original dark silhouette character style of the reference. Every person is deep charcoal with subtle dark tonal planes, narrow golden rimlight, no facial features or skin; original restrained late Han costume, distinguish headgear/weapons/pose, not a franchise design. Environment must be bright readable, not blacked out. No text, UI, watermark, or gore. Scene: Zhuge Liang's humane offering of steamed buns at Lushui River, public-domain Romance episode. Dawn light over immense river with mist curling between forested mountains. Foreground robed feather-fan strategist silhouette stands beside low offering table holding bamboo trays piled with ordinary round WHITE steamed buns, incense and small candles. Companions and southern villagers stand in silhouette respectful rows along middle-ground bank; far boats calmly wait at landing. Warm soft daylight, readable earth and trees, solemn remembrance for soldiers of BOTH sides, no ghost faces, no skulls, no human sacrifice. Vertical scene with full bodies and river depth.",
+      "source": "C:\\Users\\user\\.codex\\generated_images\\01a1953c-9d2a-7db2-aecd-7a0b2dcdabd0\\exec-886937e3-81cb-4552-ab7b-978d07c3af85.png",
+      "status": "採用：直版尺寸、黑影人物、空間與畫風已逐張檢查",
+      "sha256": "1ac4278350731ba4e312ccbbe283fe13417a0298400b70216d6af5c5606298fb",
+      "width": 1024,
+      "height": 1536
+    },
+    {
+      "name": "夷陵火攻-黑影直版-v1",
+      "prompt": "Create ONE finished 1024x1536 PORTRAIT illustration for a mobile Three Kingdoms RPG, full vertical composition with foreground middle and deep background, no collage or horizontal inset. Match the warm detailed hand-painted environment and original dark silhouette character style of the reference. Every person is deep charcoal with subtle dark tonal planes, narrow golden rimlight, no facial features or skin; original restrained late Han costume, distinguish headgear/weapons/pose, not a franchise design. Environment must be bright readable, not blacked out. No text, UI, watermark, or gore. Scene: Lu Xun's fire attack on Liu Bei's long chain of camps at Yiling. High oblique view: in lower foreground mounted Liu Bei with paired swords and robed silhouette and rescuing Zhao Yun with spear lead stragglers toward a safe rocky pass. Midground forest camps engulfed in spreading orange flames, tiny troops withdrawing in ordered groups, far distance ridges show extensive connected camps under smoke. Huge scale, orange fire against blue dawn, terrain and escape track clearly visible. Keep full figures inside frame.",
+      "source": "C:\\Users\\user\\.codex\\generated_images\\01a1953c-9d2a-7db2-aecd-7a0b2dcdabd0\\exec-a06d2705-4b27-4e6c-a2f3-92938854125e.png",
+      "status": "採用：直版尺寸、黑影人物、空間與畫風已逐張檢查",
+      "sha256": "1a69f845d73fc7979b8714435138e06edbb13a1f5033fc97f7cdd70de8fb2008",
+      "width": 1024,
+      "height": 1536
+    },
+    {
+      "name": "出師表-黑影直版-v1",
+      "prompt": "Create ONE finished 1024x1536 PORTRAIT illustration for a mobile Three Kingdoms RPG, full vertical composition with foreground middle and deep background, no collage or horizontal inset. Match the warm detailed hand-painted environment and original dark silhouette character style of the reference. Every person is deep charcoal with subtle dark tonal planes, narrow golden rimlight, no facial features or skin; original restrained late Han costume, distinguish headgear/weapons/pose, not a franchise design. Environment must be bright readable, not blacked out. No text, UI, watermark, or gore. Scene: Zhuge Liang presents the memorial for the northern expedition INSIDE a grand Chengdu court hall, rather than on an outdoor road. Upper center young emperor Liu Shan silhouette seated on grounded throne behind a separate low desk; mid foreground Zhuge Liang in scholar cap with folded feather fan at belt holds an unlettered scroll with both hands. Two rows of charcoal silhouette civil and military officers flank spacious central aisle, original Han robes. Tall warm red timber columns and sunlit lattice windows, bright cream light on stone floor, coherent elevated oblique perspective. Complete full-height portrait hall; no characters written on scrolls.",
+      "source": "C:\\Users\\user\\.codex\\generated_images\\01a1953c-9d2a-7db2-aecd-7a0b2dcdabd0\\exec-6b365c08-30a9-4939-b0c9-b4018c61b947.png",
+      "status": "採用：直版尺寸、黑影人物、空間與畫風已逐張檢查",
+      "sha256": "138053d82d5a8aaeb12e28d1dfd45ed8700ada4872abb4725bc055924dcce623",
+      "width": 1024,
+      "height": 1536
+    },
+    {
+      "name": "白帝託孤-黑影直版-v1",
+      "prompt": "Create ONE finished 1024x1536 PORTRAIT illustration for a mobile Three Kingdoms RPG, full vertical composition with foreground middle and deep background, no collage or horizontal inset. Match the warm detailed hand-painted environment and original dark silhouette character style of the reference. Every person is deep charcoal with subtle dark tonal planes, narrow golden rimlight, no facial features or skin; original restrained late Han costume, distinguish headgear/weapons/pose, not a franchise design. Environment must be bright readable, not blacked out. No text, UI, watermark, or gore. Scene: solemn testament at Baidi palace. Sunlit timber bedside chamber, sick elderly emperor Liu Bei reclining on a low couch at upper center, robed Zhuge Liang with feather fan standing beside bed facing him; young Liu Shan behind the minister, two clerks below with rolled scrolls. People all charcoal silhouettes with no faces, soft warm rimlight. Couch and low desk are separate and stand on floor, clear space between them. Medicine vessels at bedside, tall windows reveal bright river mountains. Dignified intimate scene, complete portrait architecture, generous floor in lower frame.",
+      "source": "C:\\Users\\user\\.codex\\generated_images\\01a1953c-9d2a-7db2-aecd-7a0b2dcdabd0\\exec-694e1397-1daa-44a9-8229-52a36be968b7.png",
+      "status": "採用：直版尺寸、黑影人物、空間與畫風已逐張檢查",
+      "sha256": "5c1a119f414da3df844b3cffa2ff2198ee93ed538cccf2061a2e094b6ab45ba5",
+      "width": 1024,
+      "height": 1536
+    },
+    {
+      "name": "木牛流馬-黑影直版-v1",
+      "prompt": "Create ONE finished 1024x1536 PORTRAIT illustration for a mobile Three Kingdoms RPG, full vertical composition with foreground middle and deep background, no collage or horizontal inset. Match the warm detailed hand-painted environment and original dark silhouette character style of the reference. Every person is deep charcoal with subtle dark tonal planes, narrow golden rimlight, no facial features or skin; original restrained late Han costume, distinguish headgear/weapons/pose, not a franchise design. Environment must be bright readable, not blacked out. No text, UI, watermark, or gore. Scene: wooden ox and flowing-horse supply transport on a mountain road toward Wuzhang Plains. Portray practical ancient wooden single-wheel and four-legged framed handcarts with side grain panniers and wooden ox-shaped curved handles, NOT living mechanical robots, no gears or engines. Foreground dark silhouette supply soldiers push a large cart over a sound wooden plank crossing; midground long convoy follows a broad terraced mountain path toward distant autumn army camp. Zhuge Liang silhouette with fan on safe path side inspects a wheel while Jiang Wei spear-bearing silhouette directs convoy. Golden autumn morning, amber fields and green-brown hills, clear depth and large-scale logistics. All figures full dark silhouettes, no faces.",
+      "source": "C:\\Users\\user\\.codex\\generated_images\\01a1953c-9d2a-7db2-aecd-7a0b2dcdabd0\\exec-d6ce4cbc-a7d5-4fc4-8cfb-297b8a82dabb.png",
+      "status": "採用：直版尺寸、黑影人物、空間與畫風已逐張檢查",
+      "sha256": "bd023685408a9a6f423a40420072f5bb8bb9090e3d1c3a9104c4797380da0b1f",
+      "width": 1024,
+      "height": 1536
+    }
+  ]
+}

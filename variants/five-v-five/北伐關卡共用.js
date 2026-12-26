@@ -4,17 +4,17 @@ window.createNorthernPass=cfg=>{
  const pk='sgk-swallow-interface-preview-v1', ck='sgk-swallow-xuzhou-story-v1',gk='sgk-swallow-party-v1';
  const read=k=>JSON.parse(localStorage.getItem(k)||'{}'),write=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
  const valid=id=>typeof id==='string'&&id.trim().length>0;
- const here=name=>read(ck).scene===name&&(!api||api.state.scene===name);
+ const here=name=>(window.LateClassic?.at(cfg.id,name,read(ck).scene)??read(ck).scene===name)&&(!api||api.state.scene===read(ck).scene);
  const current=s=>{if(window.SWALLOW_CAMPAIGN!==true||[s.storyFaction,s.faction].some(f=>f&&f!=='蜀'))return null;return cfg.previous();};
  const fields=(x,y)=>!!x&&!!y&&Object.keys(x).length===Object.keys(y).length&&Object.entries(y).every(([k,v])=>Object.hasOwn(x,k)&&x[k]===v);
  function progress(s=read(pk)){const p=s.storyEvents?.[cfg.id];if(!p)return null;return fields(p.prior,current(s))?p:null;}
  const edit=fn=>{const s=read(pk),p=progress(s);if(!p||fn(p,s)!==true)return false;write(pk,s);return true;};
  function won(p,run=p?.wonRun){return cfg.prepared(p)&&valid(run)&&p.wonRun===run&&p.last?.runId===run&&p.last.outcome==='victory'&&cfg.receipt(p);}
- const ownsScene=n=>n===cfg.front&&!!progress();
+ const ownsScene=n=>(n===cfg.front||window.LateClassic?.member(cfg.id,n))&&!!progress();
  function stage(p=progress()){return p?cfg.phase(p,won(p)):null;}
  const matches=id=>{const p=progress();return stage(p)==='battle'&&valid(id)&&p.pending?.id===id&&p.pending?.order===(p.order??null);};
  function begin(){
-  const p=progress();if(!here(cfg.front)||stage(p)!=='battle')throw Error('請先完成本站整備。');
+  const p=progress();if(window.LateClassic?.allow(cfg.id,'battle',read(ck).scene)===false||!here(cfg.front)||stage(p)!=='battle')throw Error('請先完成本站整備。');
   if(matches(p.pending?.id))return p.pending.id;
   const id=crypto.randomUUID();if(!edit(q=>{q.pending={id,order:q.order??null};return true;}))throw Error('前站交接已變更。');
   return id;
@@ -44,7 +44,7 @@ window.createNorthernPass=cfg=>{
    api.menu(cfg.front,cfg.travel,[[cfg.departConfirm,()=>{
     const s=read(pk),r=current(s);
     if(!here(cfg.origin)||s.mode==='battle'||!fields(prior,r)||s.storyEvents?.[cfg.id]&&!progress(s))return;
-    if(!progress(s)){(s.storyEvents??={})[cfg.id]={...(cfg.initial||{}),prior:r};write(pk,s);}
+    if(!progress(s)){(s.storyEvents??={})[cfg.id]={...(cfg.initial||{}),prior:r};window.LateClassic?.requireIn(s,cfg.id);write(pk,s);}
     api.go(cfg.front);
    }],['稍後再去',()=>{}]]);
   }];
@@ -52,7 +52,7 @@ window.createNorthernPass=cfg=>{
  const result=()=>{const p=progress();return p&&won(p)&&stage(p)==='closed'?cfg.result(p):null;};
  const action=(key,p)=>[encodeURIComponent(cfg.id),encodeURIComponent(p.prior.runId),encodeURIComponent(p.wonRun||''),key].join(':');
  function talk(key){
-  const p=progress();if(!here(cfg.front)||!p||!cfg.accept(p,stage(p),key))return;
+  const p=progress();if(window.LateClassic?.allow(cfg.id,key,read(ck).scene)===false||!here(cfg.front)||!p||!cfg.accept(p,stage(p),key))return;
   api.talk(cfg.lines(key,p),action(key,p));
  }
  const choice=(key,label,body)=>api.menu(label,body,[['確認',()=>talk(key)],['暫緩',()=>{}]]);
@@ -80,7 +80,7 @@ window.createNorthernPass=cfg=>{
  function finish(flag){
   if(!flag?.startsWith(cfg.id+':'))return false;
   const p=progress(),key=flag.split(':').at(-1);
-  if(!here(cfg.front)||!p||!cfg.accept(p,stage(p),key)||action(key,p)!==flag)throw Error('請依本站實際步驟完成。');
+  if(window.LateClassic?.allow(cfg.id,key,read(ck).scene)===false||!here(cfg.front)||!p||!cfg.accept(p,stage(p),key)||action(key,p)!==flag)throw Error('請依本站實際步驟完成。');
   const full=v=>v?.action===flag&&v.index===expected.length-1&&JSON.stringify(v.lines)===JSON.stringify(expected);
   const expected=cfg.lines(key,p);
   if(!full(api.state.active)||!full(read(ck).active)||!edit(q=>{cfg.record(q,key);return true;}))throw Error('請先讀完整段會報。');

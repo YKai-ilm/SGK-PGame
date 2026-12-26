@@ -25,7 +25,7 @@ window.QishanExpedition=(()=>{
  }
  function arrive(expected){
   const s=read(),p=record(s),r=prior(s);if(!r||expected!==r||city().scene!==origin||s.mode==='battle'||p&&!progress(s))return false;
-  if(!p){s.storyEvents??={};s.storyEvents.qishanExpedition={accordRun:r};localStorage.setItem(key,JSON.stringify(s));}
+  if(!p){s.storyEvents??={};s.storyEvents.qishanExpedition={accordRun:r};window.LateClassic?.requireIn(s,'qishanExpedition');localStorage.setItem(key,JSON.stringify(s));}
   return true;
  }
  function stage(p){
@@ -38,7 +38,7 @@ window.QishanExpedition=(()=>{
   return 'closed';
  }
  function advance(phase){
-  if(city().scene!==front)return false;
+  if(window.LateClassic?.required('qishanExpedition')?!LateClassic.allow('qishanExpedition',phase,city().scene):city().scene!==front)return false;
   return edit((p,s)=>{
    if(stage(p)!==phase||!['mustering','clerk','consent','enlisted'].includes(phase))return false;
    if(phase==='enlisted'){
@@ -52,7 +52,7 @@ window.QishanExpedition=(()=>{
  }
  const matches=id=>{const p=progress();return prepared(p)&&!won(p)&&validId(id)&&p.pending?.id===id;};
  function begin(){
-  const p=progress();if(city().scene!==front||stage(p)!=='battle')throw Error('請先把漢中道冊與祁山關吏的回話看完。');
+  const p=progress();if(window.LateClassic?.allow('qishanExpedition','battle',city().scene)===false||city().scene!==front||stage(p)!=='battle')throw Error('請先把漢中道冊與祁山關吏的回話看完。');
   if(validId(p.pending?.id))return p.pending.id;
   const id=crypto.randomUUID();if(!edit(x=>{x.pending={id};return true;}))throw Error('議盟交接已變更。');return id;
  }
@@ -79,7 +79,7 @@ window.QishanExpeditionUI=(()=>{
  const m=QishanExpedition,{origin,front}=m,prefix='qishan-expedition:';
  let api,busy=false;
  const city=()=>JSON.parse(localStorage.getItem('sgk-swallow-xuzhou-story-v1')||'{}');
- const here=scene=>api?.state.scene===scene&&city().scene===scene;
+ const here=scene=>api?.state.scene===city().scene&&(window.LateClassic?.at('qishanExpedition',scene,city().scene)??city().scene===scene);
  const lines={
   mustering:[['諸葛亮','表不是勇氣的證明，是給成都看我如何用糧、為何用兵。先由漢中編道冊，前軍不可另訂報號。'],['軍吏','漢中編成的道冊在此交前軍照行，舊報號不另訂。這是行軍約定，不是徵糧令。']],
   clerk:[['關吏','祁山有郡縣願交印，有郡縣等待回兵。天水的姜維還沒來，無人替他答應歸蜀。'],['關吏','前軍只開山徑；郡縣的印與名冊分開，不因這一戰一併接收。']],
@@ -90,13 +90,14 @@ window.QishanExpeditionUI=(()=>{
  const result=()=>{const p=m.progress();return m.ready(p)?{accordRun:p.accordRun,runId:p.wonRun,recruit:'姜維'}:null;};
  const completed=()=>!!result();
  const recruitAvailable=()=>completed()&&m.progress()?.alreadyRostered!==true;
- const ownsScene=name=>name===front&&!!m.progress();
+ const ownsScene=name=>(name===front||window.LateClassic?.member('qishanExpedition',name))&&!!m.progress();
  function departurePoint(){
   const prior=m.prior();if(!prior)return null;
-  return ['赴祁山',72,70,()=>{
+   const court=!!window.LateClassic&&(!m.progress()||LateClassic.required('qishanExpedition')&&!LateClassic.has('qishanExpedition','departure'));
+   return [court?'返成都議北伐':'赴祁山',72,70,()=>{
    if(!here(origin)||m.prior()!==prior)return;
-   api.menu('另議出師，前往祁山南口','南中盟冊已各自留存。養息兩季後另行議北伐，可沿漢中幹道去祁山南口，也可稍後。未改盟約。',[
-    ['確認循漢中道赴祁山',()=>{if(here(origin)&&m.arrive(prior))api.go(front);}],
+    api.menu(court?'返成都議北伐':'前往祁山南口',court?'南中盟冊已各自留存。養息兩季後返成都呈表，在議事廳核行軍次序，再循漢中道赴祁山。也可稍後動身。':'成都已議定行軍次序，可循漢中幹道回祁山南口。南中盟約仍照原冊。',[
+    ['確認循漢中道赴祁山',()=>{if(here(origin)&&m.arrive(prior))api.go(window.LateClassic?.required('qishanExpedition')&&!LateClassic.done('qishanExpedition','extra:departure')?'成都北伐議事廳':front);}],
     ['稍後再去',()=>{}]
    ]);
   }];

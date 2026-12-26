@@ -35,11 +35,11 @@ window.YilingRetreat=(()=>{
  function arrive(){
   const s=read(),p=progress(s),prior=previous(s);
   if(city().scene!==origin||!prior||p&&!matchesCase(p,prior))return false;
-  if(!p){s.storyEvents.yilingRetreat={...prior};localStorage.setItem(key,JSON.stringify(s));}
+  if(!p){s.storyEvents.yilingRetreat={...prior};window.LateClassic?.requireIn(s,'yilingRetreat');localStorage.setItem(key,JSON.stringify(s));}
   return true;
  }
  function advance(flag){return edit((_,p)=>{
-  if(city().scene!==front)return false;
+  if(window.LateClassic?.required('yilingRetreat')?!LateClassic.allow('yilingRetreat',flag,city().scene):city().scene!==front)return false;
   if(flag.startsWith('recover:')){
    const n=flag.slice(8);if(!rearClear(p)||!need(p).includes(n)||p.recovered?.[n]===p.wonRun)return false;
    p.recovered={...(p.recovered||{}),[n]:p.wonRun};return true;
@@ -49,7 +49,7 @@ window.YilingRetreat=(()=>{
   const next=early.includes(flag)?true:p.wonRun;if(p[flag]===next)return false;p[flag]=next;return true;
  });}
  const matches=id=>{const p=progress();return bound()&&prepared(p)&&!p.wonRun&&typeof id==='string'&&!!id&&p.pending?.runId===id;};
- function begin(){return edit((_,p)=>{if(!prepared(p)||p.wonRun||city().scene!==front)throw Error('請先核實山林的撤離線。');p.pending??={runId:crypto.randomUUID()};return p.pending.runId;});}
+ function begin(){return edit((_,p)=>{if(window.LateClassic?.allow('yilingRetreat','battle',city().scene)===false||!prepared(p)||p.wonRun||city().scene!==front)throw Error('請先核實山林的撤離線。');p.pending??={runId:crypto.randomUUID()};return p.pending.runId;});}
  function cancel(id){return edit((_,p)=>{if(!id||p.pending?.runId!==id||p.wonRun)return false;delete p.pending;return true;});}
  function settle(id,outcome,coins){
   const p=progress();if(!bound()||!id||!['victory','retreat','defeat'].includes(outcome)||!Number.isSafeInteger(coins)||coins<0)return false;
@@ -64,7 +64,7 @@ window.YilingRetreat=(()=>{
 window.YilingRetreatUI=(()=>{
  let api,busy=false;
  const m=YilingRetreat,{origin,front,progress,prepared,won,need,proved,completed}=m,prefix='yiling-retreat:';
- const ownsScene=name=>name===front&&m.bound();
+ const ownsScene=name=>(name===front||window.LateClassic?.member('yilingRetreat',name))&&m.bound();
  const say=(who,line)=>api.talk([[who,line]]);
  const talk=(lines,flag)=>api.talk(lines,prefix+flag);
  function departurePoint(){

@@ -18,20 +18,20 @@ window.LushuiTriage=(()=>{
   if(city().scene!==origin||!Object.hasOwn(replies,k)||replied(k,p))return false;
   p.replies={...p.replies,[k]:replies[k]};return true;
  });}
- const arrive=()=>edit((_,p)=>{if(city().scene!==origin||!replied('south',p)||p.arrived)return false;p.arrived=true;return true;});
+ const arrive=()=>edit((_,p)=>{if(city().scene!==origin||!replied('south',p)||p.arrived)return false;p.arrived=true;window.LateClassic?.requireIn(_,'lushuiTriage');return true;});
  const prepared=(p=progress())=>replied('south',p)&&['arrived','medicalBrief','civilBrief','guideChecked'].every(k=>p[k]===true);
  const won=(p=progress())=>prepared(p)&&typeof p.wonRun==='string'&&!!p.wonRun&&p.last?.runId===p.wonRun&&p.last.outcome==='victory';
  const result=(p=progress())=>eligible()&&won(p)&&p.patientBoatRun===p.wonRun&&p.guideReleaseRun===p.wonRun&&p.closed===p.wonRun?
   {runId:p.wonRun,patientBoatDone:true,waterGuidesReturned:2,mengHuoTalkPending:true}:null;
  function advance(flag){return edit((_,p)=>{
-  if(city().scene!==front||!replied('south',p)||p.closed)return false;
+  if((window.LateClassic?.required('lushuiTriage')?!LateClassic.allow('lushuiTriage',flag,city().scene):city().scene!==front)||!replied('south',p)||p.closed)return false;
   const allowed={medicalBrief:p.arrived===true,civilBrief:p.medicalBrief===true,guideChecked:p.medicalBrief===true&&p.civilBrief===true,
    patientBoatRun:won(p),guideReleaseRun:won(p)&&p.patientBoatRun===p.wonRun,closed:won(p)&&p.patientBoatRun===p.wonRun&&p.guideReleaseRun===p.wonRun};
   if(!Object.hasOwn(allowed,flag)||!allowed[flag]||p[flag])return false;
   p[flag]=['patientBoatRun','guideReleaseRun','closed'].includes(flag)?p.wonRun:true;return true;
  });}
  const matches=id=>{const p=progress();return eligible()&&prepared(p)&&!p.wonRun&&!p.closed&&typeof id==='string'&&!!id&&p.pending?.runId===id;};
- function begin(){return edit((_,p)=>{if(!prepared(p)||p.wonRun||p.closed||city().scene!==front)throw Error('先問醫工、諸葛亮與嚮導。');p.pending??={runId:crypto.randomUUID()};return p.pending.runId;});}
+ function begin(){return edit((_,p)=>{if(window.LateClassic?.allow('lushuiTriage','battle',city().scene)===false||!prepared(p)||p.wonRun||p.closed||city().scene!==front)throw Error('先問醫工、諸葛亮與嚮導。');p.pending??={runId:crypto.randomUUID()};return p.pending.runId;});}
  function cancel(id){return edit((_,p)=>{if(!id||p.pending?.runId!==id||p.wonRun)return false;delete p.pending;return true;});}
  const actual=(id,outcome)=>{const b=JSON.parse(localStorage.getItem(partyKey)||'null')?.battle;return b?.lushuiTriage?.runId===id&&b.kind==='story'&&b.outcome===outcome;};
  function settle(id,outcome,coins){
@@ -45,8 +45,8 @@ window.LushuiTriage=(()=>{
 window.LushuiTriageUI=(()=>{
  let api,busy=false;
  const m=LushuiTriage,{origin,front,eligible,progress,won,prepared,result}=m,prefix='lushui-triage:';
- const here=name=>api.state.scene===name&&m.city().scene===name;
- const ownsScene=name=>name===front&&eligible()&&m.replied('south')&&progress().arrived===true;
+ const here=name=>api.state.scene===m.city().scene&&(window.LateClassic?.at('lushuiTriage',name,m.city().scene)??m.city().scene===name);
+ const ownsScene=name=>(name===front||window.LateClassic?.member('lushuiTriage',name))&&eligible()&&m.replied('south')&&progress().arrived===true;
  const completed=()=>!!result();
  const say=(who,line)=>api.talk([[who,line]]);
  const talk=(lines,flag)=>api.talk(lines,prefix+flag);
