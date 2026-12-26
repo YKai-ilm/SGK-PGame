@@ -1,5 +1,7 @@
 const cp=require('node:child_process'),fs=require('node:fs'),path=require('node:path');process.chdir(path.resolve(__dirname,'..'));
 function run(exe,args){const r=cp.spawnSync(exe,args,{stdio:'inherit'});if(r.status!==0)process.exit(r.status||1);}
+run(process.execPath,['scripts/test-hanzhong-classic.cjs']);
+run('git',['add','--','variants/five-v-five/漢中經典資料.js','variants/five-v-five/漢中經典劇情.js','scripts/prepare-hanzhong-assets.cjs','scripts/apply-handbook-hanzhong.cjs','scripts/hanzhong-episode','scripts/test-hanzhong-classic.cjs','scripts/test-hanzhong-release.cjs','scripts/test-hanzhong-browser.cjs','scripts/test-hanzhong-atlas-browser.cjs','scripts/test-hanzhong-live.cjs']);
 run('git',['add','--','variants/five-v-five/道具說明收合.js','scripts/test-item-description-browser.cjs']);
 run(process.execPath,['scripts/test-enemy-mission-layout.cjs']);
 run(process.execPath,['scripts/test-swallow-render-snapshot.cjs']);
@@ -39,6 +41,7 @@ run(process.execPath,['scripts/test-xinye-release.cjs']);
 run(process.execPath,['scripts/test-ganlu-release.cjs']);
 run(process.execPath,['scripts/test-jingshu-release.cjs']);
 run(process.execPath,['scripts/test-jingzhou-release.cjs']);
+run(process.execPath,['scripts/test-hanzhong-release.cjs']);
 run('git',['add','--','variants/five-v-five/荊州經典資料.js','variants/five-v-five/荊州經典劇情.js','variants/five-v-five/襄樊軍報劇情.js','variants/five-v-five/江口失守劇情.js','scripts/prepare-jingzhou-assets.cjs','scripts/apply-handbook-jingzhou.cjs','scripts/jingzhou-episode','scripts/test-jingzhou-classic.cjs','scripts/test-jingzhou-release.cjs','scripts/test-jingzhou-browser.cjs','scripts/test-jing-classics-atlas-browser.cjs','scripts/test-jing-classics-live.cjs']);
 run('git',['add','--','variants/five-v-five/荊蜀經典資料.js','variants/five-v-five/荊蜀經典劇情.js','variants/five-v-five/涪城接印劇情.js','variants/five-v-five/葭萌迎援劇情.js','variants/five-v-five/馬超來書劇情.js','scripts/prepare-jingshu-assets.cjs','scripts/apply-handbook-jingshu.cjs','scripts/jingshu-episode','scripts/test-jingshu-classic.cjs','scripts/test-jingshu-release.cjs','scripts/test-jingshu-browser.cjs']);
 run('git',['add','--','variants/five-v-five/甘露經典資料.js','variants/five-v-five/甘露經典劇情.js','variants/five-v-five/江上婚盟劇情.js','scripts/prepare-ganlu-assets.cjs','scripts/apply-handbook-ganlu.cjs','scripts/ganlu-episode','scripts/test-ganlu-classic.cjs','scripts/test-ganlu-release.cjs','scripts/test-ganlu-browser.cjs','scripts/test-ganlu-atlas-browser.cjs','scripts/test-ganlu-shops.cjs','scripts/test-ganlu-live.cjs','scripts/test-swallow-jiangkou-alliance-browser.cjs']);

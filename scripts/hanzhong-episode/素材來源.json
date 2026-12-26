@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-26",
+  "provider": "OpenAI image_gen",
+  "note": "原PNG永久保留，發布自動壓WebP品質88原尺寸。中軍帳沿用既有小沛議和中軍帳，非永久關城。",
+  "assets": [
+    {
+      "name": "定軍山望臺-v1",
+      "prompt": "Create ONE finished 1024x1536 PORTRAIT mobile Three Kingdoms RPG background, not a collage. New playable scene: 定軍山望臺, Dingjun Mountain elevated lookout. Match the existing warm bright hand-painted mountain scene shown earlier: detailed ochre rock, pine trees, layered green Chinese mountains, soft atmospheric valley far below. Elevated oblique view with coherent perspective. A single solid broad rocky terrace in middle foreground suitable for interactive character labels, rustic wooden railing along left cliff edge, a small signal flag rack and war drum at upper right beside a modest open timber shelter (not a fortress, not a palace). ONE clear walkable stone stair path leads down from the terrace to bottom center; no impossible floating paths, no cliff dead ends. Distant tiny enemy encampments and banners visible across a deep valley. Morning to midday light, very readable bright terrain, warm earth palette. No people, no text, no UI, no borders, no watermark. Fill entire vertical frame, no horizontal inset.",
+      "source": "C:/Users/user/.codex/generated_images/01a1953c-9d2a-7db2-aecd-7a0b2dcdabd0/exec-9ebd59b9-f215-42bd-b5db-b2573e1a7553.png",
+      "status": "採用",
+      "sha256": "789a4d5016e62039b2647d6c902440828922081090785abfb4da5b10895376fe",
+      "width": 1024,
+      "height": 1536
+    },
+    {
+      "name": "漢水營門-v1",
+      "prompt": "Create ONE finished 1024x1536 PORTRAIT mobile Three Kingdoms RPG background, no collage. New playable scene: 漢水營門, the field camp gate beside the Han River. Use the bright warm detailed hand-painted environment style shown earlier, rich wood and ochre ground with green misty mountains, not photorealism. High oblique view from INSIDE a riverside military field camp looking outward through an open broad timber palisade gate in the upper middle (around 48 percent frame height). Two open timber gate leaves, modest wooden lookout platforms on both sides, no fortified city or palace. An uninterrupted earth road runs from bottom foreground through the gate and bends alongside a broad river visible left and far distance. Beyond gate distant empty dusty riverbank, no enemy troops in this neutral playable background. Interior foreground has clear generous ground for character labels, a war drum on right beside palisade and stacked shields safely off the path. Banners furled/laid down at side. Bright late afternoon golden daylight, everything readable; no night darkness, no tents blocking gate, no people, no writing, UI, watermark, no separate inset viewpoint. Complete tall composition with consistent walkable geometry.",
+      "source": "C:/Users/user/.codex/generated_images/01a1953c-9d2a-7db2-aecd-7a0b2dcdabd0/exec-4af8a015-f83a-43f9-a2d4-6250da954493.png",
+      "status": "採用",
+      "sha256": "476f45200986e41dfedf1755e680b9b6f51a701efd4b71d9e4ff581a4b2a79a0",
+      "width": 1024,
+      "height": 1536
+    },
+    {
+      "name": "定軍山出擊-黑影直版-v1",
+      "prompt": "Create ONE finished 1024x1536 PORTRAIT epic illustration for a mobile Three Kingdoms game, all original design. Scene: Huang Zhong charges downhill at Dingjun Mountain on Fa Zheng's signal, inspired by the public-domain Romance of the Three Kingdoms. Full vertical near-middle-far composition. Foreground at lower right elderly broad-shouldered mounted general Huang Zhong, long flowing beard silhouette, archer's bow and quiver on back and long dao held in hand, surging DOWN a winding solid mountain track with several cavalry behind. Mid-height left on elevated lookout a robed strategist Fa Zheng signals with a vivid RED flag; soldiers stream down from the ridge behind. Far below the slope, multiple enemy formations and camps form a vast deep valley battlefield. Bright gold afternoon sunshine, rich ochre rock, layered green mountains, dusty movement; hand-painted detailed environment matching adopted Dingjun lookout. EVERY human and horse rider is a deep charcoal silhouette with subtle dark planes and narrow warm rimlight, no visible skin, no identifiable facial features; beard, headgear, weapons and poses distinguish characters. Horses also dark shaded silhouettes with rimlight. Original restrained late Han clothing and lamellar outlines, not any game/movie costume. No visible blood, corpses, text, symbols as writing, watermark, UI, no collage or horizontal inset. Keep important figures and weapon tips inside portrait.",
+      "source": "C:/Users/user/.codex/generated_images/01a1953c-9d2a-7db2-aecd-7a0b2dcdabd0/exec-c1bed82d-4bd5-4238-b7d7-ed52473fd8bb.png",
+      "status": "採用",
+      "sha256": "2d9367b25319151d161e72edf38673b2392f2c5691c293b0de4e81dc85b82bc5",
+      "width": 1024,
+      "height": 1536
+    },
+    {
+      "name": "漢水空營-黑影直版-v1",
+      "prompt": "Create ONE finished 1024x1536 PORTRAIT epic mobile Three Kingdoms illustration. Public-domain novel moment: Zhao Yun alone on horseback outside the WIDE OPEN Han River camp gate, banners lowered and drums silent, confronting a far larger pursuing army which hesitates. Camera from inside the open timber palisade gateway, high oblique angle looking over the lone defender's back toward the distant enemy. Lower foreground left and right timber gate leaves/frame, continuous earth road through middle, lone mounted Zhao Yun at center around 57% frame height: long spear upright, swept helmet plume, restrained original Han armor. Both rider and horse are deep charcoal silhouettes with subtle dark tonal planes and narrow golden rimlight, face turned away and no facial features/skin. A lowered banner and silent drum off right foreground; no attendants beside him. Beyond him ranks of distant enemy cavalry and infantry spread across dusty riverside plain, river bends left, mountain ridges far away. Vast scale through near/middle/far vertical composition; bright late-afternoon golden light, readable detailed hand-painted earth and wood, clear blue distant haze, no blacked-out environment. Original costumes, no copied franchise designs. No visible blood, corpses, text, watermark, UI, no collage, no horizontal inset. Entire horse and spear tip inside tall frame.",
+      "source": "C:/Users/user/.codex/generated_images/01a1953c-9d2a-7db2-aecd-7a0b2dcdabd0/exec-2214f21e-830a-461a-8b9e-301e717a0aa8.png",
+      "status": "採用",
+      "sha256": "f1449f6da5aff8a82a2f2a0362c8ffef61b34aaa5a407b18363696bfa3d722b3",
+      "width": 1024,
+      "height": 1536
+    }
+  ]
+}

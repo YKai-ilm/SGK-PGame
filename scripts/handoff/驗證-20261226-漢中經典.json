@@ -1,0 +1,64 @@
+{
+  "baseCommit": "098941951d9168e4b375fccd0ce00060549c18cf",
+  "status": "本機專項已通過，完整release執行中；正式部署待驗",
+  "device": "Microsoft Edge，390×844觸控及320px離線；圖鑑390/1280。合成測試存檔，非iPhone真機、非玩家存檔。",
+  "checkedAt": "2026-12-26T09:16:09.174Z",
+  "scope": {
+    "steps": 18,
+    "scenes": 6,
+    "newSceneIds": 4,
+    "originalPNGs": 4,
+    "dimensions": [
+      1024,
+      1536
+    ],
+    "webpMiB": 1.87,
+    "source": "scripts/hanzhong-episode/素材來源.json",
+    "nativeBattles": [
+      "dingjunOrders",
+      "hanshuiCamp"
+    ],
+    "formalThrough": {
+      "swallow": "25-3",
+      "defense": "4-2"
+    }
+  },
+  "tests": [
+    {
+      "script": "scripts/test-hanzhong-classic.cjs",
+      "result": "PASS：順序、地點、末句、假資料拒絕、退敗勝、雙路見證、舊檔與獎勵保留"
+    },
+    {
+      "script": "scripts/test-swallow-dingjun-orders.cjs",
+      "result": "PASS：原兩翼令、同次兩路報告、夏侯淵案件及結章"
+    },
+    {
+      "script": "scripts/test-swallow-hanshui-camp.cjs",
+      "result": "PASS：原前置、戰果、推薦與使者末句"
+    },
+    {
+      "script": "scripts/test-hanzhong-browser.cjs",
+      "result": "PASS：兩版攻略390從16-1成都、陽平原生模型、關內覆命到16-3漢水；遊戲390實戰撤退與勝利、六場景往返、藝術事件重載、主頁續行、原16-2/16-3已開始舊檔續行、存檔隔離"
+    },
+    {
+      "script": "scripts/test-hanzhong-browser.cjs",
+      "env": {
+        "HANZHONG_EDITION": "game",
+        "HANZHONG_OFFLINE": "1",
+        "HANZHONG_WIDTH": "320"
+      },
+      "result": "PASS：整段斷網運行、原生戰鬥、出入口及重載；此輪早於追加舊檔瀏覽器用例，舊檔已另以390驗證"
+    },
+    {
+      "script": "scripts/test-hanzhong-atlas-browser.cjs",
+      "result": "PASS：兩版390/1280，六場景全部字卡、圖片解碼、實裝狀態、入口連結、無橫向溢出"
+    },
+    {
+      "script": "scripts/test-hanzhong-release.cjs",
+      "result": "PASS：4原PNG SHA-256、PNG/WebP 1024×1536、三入口依賴、兩版素材與模擬、離線hash/bytes、排除原PNG及handoff"
+    }
+  ],
+  "release": null,
+  "deployment": null,
+  "live": null
+}
