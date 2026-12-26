@@ -1,23 +1,15 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-26",
+  "updatedAt": "2026-12-26T09:32:45.344Z",
   "timezone": "Asia/Taipei",
   "repository": "https://github.com/YKai-ilm/SGK-PGame",
-  "verifiedRemoteMain": "098941951d9168e4b375fccd0ce00060549c18cf",
+  "verifiedRemoteMain": "5084d354e01032f45da9a99140c8d89094ea3343",
   "formalPlayableThrough": {
     "defense": "4-2",
     "swallow": "25-3"
   },
   "coordination": {
-    "activeImplementation": [
-      {
-        "owner": "原 Work",
-        "status": "本機專項已驗，準備完整release／未發布",
-        "baseCommit": "098941951d9168e4b375fccd0ce00060549c18cf",
-        "scope": "第16章漢中經典補強：手機直版人物黑影、定軍山觀旗與漢水空營，場景往返／遊戲／兩版圖鑑與重測；保留舊檔。",
-        "authorization": "2026-12-26 使用者：那我們就繼續吧"
-      }
-    ],
+    "activeImplementation": [],
     "messageDelivery": "2026-12-21兩次嘗試聯絡阿冬來源聊天，分別回報 invalid rate-limit caller identity 與 thread not found，均未送達。以GitHub共用交接表為可靠入口。",
     "requestedFromAdong": [
       "如有其他未提交修改，在本表登記分支、檔案及範圍",
@@ -25,17 +17,17 @@
     ],
     "lastCompleted": {
       "owner": "原 Work",
-      "commit": "b51d56b12bdf7c6ba0a3ee00f0b5b3641d3c0fb7",
-      "deployment": "https://808b5748.sgk-pgame.pages.dev",
+      "commit": "5084d354e01032f45da9a99140c8d89094ea3343",
+      "deployment": "https://f5b49d85.sgk-pgame.pages.dev",
       "verifiedLive": true,
-      "scope": "道具說明預設收合及數量後獨立箭頭；主頁/武將庫切換效能、武將裝備比較；敵將站位、黃巾3/3/3/5將與五名存活才成陣"
+      "scope": "16-2定軍山觀旗與16-3漢水空營，18段、六處場景、四張直版黑影及兩版圖鑑重測"
     },
     "handoffReady": {
       "date": "2026-12-26",
       "from": "原 Work",
       "to": "阿冬",
-      "status": "使用者已恢復續作，由原 Work 接手第16章；阿冬不並行寫入。",
-      "releaseCommit": "b51d56b12bdf7c6ba0a3ee00f0b5b3641d3c0fb7",
+      "status": "本批已發布並完成正式站驗收；依阿凱指示接續，先同步最新main，勿重做或用舊整包覆蓋。",
+      "releaseCommit": "5084d354e01032f45da9a99140c8d89094ea3343",
       "records": [
         "scripts/handoff/接續交接-20261224-經典補充總結.txt",
         "scripts/handoff/經典橋段全章核對-20261224.md",
@@ -65,10 +57,12 @@
         "scripts/handoff/接續交接-20261226-武器商店提示.txt",
         "scripts/handoff/驗證-20261226-武器商店提示.json",
         "scripts/handoff/接續交接-20261226-敵軍編隊與主頁效能.txt",
-        "scripts/handoff/驗證-20261226-敵軍編隊與主頁效能.json"
+        "scripts/handoff/驗證-20261226-敵軍編隊與主頁效能.json",
+        "scripts/handoff/接續交接-20261226-漢中經典.txt",
+        "scripts/handoff/驗證-20261226-漢中經典.json"
       ],
-      "next": "本輪完成測試及發布後更新第16章交接，四款小遊戲維持設計備案。",
-      "deployment": "https://808b5748.sgk-pgame.pages.dev"
+      "next": "漢中本批無待補；四款小遊戲維持設計備案。第5章原PNG缺件照原記錄向阿冬取件，既有WebP不重畫。",
+      "deployment": "https://f5b49d85.sgk-pgame.pages.dev"
     },
     "handoffAccepted": {
       "date": "2026-12-20",
@@ -89,10 +83,10 @@
     ],
     "previousCompleted": {
       "owner": "原 Work",
-      "commit": "6f8cd319a36f51fd5dbd696c7a585de49c892086",
-      "deployment": "https://33fee629.sgk-pgame.pages.dev",
+      "commit": "b51d56b12bdf7c6ba0a3ee00f0b5b3641d3c0fb7",
+      "deployment": "https://808b5748.sgk-pgame.pages.dev",
       "verifiedLive": true,
-      "scope": "兩款武將兵器資料與字卡顯示；吞食裝備群雄/東漢篩選"
+      "scope": "道具說明預設收合及數量後獨立箭頭；主頁/武將庫切換效能、武將裝備比較；敵將站位、黃巾3/3/3/5將與五名存活才成陣"
     },
     "previousHandoffReady": {
       "date": "2026-12-21",
@@ -106,7 +100,7 @@
       ],
       "next": "先同步最新main核對差異，交回21至25章既有提交／原稿／原圖，再沿本批城內、關內與主章節分類規則續接。不要重推舊整包或重畫已有素材。"
     },
-    "userRequestedPause": "2026-12-26 使用者已恢復續作；原 Work 進行第16章，未建立續作排程。"
+    "userRequestedPause": "2026-12-26 使用者已恢復續作；本輪漢中已發布及驗收，未建立自動續作排程。"
   },
   "items": [
     {
@@ -1810,7 +1804,7 @@
       "id": "hanzhong-classics-20261226",
       "owner": "原 Work",
       "baseCommit": "098941951d9168e4b375fccd0ce00060549c18cf",
-      "status": "本機專項已驗，準備完整release／未發布",
+      "status": "已發布／正式站驗收完成",
       "scope": "16-2定軍山觀旗與16-3漢水偃旗息鼓；18段、六處往返、四張直版原圖、遊戲及兩版圖鑑重測",
       "files": [
         "scripts/handoff/接續交接-20261226-漢中經典.txt",
@@ -1822,9 +1816,11 @@
         "scripts/test-hanzhong-live.cjs",
         "scripts/handoff/驗證-20261226-漢中經典.json"
       ],
-      "verification": "模型、原兩章單元、兩版390連續陽平到漢水、遊戲390及320離線、舊檔、兩版390/1280圖鑑、素材來源尺寸及離線hash通過；正式發布待驗",
+      "verification": "完整release、正式25檔與離線清單；遊戲390實戰和320斷網、兩版390連續陽平到漢水、兩版390/1280圖鑑、舊檔及隔離全部PASS。詳同名驗證JSON；Edge手機尺寸模擬，非iPhone真機。",
       "missing": [],
-      "next": "完整release與正式部署複核完成後更新提交、部署與驗證JSON"
+      "next": "本批完成；維持直版黑影、真正城／關內、字卡與往返同批交付，按使用者後續指示接續。",
+      "commit": "5084d354e01032f45da9a99140c8d89094ea3343",
+      "deployment": "https://f5b49d85.sgk-pgame.pages.dev"
     }
   ],
   "designDirectionCorrection": {

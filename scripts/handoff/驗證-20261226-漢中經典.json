@@ -1,8 +1,8 @@
 {
   "baseCommit": "098941951d9168e4b375fccd0ce00060549c18cf",
-  "status": "本機專項已通過，完整release執行中；正式部署待驗",
+  "status": "已發布並完成正式站核對、手機／桌面／離線驗收",
   "device": "Microsoft Edge，390×844觸控及320px離線；圖鑑390/1280。合成測試存檔，非iPhone真機、非玩家存檔。",
-  "checkedAt": "2026-12-26T09:16:09.174Z",
+  "checkedAt": "2026-12-26T09:32:45.344Z",
   "scope": {
     "steps": 18,
     "scenes": 6,
@@ -51,14 +51,181 @@
     },
     {
       "script": "scripts/test-hanzhong-atlas-browser.cjs",
-      "result": "PASS：兩版390/1280，六場景全部字卡、圖片解碼、實裝狀態、入口連結、無橫向溢出"
+      "result": "PASS：兩版390/1280，六場景全部字卡、圖片解碼、實裝狀態、重測連結、無橫向溢出；原場景ID保留，每段3處實景+1張事件圖，沒有重複卡或undefined說明"
     },
     {
       "script": "scripts/test-hanzhong-release.cjs",
       "result": "PASS：4原PNG SHA-256、PNG/WebP 1024×1536、三入口依賴、兩版素材與模擬、離線hash/bytes、排除原PNG及handoff"
     }
   ],
-  "release": null,
-  "deployment": null,
-  "live": null
+  "release": {
+    "commit": "5084d354e01032f45da9a99140c8d89094ea3343",
+    "includedCommits": [
+      "91b1390ae48635ea4f1df043612d214824e86fa9",
+      "345820bf6c4a6f6047fdc44b7fdb42a856a8135f"
+    ],
+    "command": "npm run release -- 修正漢中圖鑑重複卡片與字卡說明",
+    "result": "PASS",
+    "localGameManifest": "f2b2cf6cec72",
+    "localSwallowOfflineBytes": 184176513,
+    "lineEndings": "正式Linux版本63d581dbcfe6與本機Windows版本f2b2cf6cec72差於CRLF及攻略建置hash；25檔已核內容、圖片與遠端離線hash/bytes。"
+  },
+  "deployment": {
+    "commit": "5084d354e01032f45da9a99140c8d89094ea3343",
+    "url": "https://f5b49d85.sgk-pgame.pages.dev",
+    "check": "Cloudflare Pages success",
+    "verifiedAt": "2026-12-26T09:32:45.344Z"
+  },
+  "live": {
+    "at": "2026-12-26T09:30:11.820Z",
+    "base": "https://sgk-pgame.pages.dev",
+    "version": "63d581dbcfe6",
+    "files": [
+      {
+        "file": "swallow/吞食主頁.js",
+        "comparison": "CRLF/build guide hash only"
+      },
+      {
+        "file": "swallow/吞食徐州.js",
+        "comparison": "CRLF/build guide hash only"
+      },
+      {
+        "file": "swallow/漢水迴營劇情.js",
+        "comparison": "CRLF/build guide hash only"
+      },
+      {
+        "file": "swallow/故城新難劇情.js",
+        "comparison": "CRLF/build guide hash only"
+      },
+      {
+        "file": "swallow/定軍山令劇情.js",
+        "comparison": "CRLF/build guide hash only"
+      },
+      {
+        "file": "swallow/漢中經典劇情.js",
+        "comparison": "exact"
+      },
+      {
+        "file": "swallow/漢中經典資料.js",
+        "comparison": "exact"
+      },
+      {
+        "file": "swallow/漢中經典/定軍山出擊-黑影直版-v1.webp",
+        "comparison": "exact"
+      },
+      {
+        "file": "swallow/漢中經典/漢水營門-v1.webp",
+        "comparison": "exact"
+      },
+      {
+        "file": "swallow/漢中經典/定軍山望臺-v1.webp",
+        "comparison": "exact"
+      },
+      {
+        "file": "guide/漢中重測隔離.js",
+        "comparison": "exact"
+      },
+      {
+        "file": "guide/漢中重測.js",
+        "comparison": "exact"
+      },
+      {
+        "file": "swallow/漢中經典/漢水空營-黑影直版-v1.webp",
+        "comparison": "exact"
+      },
+      {
+        "file": "guide/漢中經典互動模擬.html",
+        "comparison": "exact"
+      },
+      {
+        "file": "guide/劇情場景圖鑑.js",
+        "comparison": "exact"
+      },
+      {
+        "file": "swallow/guide/漢中重測.js",
+        "comparison": "exact"
+      },
+      {
+        "file": "swallow/guide/漢中重測隔離.js",
+        "comparison": "exact"
+      },
+      {
+        "file": "swallow/guide/漢中經典互動模擬.html",
+        "comparison": "exact"
+      },
+      {
+        "file": "guide/副章節劇情.html",
+        "comparison": "CRLF/build guide hash only"
+      },
+      {
+        "file": "guide/場景重測.html",
+        "comparison": "CRLF/build guide hash only"
+      },
+      {
+        "file": "swallow/guide/場景重測.html",
+        "comparison": "CRLF/build guide hash only"
+      },
+      {
+        "file": "swallow/guide/蜀線第16章攻略.html",
+        "comparison": "CRLF/build guide hash only"
+      },
+      {
+        "file": "swallow/guide/劇情場景圖鑑.js",
+        "comparison": "exact"
+      },
+      {
+        "file": "swallow/guide/副章節劇情.html",
+        "comparison": "CRLF/build guide hash only"
+      }
+    ],
+    "offlineManifest": {
+      "version": "63d581dbcfe6",
+      "assetCount": 523,
+      "totalBytes": 184166110
+    }
+  },
+  "releaseCorrections": [
+    "補收已測好的定軍山令劇情.js、漢水迴營劇情.js，並加入永久release清單",
+    "新圖鑑沿用既有來源場景ID，替換舊別名卡片；補齊marker summary及source"
+  ],
+  "liveGame": {
+    "base": "https://sgk-pgame.pages.dev",
+    "deploymentAtTest": "https://250904a1.sgk-pgame.pages.dev",
+    "checkedAt": "2026-12-26T09:26:09.095Z",
+    "script": "scripts/test-hanzhong-browser.cjs",
+    "env": {
+      "SGK_TEST_ORIGIN": "https://sgk-pgame.pages.dev",
+      "HANZHONG_EDITION": "game"
+    },
+    "result": "PASS 390：18段、原生撤退與勝利、六處往返、事件圖重載、主頁續行、第17章門檻、兩份舊檔及存檔隔離。最終5084d35遊戲檔已逐檔核對相同（僅CRLF差異）。"
+  },
+  "liveGuides": {
+    "base": "https://sgk-pgame.pages.dev",
+    "checkedAt": "2026-12-26T09:27:41.597Z",
+    "script": "scripts/test-hanzhong-browser.cjs",
+    "editions": [
+      "swallow",
+      "defense"
+    ],
+    "result": "PASS 390：正式網址從16-1陽平到16-3漢水，18段、模擬撤退及勝利、場景往返、事件重載及存檔隔離。最終5084d35模擬檔已逐檔核對相同。"
+  },
+  "liveOffline": {
+    "base": "https://sgk-pgame.pages.dev",
+    "width": 320,
+    "script": "scripts/test-hanzhong-browser.cjs",
+    "result": "PASS：正式下載後斷網，18段與原生戰鬥、六處往返、事件重載、主頁續行及追加兩份舊檔均通過。"
+  },
+  "liveAtlas": {
+    "base": "https://sgk-pgame.pages.dev",
+    "editions": [
+      "guide",
+      "swallow/guide"
+    ],
+    "widths": [
+      390,
+      1280
+    ],
+    "script": "scripts/test-hanzhong-atlas-browser.cjs",
+    "result": "PASS：六處場景標記、兩張事件圖、每段四張卡無重複／undefined、圖片解碼、版別狀態、重測入口與無橫向溢出。"
+  }
 }
