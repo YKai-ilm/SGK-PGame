@@ -8,18 +8,19 @@ window.HanshuiCamp=(()=>{
  const won=(p=progress())=>prepared(p)&&typeof p.wonRun==='string'&&!!p.wonRun&&p.last?.runId===p.wonRun&&p.last.outcome==='victory';
  const withdrawalRecorded=(p=progress())=>won(p)&&p.withdrawalReport===p.wonRun;
  function edit(fn){if(!eligible())return false;const s=read(),p=s.storyEvents.hanshuiCamp??={},r=fn(s,p);if(r!==false)localStorage.setItem(key,JSON.stringify(s));return r;}
- const arrive=()=>edit((_,p)=>{if(locationState().scene!==origin||p.arrived)return false;p.arrived=true;return true;});
- function advance(flag){return edit((_,p)=>{
-  if(locationState().scene!==front)return false;
+ const arrive=()=>edit((s,p)=>{if(locationState().scene!==origin||p.arrived)return false;window.HanzhongClassic?.requireIn(s,'hanshui');p.arrived=true;return true;});
+ function advance(flag){return edit((s,p)=>{
+  const loc=locationState().scene,classic=window.HanzhongClassic;
+  if(classic?.required('hanshui')?!classic.allowsFlag('hanshui',flag,loc):loc!==front)return false;
   const ready=p.arrived===true&&p.heard===true&&p.ordered===true;
   const allowed={heard:p.arrived===true,ordered:p.arrived===true&&p.heard===true,frontChecked:ready,storesChecked:ready,withdrawalReport:won(p),jingzhouLetter:withdrawalRecorded(p)};
   if(!Object.hasOwn(allowed,flag)||!allowed[flag])return false;
   const next=['withdrawalReport','jingzhouLetter'].includes(flag)?p.wonRun:true;
   if(p[flag]===next)return false;
-  p[flag]=next;return true;
+  p[flag]=next;window.HanzhongClassic?.recordFlagIn(s,'hanshui',flag);return true;
  });}
  const matches=id=>{const p=progress();return eligible()&&prepared(p)&&!p.wonRun&&typeof id==='string'&&!!id&&p.pending?.runId===id;};
- function begin(){return edit((_,p)=>{if(!prepared(p)||p.wonRun||locationState().scene!==front)throw Error('請先點清前軍與屯糧。');p.pending??={runId:crypto.randomUUID()};return p.pending.runId;});}
+ function begin(){return edit((_,p)=>{if(!prepared(p)||p.wonRun||(window.HanzhongClassic?.required('hanshui')?!HanzhongClassic.battleReady('hanshui',locationState().scene):locationState().scene!==front))throw Error('請先點清前軍與屯糧。');p.pending??={runId:crypto.randomUUID()};return p.pending.runId;});}
  function cancel(id){return edit((_,p)=>{if(!id||p.pending?.runId!==id||p.wonRun)return false;delete p.pending;return true;});}
  function settle(id,outcome,coins){
   if(!eligible()||!id||!['victory','retreat','defeat'].includes(outcome)||!Number.isSafeInteger(coins)||coins<0)return false;
@@ -52,7 +53,7 @@ window.HanshuiCampUI=(()=>{
   ['開始作戰',start],['稍作整備',()=>{}]
  ]);}
  function start(){
-  if(!ownsScene(front)||api.state.scene!==front||busy||!prepared()||won())return;
+  if(!ownsScene(front)||(window.HanzhongClassic?.required('hanshui')?!HanzhongClassic.battleReady('hanshui',api.state.scene):api.state.scene!==front)||busy||!prepared()||won())return;
   let run;const g=FiveVFiveGame;
   try{
    const s=g.read();
@@ -103,8 +104,8 @@ window.HanshuiCampUI=(()=>{
   const a=api.state.active,flag=action.slice(prefix.length);
   if(a?.action!==action||a.index!==a.lines.length-1||!m.advance(flag))throw Error('請先完成漢水蜀營當前的回報。');
   api.end();api.render();
-  if(flag==='jingzhouLetter')api.notice('漢水迴營完成：已留荊州口信，尚未開放新路。');
+  if(flag==='jingzhouLetter')api.notice('漢水迴營完成：荊州口信已留，可由營地接續襄樊行程。');
   return true;
  }
- return {install:c=>api=c,ownsScene,departurePoint,scene,finish,completed};
+ return {install:c=>api=c,ownsScene,departurePoint,scene,finish,completed,challenge};
 })();

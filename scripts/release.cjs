@@ -1,7 +1,7 @@
 const cp=require('node:child_process'),fs=require('node:fs'),path=require('node:path');process.chdir(path.resolve(__dirname,'..'));
 function run(exe,args){const r=cp.spawnSync(exe,args,{stdio:'inherit'});if(r.status!==0)process.exit(r.status||1);}
 run(process.execPath,['scripts/test-hanzhong-classic.cjs']);
-run('git',['add','--','variants/five-v-five/漢中經典資料.js','variants/five-v-five/漢中經典劇情.js','scripts/prepare-hanzhong-assets.cjs','scripts/apply-handbook-hanzhong.cjs','scripts/hanzhong-episode','scripts/test-hanzhong-classic.cjs','scripts/test-hanzhong-release.cjs','scripts/test-hanzhong-browser.cjs','scripts/test-hanzhong-atlas-browser.cjs','scripts/test-hanzhong-live.cjs']);
+run('git',['add','--','variants/five-v-five/漢中經典資料.js','variants/five-v-five/漢中經典劇情.js','variants/five-v-five/定軍山令劇情.js','variants/five-v-five/漢水迴營劇情.js','scripts/prepare-hanzhong-assets.cjs','scripts/apply-handbook-hanzhong.cjs','scripts/hanzhong-episode','scripts/test-hanzhong-classic.cjs','scripts/test-hanzhong-release.cjs','scripts/test-hanzhong-browser.cjs','scripts/test-hanzhong-atlas-browser.cjs','scripts/test-hanzhong-live.cjs']);
 run('git',['add','--','variants/five-v-five/道具說明收合.js','scripts/test-item-description-browser.cjs']);
 run(process.execPath,['scripts/test-enemy-mission-layout.cjs']);
 run(process.execPath,['scripts/test-swallow-render-snapshot.cjs']);

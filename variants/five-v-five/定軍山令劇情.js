@@ -9,18 +9,19 @@ window.DingjunOrders=(()=>{
  const matchingReports=(p=progress())=>won(p)&&p.leftReport===p.wonRun&&p.rightReport===p.wonRun;
  const confirmed=(p=progress())=>matchingReports(p)&&p.deathReport===p.wonRun&&p.casualty?.runId===p.wonRun&&p.casualty.name==='夏侯淵'&&p.casualty.status==='deadConfirmed';
  function edit(fn){if(!eligible())return false;const s=read(),p=s.storyEvents.dingjunOrders??={},r=fn(s,p);if(r!==false)localStorage.setItem(key,JSON.stringify(s));return r;}
- const arrive=()=>edit((_,p)=>{if(locationState().scene!==origin||p.arrived)return false;p.arrived=true;return true;});
- function advance(flag){return edit((_,p)=>{
-  if(locationState().scene!==front)return false;
+ const arrive=()=>edit((s,p)=>{if(locationState().scene!==origin||p.arrived)return false;window.HanzhongClassic?.requireIn(s,'dingjun');p.arrived=true;return true;});
+ function advance(flag){return edit((s,p)=>{
+  const loc=locationState().scene,classic=window.HanzhongClassic;
+  if(classic?.required('dingjun')?!classic.allowsFlag('dingjun',flag,loc):loc!==front)return false;
   const ready=p.arrived===true&&p.observed===true&&p.briefed===true;
   const allowed={observed:p.arrived===true,briefed:p.arrived===true&&p.observed===true,leftOrder:ready,rightOrder:ready,leftReport:won(p),rightReport:won(p),deathReport:matchingReports(p),closed:confirmed(p)};
   if(!Object.hasOwn(allowed,flag)||!allowed[flag])return false;
   const next=['leftReport','rightReport','deathReport','closed'].includes(flag)?p.wonRun:true;
   if(p[flag]===next&&(flag!=='deathReport'||confirmed(p)))return false;
-  p[flag]=next;if(flag==='deathReport')p.casualty={name:'夏侯淵',status:'deadConfirmed',runId:next};return true;
+  p[flag]=next;if(flag==='deathReport')p.casualty={name:'夏侯淵',status:'deadConfirmed',runId:next};window.HanzhongClassic?.recordFlagIn(s,'dingjun',flag);return true;
  });}
  const matches=id=>{const p=progress();return eligible()&&prepared(p)&&!p.wonRun&&typeof id==='string'&&!!id&&p.pending?.runId===id;};
- function begin(){return edit((_,p)=>{if(!prepared(p)||p.wonRun||locationState().scene!==front)throw Error('請先各自送達兩翼軍令。');p.pending??={runId:crypto.randomUUID()};return p.pending.runId;});}
+ function begin(){return edit((_,p)=>{if(!prepared(p)||p.wonRun||(window.HanzhongClassic?.required('dingjun')?!HanzhongClassic.battleReady('dingjun',locationState().scene):locationState().scene!==front))throw Error('請先各自送達兩翼軍令。');p.pending??={runId:crypto.randomUUID()};return p.pending.runId;});}
  function cancel(id){return edit((_,p)=>{if(!id||p.pending?.runId!==id||p.wonRun)return false;delete p.pending;return true;});}
  function settle(id,outcome,coins){
   if(!eligible()||!id||!['victory','retreat','defeat'].includes(outcome)||!Number.isSafeInteger(coins)||coins<0)return false;
@@ -53,7 +54,7 @@ window.DingjunOrdersUI=(()=>{
   ['開始作戰',start],['稍作整備',()=>{}]
  ]);}
  function start(){
-  if(!ownsScene(front)||api.state.scene!==front||busy||!prepared()||won())return;
+  if(!ownsScene(front)||(window.HanzhongClassic?.required('dingjun')?!HanzhongClassic.battleReady('dingjun',api.state.scene):api.state.scene!==front)||busy||!prepared()||won())return;
   let run;const g=FiveVFiveGame;
   try{
    const s=g.read();
@@ -111,5 +112,5 @@ window.DingjunOrdersUI=(()=>{
   if(flag==='closed')api.notice('定軍山令完成：雙路戰報已核，車隊交代已記。');
   return true;
  }
- return {install:c=>api=c,ownsScene,departurePoint,scene,finish,completed};
+ return {install:c=>api=c,ownsScene,departurePoint,scene,finish,completed,challenge};
 })();
